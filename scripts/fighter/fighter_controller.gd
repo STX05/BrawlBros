@@ -2,7 +2,12 @@ class_name FighterController
 extends Node
 ## Turns some source of decisions (keyboard or AI) into fighter intents.
 
+## What a fighter on the floor wants to do, besides attacking.
+enum Rise { NONE, STAND, LEFT, RIGHT }
+
 const BUFFER_TIME: float = 0.16
+## The training dummy lies this long before it gets up.
+const DUMMY_REST: float = 1.0
 
 ## When false the fighter stands still (round intro, round end).
 var enabled: bool = false
@@ -12,6 +17,8 @@ var down: bool = false
 var jump: bool = false
 ## Direction of a fresh double-tap, 0 otherwise. Away from the opponent it asks for a backdash.
 var dash: float = 0.0
+## Only read while the fighter lies on the floor. LEFT and RIGHT roll that way on the screen.
+var rise: Rise = Rise.NONE
 
 var _action: StringName = &""
 var _action_low: bool = false
@@ -53,8 +60,15 @@ func clear() -> void:
 	down = false
 	jump = false
 	dash = 0.0
+	rise = Rise.NONE
 	_action = &""
 
 
-func _think(_fighter: Fighter3D, _delta: float) -> void:
-	pass
+## Called when the fighter falls, and once the wish has been granted.
+func forget_rise() -> void:
+	rise = Rise.NONE
+
+
+## The training dummy: stands still, and gets up again.
+func _think(fighter: Fighter3D, _delta: float) -> void:
+	rise = Rise.STAND if fighter.lying_time() >= DUMMY_REST else Rise.NONE

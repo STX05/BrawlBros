@@ -18,6 +18,10 @@ extends FighterController
 @export var saving_chance: float = 0.55
 ## How often a run ends in its attack.
 @export var rush_chance: float = 0.6
+## How often it goes after someone who lies on the floor, and the longest it
+## stays down itself.
+@export var stomp_chance: float = 0.55
+@export var longest_rest: float = 0.7
 
 var body: Fighter3D
 ## Height of the next attack.
@@ -37,6 +41,10 @@ var _saving: bool = false
 ## This run ends in an attack, this backdash turns into one.
 var _rushing: bool = false
 var _countering: bool = false
+## Decided anew for every fall: attack the one on the floor, and time left until getting up.
+var _stomping: bool = false
+var _opponent_was_lying: bool = false
+var _rest_left: float = INF
 
 
 func clear() -> void:
@@ -46,6 +54,9 @@ func clear() -> void:
 	_was_threatened = false
 	_rushing = false
 	_countering = false
+	_stomping = false
+	_opponent_was_lying = false
+	_rest_left = INF
 	_saving = randf() < saving_chance
 
 
@@ -54,6 +65,10 @@ func _think(_fighter: Fighter3D, delta: float) -> void:
 	jump = false
 	step = 0
 	dash = 0.0
+	if fighter.is_down():
+		_get_up(fighter, delta)
+		return
+	_rest_left = INF
 	if _react_to_ultimate(fighter, delta):
 		return
 	if _countering and fighter.state == Fighter3D.State.BACKDASH:
@@ -73,15 +88,55 @@ func _think(_fighter: Fighter3D, delta: float) -> void:
 		_attack(&"light")
 		_next_choice = 0.3
 		return
+	_watch_floor(fighter)
 	_next_choice -= delta
 	if _next_choice <= 0.0:
 		_choose(fighter)
 
 
-## An ultimate cannot be blocked: jump it, step aside, or be too late.
+## Stands, rolls or kicks after a moment on the floor, sooner when hit there.
+func _get_up(fighter: Fighter3D, delta: float) -> void:
+	move = 0.0
+	run = false
+	down = false
+	_guard_time = 0.0
+	if not fighter.is_lying():
+		return
+	if _rest_left == INF:
+		_rest_left = randf_range(0.0, longest_rest)
+	var near: bool = fighter.distance_to_opponent() < close_range
+	if near and fighter.opponent.is_attacking():
+		_rest_left = minf(_rest_left, 0.15)
+	_rest_left -= delta
+	if _rest_left > 0.0 or rise != Rise.NONE:
+		return
+	var roll: float = randf()
+	if near and roll < 0.35:
+		press(&"light")
+	elif roll < 0.7:
+		rise = [Rise.LEFT, Rise.RIGHT].pick_random()
+	else:
+		rise = Rise.STAND
+
+
+func _watch_floor(fighter: Fighter3D) -> void:
+	var lying: bool = fighter.opponent.is_lying()
+	if lying and not _opponent_was_lying:
+		_stomping = randf() < stomp_chance
+		_next_choice = randf_range(0.05, 0.25)
+	_opponent_was_lying = lying
+
+
+## An ultimate cannot be blocked: jump it, step aside, or be too late. Once it
+## has gone past, hit back.
 func _react_to_ultimate(fighter: Fighter3D, delta: float) -> bool:
 	if not fighter.opponent.is_ultimate:
 		_saw_ultimate = false
+		return false
+	if fighter.opponent.is_ultimate_open() and fighter.is_on_floor():
+		if _hop_in != -INF:
+			_hop_in = -INF
+			_next_choice = 0.0
 		return false
 	if not _saw_ultimate:
 		_saw_ultimate = true
@@ -156,6 +211,14 @@ func _choose(fighter: Fighter3D) -> void:
 	down = false
 	_rushing = false
 	_countering = false
+	if _stomping and fighter.opponent.is_lying():
+		_next_choice = 0.08
+		if distance > 115.0:
+			move = fighter.facing
+		else:
+			_attack([&"light", &"heavy"].pick_random(), true)
+			_next_choice = 0.3
+		return
 	if fighter.opponent.is_down():
 		move = float(-fighter.facing) if distance < close_range else 0.0
 		return

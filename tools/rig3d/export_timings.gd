@@ -16,6 +16,7 @@ func _initialize() -> void:
 		moves.append_array(FighterLook3D.for_fighter(d).direction_moves())
 		for m: MoveData in moves.duplicate():
 			if m and m.follow_up: moves.append(m.follow_up)
+		moves.append(Fighter3D.RISING_KICK)
 		for m: MoveData in moves:
 			if m == null: continue
 			f.clips[m.display_name.to_lower().replace("& ","").replace(" ","_")] = {"n": m.clip.frames.size(), "fps": m.clip.fps, "loop": false, "active": [m.active_steps.x, m.active_steps.y], "hits": m.hits, "spawn": Array(m.spawn_steps), "lunge": [m.lunge.x,m.lunge.y], "lsteps":[m.lunge_steps.x,m.lunge_steps.y], "rect":[m.hit_rect.position.x,m.hit_rect.position.y,m.hit_rect.size.x,m.hit_rect.size.y], "off": ([m.projectile.spawn_offset.x,m.projectile.spawn_offset.y] if m.projectile else null)}

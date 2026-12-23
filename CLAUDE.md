@@ -31,7 +31,7 @@ $godot = "$env:USERPROFILE\Downloads\Godot_v4.8-stable_win64.exe\Godot_v4.8-stab
 & $godot --headless --path . --fixed-fps 60 res://tests/balance_3d.tscn -- shard=0/8 rounds=2 seed=1 only=4
 ```
 
-- Test parts: `models controls steps moves directions heights ultimate combat rounds ai menus`. Without `only=` all of them run one after another, which is slow. For the full suite, start one process per part, at most 8 at once, and split `models`, `moves` and `ai` by `ids`.
+- Test parts: `models controls steps moves directions heights ultimate combat floor rounds ai menus`. Without `only=` all of them run one after another, which is slow. For the full suite, start one process per part, at most 8 at once, and split `models`, `moves` and `ai` by `ids`.
 - Roster numbers: 0 Samurai/Ninja, 1 Wrestler, 2 Elemental User, 3 Soldier, 4 Mo, 5 Belal, 6 Sami, 7 Rabaa, 8 AbuMeshal (`Game.ROSTER_PATHS`).
 - For balance, run all shards of a split in parallel and add up their JSON. Win rates from a few dozen rounds are mostly noise; compare changes over about 300 rounds per fighter.
 - To look at something, `tests/strip_3d.tscn` plays scripted inputs and saves chosen frames as one picture. It needs a window (no `--headless`); its arguments are described at the top of `tests/strip_3d.gd`.

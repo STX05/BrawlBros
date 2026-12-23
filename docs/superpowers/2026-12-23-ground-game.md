@@ -1,0 +1,28 @@
+# Stun rules and the ground game
+
+**Why:** light attacks should not lock a player in place, and a knockdown should be part of the fight instead of a
+pause. Agreed on 2026-12-23.
+
+## Rules
+- **Set:** three clean light or heavy attacks in a row (direction moves count as heavies). Only the third stuns, or
+  knocks down if the move does that. A block, or a second without a hit, starts the count again. An attack that
+  connects twice counts once.
+- The first two do damage, a small push and a visible flinch. The victim keeps control, and their own attack goes on.
+- Skills, specials and ultimates stun and knock down as before.
+- **On the floor** a fighter stays down until they press something:
+  up = stand, left / right = roll that way and stand, light / heavy = Rising Kick (pushes away) and stand.
+- **Hitting someone on the floor:** only lower attacks, and moves that travel along the floor (`hits_floor`: Sliding
+  Tackle, Frost Sweep). Half damage, no stun, no bounce. Middle and upper attacks, grabs and ultimates miss.
+- Rolls are safe, the Rising Kick is safe until it has struck, and standing up keeps its short protection.
+- The computer uses all of it. The training dummy gets up by itself after a second, and so does anyone once the round is over.
+
+## Approach
+`Fighter3D` counts the set on the victim's side; attacks and projectiles carry the number of the attack they belong to.
+Alternatives: a stun flag on every light and heavy in the nine data files (cannot express "third in a row" across
+light and heavy), or a separate class for the floor (would need most of `Fighter3D`'s private state).
+Roll and Rising Kick are the same for everyone: clips in `common()` of `tools/rig3d/clips.py`, move data in
+`assets/fighters/shared/rising_kick.tres`.
+
+## Tasks
+1. Set counting, push and flinch. 2. Floor state, roll, Rising Kick. 3. Lower hits on the floor. 4. Clips, rebuilt models.
+5. Computer, dummy, controls screen. 6. Tests (new part `floor`), whole suite, pictures, balance.

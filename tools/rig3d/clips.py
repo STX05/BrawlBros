@@ -131,6 +131,18 @@ def common(name, info):
             RA=(-.4, -.7, .4), LA=(.3, -.5, -.2), wd=(.7, .2, .7))
     c["get_up"] = steps(info["clips"]["get_up"], (0, P(flat, Lb=0, Rb=0, LF=(.45, 0, -.14), RF=(.3, 0, .17), LK=(1, 1, 0), RK=(1, 1, 0))),
                         (.9, sit), (2, P(low, hip=(-.02, -.3, 0))))
+    # Out of a knockdown: heels over head away from the opponent, up and over toward them, or a kick off the back.
+    tuck = P(flat, bend=62, look=(0, -30), LL=(.42, -.3, -.12), RL=(.42, -.3, .12), LA=(.55, -.5, -.1), RA=(.55, -.5, .1), LH=20, RH=20, lc=.8)
+    c["roll_back"] = Clip([(0, flat, "s"), (.08, P(tuck, pitch=-125, hip=(0, -.6, 0)), "o"), (.2, P(tuck, pitch=-215, hip=(0, -.4, 0)), "l"),
+                           (.32, P(tuck, pitch=-305, hip=(0, -.5, 0)), "l"), (.41, P(low, pitch=-352, hip=(-.02, -.42, 0)), "o"), (.5, P(st, pitch=-360), "s")], .5)
+    c["roll_forward"] = Clip([(0, flat, "s"), (.09, P(tuck, pitch=0, hip=(0, -.55, 0)), "o"), (.18, P(tuck, pitch=110, hip=(0, -.45, 0)), "l"),
+                              (.27, P(tuck, pitch=215, hip=(0, -.54, 0)), "l"), (.34, P(tuck, pitch=290, hip=(0, -.76, 0)), "l"),
+                              (.42, P(low, pitch=362, hip=(-.02, -.44, 0)), "o"), (.5, P(st, pitch=360), "s")], .5)
+    prop = dict(bf=0, g2w=0, LA=(-.55, -.7, -.45), RA=(-.55, -.7, .45), wd=(-.3, .1, .95), look=(0, 6), lpalm=0)
+    coiled = P(st, Lb=1, Rb=1, pitch=-82, hip=(-.05, -.66, 0), bend=30, LL=(.45, .05, -.16), RL=(.3, .3, .12), LK=(.4, 1, -.2), RK=(.4, 1, .2), **prop)
+    kick = P(coiled, pitch=-62, hip=(.14, -.42, 0), bend=4, RL=(.84, .5, .06), LL=(.5, -.6, -.14), RH=-10)
+    c["rising_kick"] = steps(info["clips"]["rising_kick"], (0, flat), (.75, coiled, "o"), (1.3, kick, "l"), (2.7, P(kick, hip=(.15, -.44, 0))),
+                             (4.3, P(low, hip=(.06, -.42, 0), pitch=-6)), (7, st))
     duck = P(low, **{part: guard[part] for part in ("LA", "RA", "LP", "RP", "wd", "g2", "g2w", "lc", "rc", "lpalm", "rpalm", "look")})
     c["block_low"] = loop_clip(1.0, lambda t: duck)
     c["block_low_hit"] = steps(info["clips"]["block_hit"], (0, duck), (.35, P(duck, hip=(-.13, -.44, 0), bend=30), "o"), (2, duck))

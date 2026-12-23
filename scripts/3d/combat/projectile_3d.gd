@@ -12,6 +12,8 @@ const LANE_LOWER: float = 48.0
 const LANE_SPEED: float = 900.0
 ## How fast a homing shot turns (radians a second). It never turns back.
 const TURN_SPEED: float = 7.0
+## Once close (Fighter3D.HOMING_SIGHT) it follows for this long, then flies straight on.
+const HOMING_TIME: float = 0.45
 const EFFECTS: String = "res://scenes/3d/effects/%s.tscn"
 
 @export var shape: CollisionShape3D
@@ -22,9 +24,12 @@ var shooter: Fighter3D
 var line: Vector3 = Vector3.RIGHT
 var height: HitHeight.Kind = HitHeight.Kind.MIDDLE
 var is_ultimate: bool = false
-## Follows an opponent who sidesteps.
+## Still follows a close opponent who sidesteps.
 var is_homing: bool = false
+## Number of the light or heavy attack that fired it, otherwise 0.
+var basic: int = 0
 
+var _homing_left: float = HOMING_TIME
 var _lane: float = 0.0
 var _visual: Node3D
 var _velocity: Vector3
@@ -41,6 +46,7 @@ func setup(new_data: ProjectileData, new_shooter: Fighter3D) -> void:
 	rotation.y = FightAxis.yaw_of(line)
 	height = shooter.hit_height
 	is_ultimate = shooter.is_ultimate
+	basic = shooter.basic_attack()
 	is_homing = not is_ultimate and shooter.move == shooter.homing
 	_velocity = (line * data.speed + Vector3(0, data.lift, 0)) * WorldScale.M
 	_hits_left = data.hits
@@ -104,7 +110,11 @@ func is_threat_to(target: Fighter3D) -> bool:
 
 func _follow(target: Fighter3D, delta: float) -> void:
 	var way: Vector3 = FightAxis.flat(target.position - position)
-	if way.dot(line) <= 0.0:
+	if way.length() > Fighter3D.HOMING_SIGHT * WorldScale.M:
+		return
+	_homing_left -= delta
+	if _homing_left <= 0.0 or way.dot(line) <= 0.0:
+		is_homing = false          # lost sight: from now on a step avoids it
 		return
 	line = line.rotated(Vector3.UP, clampf(line.signed_angle_to(way, Vector3.UP), -TURN_SPEED * delta, TURN_SPEED * delta))
 	rotation.y = FightAxis.yaw_of(line)
@@ -164,7 +174,7 @@ func _touch_fighter(target: Fighter3D) -> void:
 		return
 	if not is_homing and target.sidesteps(position, line, shooter):
 		return
-	if target.receive_hit(data, line, shooter, _hits_left == 1, height, is_ultimate) == Fighter3D.HitResult.MISS:
+	if target.receive_hit(data, line, shooter, _hits_left == 1, height, is_ultimate, basic) == Fighter3D.HitResult.MISS:
 		return
 	_hits_left -= 1
 	_wait = data.hit_interval

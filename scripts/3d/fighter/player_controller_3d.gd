@@ -7,6 +7,10 @@ extends PlayerController
 ## Up or down let go before this is a tap.
 const HOLD_TIME: float = 0.14
 const STEP_BUFFER: float = 0.15
+## A key pressed this long before it is possible to get up still counts, and
+## longer if it is held.
+const RISE_BUFFER: float = 0.3
+const RISE_KEYS: Dictionary[String, Rise] = { "_up": Rise.STAND, "_left": Rise.LEFT, "_right": Rise.RIGHT }
 
 ## Height of the last attack that was pressed.
 var aim: HitHeight.Kind = HitHeight.Kind.MIDDLE
@@ -19,11 +23,18 @@ var _down_open: bool = false
 var _up_since: float = 0.0
 var _down_since: float = 0.0
 var _step_since: float = 0.0
+var _rise_key: String = ""
+var _rise_since: float = 0.0
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not enabled or event.is_echo():
 		return
+	for key: String in RISE_KEYS:
+		if event.is_action_pressed(prefix + key):
+			rise = RISE_KEYS[key]
+			_rise_key = key
+			_rise_since = _clock
 	if event.is_action_pressed(prefix + "_ultimate"):
 		press(Fighter3D.ULTIMATE)
 	elif event.is_action_pressed(prefix + "_up"):
@@ -67,8 +78,17 @@ func clear() -> void:
 	_down_open = false
 
 
+## Keys pressed to get up neither jump nor step afterwards.
+func forget_rise() -> void:
+	super()
+	_up_open = false
+	step = 0
+
+
 func _think(fighter: Fighter3D, delta: float) -> void:
 	super(fighter, delta)
+	if rise != Rise.NONE and _clock - _rise_since > RISE_BUFFER and not Input.is_action_pressed(prefix + _rise_key):
+		rise = Rise.NONE
 	if _clock - _step_since > STEP_BUFFER:
 		step = 0
 	if _up_open and _clock - _up_since >= HOLD_TIME:

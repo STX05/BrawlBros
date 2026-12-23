@@ -525,6 +525,21 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
 text = "Hold Down + 3 / 4"
 
+[node name="FloorC0" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74, 0.68, 0.76, 1)
+text = "On the floor: stand, roll, kick"
+
+[node name="FloorC1" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
+text = "W, A / D, U or I"
+
+[node name="FloorC2" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
+text = "Up, Left / Right, 1 or 2"
+
 [node name="R11C0" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.74, 0.68, 0.76, 1)
@@ -544,7 +559,8 @@ text = "Esc"
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.8, 0.48, 1)
 theme_override_font_sizes/font_size = 17
-text = "Jumping avoids lower hits. High in a jump, middle hits and ultimates miss too. A sidestep avoids any attack except each fighter's homing skill."
+text = "Jumping avoids lower hits. High in a jump, middle hits and ultimates miss too. A sidestep avoids any attack except each fighter's homing skill.
+Light and heavy attacks stun on the third hit in a row. Only lower hits reach someone on the floor."
 horizontal_alignment = 1
 
 [node name="Close" type="Button" parent="ControlsPanel/Center/Panel/Box"]

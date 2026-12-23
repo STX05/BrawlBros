@@ -354,6 +354,32 @@
      2
     ]
    },
+   "rising_kick": {
+    "active": [
+     1,
+     2
+    ],
+    "fps": 13.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 7,
+    "off": null,
+    "rect": [
+     -30.0,
+     -190.0,
+     190.0,
+     170.0
+    ],
+    "spawn": []
+   },
    "run": {
     "fps": 13.0,
     "loop": true,
@@ -757,6 +783,32 @@
     ],
     "spawn": []
    },
+   "rising_kick": {
+    "active": [
+     1,
+     2
+    ],
+    "fps": 13.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 7,
+    "off": null,
+    "rect": [
+     -30.0,
+     -190.0,
+     190.0,
+     170.0
+    ],
+    "spawn": []
+   },
    "run": {
     "fps": 13.0,
     "loop": true,
@@ -1128,6 +1180,32 @@
     "fps": 8.0,
     "loop": false,
     "n": 2
+   },
+   "rising_kick": {
+    "active": [
+     1,
+     2
+    ],
+    "fps": 13.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 7,
+    "off": null,
+    "rect": [
+     -30.0,
+     -190.0,
+     190.0,
+     170.0
+    ],
+    "spawn": []
    },
    "rock_wall": {
     "active": [
@@ -1595,6 +1673,32 @@
     ],
     "spawn": []
    },
+   "rising_kick": {
+    "active": [
+     1,
+     2
+    ],
+    "fps": 13.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 7,
+    "off": null,
+    "rect": [
+     -30.0,
+     -190.0,
+     190.0,
+     170.0
+    ],
+    "spawn": []
+   },
    "run": {
     "fps": 13.0,
     "loop": true,
@@ -1944,6 +2048,32 @@
      -260.0,
      145.0,
      200.0
+    ],
+    "spawn": []
+   },
+   "rising_kick": {
+    "active": [
+     1,
+     2
+    ],
+    "fps": 13.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 7,
+    "off": null,
+    "rect": [
+     -30.0,
+     -190.0,
+     190.0,
+     170.0
     ],
     "spawn": []
    },
@@ -2382,6 +2512,32 @@
     "spawn": [
      2
     ]
+   },
+   "rising_kick": {
+    "active": [
+     1,
+     2
+    ],
+    "fps": 13.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 7,
+    "off": null,
+    "rect": [
+     -30.0,
+     -190.0,
+     190.0,
+     170.0
+    ],
+    "spawn": []
    },
    "run": {
     "fps": 13.0,
@@ -2892,6 +3048,32 @@
     "loop": false,
     "n": 1
    },
+   "rising_kick": {
+    "active": [
+     1,
+     2
+    ],
+    "fps": 13.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 7,
+    "off": null,
+    "rect": [
+     -30.0,
+     -190.0,
+     190.0,
+     170.0
+    ],
+    "spawn": []
+   },
    "run": {
     "fps": 13.0,
     "loop": true,
@@ -3306,6 +3488,32 @@
     ],
     "spawn": []
    },
+   "rising_kick": {
+    "active": [
+     1,
+     2
+    ],
+    "fps": 13.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 7,
+    "off": null,
+    "rect": [
+     -30.0,
+     -190.0,
+     190.0,
+     170.0
+    ],
+    "spawn": []
+   },
    "rocket_launcher": {
     "active": [
      -1,
@@ -3686,6 +3894,32 @@
      -205.0,
      150.0,
      120.0
+    ],
+    "spawn": []
+   },
+   "rising_kick": {
+    "active": [
+     1,
+     2
+    ],
+    "fps": 13.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 7,
+    "off": null,
+    "rect": [
+     -30.0,
+     -190.0,
+     190.0,
+     170.0
     ],
     "spawn": []
    },

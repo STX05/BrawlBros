@@ -88,6 +88,7 @@ knockback = Vector2(300, -520)
 hitstun = 0.4
 hitstop = 0.12
 launches = true
+hits_floor = true
 
 [sub_resource type="Resource" id="Resource_wtl16"]
 script = ExtResource("9_ip3hu")

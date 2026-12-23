@@ -31,6 +31,7 @@ damage = 6.5
 knockback = Vector2(500, 0)
 hitstun = 0.34
 hitstop = 0.09
+hits_floor = true
 
 [sub_resource type="Resource" id="Resource_wnf42"]
 script = ExtResource("7_hgu0d")

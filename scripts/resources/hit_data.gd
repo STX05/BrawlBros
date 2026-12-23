@@ -14,5 +14,7 @@ extends Resource
 @export var launches: bool = false
 ## Grabs ignore blocking but miss airborne fighters.
 @export var is_grab: bool = false
+## Travels along the floor: reaches someone lying there at any height.
+@export var hits_floor: bool = false
 ## Sends the victim over the attacker's shoulder.
 @export var throws_behind: bool = false

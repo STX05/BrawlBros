@@ -14,6 +14,11 @@ const FADE: float = 0.07
 const LEAN_RIGHT: float = -20.0
 const LEAN_LEFT: float = 32.0
 const TURN_SPEED: float = 16.0
+## A hit that does not stun only rocks the body back for a moment (degrees, seconds).
+const FLINCH_LEAN: float = 13.0
+const FLINCH_TIME: float = 0.2
+## Clips that every fighter has and strikes with the foot.
+const KICKS: Array[StringName] = [&"rising_kick"]
 
 var clip: AnimClip
 var clip_name: StringName
@@ -27,6 +32,7 @@ var _look: FighterLook3D
 var _body: MeshInstance3D
 var _time: float = 0.0
 var _yaw: float = 0.0
+var _flinch: float = 0.0
 var _hand: BoneAttachment3D
 var _left_hand: BoneAttachment3D
 var _chest: BoneAttachment3D
@@ -142,7 +148,12 @@ func advance(delta: float) -> void:
 func face(heading: Vector3, facing: int, delta: float) -> void:
 	var goal: float = atan2(heading.x, heading.z) + deg_to_rad(LEAN_RIGHT if facing > 0 else LEAN_LEFT)
 	_yaw = goal if delta <= 0.0 else lerp_angle(_yaw, goal, 1.0 - exp(-TURN_SPEED * delta))
-	rotation.y = _yaw
+	_flinch = maxf(_flinch - delta, 0.0)
+	rotation = Vector3(-deg_to_rad(FLINCH_LEAN) * sin(PI * _flinch / FLINCH_TIME), _yaw, 0.0)
+
+
+func flinch() -> void:
+	_flinch = FLINCH_TIME
 
 
 func set_guard(on: bool) -> void:
@@ -193,9 +204,11 @@ func _show(new_name: StringName) -> void:
 	_show_item(_hand, _look.held_for.get(key, _look.held))
 	_show_item(_left_hand, _look.held_left_for.get(key, _look.held_left))
 	_show_item(_chest, _look.worn_for.get(key))
-	_trail.to = _look.trail_to_for.get(key, _look.trail_to)
+	var kicks: bool = key in KICKS
+	_trail.from = 0.0 if kicks else _look.trail_from
+	_trail.to = 0.12 if kicks else _look.trail_to_for.get(key, _look.trail_to)
 	_trail.clear()
-	_trail.bone = skeleton.find_bone(_look.strike_bone.get(key, &"RightGrip"))
+	_trail.bone = skeleton.find_bone(_look.strike_bone.get(key, &"RightFoot" if kicks else &"RightGrip"))
 	_set_effect(key)
 	_set_summon(_look.summon_for.get(key))
 

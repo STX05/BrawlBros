@@ -1,8 +1,8 @@
 class_name AIController3D
 extends FighterController
-## AIController's decisions for a Fighter3D, plus hit heights: it mixes upper,
+## Distance-based opponent that also uses hit heights: it mixes upper,
 ## middle and lower attacks and picks a guard for the height it sees coming.
-## Distances arrive in 2D pixels, so ranges are shared with the 2D data.
+## Distances arrive in 2D pixels, like the ranges in the data.
 
 @export var block_chance: float = 0.5
 @export var chain_chance: float = 0.65
@@ -49,14 +49,14 @@ func clear() -> void:
 	_saving = randf() < saving_chance
 
 
-func _think(_fighter: Fighter, delta: float) -> void:
+func _think(_fighter: Fighter3D, delta: float) -> void:
 	var fighter: Fighter3D = body
 	jump = false
 	step = 0
 	dash = 0.0
 	if _react_to_ultimate(fighter, delta):
 		return
-	if _countering and fighter.state == Fighter.State.BACKDASH:
+	if _countering and fighter.state == Fighter3D.State.BACKDASH:
 		_countering = false
 		_attack(&"light")
 		return
@@ -68,7 +68,7 @@ func _think(_fighter: Fighter, delta: float) -> void:
 		move = 0.0 if _guard_low else float(-fighter.facing)
 		return
 	_follow_up(fighter)
-	if _rushing and fighter.state == Fighter.State.RUN and fighter.distance_to_opponent() <= fighter.look.dash_forward.ai_range.y:
+	if _rushing and fighter.state == Fighter3D.State.RUN and fighter.distance_to_opponent() <= fighter.look.dash_forward.ai_range.y:
 		_rushing = false
 		_attack(&"light")
 		_next_choice = 0.3

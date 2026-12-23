@@ -1,6 +1,6 @@
 class_name PlayerController3D
 extends PlayerController
-## Adds what only the 3D version has: the height of a hit (up or down held with
+## Adds what the basic keys do not cover: the height of a hit (up or down held with
 ## the attack), sidesteps (a tap on up or down; holding it jumps or ducks) and
 ## the ultimate.
 
@@ -67,7 +67,7 @@ func clear() -> void:
 	_down_open = false
 
 
-func _think(fighter: Fighter, delta: float) -> void:
+func _think(fighter: Fighter3D, delta: float) -> void:
 	super(fighter, delta)
 	if _clock - _step_since > STEP_BUFFER:
 		step = 0

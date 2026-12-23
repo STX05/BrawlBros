@@ -1,6 +1,6 @@
 class_name Hud3D
 extends Hud
-## The same 2D HUD, listening to 3D fighters, plus the split meter and the
+## The HUD, listening to the fighters, plus the split meter and the
 ## title shown during an ultimate.
 
 @export var root: Control
@@ -36,12 +36,12 @@ func _on_health(current: float, maximum: float, player: int) -> void:
 
 
 func _on_meter(current: float, player: int) -> void:
-	meter_bars[player].set_ratio(current / Fighter.MAX_METER)
+	meter_bars[player].set_ratio(current / Fighter3D.MAX_METER)
 	var label: Label = meter_labels[player]
-	if current >= Fighter.MAX_METER:
+	if current >= Fighter3D.MAX_METER:
 		label.text = "ULTIMATE READY"
 	elif current >= Fighter3D.SPECIAL_COST:
 		label.text = "SPECIAL READY"
 	else:
 		label.text = "SPECIAL"
-	label.modulate = SplitMeter.HOT if current >= Fighter.MAX_METER else (SplitMeter.READY if current >= Fighter3D.SPECIAL_COST else Color.WHITE)
+	label.modulate = SplitMeter.HOT if current >= Fighter3D.MAX_METER else (SplitMeter.READY if current >= Fighter3D.SPECIAL_COST else Color.WHITE)

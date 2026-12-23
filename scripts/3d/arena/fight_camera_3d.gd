@@ -1,10 +1,15 @@
 class_name FightCamera3D
 extends Camera3D
-## FightCamera in 3D: frames both fighters by sliding and moving in and out, and
+## Frames both fighters by sliding and moving in and out, and
 ## swings around them when they step off the line, so they stay side by side.
-## Zoom limits and margins come from the 2D camera, so spacing reads the same.
 
 const TILT: float = deg_to_rad(5.0)
+## Room beside the fighters, in 2D pixels, and the zoom limits.
+const MARGIN: float = 210.0
+const MAX_ZOOM: float = 1.12
+const MIN_ZOOM: float = 0.76
+## Where the floor line sits on screen (0 = top, 1 = bottom).
+const FLOOR_AT: float = 0.84
 
 ## How quickly it swings to the new line, and follows the fighters' middle.
 const SWING: float = 7.0
@@ -74,7 +79,7 @@ func _follow(weight: float) -> void:
 	const M: float = WorldScale.M
 	var view: Vector2 = get_viewport().get_visible_rect().size
 	var gap: float = FightAxis.flat(targets[0].position - targets[1].position).length() / M
-	var wanted: float = clampf(view.x / (gap + FightCamera.MARGIN * 2.0), FightCamera.MIN_ZOOM, FightCamera.MAX_ZOOM)
+	var wanted: float = clampf(view.x / (gap + MARGIN * 2.0), MIN_ZOOM, MAX_ZOOM)
 	_zoom = lerpf(_zoom, wanted, weight)
 	var frame: Vector2 = view / _zoom * M        # metres visible at the fighters
 	var middle: Vector3 = FightAxis.flat(targets[0].position + targets[1].position) / 2.0
@@ -83,7 +88,7 @@ func _follow(weight: float) -> void:
 	var back: Vector3 = Vector3(sin(_yaw), 0, cos(_yaw))
 	# Rise a little with whoever is highest so jumps stay below the health bars.
 	var highest: float = maxf(targets[0].position.y, targets[1].position.y)
-	_center.y = (FightCamera.FLOOR_AT - 0.5) * frame.y + highest * 0.45
+	_center.y = (FLOOR_AT - 0.5) * frame.y + highest * 0.45
 	distance = frame.y / 2.0 / tan(deg_to_rad(fov) / 2.0)
 	position = _center + Vector3(0, sin(TILT) * distance, 0) + back * cos(TILT) * distance
 	rotation = Vector3(-TILT, _yaw, 0)

@@ -1,6 +1,6 @@
 class_name FighterModel3D
 extends Node3D
-## Shows a rigged .glb. Same contract as FighterSprite: it counts the steps of
+## Shows a rigged .glb. Like FighterSprite, it counts the steps of
 ## the shared AnimClips (they drive hit timing), while an AnimationTree plays
 ## the matching skeletal clip. Fighter3D advances it, so hitstop freezes it too.
 
@@ -95,7 +95,7 @@ func _build_tree(model: Node3D) -> void:
 	tree.active = true
 
 
-# --- FighterSprite contract ---------------------------------------------------
+# --- Clips and steps ----------------------------------------------------------
 
 func play_clip(new_clip: AnimClip, new_name: StringName, restart: bool = true) -> void:
 	if not restart and clip == new_clip:

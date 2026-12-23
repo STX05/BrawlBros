@@ -1,5 +1,5 @@
 extends SceneTree
-## Photographs 3D fighters and effects, so the 2D version and the character
+## Photographs 3D fighters and effects, so the character
 ## select screen can show fighters that only exist as 3D models. Needs a window:
 ## godot --path . --script tools/bake_sprites.gd -- fx            all effect pictures
 ## godot --path . --script tools/bake_sprites.gd -- fx=meteor,...  only some

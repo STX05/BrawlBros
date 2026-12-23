@@ -1,5 +1,5 @@
 extends Node
-## The 2D smoke test's checks, run against the 3D version.
+## Automated check of the whole game, driven by real key and mouse events.
 ## godot --headless --path . --fixed-fps 60 res://tests/smoke_test_3d.tscn [-- only=<part> ids=0,4 seed=7]
 ## ids limits the models, moves and ai parts to some roster entries (as player 1).
 ## Exit code = number of failed checks.
@@ -83,23 +83,23 @@ func _test_controls() -> void:
 		await _place(600)
 		var x: float = me.position.x
 		await _hold(toward, 12)
-		_check(tag + " walk", me.state == Fighter.State.WALK and (me.position.x - x) * me.facing > 20 * M)
+		_check(tag + " walk", me.state == Fighter3D.State.WALK and (me.position.x - x) * me.facing > 20 * M)
 		_key(toward, false)
 		await _frames(20)
 		await _tap(toward)
 		await _hold(toward, 8)
-		_check(tag + " double-tap run", me.state == Fighter.State.RUN and absf(me.velocity.x) > 400 * M)
+		_check(tag + " double-tap run", me.state == Fighter3D.State.RUN and absf(me.velocity.x) > 400 * M)
 		_key(toward, false)
 		await _place(600)
 		x = me.position.x
 		await _tap(away)
 		await _hold(away, 4)
-		_check(tag + " double-tap back is a backdash", me.state == Fighter.State.BACKDASH and me.velocity.x * me.facing < 0.0)
+		_check(tag + " double-tap back is a backdash", me.state == Fighter3D.State.BACKDASH and me.velocity.x * me.facing < 0.0)
 		var ran: bool = false
 		for i: int in 40:
 			await _frames(1)
-			ran = ran or me.state == Fighter.State.RUN
-		_check(tag + " cannot run backwards", not ran and me.state == Fighter.State.WALK)
+			ran = ran or me.state == Fighter3D.State.RUN
+		_check(tag + " cannot run backwards", not ran and me.state == Fighter3D.State.WALK)
 		_key(away, false)
 		await _place(600)
 		x = me.position.x
@@ -109,32 +109,32 @@ func _test_controls() -> void:
 		_check("%s backdash covers %.2f" % [tag, absf(me.position.x - x)], absf(me.position.x - x) > 110 * M and absf(me.position.x - x) < 260 * M)
 		await _place(600)
 		await _hold(tag + "_down", 12)
-		_check(tag + " crouch", me.state == Fighter.State.CROUCH)
+		_check(tag + " crouch", me.state == Fighter3D.State.CROUCH)
 		_key(tag + "_down", false)
 		await _frames(4)
 		await _hold(tag + "_up", 12)
 		_key(tag + "_up", false)
 		await _frames(8)
-		_check(tag + " jump", me.state == Fighter.State.JUMP and me.position.y > 60 * M)
+		_check(tag + " jump", me.state == Fighter3D.State.JUMP and me.position.y > 60 * M)
 		await _frames(60)
-		_check(tag + " lands", me.state == Fighter.State.IDLE and absf(me.position.y) < 2 * M)
-		for action: StringName in Fighter.ATTACK_STATES:
+		_check(tag + " lands", me.state == Fighter3D.State.IDLE and absf(me.position.y) < 2 * M)
+		for action: StringName in Fighter3D.ATTACK_STATES:
 			await _place(600)
 			me.meter = 0.0
 			await _tap("%s_%s" % [tag, action])
 			await _frames(2)
-			var started: bool = me.state == Fighter.ATTACK_STATES[action]
+			var started: bool = me.state == Fighter3D.ATTACK_STATES[action]
 			if action == &"special":
 				_check(tag + " special refused without meter", not started)
 				me.meter = 100.0
 				await _tap("%s_%s" % [tag, action])
 				await _frames(2)
-				_check(tag + " special spends half the meter", me.state == Fighter.State.SPECIAL and me.meter == 50.0)
+				_check(tag + " special spends half the meter", me.state == Fighter3D.State.SPECIAL and me.meter == 50.0)
 			else:
 				_check("%s %s" % [tag, action], started)
 		await _place(600)
 		await _hold(away, 6)
-		_check(tag + " back walks when safe", me.state == Fighter.State.WALK)
+		_check(tag + " back walks when safe", me.state == Fighter3D.State.WALK)
 		_key(away, false)
 	# Pause: Esc stops play, and clicks made while paused never attack.
 	await _place(600)
@@ -144,7 +144,7 @@ func _test_controls() -> void:
 	await _tap("pause")
 	await _frames(3)
 	_check("esc resumes", not get_tree().paused)
-	_check("paused click ignored", _a.state == Fighter.State.IDLE)
+	_check("paused click ignored", _a.state == Fighter3D.State.IDLE)
 	await _end()
 
 
@@ -162,11 +162,11 @@ func _test_steps() -> void:
 				await _frames(2)
 				_check("%s tap steps" % key, me.is_stepping() and me.is_on_floor())
 				await _frames(20)
-				_check("%s moves %.2f m to its side" % [key, me.position.z], me.state == Fighter.State.IDLE and me.position.z * way > 0.85 and me.position.z * way < 1.1)
+				_check("%s moves %.2f m to its side" % [key, me.position.z], me.state == Fighter3D.State.IDLE and me.position.z * way > 0.85 and me.position.z * way < 1.1)
 				_check("%s keeps facing the opponent" % key, _faces(me))
 				await _place(200)
 				await _hold(key, 12)
-				_check("%s held does not step" % key, not me.is_stepping() and me.position.z == 0.0 and me.state == (Fighter.State.JUMP if way < 0 else Fighter.State.CROUCH))
+				_check("%s held does not step" % key, not me.is_stepping() and me.position.z == 0.0 and me.state == (Fighter3D.State.JUMP if way < 0 else Fighter3D.State.CROUCH))
 				_key(key, false)
 				await _frames(60)
 
@@ -177,7 +177,7 @@ func _test_steps() -> void:
 		_key("p1_up", false)
 		_key("p1_light", true)
 		var wait: int = 0
-		while _a.state != Fighter.State.LIGHT and wait < 40:
+		while _a.state != Fighter3D.State.LIGHT and wait < 40:
 			await _frames(1)
 			wait += 1
 		_key("p1_light", false)
@@ -317,7 +317,7 @@ func _test_homing() -> void:
 	_key("p2_down" if low else "p2_right", false)
 	var full: float = move.damage * move.hits if move.active_steps.x >= 0 else move.projectile.damage * move.projectile.hits
 	var hurt: float = Fighter3D.MAX_HEALTH - _b.health
-	_check("%s can be blocked (%.1f of %.1f)" % [label, hurt, full], hurt > 0.0 and hurt <= full * (Fighter.CHIP_RATIO + 0.02))
+	_check("%s can be blocked (%.1f of %.1f)" % [label, hurt, full], hurt > 0.0 and hurt <= full * (Fighter3D.CHIP_RATIO + 0.02))
 
 
 func _faces(fighter: Fighter3D) -> bool:
@@ -357,7 +357,7 @@ func _test_moves() -> void:
 			else:
 				_check("%s hits for %.1f" % [label, before - _b.health], _b.health < before)
 			await _settle()
-			_check(label + " recovers", _a.state == Fighter.State.IDLE)
+			_check(label + " recovers", _a.state == Fighter3D.State.IDLE)
 			if move.follow_up:
 				await _test_throw("p1_" + action, move)
 			if move.middle_only:
@@ -393,9 +393,9 @@ func _test_throw(button: String, grab: MoveData) -> void:
 	_key("p2_light", false)
 	var hurt: float = Fighter3D.MAX_HEALTH - _b.health
 	_check("%s lifts (%.2f m) and slams for %.1f" % [label, highest, hurt], highest > 0.6 and hurt > slam.damage * 0.9)
-	_check(label + " leaves them on the floor", _b.state == Fighter.State.KNOCKDOWN and _b.position.y < 0.1 and _b.model.clip == _b.data.lying)
+	_check(label + " leaves them on the floor", _b.state == Fighter3D.State.KNOCKDOWN and _b.position.y < 0.1 and _b.model.clip == _b.data.lying)
 	await _settle()
-	_check(label + ": both get up", _a.state == Fighter.State.IDLE and _b.state == Fighter.State.IDLE and _b.is_on_floor() and _b.holder == null)
+	_check(label + ": both get up", _a.state == Fighter3D.State.IDLE and _b.state == Fighter3D.State.IDLE and _b.is_on_floor() and _b.holder == null)
 	await _place(260)
 	_b.position.y = 1.2
 	_b.velocity.y = 6.0
@@ -412,8 +412,8 @@ func _test_throw(button: String, grab: MoveData) -> void:
 	await _place(260)
 	_b.health = 5.0
 	await _tap(button)
-	await _until(func() -> bool: return _b.state == Fighter.State.KO, 120)
-	_check(label + " can end the round", _b.state == Fighter.State.KO and _b.holder == null and not _match.fighting)
+	await _until(func() -> bool: return _b.state == Fighter3D.State.KO, 120)
+	_check(label + " can end the round", _b.state == Fighter3D.State.KO and _b.holder == null and not _match.fighting)
 	await _until(func() -> bool: return _match.fighting, 900)
 
 
@@ -459,7 +459,7 @@ func _test_directions() -> void:
 				var hurt: float = Fighter3D.MAX_HEALTH - _b.health
 				_check("%s %s + %s is %s and hits for %.1f" % [who, way, button, wanted.display_name, hurt],
 					got == wanted and hurt >= wanted.damage * wanted.hits * 0.9 if not wanted.projectile else got == wanted and hurt >= wanted.projectile.damage * 0.9)
-			_check("%s %s recovers" % [who, way], _a.state == Fighter.State.IDLE)
+			_check("%s %s recovers" % [who, way], _a.state == Fighter3D.State.IDLE)
 		_check("%s has four different moves" % who, names.size() == 4)
 		for button: String in ["light", "heavy"]:
 			await _place(110)
@@ -482,8 +482,8 @@ func _test_directions() -> void:
 		await _strike(&"forward", "light")
 		await _until(func() -> bool: return _a.has_connected(), 30)
 		await _tap("p1_skill1")
-		await _until(func() -> bool: return _a.state == Fighter.State.SKILL1, 20)
-		_check("a direction move cancels into a skill", _a.state == Fighter.State.SKILL1)
+		await _until(func() -> bool: return _a.state == Fighter3D.State.SKILL1, 20)
+		_check("a direction move cancels into a skill", _a.state == Fighter3D.State.SKILL1)
 		# In the air there are only the normal attacks.
 		await _place(400)
 		await _hold("p1_up", 12)
@@ -500,7 +500,7 @@ func _test_directions() -> void:
 		_key("p1_left", true)
 		await _frames(3)
 		await _tap("p1_skill1")
-		_check("no skill out of a backdash", _a.state == Fighter.State.BACKDASH)
+		_check("no skill out of a backdash", _a.state == Fighter3D.State.BACKDASH)
 		_key("p1_left", false)
 		# Right after the other one stepped aside, toward and away still work.
 		await _place(140)
@@ -516,9 +516,9 @@ func _test_heights() -> void:
 	const U: HitHeight.Kind = HitHeight.Kind.UPPER
 	const MID: HitHeight.Kind = HitHeight.Kind.MIDDLE
 	const L: HitHeight.Kind = HitHeight.Kind.LOWER
-	const HIT: Fighter.HitResult = Fighter.HitResult.HIT
-	const BLOCKED: Fighter.HitResult = Fighter.HitResult.BLOCKED
-	const MISS: Fighter.HitResult = Fighter.HitResult.MISS
+	const HIT: Fighter3D.HitResult = Fighter3D.HitResult.HIT
+	const BLOCKED: Fighter3D.HitResult = Fighter3D.HitResult.BLOCKED
+	const MISS: Fighter3D.HitResult = Fighter3D.HitResult.MISS
 	if 0 in _wanted_fighters():
 		await _begin(0, 0, false)
 		# stance: [keys held by player 2, height above the floor, upper, middle, lower]
@@ -541,8 +541,8 @@ func _test_heights() -> void:
 				if row[1] > 0:
 					_b.position.y = row[1] * M
 					await _frames(2)
-				var got: Fighter.HitResult = _b.receive_hit(_a.data.heavy, _a.heading, _a, true, kind)
-				_check("%s vs %s: %s" % [HitHeight.Kind.keys()[kind], stance, Fighter.HitResult.keys()[got]], got == row[2 + kind])
+				var got: Fighter3D.HitResult = _b.receive_hit(_a.data.heavy, _a.heading, _a, true, kind)
+				_check("%s vs %s: %s" % [HitHeight.Kind.keys()[kind], stance, Fighter3D.HitResult.keys()[got]], got == row[2 + kind])
 				for key: String in row[0]:
 					_key(key, false)
 				await _frames(50)
@@ -551,14 +551,14 @@ func _test_heights() -> void:
 		_key("p1_up", true)
 		await _frames(3)
 		await _tap("p1_light")
-		_check("up then hit is an upper hit, not a jump", _a.state == Fighter.State.LIGHT and _a.hit_height == U and _a.is_on_floor())
+		_check("up then hit is an upper hit, not a jump", _a.state == Fighter3D.State.LIGHT and _a.hit_height == U and _a.is_on_floor())
 		_key("p1_up", false)
 		await _place(110)
 		_key("p1_light", true)
 		await _frames(2)
 		_key("p1_down", true)
 		await _frames(2)
-		_check("hit then down is a lower hit", _a.state == Fighter.State.LIGHT and _a.hit_height == L)
+		_check("hit then down is a lower hit", _a.state == Fighter3D.State.LIGHT and _a.hit_height == L)
 		_key("p1_light", false)
 		_key("p1_down", false)
 		await _place(110)
@@ -570,7 +570,7 @@ func _test_heights() -> void:
 		await _begin(id, 1, false)
 		var wrong: PackedStringArray = []
 		var tried: int = 0
-		for action: StringName in Fighter.ATTACK_STATES:
+		for action: StringName in Fighter3D.ATTACK_STATES:
 			for kind: HitHeight.Kind in [U, MID, L]:
 				var move: MoveData = _a.data.get_move(action, kind == L, 0)
 				if move.escape_distance > 0.0:
@@ -596,7 +596,7 @@ func _test_heights() -> void:
 					if move.follow_up:
 						full = move.follow_up.damage
 					var landed: HitHeight.Kind = MID if move.middle_only else kind
-					var blocked: bool = hurt <= full * (Fighter.CHIP_RATIO + 0.02)
+					var blocked: bool = hurt <= full * (Fighter3D.CHIP_RATIO + 0.02)
 					var ok: bool = hurt > 0.0
 					if ducks and not move.is_grab:
 						ok = hurt == 0.0 if landed == U else (hurt > 0.0 and not blocked if landed == MID else hurt > 0.0 and blocked)
@@ -615,7 +615,7 @@ func _test_heights() -> void:
 					var move: MoveData = _a.look.get(way)
 					var source: HitData = move.projectile if move.projectile else move
 					var hurt: float = Fighter3D.MAX_HEALTH - _b.health
-					var blocked: bool = hurt <= source.damage * (Fighter.CHIP_RATIO + 0.02)
+					var blocked: bool = hurt <= source.damage * (Fighter3D.CHIP_RATIO + 0.02)
 					var ok: bool = hurt > 0.0 and not blocked
 					if ducks:
 						ok = hurt == 0.0 if kind == U else (ok if kind == MID else hurt > 0.0 and blocked)
@@ -636,14 +636,14 @@ func _test_ultimate() -> void:
 			await _place(600)
 			me.meter = 49.0
 			await _tap(tag + "_special")
-			_check(tag + " no special below half", me.state == Fighter.State.IDLE and me.meter == 49.0)
+			_check(tag + " no special below half", me.state == Fighter3D.State.IDLE and me.meter == 49.0)
 			me.meter = 50.0
 			await _tap(tag + "_special")
-			_check(tag + " special with one half", me.state == Fighter.State.SPECIAL and me.meter == 0.0)
+			_check(tag + " special with one half", me.state == Fighter3D.State.SPECIAL and me.meter == 0.0)
 			await _place(600)
 			me.meter = 99.0
 			await _tap(tag + "_ultimate")
-			_check(tag + " no ultimate before the bar is full", me.state == Fighter.State.IDLE and me.meter == 99.0)
+			_check(tag + " no ultimate before the bar is full", me.state == Fighter3D.State.IDLE and me.meter == 99.0)
 			me.meter = 100.0
 			var foe: Fighter3D = me.opponent
 			_key(("p2" if p == 0 else "p1") + "_down", true)
@@ -707,15 +707,15 @@ func _test_ultimate() -> void:
 			if absf(hurt - float(cases[stance][1])) > 0.01:
 				wrong.append("%s took %.1f" % [stance, hurt])
 			await _settle()
-			if _a.state != Fighter.State.IDLE:
+			if _a.state != Fighter3D.State.IDLE:
 				wrong.append("stuck after " + stance)
 		_check("%s: 60%% from 50 health up, 30 below, unless jumped, wrong: %s" % [name_tag, wrong], wrong.is_empty())
 		await _place(420)
 		_a.meter = 100.0
 		_b.health = 30.0
 		await _tap("p1_ultimate")
-		await _until(func() -> bool: return _b.state == Fighter.State.KO, 220)
-		_check("%s finishes someone with 30 health" % _a.data.display_name, _b.state == Fighter.State.KO and _b.health == 0.0 and not _match.fighting)
+		await _until(func() -> bool: return _b.state == Fighter3D.State.KO, 220)
+		_check("%s finishes someone with 30 health" % _a.data.display_name, _b.state == Fighter3D.State.KO and _b.health == 0.0 and not _match.fighting)
 		await _end()
 
 
@@ -724,7 +724,7 @@ func _test_combat() -> void:
 	await _place(110)
 	await _tap("p1_light")
 	await _frames(9)
-	_check("light causes hitstun", _b.state == Fighter.State.HITSTUN)
+	_check("light causes hitstun", _b.state == Fighter3D.State.HITSTUN)
 	_check("hit fills both meters", _a.meter > 0.0 and _b.meter > 0.0)
 	await _test_attack_delay()
 	await _place(110)
@@ -733,7 +733,7 @@ func _test_combat() -> void:
 	await _frames(1)
 	await _tap("p1_heavy")
 	await _frames(16)
-	_check("holding back blocks", _b.state == Fighter.State.BLOCK)
+	_check("holding back blocks", _b.state == Fighter3D.State.BLOCK)
 	_check("block takes chip only (%.1f)" % (Fighter3D.MAX_HEALTH - _b.health), _b.health < Fighter3D.MAX_HEALTH and _b.health > Fighter3D.MAX_HEALTH - 3.0)
 	_check("block fills meter", _b.meter > 0.0)
 	await _frames(40)
@@ -767,15 +767,15 @@ func _test_attack_delay() -> void:
 	var shortest: int = 999
 	var waited: int = 0
 	var attacks: int = 0
-	var before: Fighter.State = _a.state
+	var before: Fighter3D.State = _a.state
 	for i: int in 150:
 		_key("p1_light", i % 4 < 2)
 		await _frames(1)
-		if _a.state == Fighter.State.LIGHT and before != Fighter.State.LIGHT:
+		if _a.state == Fighter3D.State.LIGHT and before != Fighter3D.State.LIGHT:
 			attacks += 1
 			if attacks > 1:
 				shortest = mini(shortest, waited)
-		waited = 0 if _a.state == Fighter.State.LIGHT else waited + 1
+		waited = 0 if _a.state == Fighter3D.State.LIGHT else waited + 1
 		before = _a.state
 	_key("p1_light", false)
 	_check("mashing waits between attacks (%d attacks, %d frames apart)" % [attacks, shortest], attacks > 2 and shortest >= 11 and shortest <= 18)
@@ -783,7 +783,7 @@ func _test_attack_delay() -> void:
 	_a.meter = 0.0
 	await _tap("p1_light")
 	await _frames(12)
-	_check("one light hit fills %.2f meter" % _a.meter, is_equal_approx(_a.meter, _a.move.damage * Fighter.METER_HIT))
+	_check("one light hit fills %.2f meter" % _a.meter, is_equal_approx(_a.meter, _a.move.damage * Fighter3D.METER_HIT))
 
 
 func _test_rounds() -> void:
@@ -792,7 +792,7 @@ func _test_rounds() -> void:
 	_b.health = 1.0
 	await _tap("p1_heavy")
 	await _frames(20)
-	_check("KO state", _b.state == Fighter.State.KO and not _match.fighting)
+	_check("KO state", _b.state == Fighter3D.State.KO and not _match.fighting)
 	await _until(func() -> bool: return _match.wins[0] == 1, 400)
 	_check("round won", _match.wins[0] == 1)
 	await _until(func() -> bool: return _match.fighting, 600)
@@ -811,7 +811,7 @@ func _test_rounds() -> void:
 	await _tap("p1_light")
 	await _until(func() -> bool: return _match.finished, 900)
 	_check("match ends with result screen", _match.finished and _match.result_screen.visible)
-	_check("winner celebrates", _a.state == Fighter.State.VICTORY)
+	_check("winner celebrates", _a.state == Fighter3D.State.VICTORY)
 	await _end()
 
 
@@ -835,7 +835,7 @@ func _test_ai() -> void:
 			brain.enabled = true
 			var blocks: int = 0
 			var ticks: int = 0
-			var last: Array[Fighter.State] = [Fighter.State.IDLE, Fighter.State.IDLE]
+			var last: Array[Fighter3D.State] = [Fighter3D.State.IDLE, Fighter3D.State.IDLE]
 			while _match.fighting and ticks < 6200:
 				await get_tree().physics_frame
 				ticks += 1
@@ -846,7 +846,7 @@ func _test_ai() -> void:
 						if now.is_attacking():
 							var name_key: String = "%s/%s" % [now.data.display_name, now.move.display_name]
 							used[name_key] = used.get(name_key, 0) + 1
-						elif now.state == Fighter.State.BLOCK:
+						elif now.state == Fighter3D.State.BLOCK:
 							blocks += 1
 			var winner: int = _match._round_winner()
 			var who: int = [i, k][winner] if winner >= 0 else -1
@@ -898,7 +898,7 @@ func _test_menus() -> void:
 	await _snap("menu_pause")
 	await _click("PauseMenu/Dim/Center/Panel/Box/Buttons/resume")
 	await _frames(3)
-	_check("resume click does not attack", not tree.paused and _current_match().fighters[0].state == Fighter.State.IDLE)
+	_check("resume click does not attack", not tree.paused and _current_match().fighters[0].state == Fighter3D.State.IDLE)
 	_current_match().wins = [1, 0] as Array[int]
 	_current_match().fighters[1].health = 0.0
 	_current_match().time_left = 0.01
@@ -952,7 +952,7 @@ func _test_menus() -> void:
 	await _snap("training")
 	await _frames(150)
 	_check("dummy recovers and stays put", dummy.health == Fighter3D.MAX_HEALTH and not dummy.is_attacking() and dummy.position.x >= spot)
-	_check("training has no time limit", arena.fighting and arena.time_left == Match.ROUND_TIME)
+	_check("training has no time limit", arena.fighting and arena.time_left == Match3D.ROUND_TIME)
 	me.position.x = dummy.position.x - 110.0 * M
 	await _frames(2)
 	await _tap("p1_heavy")
@@ -960,7 +960,7 @@ func _test_menus() -> void:
 	await _frames(40)
 	_check("a KO restarts training", not arena.fighting and arena.wins[0] == 0)
 	await _until(func() -> bool: return arena.fighting, 300)
-	_check("everyone is back on their feet", dummy.health == Fighter3D.MAX_HEALTH and dummy.state == Fighter.State.IDLE)
+	_check("everyone is back on their feet", dummy.health == Fighter3D.MAX_HEALTH and dummy.state == Fighter3D.State.IDLE)
 	await _tap("pause")
 	await _click("PauseMenu/Dim/Center/Panel/Box/Buttons/menu")
 	await _until(func() -> bool: return _scene_is("MainMenu"), 60)
@@ -1042,7 +1042,7 @@ func _place(gap: float) -> void:
 	await _settle()
 	for node: Node in _match.effect_root.get_children():
 		node.queue_free()
-	_match.time_left = Match.ROUND_TIME       # long parts must not run into the timeout
+	_match.time_left = Match3D.ROUND_TIME       # long parts must not run into the timeout
 	_a.reset(-gap / 2.0, 1)
 	_b.reset(gap / 2.0, -1)
 	await _frames(4)
@@ -1050,7 +1050,7 @@ func _place(gap: float) -> void:
 
 func _settle() -> void:
 	await _until(func() -> bool:
-		return _a.state == Fighter.State.IDLE and _b.state == Fighter.State.IDLE, 200)
+		return _a.state == Fighter3D.State.IDLE and _b.state == Fighter3D.State.IDLE, 200)
 
 
 func _until(condition: Callable, limit: int) -> void:

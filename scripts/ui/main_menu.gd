@@ -9,7 +9,6 @@ extends Control
 
 
 func _ready() -> void:
-	# The names Fight and Controls are also used by the 2D version's tests.
 	_on_press(^"Fight", _choose_fighters.bind(false, false))
 	_on_press(^"VersusAI", _choose_fighters.bind(true, false))
 	_on_press(^"Training", _choose_fighters.bind(true, true))

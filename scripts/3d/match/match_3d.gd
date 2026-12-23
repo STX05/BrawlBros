@@ -1,9 +1,14 @@
 class_name Match3D
 extends Node3D
-## 3D port of Match: the same best-of-3 flow, timer, menus and HUD, with 3D
-## fighters, effects and camera. Distances come from Match's own constants.
+## Runs a best-of-3: spawns the fighters, keeps score and time, shows menus and
+## results, and plays the ultimate's cutscene. Distances are in 2D pixels.
 
 const M: float = WorldScale.M
+const START_X: float = 260.0
+const ROUND_TIME: float = 99.0
+const BODY_WIDTH: float = 84.0
+const MAX_GAP: float = 1260.0
+const MIRROR_TINT: Color = Color(0.68, 0.82, 1.0)
 ## Seconds without a hit before training restores health and meter.
 const TRAINING_REST: float = 0.8
 
@@ -25,7 +30,7 @@ var fighters: Array[Fighter3D] = []
 var axis: FightAxis = FightAxis.new()
 var wins: Array[int] = [0, 0]
 var round_number: int = 1
-var time_left: float = Match.ROUND_TIME
+var time_left: float = ROUND_TIME
 var fighting: bool = false
 var finished: bool = false
 
@@ -82,7 +87,7 @@ func _spawn_fighter(player: int) -> void:
 	fighter.axis = axis
 	fighter_root.add_child(fighter)
 	var mirror: bool = player == 1 and Game.fighter(0) == Game.fighter(1)
-	fighter.setup(Game.fighter(player), _make_controller(player), Match.MIRROR_TINT if mirror else Color.WHITE)
+	fighter.setup(Game.fighter(player), _make_controller(player), MIRROR_TINT if mirror else Color.WHITE)
 	fighter.projectile_fired.connect(_on_projectile_fired)
 	fighter.effect_requested.connect(_on_effect_requested)
 	fighter.impact.connect(_on_impact)
@@ -108,10 +113,10 @@ func _make_controller(player: int) -> FighterController:
 func _start_round() -> void:
 	for child: Node in effect_root.get_children():
 		child.queue_free()
-	fighters[0].reset(-Match.START_X, 1)
-	fighters[1].reset(Match.START_X, -1)
+	fighters[0].reset(-START_X, 1)
+	fighters[1].reset(START_X, -1)
 	camera.snap()
-	time_left = Match.ROUND_TIME
+	time_left = ROUND_TIME
 	hud.set_time(time_left)
 	if Game.training:
 		hud.timer_label.text = "∞"
@@ -135,7 +140,7 @@ func _start_round() -> void:
 func _tick_training(delta: float) -> void:
 	var busy: bool = false
 	for fighter: Fighter3D in fighters:
-		busy = busy or fighter.is_attacking() or fighter.is_down() or fighter.state == Fighter.State.HITSTUN
+		busy = busy or fighter.is_attacking() or fighter.is_down() or fighter.state == Fighter3D.State.HITSTUN
 	_rest = 0.0 if busy else _rest + delta
 	if _rest >= TRAINING_REST:
 		fighters[0].refill(true)
@@ -217,15 +222,15 @@ func _separate_fighters() -> void:
 	var line: Vector3 = FightAxis.flat(b.position - a.position)
 	var gap: float = line.length()
 	line = line / gap if gap > 0.001 else axis.right
-	if gap > Match.MAX_GAP * M:
-		var excess: Vector3 = line * (gap - Match.MAX_GAP * M)
+	if gap > MAX_GAP * M:
+		var excess: Vector3 = line * (gap - MAX_GAP * M)
 		if a.velocity.dot(line) < 0.0:
 			a.position += excess
 		else:
 			b.position -= excess
 	if a.is_down() or b.is_down() or a.holder or b.holder or absf(a.position.y - b.position.y) > 150.0 * M:
 		return
-	var overlap: float = Match.BODY_WIDTH * M - gap
+	var overlap: float = BODY_WIDTH * M - gap
 	if overlap > 0.0:
 		a.move_and_collide(-line * overlap / 2.0)
 		b.move_and_collide(line * overlap / 2.0)

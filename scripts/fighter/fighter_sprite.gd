@@ -1,6 +1,6 @@
 class_name FighterSprite
 extends AnimatedSprite2D
-## Plays AnimClips. Fighter advances it by hand so hitstop freezes it too.
+## Plays AnimClips on the character select screen. FighterPanel advances it.
 
 var clip: AnimClip
 var step: int = 0

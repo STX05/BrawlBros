@@ -18,7 +18,7 @@ var _action_low: bool = false
 var _action_age: float = 0.0
 
 
-func tick(fighter: Fighter, delta: float) -> void:
+func tick(fighter: Fighter3D, delta: float) -> void:
 	_action_age += delta
 	if _action_age > BUFFER_TIME:
 		_action = &""
@@ -56,5 +56,5 @@ func clear() -> void:
 	_action = &""
 
 
-func _think(_fighter: Fighter, _delta: float) -> void:
+func _think(_fighter: Fighter3D, _delta: float) -> void:
 	pass

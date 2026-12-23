@@ -47,7 +47,7 @@ func tick(step: int, delta: float) -> bool:
 		if hurtbox.fighter.sidesteps(fighter.position, fighter.heading, fighter):
 			continue
 		var last_hit: bool = _hits_left == 1
-		if hurtbox.fighter.receive_hit(_move, fighter.heading, fighter, last_hit, fighter.hit_height, fighter.is_ultimate) != Fighter.HitResult.MISS:
+		if hurtbox.fighter.receive_hit(_move, fighter.heading, fighter, last_hit, fighter.hit_height, fighter.is_ultimate) != Fighter3D.HitResult.MISS:
 			_hits_left -= 1
 			_wait = _move.active_time() / maxf(_move.hits, 1) * 0.8
 			return true

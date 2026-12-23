@@ -51,7 +51,7 @@ func _play(i: int, k: int, rounds: int) -> void:
 			child.queue_free()
 		for p: int in 2:
 			arena.fighters[p].meter = 0.0
-			arena.fighters[p].reset(-Match.START_X if p == 0 else Match.START_X, 1 if p == 0 else -1)
+			arena.fighters[p].reset(-Match3D.START_X if p == 0 else Match3D.START_X, 1 if p == 0 else -1)
 			arena.fighters[p].controller.enabled = true
 		arena.time_left = 1000.0
 		await _round(arena)
@@ -76,7 +76,7 @@ func _round(arena: Match3D) -> void:
 				var by: String = arena.fighters[1 - p].data.display_name + "/" + last_move[1 - p].display_name
 				_damage[by] = _damage.get(by, 0.0) + health[p] - me.health
 			health[p] = me.health
-		if a.state == Fighter.State.KO or b.state == Fighter.State.KO:
+		if a.state == Fighter3D.State.KO or b.state == Fighter3D.State.KO:
 			break
 	var ahead: float = a.health / Fighter3D.MAX_HEALTH - b.health / Fighter3D.MAX_HEALTH
 	if ahead != 0.0:

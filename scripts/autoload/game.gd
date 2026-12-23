@@ -5,7 +5,6 @@ const ROUNDS_TO_WIN: int = 2
 const SETTINGS: String = "user://settings.cfg"
 const MAIN_MENU: String = "res://scenes/ui/main_menu.tscn"
 const CHARACTER_SELECT: String = "res://scenes/ui/character_select.tscn"
-const MATCH_2D: String = "res://scenes/match/match.tscn"
 const MATCH_3D: String = "res://scenes/3d/match_3d.tscn"
 const ROSTER_PATHS: Array[String] = [
 	"res://assets/fighters/ninja.tres",
@@ -19,12 +18,10 @@ const ROSTER_PATHS: Array[String] = [
 	"res://assets/fighters/abumeshal.tres",
 ]
 
-## The version the menus start. Set to MATCH_2D to play the original.
-var match_scene: String = MATCH_3D
 var roster: Array[FighterData] = []
 var picks: Array[int] = [0, 1]
 var vs_ai: bool = true
-## Practice against a fighter who stands still (3D version only).
+## Practice against a fighter who stands still.
 var training: bool = false
 
 

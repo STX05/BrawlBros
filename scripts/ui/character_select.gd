@@ -25,7 +25,7 @@ func _ready() -> void:
 		panels[side].pick_button.pressed.connect(_set_side.bind(side))
 	ai_button.pressed.connect(_set_mode.bind(true))
 	versus_button.pressed.connect(_set_mode.bind(false))
-	fight_button.pressed.connect(Game.go_to.bind(Game.MATCH_3D if Game.training else Game.match_scene))
+	fight_button.pressed.connect(Game.go_to.bind(Game.MATCH_3D))
 	(ai_button.get_parent() as Control).visible = not Game.training
 	back_button.pressed.connect(Game.go_to.bind(Game.MAIN_MENU))
 	_refresh()

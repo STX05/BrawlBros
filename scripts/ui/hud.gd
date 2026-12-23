@@ -12,18 +12,6 @@ extends CanvasLayer
 @export var sub_message: Label
 
 
-func bind(player: int, fighter: Fighter, tag: String) -> void:
-	names[player].text = "%s   %s" % [tag, fighter.data.display_name.to_upper()]
-	if player == 1:
-		names[player].text = "%s   %s" % [fighter.data.display_name.to_upper(), tag]
-	fighter.health_changed.connect(
-		func(current: float, maximum: float) -> void: health_bars[player].set_ratio(current / maximum))
-	fighter.meter_changed.connect(
-		func(current: float) -> void: meter_bars[player].set_ratio(current / Fighter.MAX_METER))
-	# Hits taken by one side are the other side's combo.
-	fighter.combo_taken.connect(_on_combo.bind(1 - player))
-
-
 func set_time(seconds: float) -> void:
 	timer_label.text = "%02d" % ceili(maxf(seconds, 0.0))
 	timer_label.modulate = Color("ff7a5c") if seconds <= 10.0 else Color.WHITE

@@ -6,7 +6,7 @@ extends Area3D
 @export var shape: CollisionShape3D
 
 
-## Height in 2D pixels, like Fighter.STAND_HEIGHT.
+## Height in 2D pixels, like Fighter3D.STAND_HEIGHT.
 func set_height(pixels: float) -> void:
 	var box: BoxShape3D = shape.shape
 	var metres: float = pixels * WorldScale.M

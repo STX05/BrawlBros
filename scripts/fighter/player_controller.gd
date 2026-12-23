@@ -39,7 +39,7 @@ func clear() -> void:
 	_jump_time = -1.0
 
 
-func _think(_fighter: Fighter, delta: float) -> void:
+func _think(_fighter: Fighter3D, delta: float) -> void:
 	_clock += delta
 	move = signf(Input.get_axis(prefix + "_left", prefix + "_right"))
 	down = Input.is_action_pressed(prefix + "_down")

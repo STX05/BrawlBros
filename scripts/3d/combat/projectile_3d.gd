@@ -5,6 +5,7 @@ extends Area3D
 signal impact(at: Vector3, strength: float, blocked: bool)
 
 const DEPTH: float = 1.0
+const WALL_TOUGHNESS: int = 4
 ## Height a small shot settles at, by the height of the hit, and how fast.
 const LANE_UPPER: float = 212.0
 const LANE_LOWER: float = 48.0
@@ -43,9 +44,9 @@ func setup(new_data: ProjectileData, new_shooter: Fighter3D) -> void:
 	is_homing = not is_ultimate and shooter.move == shooter.homing
 	_velocity = (line * data.speed + Vector3(0, data.lift, 0)) * WorldScale.M
 	_hits_left = data.hits
-	_toughness = Projectile.WALL_TOUGHNESS if data.is_tough() else data.hits
+	_toughness = WALL_TOUGHNESS if data.is_tough() else data.hits
 	(shape.shape as BoxShape3D).size = WorldScale.size(data.box, DEPTH)
-	# The 3D effect shares its name with the 2D picture: fireball.png -> fireball.tscn
+	# The 3D effect shares its name with the picture: fireball.png -> fireball.tscn
 	_visual = (load(EFFECTS % kind()) as PackedScene).instantiate()
 	add_child(_visual)
 	if is_ultimate:
@@ -163,7 +164,7 @@ func _touch_fighter(target: Fighter3D) -> void:
 		return
 	if not is_homing and target.sidesteps(position, line, shooter):
 		return
-	if target.receive_hit(data, line, shooter, _hits_left == 1, height, is_ultimate) == Fighter.HitResult.MISS:
+	if target.receive_hit(data, line, shooter, _hits_left == 1, height, is_ultimate) == Fighter3D.HitResult.MISS:
 		return
 	_hits_left -= 1
 	_wait = data.hit_interval

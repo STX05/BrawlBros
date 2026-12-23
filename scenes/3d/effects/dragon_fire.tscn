@@ -1,0 +1,128 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/3d/soft_dot.tres" id="1_8hnhw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rvxp3"]
+albedo_color = Color(1, 0.72, 0.25, 1)
+emission_enabled = true
+emission = Color(1, 0.72, 0.25, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_4wehr"]
+radius = 0.075
+height = 0.15
+radial_segments = 16
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_56dp7"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_8hnhw")
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="Gradient" id="Gradient_dv3kf"]
+offsets = PackedFloat32Array(0, 0.33333334, 0.6666667, 1)
+colors = PackedColorArray(1, 0.85, 0.4, 0.8, 1, 0.45, 0.06, 0.65, 0.85, 0.12, 0.01, 0.4, 0.3, 0.02, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_hhdo6"]
+gradient = SubResource("Gradient_dv3kf")
+
+[sub_resource type="Curve" id="Curve_fxabi"]
+_limits = [0.0, 3.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_m52m5"]
+curve = SubResource("Curve_fxabi")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_tojyd"]
+emission_shape = 1
+emission_sphere_radius = 0.07
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.1
+initial_velocity_max = 0.7
+gravity = Vector3(0, 1.2, 0)
+scale_min = 0.6
+scale_max = 1.2
+scale_curve = SubResource("CurveTexture_m52m5")
+color_ramp = SubResource("GradientTexture1D_hhdo6")
+
+[sub_resource type="QuadMesh" id="QuadMesh_3rneh"]
+size = Vector2(0.34, 0.34)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mbukr"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_8hnhw")
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="Gradient" id="Gradient_rcsli"]
+offsets = PackedFloat32Array(0, 0.33333334, 0.6666667, 1)
+colors = PackedColorArray(1, 0.85, 0.4, 0.8, 1, 0.45, 0.06, 0.65, 0.85, 0.12, 0.01, 0.4, 0.3, 0.02, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_5noas"]
+gradient = SubResource("Gradient_rcsli")
+
+[sub_resource type="Curve" id="Curve_ag2wi"]
+_limits = [0.0, 3.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_7ayxq"]
+curve = SubResource("Curve_ag2wi")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_lf6vj"]
+emission_shape = 1
+emission_sphere_radius = 0.1
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.4
+initial_velocity_max = 1.4
+gravity = Vector3(0, 0, 0)
+scale_min = 0.6
+scale_max = 1.2
+scale_curve = SubResource("CurveTexture_7ayxq")
+color_ramp = SubResource("GradientTexture1D_5noas")
+
+[sub_resource type="QuadMesh" id="QuadMesh_g0soj"]
+size = Vector2(0.05, 0.05)
+
+[node name="DragonFire" type="Node3D" unique_id=1319210090]
+
+[node name="Core" type="MeshInstance3D" parent="." unique_id=700184802]
+material_override = SubResource("StandardMaterial3D_rvxp3")
+mesh = SubResource("SphereMesh_4wehr")
+
+[node name="Fire" type="GPUParticles3D" parent="." unique_id=930159882]
+material_override = SubResource("StandardMaterial3D_56dp7")
+cast_shadow = 0
+amount = 50
+lifetime = 0.34
+visibility_aabb = AABB(-3, -3, -3, 6, 6, 6)
+process_material = SubResource("ParticleProcessMaterial_tojyd")
+draw_pass_1 = SubResource("QuadMesh_3rneh")
+
+[node name="Embers" type="GPUParticles3D" parent="." unique_id=652705561]
+material_override = SubResource("StandardMaterial3D_mbukr")
+cast_shadow = 0
+amount = 12
+lifetime = 0.5
+visibility_aabb = AABB(-3, -3, -3, 6, 6, 6)
+process_material = SubResource("ParticleProcessMaterial_lf6vj")
+draw_pass_1 = SubResource("QuadMesh_g0soj")
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=434272809]
+light_color = Color(1, 0.55, 0.2, 1)
+light_energy = 2.0
+omni_range = 3.0

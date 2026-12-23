@@ -1,0 +1,180 @@
+[gd_resource type="Resource" script_class="FighterLook3D" format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/3d/weapons/knuckles.tscn" id="1_e8p8b"]
+[ext_resource type="PackedScene" path="res://scenes/3d/effects/electric_aura.tscn" id="1_mg5ge"]
+[ext_resource type="PackedScene" path="res://scenes/3d/weapons/dagger.tscn" id="2_4swnm"]
+[ext_resource type="PackedScene" path="res://assets/models/Sami/sami_rigged.glb" id="3_11uf3"]
+[ext_resource type="Texture2D" path="res://assets/3d/thrown_dagger.tres" id="4_a7s5c"]
+[ext_resource type="Script" path="res://scripts/3d/fighter/fighter_look_3d.gd" id="4_alxh8"]
+[ext_resource type="Script" path="res://scripts/resources/anim_clip.gd" id="6_a7s5c"]
+[ext_resource type="Script" path="res://scripts/resources/projectile_data.gd" id="7_gya64"]
+[ext_resource type="Texture2D" path="res://assets/processed/fx/chevy_bolt.png" id="8_ykyre"]
+[ext_resource type="Script" path="res://scripts/resources/move_data.gd" id="9_8cqci"]
+
+[sub_resource type="Resource" id="Resource_ykyre"]
+script = ExtResource("6_a7s5c")
+row = &"backhand"
+frames = PackedInt32Array(0, 1, 2, 3, 4)
+fps = 13.0
+
+[sub_resource type="Resource" id="Resource_8cqci"]
+script = ExtResource("9_8cqci")
+display_name = "Backhand"
+clip = SubResource("Resource_ykyre")
+active_steps = Vector2i(1, 2)
+hit_rect = Rect2(0, -215, 145, 90)
+lunge = Vector2(60, 0)
+lunge_steps = Vector2i(0, 1)
+spawn_steps = PackedInt32Array()
+ai_range = Vector2(0, 130)
+damage = 7.0
+knockback = Vector2(540, 0)
+hitstun = 0.34
+hitstop = 0.09
+
+[sub_resource type="Resource" id="Resource_xt3sl"]
+script = ExtResource("6_a7s5c")
+row = &"dagger_throw"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5)
+fps = 14.0
+
+[sub_resource type="Resource" id="Resource_fnryb"]
+script = ExtResource("7_gya64")
+texture = ExtResource("4_a7s5c")
+box = Vector2(54, 20)
+spawn_offset = Vector2(110, -172)
+speed = 1250.0
+lifetime = 1.0
+damage = 8.5
+knockback = Vector2(300, 0)
+hitstun = 0.4
+hitstop = 0.08
+
+[sub_resource type="Resource" id="Resource_l2t6a"]
+script = ExtResource("9_8cqci")
+display_name = "Dagger Throw"
+clip = SubResource("Resource_xt3sl")
+projectile = SubResource("Resource_fnryb")
+spawn_steps = PackedInt32Array(2)
+ai_range = Vector2(60, 650)
+knockback = Vector2(300, 0)
+hitstun = 0.4
+hitstop = 0.09
+
+[sub_resource type="Resource" id="Resource_2h6nw"]
+script = ExtResource("6_a7s5c")
+row = &"running_haymaker"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7)
+fps = 13.0
+
+[sub_resource type="Resource" id="Resource_qkxtk"]
+script = ExtResource("9_8cqci")
+display_name = "Running Haymaker"
+clip = SubResource("Resource_2h6nw")
+active_steps = Vector2i(2, 4)
+hit_rect = Rect2(0, -225, 145, 150)
+lunge = Vector2(620, 0)
+lunge_steps = Vector2i(0, 4)
+spawn_steps = PackedInt32Array()
+ai_range = Vector2(120, 330)
+damage = 12.5
+knockback = Vector2(480, -500)
+hitstun = 0.4
+hitstop = 0.12
+launches = true
+
+[sub_resource type="Resource" id="Resource_45xsm"]
+script = ExtResource("6_a7s5c")
+row = &"gut_punch"
+frames = PackedInt32Array(0, 1, 2, 3, 4)
+fps = 13.0
+
+[sub_resource type="Resource" id="Resource_xnva1"]
+script = ExtResource("9_8cqci")
+display_name = "Gut Punch"
+clip = SubResource("Resource_45xsm")
+active_steps = Vector2i(2, 2)
+hit_rect = Rect2(10, -190, 145, 110)
+lunge = Vector2(440, 0)
+lunge_steps = Vector2i(0, 2)
+spawn_steps = PackedInt32Array()
+ai_range = Vector2(70, 185)
+damage = 8.0
+knockback = Vector2(280, 0)
+hitstun = 0.4
+hitstop = 0.09
+
+[sub_resource type="Resource" id="Resource_mg5ge"]
+script = ExtResource("6_a7s5c")
+row = &"ultimate"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)
+fps = 12.0
+
+[sub_resource type="Resource" id="Resource_a7s5c"]
+script = ExtResource("7_gya64")
+texture = ExtResource("8_ykyre")
+scale = 1.12
+box = Vector2(470, 180)
+spawn_offset = Vector2(-700, -98)
+speed = 2300.0
+lifetime = 0.95
+pierces = true
+damage = 1.0
+knockback = Vector2(1000, -900)
+hitstun = 0.6
+hitstop = 0.24
+launches = true
+
+[sub_resource type="Resource" id="Resource_gya64"]
+script = ExtResource("9_8cqci")
+display_name = "Full Throttle"
+clip = SubResource("Resource_mg5ge")
+meter_cost = 100.0
+invulnerable = true
+projectile = SubResource("Resource_a7s5c")
+spawn_steps = PackedInt32Array(2)
+ai_range = Vector2(0, 1100)
+hitstun = 0.6
+hitstop = 0.24
+launches = true
+
+[resource]
+script = ExtResource("4_alxh8")
+model = ExtResource("3_11uf3")
+ultimate = SubResource("Resource_gya64")
+forward = SubResource("Resource_xnva1")
+back = SubResource("Resource_8cqci")
+dash_forward = SubResource("Resource_qkxtk")
+dash_back = SubResource("Resource_l2t6a")
+homing = &"skill2"
+held = ExtResource("1_e8p8b")
+held_for = Dictionary[StringName, PackedScene]({
+&"dagger_rush": ExtResource("2_4swnm"),
+&"dagger_throw": ExtResource("2_4swnm"),
+&"twin_fang": ExtResource("2_4swnm")
+})
+held_left = ExtResource("1_e8p8b")
+held_left_for = Dictionary[StringName, PackedScene]({
+&"dagger_rush": ExtResource("2_4swnm"),
+&"twin_fang": ExtResource("2_4swnm")
+})
+effect_for = Dictionary[StringName, PackedScene]({
+&"ultimate": ExtResource("1_mg5ge"),
+&"ultimate_pose": ExtResource("1_mg5ge")
+})
+effect_bone = Dictionary[StringName, StringName]({
+&"ultimate": &"RightHand",
+&"ultimate_pose": &"RightHand"
+})
+thrown = Array[StringName]([&"dagger_throw"])
+trail_color = Color(1, 0.8, 0.4, 0.45)
+trail_from = -0.04
+trail_to_for = Dictionary[StringName, float]({
+&"dagger_rush": 0.38,
+&"twin_fang": 0.38
+})
+strike_bone = Dictionary[StringName, StringName]({
+&"backhand": &"LeftGrip",
+&"knuckle_hook": &"LeftGrip",
+&"knuckle_jab": &"LeftGrip"
+})

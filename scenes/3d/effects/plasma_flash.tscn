@@ -1,0 +1,80 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/3d/effects/one_shot_3d.gd" id="1_huuwt"]
+[ext_resource type="Texture2D" path="res://assets/3d/soft_dot.tres" id="2_3gkfs"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x07ou"]
+albedo_color = Color(0.7, 1, 1, 1)
+emission_enabled = true
+emission = Color(0.7, 1, 1, 1)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_vx7ar"]
+radius = 0.09
+height = 0.18
+radial_segments = 16
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_owo8m"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("2_3gkfs")
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="Gradient" id="Gradient_2tgqs"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.85, 1, 1, 0.8, 0.2, 0.85, 1, 0.6, 0, 0.4, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_1g0gr"]
+gradient = SubResource("Gradient_2tgqs")
+
+[sub_resource type="Curve" id="Curve_oc10i"]
+_limits = [0.0, 3.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_a7d3q"]
+curve = SubResource("Curve_oc10i")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_e7he0"]
+angle_min = -180.0
+angle_max = 180.0
+spread = 30.0
+initial_velocity_min = 1.0
+initial_velocity_max = 4.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.6
+scale_max = 1.2
+scale_curve = SubResource("CurveTexture_a7d3q")
+color_ramp = SubResource("GradientTexture1D_1g0gr")
+
+[sub_resource type="QuadMesh" id="QuadMesh_yysgi"]
+size = Vector2(0.26, 0.26)
+
+[node name="PlasmaFlash" type="Node3D" unique_id=815058913]
+script = ExtResource("1_huuwt")
+life = 0.3
+flash_time = 0.07
+
+[node name="Flash" type="MeshInstance3D" parent="." unique_id=1466930770]
+material_override = SubResource("StandardMaterial3D_x07ou")
+mesh = SubResource("SphereMesh_vx7ar")
+
+[node name="Burst" type="GPUParticles3D" parent="." unique_id=2028290200]
+material_override = SubResource("StandardMaterial3D_owo8m")
+cast_shadow = 0
+amount = 10
+lifetime = 0.12
+one_shot = true
+explosiveness = 1.0
+visibility_aabb = AABB(-3, -3, -3, 6, 6, 6)
+process_material = SubResource("ParticleProcessMaterial_e7he0")
+draw_pass_1 = SubResource("QuadMesh_yysgi")
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=1463379304]
+light_color = Color(0.25, 0.85, 1, 1)
+light_energy = 2.5
+omni_range = 3.0

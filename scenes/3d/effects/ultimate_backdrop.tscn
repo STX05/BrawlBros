@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/3d/effects/ultimate_backdrop.gd" id="1"]
+[ext_resource type="Shader" path="res://assets/3d/speed_lines.gdshader" id="2"]
+
+[sub_resource type="ShaderMaterial" id="look"]
+shader = ExtResource("2")
+
+[sub_resource type="QuadMesh" id="wall"]
+size = Vector2(13, 7)
+
+[node name="UltimateBackdrop" type="MeshInstance3D"]
+material_override = SubResource("look")
+cast_shadow = 0
+mesh = SubResource("wall")
+script = ExtResource("1")

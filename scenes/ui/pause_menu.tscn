@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/overlay_menu.gd" id="1"]
+[ext_resource type="Theme" path="res://assets/theme/game_theme.tres" id="2"]
+
+[node name="PauseMenu" type="CanvasLayer" node_paths=PackedStringArray("title", "detail", "buttons")]
+process_mode = 3
+layer = 5
+script = ExtResource("1")
+title = NodePath("Dim/Center/Panel/Box/Title")
+detail = NodePath("Dim/Center/Panel/Box/Detail")
+buttons = NodePath("Dim/Center/Panel/Box/Buttons")
+
+[node name="Dim" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("2")
+color = Color(0.04, 0.03, 0.08, 0.6)
+
+[node name="Center" type="CenterContainer" parent="Dim"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="Dim/Center"]
+custom_minimum_size = Vector2(460, 0)
+layout_mode = 2
+
+[node name="Box" type="VBoxContainer" parent="Dim/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Dim/Center/Panel/Box"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 46
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="Detail" type="Label" parent="Dim/Center/Panel/Box"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Esc to resume"
+horizontal_alignment = 1
+
+[node name="Buttons" type="VBoxContainer" parent="Dim/Center/Panel/Box"]
+layout_mode = 2
+theme_override_constants/separation = 10
+[node name="resume" type="Button" parent="Dim/Center/Panel/Box/Buttons"]
+layout_mode = 2
+text = "Resume"
+[node name="rematch" type="Button" parent="Dim/Center/Panel/Box/Buttons"]
+layout_mode = 2
+text = "Restart match"
+[node name="select" type="Button" parent="Dim/Center/Panel/Box/Buttons"]
+layout_mode = 2
+text = "Character select"
+[node name="menu" type="Button" parent="Dim/Center/Panel/Box/Buttons"]
+layout_mode = 2
+text = "Main menu"

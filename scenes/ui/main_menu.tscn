@@ -1,0 +1,553 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1"]
+[ext_resource type="Theme" path="res://assets/theme/game_theme.tres" id="2"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu_background.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/ui/button_blue.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/ui/button_red.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/ui/button_gold.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/3d/soft_dot.tres" id="7"]
+
+[sub_resource type="StyleBoxTexture" id="blue"]
+texture = ExtResource("4")
+content_margin_top = 5.0
+expand_margin_left = 13.81
+expand_margin_top = 14.762
+expand_margin_right = 19.286
+expand_margin_bottom = 13.095
+
+[sub_resource type="StyleBoxTexture" id="red"]
+texture = ExtResource("5")
+content_margin_top = 5.0
+expand_margin_left = 13.81
+expand_margin_top = 14.762
+expand_margin_right = 19.286
+expand_margin_bottom = 13.095
+
+[sub_resource type="StyleBoxTexture" id="gold"]
+texture = ExtResource("6")
+content_margin_top = 5.0
+expand_margin_left = 13.81
+expand_margin_top = 14.762
+expand_margin_right = 19.286
+expand_margin_bottom = 13.095
+
+[sub_resource type="StyleBoxTexture" id="pressed"]
+texture = ExtResource("6")
+content_margin_top = 5.0
+expand_margin_left = 13.81
+expand_margin_top = 14.762
+expand_margin_right = 19.286
+expand_margin_bottom = 13.095
+modulate_color = Color(1, 0.8, 0.6, 1)
+
+[sub_resource type="Gradient" id="ember_fade"]
+offsets = PackedFloat32Array(0, 0.2, 0.7, 1)
+colors = PackedColorArray(1, 0.75, 0.35, 0, 1, 0.65, 0.25, 0.9, 1, 0.35, 0.1, 0.7, 0.8, 0.1, 0, 0)
+
+[node name="MainMenu" type="Control" node_paths=PackedStringArray("buttons", "controls_panel", "close_button", "fullscreen_button")]
+texture_filter = 4
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("2")
+script = ExtResource("1")
+buttons = NodePath("Buttons")
+controls_panel = NodePath("ControlsPanel")
+close_button = NodePath("ControlsPanel/Center/Panel/Box/Close")
+fullscreen_button = NodePath("ControlsPanel/Center/Panel/Box/Fullscreen")
+
+[node name="Picture" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Embers" type="CPUParticles2D" parent="."]
+position = Vector2(760, 740)
+amount = 34
+lifetime = 6.0
+preprocess = 6.0
+texture = ExtResource("7")
+emission_shape = 3
+emission_rect_extents = Vector2(560, 10)
+direction = Vector2(0.35, -1)
+spread = 18.0
+gravity = Vector2(6, -14)
+initial_velocity_min = 30.0
+initial_velocity_max = 85.0
+scale_amount_min = 0.05
+scale_amount_max = 0.13
+color_ramp = SubResource("ember_fade")
+
+[node name="Buttons" type="Control" parent="."]
+layout_mode = 0
+
+[node name="Fight" type="Button" parent="Buttons"]
+layout_mode = 0
+offset_left = 68.571
+offset_top = 319.286
+offset_right = 368.81
+offset_bottom = 362.857
+focus_neighbor_top = NodePath("../Quit")
+focus_neighbor_bottom = NodePath("../VersusAI")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.87, 0.56, 1)
+theme_override_colors/font_focus_color = Color(1, 0.87, 0.56, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.87, 0.56, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 0.87, 0.56, 1)
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("blue")
+theme_override_styles/hover = SubResource("gold")
+theme_override_styles/pressed = SubResource("pressed")
+theme_override_styles/focus = SubResource("gold")
+text = "LOCAL 2-PLAYER"
+
+[node name="VersusAI" type="Button" parent="Buttons"]
+layout_mode = 0
+offset_left = 68.571
+offset_top = 374.048
+offset_right = 368.81
+offset_bottom = 417.619
+focus_neighbor_top = NodePath("../Fight")
+focus_neighbor_bottom = NodePath("../Training")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.87, 0.56, 1)
+theme_override_colors/font_focus_color = Color(1, 0.87, 0.56, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.87, 0.56, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 0.87, 0.56, 1)
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("blue")
+theme_override_styles/hover = SubResource("gold")
+theme_override_styles/pressed = SubResource("pressed")
+theme_override_styles/focus = SubResource("gold")
+text = "VERSUS AI"
+
+[node name="Training" type="Button" parent="Buttons"]
+layout_mode = 0
+offset_left = 68.571
+offset_top = 428.81
+offset_right = 368.81
+offset_bottom = 472.381
+focus_neighbor_top = NodePath("../VersusAI")
+focus_neighbor_bottom = NodePath("../CharacterSelect")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.87, 0.56, 1)
+theme_override_colors/font_focus_color = Color(1, 0.87, 0.56, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.87, 0.56, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 0.87, 0.56, 1)
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("blue")
+theme_override_styles/hover = SubResource("gold")
+theme_override_styles/pressed = SubResource("pressed")
+theme_override_styles/focus = SubResource("gold")
+text = "TRAINING MODE"
+
+[node name="CharacterSelect" type="Button" parent="Buttons"]
+layout_mode = 0
+offset_left = 68.571
+offset_top = 483.571
+offset_right = 368.81
+offset_bottom = 527.143
+focus_neighbor_top = NodePath("../Training")
+focus_neighbor_bottom = NodePath("../Controls")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.87, 0.56, 1)
+theme_override_colors/font_focus_color = Color(1, 0.87, 0.56, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.87, 0.56, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 0.87, 0.56, 1)
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("blue")
+theme_override_styles/hover = SubResource("gold")
+theme_override_styles/pressed = SubResource("pressed")
+theme_override_styles/focus = SubResource("gold")
+text = "CHARACTER SELECT"
+
+[node name="Controls" type="Button" parent="Buttons"]
+layout_mode = 0
+offset_left = 68.571
+offset_top = 538.333
+offset_right = 368.81
+offset_bottom = 581.905
+focus_neighbor_top = NodePath("../CharacterSelect")
+focus_neighbor_bottom = NodePath("../Quit")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.87, 0.56, 1)
+theme_override_colors/font_focus_color = Color(1, 0.87, 0.56, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.87, 0.56, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 0.87, 0.56, 1)
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("blue")
+theme_override_styles/hover = SubResource("gold")
+theme_override_styles/pressed = SubResource("pressed")
+theme_override_styles/focus = SubResource("gold")
+text = "OPTIONS"
+
+[node name="Quit" type="Button" parent="Buttons"]
+layout_mode = 0
+offset_left = 68.571
+offset_top = 593.095
+offset_right = 368.81
+offset_bottom = 636.667
+focus_neighbor_top = NodePath("../Controls")
+focus_neighbor_bottom = NodePath("../Fight")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.87, 0.56, 1)
+theme_override_colors/font_focus_color = Color(1, 0.87, 0.56, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.87, 0.56, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 0.87, 0.56, 1)
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("red")
+theme_override_styles/hover = SubResource("gold")
+theme_override_styles/pressed = SubResource("pressed")
+theme_override_styles/focus = SubResource("gold")
+text = "QUIT GAME"
+
+[node name="ControlsPanel" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.04, 0.03, 0.08, 0.6)
+
+[node name="Center" type="CenterContainer" parent="ControlsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="ControlsPanel/Center"]
+layout_mode = 2
+
+[node name="Box" type="VBoxContainer" parent="ControlsPanel/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Fullscreen" type="Button" parent="ControlsPanel/Center/Panel/Box"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 19
+text = "Fullscreen:  Off"
+
+[node name="Table" type="GridContainer" parent="ControlsPanel/Center/Panel/Box"]
+layout_mode = 2
+theme_override_constants/h_separation = 48
+theme_override_constants/v_separation = 2
+columns = 3
+[node name="R0C0" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.48, 1)
+text = ""
+
+[node name="R0C1" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.48, 1)
+text = "Player 1"
+
+[node name="R0C2" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.48, 1)
+text = "Player 2"
+
+[node name="R1C0" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74, 0.68, 0.76, 1)
+text = "Walk"
+
+[node name="R1C1" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
+text = "A / D"
+
+[node name="R1C2" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
+text = "Left / Right"
+
+[node name="R2C0" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74, 0.68, 0.76, 1)
+text = "Run"
+
+[node name="R2C1" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
+text = "Double-tap toward opponent"
+
+[node name="R2C2" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
+text = "Double-tap toward opponent"
+
+[node name="BackdashC0" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74, 0.68, 0.76, 1)
+text = "Backdash"
+
+[node name="BackdashC1" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
+text = "Double-tap away from opponent"
+
+[node name="BackdashC2" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
+text = "Double-tap away from opponent"
+
+[node name="StepC0" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74, 0.68, 0.76, 1)
+text = "Sidestep"
+
+[node name="StepC1" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
+text = "Tap W / S"
+
+[node name="StepC2" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
+text = "Tap Up / Down"
+
+[node name="R3C0" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74, 0.68, 0.76, 1)
+text = "Jump, crouch"
+
+[node name="R3C1" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
+text = "Hold W, hold S"
+
+[node name="R3C2" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
+text = "Hold Up, hold Down"
+
+[node name="R4C0" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74, 0.68, 0.76, 1)
+text = "Block upper, middle"
+
+[node name="R4C1" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
+text = "Hold away from opponent"
+
+[node name="R4C2" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
+text = "Hold away from opponent"
+
+[node name="DuckC0" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74, 0.68, 0.76, 1)
+text = "Block lower, duck upper"
+
+[node name="DuckC1" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
+text = "Hold S"
+
+[node name="DuckC2" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
+text = "Hold Down"
+
+[node name="R5C0" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74, 0.68, 0.76, 1)
+text = "Light attack"
+
+[node name="R5C1" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
+text = "U"
+
+[node name="R5C2" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
+text = "Numpad 1"
+
+[node name="R6C0" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74, 0.68, 0.76, 1)
+text = "Heavy attack"
+
+[node name="R6C1" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
+text = "I"
+
+[node name="R6C2" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
+text = "Numpad 2"
+
+[node name="DirectionC0" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74, 0.68, 0.76, 1)
+text = "Forward, back attack"
+
+[node name="DirectionC1" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
+text = "Hold toward / away + U or I"
+
+[node name="DirectionC2" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
+text = "Hold toward / away + 1 or 2"
+
+[node name="DashC0" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74, 0.68, 0.76, 1)
+text = "Dash attacks"
+
+[node name="DashC1" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
+text = "Run / backdash, then U or I"
+
+[node name="DashC2" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
+text = "Run / backdash, then 1 or 2"
+
+[node name="R7C0" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74, 0.68, 0.76, 1)
+text = "Skill 1"
+
+[node name="R7C1" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
+text = "J"
+
+[node name="R7C2" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
+text = "Numpad 3"
+
+[node name="R8C0" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74, 0.68, 0.76, 1)
+text = "Skill 2"
+
+[node name="R8C1" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
+text = "K"
+
+[node name="R8C2" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
+text = "Numpad 4"
+
+[node name="R9C0" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74, 0.68, 0.76, 1)
+text = "Special (half the bar)"
+
+[node name="R9C1" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
+text = "L"
+
+[node name="R9C2" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
+text = "Numpad 5"
+
+[node name="UltimateC0" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74, 0.68, 0.76, 1)
+text = "Ultimate (both halves)"
+
+[node name="UltimateC1" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
+text = "O"
+
+[node name="UltimateC2" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
+text = "Numpad 6"
+
+[node name="UpperC0" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74, 0.68, 0.76, 1)
+text = "Upper hit"
+
+[node name="UpperC1" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
+text = "Hold W + any attack"
+
+[node name="UpperC2" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
+text = "Hold Up + any attack"
+
+[node name="LowerC0" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74, 0.68, 0.76, 1)
+text = "Lower hit"
+
+[node name="LowerC1" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
+text = "Hold S + any attack"
+
+[node name="LowerC2" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
+text = "Hold Down + any attack"
+
+[node name="R10C0" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74, 0.68, 0.76, 1)
+text = "Second skill (lower hit)"
+
+[node name="R10C1" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
+text = "Hold S + J / K"
+
+[node name="R10C2" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
+text = "Hold Down + 3 / 4"
+
+[node name="R11C0" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74, 0.68, 0.76, 1)
+text = "Pause"
+
+[node name="R11C1" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
+text = "Esc"
+
+[node name="R11C2" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
+text = "Esc"
+
+[node name="Hint" type="Label" parent="ControlsPanel/Center/Panel/Box"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.48, 1)
+theme_override_font_sizes/font_size = 17
+text = "Jumping avoids lower hits. High in a jump, middle hits and ultimates miss too. A sidestep avoids any attack except each fighter's homing skill."
+horizontal_alignment = 1
+
+[node name="Close" type="Button" parent="ControlsPanel/Center/Panel/Box"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Back"

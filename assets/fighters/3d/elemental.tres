@@ -1,0 +1,177 @@
+[gd_resource type="Resource" script_class="FighterLook3D" format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/3d/effects/wind_aura.tscn" id="1_rfd3c"]
+[ext_resource type="PackedScene" path="res://scenes/3d/effects/water_aura.tscn" id="2_1e6pk"]
+[ext_resource type="PackedScene" path="res://scenes/3d/effects/fire_aura.tscn" id="3_rb25k"]
+[ext_resource type="PackedScene" path="res://scenes/3d/effects/element_shield.tscn" id="4_r7y8i"]
+[ext_resource type="PackedScene" path="res://assets/models/element/element_rigged.glb" id="5_hgu0d"]
+[ext_resource type="Script" path="res://scripts/3d/fighter/fighter_look_3d.gd" id="6_cyxlt"]
+[ext_resource type="Script" path="res://scripts/resources/anim_clip.gd" id="7_hgu0d"]
+[ext_resource type="Script" path="res://scripts/resources/projectile_data.gd" id="8_cyxlt"]
+[ext_resource type="Texture2D" path="res://assets/processed/fx/elemental_orb.png" id="9_tell0"]
+[ext_resource type="Script" path="res://scripts/resources/move_data.gd" id="10_chsp3"]
+
+[sub_resource type="Resource" id="Resource_chsp3"]
+script = ExtResource("7_hgu0d")
+row = &"frost_sweep"
+frames = PackedInt32Array(0, 1, 2, 3, 4)
+fps = 13.0
+
+[sub_resource type="Resource" id="Resource_0bc6b"]
+script = ExtResource("10_chsp3")
+display_name = "Frost Sweep"
+clip = SubResource("Resource_chsp3")
+active_steps = Vector2i(1, 2)
+hit_rect = Rect2(10, -170, 165, 150)
+lunge = Vector2(60, 0)
+lunge_steps = Vector2i(0, 1)
+spawn_steps = PackedInt32Array()
+ai_range = Vector2(0, 140)
+damage = 6.5
+knockback = Vector2(500, 0)
+hitstun = 0.34
+hitstop = 0.09
+
+[sub_resource type="Resource" id="Resource_wnf42"]
+script = ExtResource("7_hgu0d")
+row = &"gale_kick"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5)
+fps = 13.0
+
+[sub_resource type="Resource" id="Resource_gxvbg"]
+script = ExtResource("10_chsp3")
+display_name = "Gale Kick"
+clip = SubResource("Resource_wnf42")
+active_steps = Vector2i(2, 3)
+hit_rect = Rect2(0, -215, 165, 120)
+lunge = Vector2(820, 0)
+lunge_steps = Vector2i(1, 3)
+spawn_steps = PackedInt32Array()
+ai_range = Vector2(0, 250)
+damage = 9.0
+knockback = Vector2(520, 0)
+hitstun = 0.42
+hitstop = 0.09
+
+[sub_resource type="Resource" id="Resource_5gft2"]
+script = ExtResource("7_hgu0d")
+row = &"blazing_knee"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7)
+fps = 14.0
+
+[sub_resource type="Resource" id="Resource_s2e4f"]
+script = ExtResource("10_chsp3")
+display_name = "Blazing Knee"
+clip = SubResource("Resource_5gft2")
+active_steps = Vector2i(2, 4)
+hit_rect = Rect2(0, -220, 120, 170)
+lunge = Vector2(640, 0)
+lunge_steps = Vector2i(0, 4)
+spawn_steps = PackedInt32Array()
+ai_range = Vector2(120, 330)
+damage = 11.5
+knockback = Vector2(420, -560)
+hitstun = 0.4
+hitstop = 0.12
+launches = true
+
+[sub_resource type="Resource" id="Resource_olkge"]
+script = ExtResource("7_hgu0d")
+row = &"stone_fist"
+frames = PackedInt32Array(0, 1, 2, 3, 4)
+fps = 12.0
+
+[sub_resource type="Resource" id="Resource_7wcdg"]
+script = ExtResource("10_chsp3")
+display_name = "Stone Fist"
+clip = SubResource("Resource_olkge")
+active_steps = Vector2i(2, 2)
+hit_rect = Rect2(10, -205, 165, 90)
+lunge = Vector2(420, 0)
+lunge_steps = Vector2i(0, 2)
+spawn_steps = PackedInt32Array()
+ai_range = Vector2(80, 200)
+damage = 8.5
+knockback = Vector2(320, 0)
+hitstun = 0.4
+hitstop = 0.09
+
+[sub_resource type="Resource" id="Resource_hgu0d"]
+script = ExtResource("7_hgu0d")
+row = &"ultimate"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)
+fps = 12.0
+
+[sub_resource type="Resource" id="Resource_cyxlt"]
+script = ExtResource("8_cyxlt")
+texture = ExtResource("9_tell0")
+scale = 1.7
+box = Vector2(210, 210)
+spawn_offset = Vector2(230, -150)
+speed = 1050.0
+lifetime = 1.5
+explodes = true
+damage = 1.0
+knockback = Vector2(760, -820)
+hitstun = 0.6
+hitstop = 0.24
+launches = true
+
+[sub_resource type="Resource" id="Resource_tell0"]
+script = ExtResource("10_chsp3")
+display_name = "Cataclysm"
+clip = SubResource("Resource_hgu0d")
+meter_cost = 100.0
+invulnerable = true
+projectile = SubResource("Resource_cyxlt")
+spawn_steps = PackedInt32Array(4)
+ai_range = Vector2(0, 1100)
+hitstun = 0.6
+hitstop = 0.24
+launches = true
+
+[resource]
+script = ExtResource("6_cyxlt")
+model = ExtResource("5_hgu0d")
+ultimate = SubResource("Resource_tell0")
+forward = SubResource("Resource_7wcdg")
+back = SubResource("Resource_0bc6b")
+dash_forward = SubResource("Resource_s2e4f")
+dash_back = SubResource("Resource_gxvbg")
+homing = &"skill2"
+guard = ExtResource("4_r7y8i")
+effect_for = Dictionary[StringName, PackedScene]({
+&"blazing_knee": ExtResource("3_rb25k"),
+&"cyclone": ExtResource("1_rfd3c"),
+&"fireball": ExtResource("3_rb25k"),
+&"flame_fist": ExtResource("3_rb25k"),
+&"four_element_orb": ExtResource("3_rb25k"),
+&"frost_sweep": ExtResource("2_1e6pk"),
+&"gale_kick": ExtResource("1_rfd3c"),
+&"gust_palm": ExtResource("1_rfd3c"),
+&"tidal_wave": ExtResource("2_1e6pk"),
+&"tide_ember_kick": ExtResource("3_rb25k"),
+&"ultimate": ExtResource("3_rb25k"),
+&"ultimate_pose": ExtResource("3_rb25k"),
+&"water_whip": ExtResource("2_1e6pk")
+})
+effect_bone = Dictionary[StringName, StringName]({
+&"blazing_knee": &"RightLowerLeg",
+&"frost_sweep": &"RightFoot",
+&"gale_kick": &"RightFoot",
+&"gust_palm": &"LeftHand",
+&"tide_ember_kick": &"RightFoot"
+})
+trail_color = Color(0.7, 0.9, 1, 0.4)
+trail_from = -0.07
+trail_to = 0.09
+strike_bone = Dictionary[StringName, StringName]({
+&"blazing_knee": &"RightLowerLeg",
+&"flame_fist": &"RightHand",
+&"frost_sweep": &"RightFoot",
+&"gale_kick": &"RightFoot",
+&"gust_palm": &"LeftHand",
+&"stone_fist": &"RightHand",
+&"tide_ember_kick": &"RightFoot",
+&"water_whip": &"RightHand"
+})

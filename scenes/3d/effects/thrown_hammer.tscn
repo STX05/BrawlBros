@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/3d/weapons/war_hammer.tscn" id="1_hammer"]
+
+[node name="ThrownHammer" type="Node3D"]
+
+[node name="WarHammer" parent="." instance=ExtResource("1_hammer")]
+transform = Transform3D(0, 0, 0.8, 0, 0.8, 0, -0.8, 0, 0, -0.35, 0, 0)

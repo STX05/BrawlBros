@@ -1,0 +1,473 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wyhxj"]
+albedo_color = Color(0.3, 0.31, 0.34, 1)
+metallic = 0.8
+roughness = 0.45
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ob52q"]
+top_radius = 0.03
+bottom_radius = 0.024
+height = 0.5
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lq157"]
+top_radius = 0.085
+bottom_radius = 0.045
+height = 0.62
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_e3e2c"]
+top_radius = 0.05
+bottom_radius = 0.085
+height = 0.06
+radial_segments = 12
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a8tw8"]
+albedo_color = Color(0.25, 0.14, 0.08, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_15htc"]
+top_radius = 0.029
+bottom_radius = 0.029
+height = 0.035
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_aqqfs"]
+top_radius = 0.029
+bottom_radius = 0.029
+height = 0.035
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_mksfl"]
+top_radius = 0.029
+bottom_radius = 0.029
+height = 0.035
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ir7fn"]
+top_radius = 0.029
+bottom_radius = 0.029
+height = 0.035
+radial_segments = 8
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_naumf"]
+albedo_color = Color(0.62, 0.65, 0.7, 1)
+metallic = 0.85
+roughness = 0.3
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_332lg"]
+top_radius = 0.0
+bottom_radius = 0.017
+height = 0.1
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ccqwm"]
+top_radius = 0.0
+bottom_radius = 0.017
+height = 0.1
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5u5pf"]
+top_radius = 0.0
+bottom_radius = 0.017
+height = 0.1
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_26yur"]
+top_radius = 0.0
+bottom_radius = 0.017
+height = 0.1
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_no5w2"]
+top_radius = 0.0
+bottom_radius = 0.017
+height = 0.1
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_175u1"]
+top_radius = 0.0
+bottom_radius = 0.017
+height = 0.1
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_wyg84"]
+top_radius = 0.0
+bottom_radius = 0.017
+height = 0.1
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_w26nt"]
+top_radius = 0.0
+bottom_radius = 0.017
+height = 0.1
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bh32s"]
+top_radius = 0.0
+bottom_radius = 0.017
+height = 0.1
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_826vl"]
+top_radius = 0.0
+bottom_radius = 0.017
+height = 0.1
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_7ugvx"]
+top_radius = 0.0
+bottom_radius = 0.017
+height = 0.1
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_0ur81"]
+top_radius = 0.0
+bottom_radius = 0.017
+height = 0.1
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_8q1wx"]
+top_radius = 0.0
+bottom_radius = 0.017
+height = 0.1
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_rnrjm"]
+top_radius = 0.0
+bottom_radius = 0.017
+height = 0.1
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_7xkjx"]
+top_radius = 0.0
+bottom_radius = 0.017
+height = 0.1
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_jutcr"]
+top_radius = 0.0
+bottom_radius = 0.017
+height = 0.1
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_x65ki"]
+top_radius = 0.0
+bottom_radius = 0.017
+height = 0.1
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2fadp"]
+top_radius = 0.0
+bottom_radius = 0.017
+height = 0.1
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_s6ywq"]
+top_radius = 0.0
+bottom_radius = 0.017
+height = 0.1
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_iut7x"]
+top_radius = 0.0
+bottom_radius = 0.017
+height = 0.1
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_curye"]
+top_radius = 0.0
+bottom_radius = 0.017
+height = 0.1
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tgypn"]
+top_radius = 0.0
+bottom_radius = 0.017
+height = 0.1
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_0iiye"]
+top_radius = 0.0
+bottom_radius = 0.017
+height = 0.1
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3eeli"]
+top_radius = 0.0
+bottom_radius = 0.017
+height = 0.1
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ta583"]
+top_radius = 0.0
+bottom_radius = 0.017
+height = 0.1
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fejxh"]
+top_radius = 0.0
+bottom_radius = 0.017
+height = 0.1
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2r4w6"]
+top_radius = 0.0
+bottom_radius = 0.017
+height = 0.1
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_otccl"]
+top_radius = 0.0
+bottom_radius = 0.017
+height = 0.1
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_e5nmk"]
+top_radius = 0.0
+bottom_radius = 0.017
+height = 0.1
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fkv87"]
+top_radius = 0.0
+bottom_radius = 0.017
+height = 0.1
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_yyh1j"]
+top_radius = 0.0
+bottom_radius = 0.025
+height = 0.14
+radial_segments = 6
+rings = 1
+
+[node name="SpikeClub" type="Node3D" unique_id=1587060054]
+
+[node name="Shaft" type="MeshInstance3D" parent="." unique_id=1884027707]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0.02)
+material_override = SubResource("StandardMaterial3D_wyhxj")
+mesh = SubResource("CylinderMesh_ob52q")
+
+[node name="Head" type="MeshInstance3D" parent="." unique_id=1233213757]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0.56)
+material_override = SubResource("StandardMaterial3D_wyhxj")
+mesh = SubResource("CylinderMesh_lq157")
+
+[node name="Cap" type="MeshInstance3D" parent="." unique_id=104600583]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0.9)
+material_override = SubResource("StandardMaterial3D_wyhxj")
+mesh = SubResource("CylinderMesh_e3e2c")
+
+[node name="Wrap" type="MeshInstance3D" parent="." unique_id=1721620640]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -0.16)
+material_override = SubResource("StandardMaterial3D_a8tw8")
+mesh = SubResource("CylinderMesh_15htc")
+
+[node name="Wrap2" type="MeshInstance3D" parent="." unique_id=1404588508]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -0.09)
+material_override = SubResource("StandardMaterial3D_a8tw8")
+mesh = SubResource("CylinderMesh_aqqfs")
+
+[node name="Wrap3" type="MeshInstance3D" parent="." unique_id=1757485496]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -0.02)
+material_override = SubResource("StandardMaterial3D_a8tw8")
+mesh = SubResource("CylinderMesh_mksfl")
+
+[node name="Wrap4" type="MeshInstance3D" parent="." unique_id=1476787626]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0.05)
+material_override = SubResource("StandardMaterial3D_a8tw8")
+mesh = SubResource("CylinderMesh_ir7fn")
+
+[node name="Spike" type="MeshInstance3D" parent="." unique_id=203851070]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0.1, 0, 0.34)
+material_override = SubResource("StandardMaterial3D_naumf")
+mesh = SubResource("CylinderMesh_332lg")
+
+[node name="Spike2" type="MeshInstance3D" parent="." unique_id=1707279102]
+transform = Transform3D(0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 0, 0, 1, 0.05, 0.08660254, 0.34)
+material_override = SubResource("StandardMaterial3D_naumf")
+mesh = SubResource("CylinderMesh_ccqwm")
+
+[node name="Spike3" type="MeshInstance3D" parent="." unique_id=1693235053]
+transform = Transform3D(0.8660254, -0.5, 0, 0.5, 0.8660254, 0, 0, 0, 1, -0.05, 0.08660254, 0.34)
+material_override = SubResource("StandardMaterial3D_naumf")
+mesh = SubResource("CylinderMesh_5u5pf")
+
+[node name="Spike4" type="MeshInstance3D" parent="." unique_id=1110473262]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.1, 1.2246063e-17, 0.34)
+material_override = SubResource("StandardMaterial3D_naumf")
+mesh = SubResource("CylinderMesh_26yur")
+
+[node name="Spike5" type="MeshInstance3D" parent="." unique_id=90855293]
+transform = Transform3D(-0.8660254, -0.50000006, 0, 0.50000006, -0.8660254, 0, 0, 0, 1, -0.05, -0.08660254, 0.34)
+material_override = SubResource("StandardMaterial3D_naumf")
+mesh = SubResource("CylinderMesh_no5w2")
+
+[node name="Spike6" type="MeshInstance3D" parent="." unique_id=1536774926]
+transform = Transform3D(-0.8660254, 0.49999997, 0, -0.49999997, -0.8660254, 0, 0, 0, 1, 0.05, -0.08660254, 0.34)
+material_override = SubResource("StandardMaterial3D_naumf")
+mesh = SubResource("CylinderMesh_175u1")
+
+[node name="Spike7" type="MeshInstance3D" parent="." unique_id=2144566767]
+transform = Transform3D(0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 0, 0, 1, 0.09396376, 0.05425, 0.46)
+material_override = SubResource("StandardMaterial3D_naumf")
+mesh = SubResource("CylinderMesh_wyg84")
+
+[node name="Spike8" type="MeshInstance3D" parent="." unique_id=472393993]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6434895e-18, 0.1085, 0.46)
+material_override = SubResource("StandardMaterial3D_naumf")
+mesh = SubResource("CylinderMesh_w26nt")
+
+[node name="Spike9" type="MeshInstance3D" parent="." unique_id=2056506757]
+transform = Transform3D(0.49999997, -0.86602545, 0, 0.86602545, 0.49999997, 0, 0, 0, 1, -0.09396376, 0.05425, 0.46)
+material_override = SubResource("StandardMaterial3D_naumf")
+mesh = SubResource("CylinderMesh_bh32s")
+
+[node name="Spike10" type="MeshInstance3D" parent="." unique_id=1924065118]
+transform = Transform3D(-0.50000006, -0.8660254, 0, 0.8660254, -0.50000006, 0, 0, 0, 1, -0.09396376, -0.05425, 0.46)
+material_override = SubResource("StandardMaterial3D_naumf")
+mesh = SubResource("CylinderMesh_826vl")
+
+[node name="Spike11" type="MeshInstance3D" parent="." unique_id=44622548]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, -1.9930469e-17, -0.1085, 0.46)
+material_override = SubResource("StandardMaterial3D_naumf")
+mesh = SubResource("CylinderMesh_7ugvx")
+
+[node name="Spike12" type="MeshInstance3D" parent="." unique_id=275005891]
+transform = Transform3D(-0.4999999, 0.86602545, 0, -0.86602545, -0.4999999, 0, 0, 0, 1, 0.09396376, -0.05425, 0.46)
+material_override = SubResource("StandardMaterial3D_naumf")
+mesh = SubResource("CylinderMesh_0ur81")
+
+[node name="Spike13" type="MeshInstance3D" parent="." unique_id=1775451234]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0.117, 0, 0.58)
+material_override = SubResource("StandardMaterial3D_naumf")
+mesh = SubResource("CylinderMesh_8q1wx")
+
+[node name="Spike14" type="MeshInstance3D" parent="." unique_id=1286427905]
+transform = Transform3D(0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 0, 0, 1, 0.0585, 0.101324975, 0.58)
+material_override = SubResource("StandardMaterial3D_naumf")
+mesh = SubResource("CylinderMesh_rnrjm")
+
+[node name="Spike15" type="MeshInstance3D" parent="." unique_id=1034483743]
+transform = Transform3D(0.8660254, -0.5, 0, 0.5, 0.8660254, 0, 0, 0, 1, -0.0585, 0.101324975, 0.58)
+material_override = SubResource("StandardMaterial3D_naumf")
+mesh = SubResource("CylinderMesh_7xkjx")
+
+[node name="Spike16" type="MeshInstance3D" parent="." unique_id=1139979995]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.117, 1.4327895e-17, 0.58)
+material_override = SubResource("StandardMaterial3D_naumf")
+mesh = SubResource("CylinderMesh_jutcr")
+
+[node name="Spike17" type="MeshInstance3D" parent="." unique_id=811591298]
+transform = Transform3D(-0.8660254, -0.50000006, 0, 0.50000006, -0.8660254, 0, 0, 0, 1, -0.0585, -0.101324975, 0.58)
+material_override = SubResource("StandardMaterial3D_naumf")
+mesh = SubResource("CylinderMesh_x65ki")
+
+[node name="Spike18" type="MeshInstance3D" parent="." unique_id=2049366995]
+transform = Transform3D(-0.8660254, 0.49999997, 0, -0.49999997, -0.8660254, 0, 0, 0, 1, 0.0585, -0.101324975, 0.58)
+material_override = SubResource("StandardMaterial3D_naumf")
+mesh = SubResource("CylinderMesh_2fadp")
+
+[node name="Spike19" type="MeshInstance3D" parent="." unique_id=472627781]
+transform = Transform3D(0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 0, 0, 1, 0.10868619, 0.06275, 0.7)
+material_override = SubResource("StandardMaterial3D_naumf")
+mesh = SubResource("CylinderMesh_s6ywq")
+
+[node name="Spike20" type="MeshInstance3D" parent="." unique_id=2007212582]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6844045e-18, 0.1255, 0.7)
+material_override = SubResource("StandardMaterial3D_naumf")
+mesh = SubResource("CylinderMesh_iut7x")
+
+[node name="Spike21" type="MeshInstance3D" parent="." unique_id=1086501037]
+transform = Transform3D(0.49999997, -0.86602545, 0, 0.86602545, 0.49999997, 0, 0, 0, 1, -0.10868619, 0.06275, 0.7)
+material_override = SubResource("StandardMaterial3D_naumf")
+mesh = SubResource("CylinderMesh_curye")
+
+[node name="Spike22" type="MeshInstance3D" parent="." unique_id=768440957]
+transform = Transform3D(-0.50000006, -0.8660254, 0, 0.8660254, -0.50000006, 0, 0, 0, 1, -0.10868619, -0.06275, 0.7)
+material_override = SubResource("StandardMaterial3D_naumf")
+mesh = SubResource("CylinderMesh_tgypn")
+
+[node name="Spike23" type="MeshInstance3D" parent="." unique_id=1851861246]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, -2.3053214e-17, -0.1255, 0.7)
+material_override = SubResource("StandardMaterial3D_naumf")
+mesh = SubResource("CylinderMesh_0iiye")
+
+[node name="Spike24" type="MeshInstance3D" parent="." unique_id=426177107]
+transform = Transform3D(-0.4999999, 0.86602545, 0, -0.86602545, -0.4999999, 0, 0, 0, 1, 0.10868619, -0.06275, 0.7)
+material_override = SubResource("StandardMaterial3D_naumf")
+mesh = SubResource("CylinderMesh_3eeli")
+
+[node name="Spike25" type="MeshInstance3D" parent="." unique_id=861661975]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0.134, 0, 0.82)
+material_override = SubResource("StandardMaterial3D_naumf")
+mesh = SubResource("CylinderMesh_ta583")
+
+[node name="Spike26" type="MeshInstance3D" parent="." unique_id=2064064860]
+transform = Transform3D(0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 0, 0, 1, 0.067, 0.116047405, 0.82)
+material_override = SubResource("StandardMaterial3D_naumf")
+mesh = SubResource("CylinderMesh_fejxh")
+
+[node name="Spike27" type="MeshInstance3D" parent="." unique_id=1966616781]
+transform = Transform3D(0.8660254, -0.5, 0, 0.5, 0.8660254, 0, 0, 0, 1, -0.067, 0.116047405, 0.82)
+material_override = SubResource("StandardMaterial3D_naumf")
+mesh = SubResource("CylinderMesh_2r4w6")
+
+[node name="Spike28" type="MeshInstance3D" parent="." unique_id=434066240]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.134, 1.6409725e-17, 0.82)
+material_override = SubResource("StandardMaterial3D_naumf")
+mesh = SubResource("CylinderMesh_otccl")
+
+[node name="Spike29" type="MeshInstance3D" parent="." unique_id=2039287123]
+transform = Transform3D(-0.8660254, -0.50000006, 0, 0.50000006, -0.8660254, 0, 0, 0, 1, -0.067, -0.116047405, 0.82)
+material_override = SubResource("StandardMaterial3D_naumf")
+mesh = SubResource("CylinderMesh_e5nmk")
+
+[node name="Spike30" type="MeshInstance3D" parent="." unique_id=1727021272]
+transform = Transform3D(-0.8660254, 0.49999997, 0, -0.49999997, -0.8660254, 0, 0, 0, 1, 0.067, -0.116047405, 0.82)
+material_override = SubResource("StandardMaterial3D_naumf")
+mesh = SubResource("CylinderMesh_fkv87")
+
+[node name="TopSpike" type="MeshInstance3D" parent="." unique_id=1755682911]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0.99)
+material_override = SubResource("StandardMaterial3D_naumf")
+mesh = SubResource("CylinderMesh_yyh1j")

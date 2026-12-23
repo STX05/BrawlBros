@@ -23,3 +23,19 @@ mono_crash.*.json
 *.exe
 # Uncomment if your project does not version PCK files as runtime dependencies.
 # *.pck
+
+# Android build template
+/android/
+
+# Exported builds
+/build/
+/export/
+
+# Python (tools)
+__pycache__/
+*.pyc
+
+# System files
+.DS_Store
+Thumbs.db
+desktop.ini

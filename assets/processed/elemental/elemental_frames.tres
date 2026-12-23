@@ -1,0 +1,374 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/stand_idle/00.png" id="stand_idle_0"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/stand_idle/01.png" id="stand_idle_1"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/stand_idle/02.png" id="stand_idle_2"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/stand_idle/03.png" id="stand_idle_3"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/stand_idle/04.png" id="stand_idle_4"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/stand_idle/05.png" id="stand_idle_5"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/stand_idle/06.png" id="stand_idle_6"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/stand_idle/07.png" id="stand_idle_7"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/stand_idle/08.png" id="stand_idle_8"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/walk_run/00.png" id="walk_run_0"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/walk_run/01.png" id="walk_run_1"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/walk_run/02.png" id="walk_run_2"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/walk_run/03.png" id="walk_run_3"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/walk_run/04.png" id="walk_run_4"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/walk_run/05.png" id="walk_run_5"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/walk_run/06.png" id="walk_run_6"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/walk_run/07.png" id="walk_run_7"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/walk_run/08.png" id="walk_run_8"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/light_strikes/00.png" id="light_strikes_0"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/light_strikes/01.png" id="light_strikes_1"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/light_strikes/02.png" id="light_strikes_2"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/light_strikes/03.png" id="light_strikes_3"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/light_strikes/04.png" id="light_strikes_4"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/light_strikes/05.png" id="light_strikes_5"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/light_strikes/06.png" id="light_strikes_6"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/light_strikes/07.png" id="light_strikes_7"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/light_strikes/08.png" id="light_strikes_8"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/heavy_strikes/00.png" id="heavy_strikes_0"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/heavy_strikes/01.png" id="heavy_strikes_1"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/heavy_strikes/02.png" id="heavy_strikes_2"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/heavy_strikes/03.png" id="heavy_strikes_3"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/heavy_strikes/04.png" id="heavy_strikes_4"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/heavy_strikes/05.png" id="heavy_strikes_5"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/heavy_strikes/06.png" id="heavy_strikes_6"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/heavy_strikes/07.png" id="heavy_strikes_7"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/heavy_strikes/08.png" id="heavy_strikes_8"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/fire_water/00.png" id="fire_water_0"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/fire_water/01.png" id="fire_water_1"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/fire_water/02.png" id="fire_water_2"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/fire_water/03.png" id="fire_water_3"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/fire_water/04.png" id="fire_water_4"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/fire_water/05.png" id="fire_water_5"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/fire_water/06.png" id="fire_water_6"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/fire_water/07.png" id="fire_water_7"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/fire_water/08.png" id="fire_water_8"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/earth_wind/00.png" id="earth_wind_0"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/earth_wind/01.png" id="earth_wind_1"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/earth_wind/02.png" id="earth_wind_2"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/earth_wind/03.png" id="earth_wind_3"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/earth_wind/04.png" id="earth_wind_4"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/earth_wind/05.png" id="earth_wind_5"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/earth_wind/06.png" id="earth_wind_6"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/earth_wind/07.png" id="earth_wind_7"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/earth_wind/08.png" id="earth_wind_8"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/special_moves/00.png" id="special_moves_0"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/special_moves/01.png" id="special_moves_1"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/special_moves/02.png" id="special_moves_2"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/special_moves/03.png" id="special_moves_3"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/special_moves/04.png" id="special_moves_4"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/special_moves/05.png" id="special_moves_5"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/special_moves/06.png" id="special_moves_6"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/special_moves/07.png" id="special_moves_7"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/special_moves/08.png" id="special_moves_8"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/block_reaction/00.png" id="block_reaction_0"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/block_reaction/01.png" id="block_reaction_1"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/block_reaction/02.png" id="block_reaction_2"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/block_reaction/03.png" id="block_reaction_3"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/block_reaction/04.png" id="block_reaction_4"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/block_reaction/05.png" id="block_reaction_5"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/block_reaction/06.png" id="block_reaction_6"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/block_reaction/07.png" id="block_reaction_7"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/block_reaction/08.png" id="block_reaction_8"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/defeat_victory/00.png" id="defeat_victory_0"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/defeat_victory/01.png" id="defeat_victory_1"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/defeat_victory/02.png" id="defeat_victory_2"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/defeat_victory/03.png" id="defeat_victory_3"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/defeat_victory/04.png" id="defeat_victory_4"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/defeat_victory/05.png" id="defeat_victory_5"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/defeat_victory/06.png" id="defeat_victory_6"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/defeat_victory/07.png" id="defeat_victory_7"]
+[ext_resource type="Texture2D" path="res://assets/processed/elemental/defeat_victory/08.png" id="defeat_victory_8"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("stand_idle_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("stand_idle_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("stand_idle_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("stand_idle_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("stand_idle_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("stand_idle_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("stand_idle_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("stand_idle_7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("stand_idle_8")
+}],
+"loop": true,
+"name": &"stand_idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("walk_run_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_run_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_run_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_run_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_run_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_run_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_run_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_run_7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_run_8")
+}],
+"loop": true,
+"name": &"walk_run",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("light_strikes_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("light_strikes_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("light_strikes_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("light_strikes_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("light_strikes_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("light_strikes_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("light_strikes_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("light_strikes_7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("light_strikes_8")
+}],
+"loop": false,
+"name": &"light_strikes",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("heavy_strikes_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("heavy_strikes_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("heavy_strikes_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("heavy_strikes_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("heavy_strikes_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("heavy_strikes_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("heavy_strikes_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("heavy_strikes_7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("heavy_strikes_8")
+}],
+"loop": false,
+"name": &"heavy_strikes",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("fire_water_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("fire_water_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("fire_water_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("fire_water_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("fire_water_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("fire_water_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("fire_water_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("fire_water_7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("fire_water_8")
+}],
+"loop": false,
+"name": &"fire_water",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("earth_wind_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("earth_wind_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("earth_wind_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("earth_wind_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("earth_wind_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("earth_wind_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("earth_wind_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("earth_wind_7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("earth_wind_8")
+}],
+"loop": false,
+"name": &"earth_wind",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("special_moves_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("special_moves_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("special_moves_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("special_moves_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("special_moves_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("special_moves_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("special_moves_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("special_moves_7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("special_moves_8")
+}],
+"loop": false,
+"name": &"special_moves",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("block_reaction_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("block_reaction_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("block_reaction_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("block_reaction_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("block_reaction_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("block_reaction_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("block_reaction_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("block_reaction_7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("block_reaction_8")
+}],
+"loop": false,
+"name": &"block_reaction",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("defeat_victory_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("defeat_victory_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("defeat_victory_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("defeat_victory_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("defeat_victory_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("defeat_victory_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("defeat_victory_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("defeat_victory_7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("defeat_victory_8")
+}],
+"loop": false,
+"name": &"defeat_victory",
+"speed": 10.0
+}]

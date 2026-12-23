@@ -1,0 +1,132 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/3d/soft_dot.tres" id="1_av5eu"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4fs26"]
+albedo_color = Color(0.05, 0.05, 0.06, 1)
+metallic = 0.3
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_fh081"]
+size = Vector3(0.018, 0.17, 0.085)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_owijn"]
+albedo_color = Color(0.3, 0.6, 1, 1)
+roughness = 0.5
+emission_enabled = true
+emission = Color(0.3, 0.6, 1, 1)
+emission_energy_multiplier = 1.4
+
+[sub_resource type="BoxMesh" id="BoxMesh_1ntkl"]
+size = Vector3(0.003, 0.15, 0.075)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mhygl"]
+albedo_color = Color(0.3, 0.6, 1, 1)
+roughness = 0.5
+emission_enabled = true
+emission = Color(0.3, 0.6, 1, 1)
+emission_energy_multiplier = 1.4
+
+[sub_resource type="BoxMesh" id="BoxMesh_ac80f"]
+size = Vector3(0.003, 0.15, 0.075)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_naumf"]
+albedo_color = Color(0.62, 0.65, 0.7, 1)
+metallic = 0.85
+roughness = 0.3
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fcy2q"]
+top_radius = 0.004
+bottom_radius = 0.006
+height = 0.05
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_n7xn7"]
+top_radius = 0.004
+bottom_radius = 0.006
+height = 0.05
+radial_segments = 6
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ni0ou"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_av5eu")
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="Gradient" id="Gradient_a08x0"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 0.9, 0.55, 0.8, 1, 0.7, 0.2, 0.4, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_nfbg7"]
+gradient = SubResource("Gradient_a08x0")
+
+[sub_resource type="Curve" id="Curve_pfgrf"]
+_limits = [0.0, 3.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_1lnnh"]
+curve = SubResource("Curve_pfgrf")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_owl5y"]
+emission_shape = 1
+emission_sphere_radius = 0.03
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.3
+initial_velocity_max = 1.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.6
+scale_max = 1.2
+scale_curve = SubResource("CurveTexture_1lnnh")
+color_ramp = SubResource("GradientTexture1D_nfbg7")
+
+[sub_resource type="QuadMesh" id="QuadMesh_5sebf"]
+size = Vector2(0.07, 0.07)
+
+[node name="Phone" type="Node3D" unique_id=1081173163]
+
+[node name="Case" type="MeshInstance3D" parent="." unique_id=781461981]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.055, 0.05)
+material_override = SubResource("StandardMaterial3D_4fs26")
+mesh = SubResource("BoxMesh_fh081")
+
+[node name="Screen" type="MeshInstance3D" parent="." unique_id=1728258121]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.011, 0.055, 0.05)
+material_override = SubResource("StandardMaterial3D_owijn")
+mesh = SubResource("BoxMesh_1ntkl")
+
+[node name="Screen2" type="MeshInstance3D" parent="." unique_id=258488854]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.011, 0.055, 0.05)
+material_override = SubResource("StandardMaterial3D_mhygl")
+mesh = SubResource("BoxMesh_ac80f")
+
+[node name="Prong" type="MeshInstance3D" parent="." unique_id=492766602]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.105, 0.115)
+material_override = SubResource("StandardMaterial3D_naumf")
+mesh = SubResource("CylinderMesh_fcy2q")
+
+[node name="Prong2" type="MeshInstance3D" parent="." unique_id=1086599587]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.135, 0.115)
+material_override = SubResource("StandardMaterial3D_naumf")
+mesh = SubResource("CylinderMesh_n7xn7")
+
+[node name="Sparks" type="GPUParticles3D" parent="." unique_id=2074015354]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0.14)
+material_override = SubResource("StandardMaterial3D_ni0ou")
+cast_shadow = 0
+amount = 10
+lifetime = 0.15
+visibility_aabb = AABB(-3, -3, -3, 6, 6, 6)
+process_material = SubResource("ParticleProcessMaterial_owl5y")
+draw_pass_1 = SubResource("QuadMesh_5sebf")
+
+[node name="Muzzle" type="Marker3D" parent="." unique_id=342141384]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0.14)

@@ -1,0 +1,98 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/3d/soft_dot.tres" id="1_a5fqn"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3r1hv"]
+albedo_color = Color(0.2, 0.26, 0.12, 1)
+metallic = 0.2
+roughness = 0.6
+
+[sub_resource type="SphereMesh" id="SphereMesh_4lfat"]
+radius = 0.06
+height = 0.12
+radial_segments = 10
+rings = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ar3ai"]
+albedo_color = Color(0.5, 0.5, 0.5, 1)
+metallic = 0.8
+roughness = 0.4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_cv0d6"]
+top_radius = 0.018
+bottom_radius = 0.022
+height = 0.035
+radial_segments = 8
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j3clv"]
+albedo_color = Color(0.5, 0.5, 0.5, 1)
+metallic = 0.8
+roughness = 0.4
+
+[sub_resource type="BoxMesh" id="BoxMesh_6d5aj"]
+size = Vector3(0.02, 0.07, 0.01)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lxlb8"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_a5fqn")
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="Gradient" id="Gradient_0nrwp"]
+colors = PackedColorArray(0.8, 0.8, 0.8, 0.5, 0.5, 0.5, 0.5, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_y745c"]
+gradient = SubResource("Gradient_0nrwp")
+
+[sub_resource type="Curve" id="Curve_4tx78"]
+_limits = [0.0, 3.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_yebwr"]
+curve = SubResource("Curve_4tx78")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_aecvd"]
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.1
+initial_velocity_max = 0.3
+gravity = Vector3(0, 0, 0)
+scale_min = 0.6
+scale_max = 1.2
+scale_curve = SubResource("CurveTexture_yebwr")
+color_ramp = SubResource("GradientTexture1D_y745c")
+
+[sub_resource type="QuadMesh" id="QuadMesh_x4nt7"]
+size = Vector2(0.09, 0.09)
+
+[node name="Grenade" type="Node3D" unique_id=1020921887]
+
+[node name="Shell" type="MeshInstance3D" parent="." unique_id=804514031]
+transform = Transform3D(1, 0, 0, 0, 1.2, 0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_3r1hv")
+mesh = SubResource("SphereMesh_4lfat")
+
+[node name="Cap" type="MeshInstance3D" parent="." unique_id=818019991]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+material_override = SubResource("StandardMaterial3D_ar3ai")
+mesh = SubResource("CylinderMesh_cv0d6")
+
+[node name="Lever" type="MeshInstance3D" parent="." unique_id=1707959702]
+transform = Transform3D(0.9396926, 0.34202012, 0, -0.34202012, 0.9396926, 0, 0, 0, 1, 0.035, 0.06, 0)
+material_override = SubResource("StandardMaterial3D_j3clv")
+mesh = SubResource("BoxMesh_6d5aj")
+
+[node name="Fuse" type="GPUParticles3D" parent="." unique_id=2140653931]
+material_override = SubResource("StandardMaterial3D_lxlb8")
+cast_shadow = 0
+amount = 14
+lifetime = 0.35
+visibility_aabb = AABB(-3, -3, -3, 6, 6, 6)
+process_material = SubResource("ParticleProcessMaterial_aecvd")
+draw_pass_1 = SubResource("QuadMesh_x4nt7")

@@ -1,0 +1,64 @@
+[gd_scene format=4]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_naumf"]
+albedo_color = Color(0.62, 0.65, 0.7, 1)
+metallic = 0.85
+roughness = 0.3
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_a0fo5"]
+_surfaces = [{
+"aabb": AABB(0.05, -0.02, -0.0045, 0.31, 0.04, 0.009),
+"attribute_data": PackedByteArray("cT2KPkJgZbzNzEw9CtejvM3MTD0K16M8cT2KPkJgZTzsUbg+AAAAAHE9ij5CYGW8cT2KPkJgZbzNzEw9CtejPHE9ij5CYGU8zcxMPQrXozzNzEw9CtejvHE9ij5CYGW8cT2KPkJgZbzsUbg+AAAAAHE9ij5CYGU8cT2KPkJgZTzNzEw9CtejPHE9ij5CYGW8AAAAAAAAAADNzEw+AAAAAM3MTD4AAIA/AAAAAAAAAADNzEw+AACAPwAAAAAAAIA/zcxMPgAAAADNzMw+AAAAAM3MzD4AAIA/zcxMPgAAAADNzMw+AACAP83MTD4AAIA/zczMPgAAAACamRk/AAAAAJqZGT8AAIA/zczMPgAAAACamRk/AACAP83MzD4AAIA/mpkZPwAAAADNzEw/AAAAAM3MTD8AAIA/mpkZPwAAAADNzEw/AACAP5qZGT8AAIA/zcxMPwAAAAAAAIA/AAAAAAAAgD8AAIA/zcxMPwAAAAAAAIA/AACAP83MTD8AAIA/"),
+"format": 34359738391,
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 48,
+"vertex_data": PackedByteArray("cT2KPkJgZby8dJM7zcxMPQrXo7y8dJM7zcxMPQrXozy8dJM7cT2KPkJgZTy8dJM77FG4PgAAAAC8dJM7cT2KPkJgZby8dJM7cT2KPkJgZby8dJM7zcxMPQrXozy8dJM7cT2KPkJgZTy8dJM7zcxMPQrXozy8dJO7zcxMPQrXo7y8dJO7cT2KPkJgZby8dJO7cT2KPkJgZby8dJO77FG4PgAAAAC8dJO7cT2KPkJgZTy8dJO7cT2KPkJgZTy8dJO7zcxMPQrXozy8dJO7cT2KPkJgZby8dJO7zcxMPQrXo7y8dJM7cT2KPkJgZby8dJM7cT2KPkJgZby8dJO7zcxMPQrXo7y8dJM7cT2KPkJgZby8dJO7zcxMPQrXo7y8dJO7cT2KPkJgZby8dJM77FG4PgAAAAC8dJM77FG4PgAAAAC8dJO7cT2KPkJgZby8dJM77FG4PgAAAAC8dJO7cT2KPkJgZby8dJO77FG4PgAAAAC8dJM7cT2KPkJgZTy8dJM7cT2KPkJgZTy8dJO77FG4PgAAAAC8dJM7cT2KPkJgZTy8dJO77FG4PgAAAAC8dJO7cT2KPkJgZTy8dJM7zcxMPQrXozy8dJM7zcxMPQrXozy8dJO7cT2KPkJgZTy8dJM7zcxMPQrXozy8dJO7cT2KPkJgZTy8dJO7zcxMPQrXozy8dJM7zcxMPQrXo7y8dJM7zcxMPQrXo7y8dJO7zcxMPQrXozy8dJM7zcxMPQrXo7y8dJO7zcxMPQrXozy8dJO7/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCAZYNlA30DTL5lg2UDfQNMvmWDZQN9A0y+ZYNlA30DTL5lg2UDfQNMvmWDZQN9A0y+OpE7EYATjrc6kTsRgBOOtzqROxGAE463OpE7EYATjrc6kTsRgBOOtzqROxGAE463OpHD7oATb8g6kcPugBNvyDqRw+6AE2/IOpHD7oATb8g6kcPugBNvyDqRw+6AE2/IZYOZ/H0DscFlg5n8fQOxwWWDmfx9A7HBZYOZ/H0DscFlg5n8fQOxwWWDmfx9A7HBAAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/")
+}]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cqfpi"]
+albedo_color = Color(0.85, 0.62, 0.2, 1)
+metallic = 0.8
+roughness = 0.3
+
+[sub_resource type="BoxMesh" id="BoxMesh_8c3s7"]
+size = Vector3(0.022, 0.1, 0.014)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a8tw8"]
+albedo_color = Color(0.25, 0.14, 0.08, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_l7cv1"]
+top_radius = 0.015
+bottom_radius = 0.013
+height = 0.12
+radial_segments = 8
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_2a42o"]
+radius = 0.018
+height = 0.036
+radial_segments = 8
+rings = 4
+
+[node name="Dagger" type="Node3D" unique_id=862240412]
+
+[node name="Blade" type="MeshInstance3D" parent="." unique_id=2416223]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_naumf")
+mesh = SubResource("ArrayMesh_a0fo5")
+
+[node name="Guard" type="MeshInstance3D" parent="." unique_id=750081566]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.05)
+material_override = SubResource("StandardMaterial3D_cqfpi")
+mesh = SubResource("BoxMesh_8c3s7")
+
+[node name="Handle" type="MeshInstance3D" parent="." unique_id=2055683812]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -0.012)
+material_override = SubResource("StandardMaterial3D_a8tw8")
+mesh = SubResource("CylinderMesh_l7cv1")
+
+[node name="Pommel" type="MeshInstance3D" parent="." unique_id=113909456]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.08)
+material_override = SubResource("StandardMaterial3D_cqfpi")
+mesh = SubResource("SphereMesh_2a42o")

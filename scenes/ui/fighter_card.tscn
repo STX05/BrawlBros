@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/fighter_card.gd" id="1"]
+
+[node name="FighterCard" type="Button" node_paths=PackedStringArray("portrait", "name_label", "marks")]
+custom_minimum_size = Vector2(126, 156)
+script = ExtResource("1")
+portrait = NodePath("Portrait")
+name_label = NodePath("Name")
+marks = NodePath("Marks")
+
+[node name="Portrait" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 10.0
+offset_right = 117.0
+offset_bottom = 104.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="."]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 107.0
+offset_right = 124.0
+offset_bottom = 129.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+
+[node name="Marks" type="Label" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 129.0
+offset_right = 126.0
+offset_bottom = 150.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.48, 1)
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1

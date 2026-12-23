@@ -1,0 +1,154 @@
+[gd_resource type="Resource" script_class="FighterLook3D" format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/3d/effects/body_fire.tscn" id="1_tg5q4"]
+[ext_resource type="PackedScene" path="res://assets/models/wrestler/wrestler_rigged.glb" id="2_hmk0l"]
+[ext_resource type="Script" path="res://scripts/3d/fighter/fighter_look_3d.gd" id="3_as75i"]
+[ext_resource type="Script" path="res://scripts/resources/anim_clip.gd" id="4_as75i"]
+[ext_resource type="Script" path="res://scripts/resources/move_data.gd" id="5_vxa5i"]
+
+[sub_resource type="Resource" id="Resource_sv1ib"]
+script = ExtResource("4_as75i")
+row = &"elbow_check"
+frames = PackedInt32Array(0, 1, 2, 3, 4)
+fps = 13.0
+
+[sub_resource type="Resource" id="Resource_5tpym"]
+script = ExtResource("5_vxa5i")
+display_name = "Elbow Check"
+clip = SubResource("Resource_sv1ib")
+active_steps = Vector2i(1, 2)
+hit_rect = Rect2(0, -215, 130, 100)
+lunge = Vector2(80, 0)
+lunge_steps = Vector2i(0, 1)
+spawn_steps = PackedInt32Array()
+ai_range = Vector2(0, 120)
+damage = 7.0
+knockback = Vector2(560, 0)
+hitstun = 0.34
+hitstop = 0.09
+
+[sub_resource type="Resource" id="Resource_mkyex"]
+script = ExtResource("4_as75i")
+row = &"rebound_dropkick"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6)
+fps = 13.0
+
+[sub_resource type="Resource" id="Resource_ko14w"]
+script = ExtResource("5_vxa5i")
+display_name = "Rebound Dropkick"
+clip = SubResource("Resource_mkyex")
+active_steps = Vector2i(2, 4)
+hit_rect = Rect2(0, -205, 150, 120)
+lunge = Vector2(800, 0)
+lunge_steps = Vector2i(1, 3)
+spawn_steps = PackedInt32Array()
+ai_range = Vector2(0, 250)
+damage = 10.0
+knockback = Vector2(620, 0)
+hitstun = 0.42
+hitstop = 0.09
+
+[sub_resource type="Resource" id="Resource_xjxoy"]
+script = ExtResource("4_as75i")
+row = &"running_lariat"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7)
+fps = 13.0
+
+[sub_resource type="Resource" id="Resource_higjr"]
+script = ExtResource("5_vxa5i")
+display_name = "Running Lariat"
+clip = SubResource("Resource_xjxoy")
+active_steps = Vector2i(2, 4)
+hit_rect = Rect2(0, -225, 140, 120)
+lunge = Vector2(600, 0)
+lunge_steps = Vector2i(0, 4)
+spawn_steps = PackedInt32Array()
+ai_range = Vector2(120, 320)
+damage = 13.0
+knockback = Vector2(460, -520)
+hitstun = 0.4
+hitstop = 0.12
+launches = true
+
+[sub_resource type="Resource" id="Resource_370an"]
+script = ExtResource("4_as75i")
+row = &"headbutt"
+frames = PackedInt32Array(0, 1, 2, 3, 4)
+fps = 12.0
+
+[sub_resource type="Resource" id="Resource_he135"]
+script = ExtResource("5_vxa5i")
+display_name = "Headbutt"
+clip = SubResource("Resource_370an")
+active_steps = Vector2i(2, 2)
+hit_rect = Rect2(10, -225, 130, 100)
+lunge = Vector2(460, 0)
+lunge_steps = Vector2i(0, 2)
+spawn_steps = PackedInt32Array()
+ai_range = Vector2(60, 180)
+damage = 8.5
+knockback = Vector2(300, 0)
+hitstun = 0.4
+hitstop = 0.09
+
+[sub_resource type="Resource" id="Resource_as75i"]
+script = ExtResource("4_as75i")
+row = &"ultimate"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)
+fps = 12.0
+
+[sub_resource type="Resource" id="Resource_vxa5i"]
+script = ExtResource("5_vxa5i")
+display_name = "Titan Crusher"
+clip = SubResource("Resource_as75i")
+active_steps = Vector2i(4, 8)
+hit_rect = Rect2(-30, -230, 200, 230)
+meter_cost = 100.0
+invulnerable = true
+lunge = Vector2(1250, -640)
+lunge_steps = Vector2i(2, 7)
+spawn_steps = PackedInt32Array()
+ai_range = Vector2(0, 560)
+knockback = Vector2(260, -960)
+hitstun = 0.6
+hitstop = 0.24
+launches = true
+
+[resource]
+script = ExtResource("3_as75i")
+model = ExtResource("2_hmk0l")
+ultimate = SubResource("Resource_vxa5i")
+forward = SubResource("Resource_he135")
+back = SubResource("Resource_5tpym")
+dash_forward = SubResource("Resource_higjr")
+dash_back = SubResource("Resource_ko14w")
+homing = &"skill2_low"
+effect_for = Dictionary[StringName, PackedScene]({
+&"blazing_tackle": ExtResource("1_tg5q4"),
+&"ultimate": ExtResource("1_tg5q4"),
+&"ultimate_pose": ExtResource("1_tg5q4")
+})
+effect_bone = Dictionary[StringName, StringName]({
+&"blazing_tackle": &"UpperChest",
+&"ultimate": &"UpperChest",
+&"ultimate_pose": &"UpperChest"
+})
+trail_color = Color(1, 0.85, 0.45, 0.45)
+trail_from = -0.07
+trail_to = 0.09
+strike_bone = Dictionary[StringName, StringName]({
+&"back_fist": &"RightHand",
+&"big_boot": &"RightFoot",
+&"blazing_tackle": &"LeftShoulder",
+&"elbow_check": &"RightLowerArm",
+&"flying_press": &"RightHand",
+&"headbutt": &"Head",
+&"jab": &"LeftHand",
+&"low_kick": &"RightFoot",
+&"rebound_dropkick": &"RightFoot",
+&"running_lariat": &"RightHand",
+&"shove_throw": &"RightHand",
+&"spinning_handstand": &"RightFoot",
+&"suplex": &"RightHand",
+&"ultimate": &"RightHand"
+})

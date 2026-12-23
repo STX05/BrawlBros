@@ -1,0 +1,316 @@
+[gd_resource type="Resource" script_class="FighterData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/anim_clip.gd" id="1_1ej22"]
+[ext_resource type="Script" path="res://scripts/resources/move_data.gd" id="2_vioc3"]
+[ext_resource type="Texture2D" path="res://assets/processed/portraits/sami.png" id="3_xoqa5"]
+[ext_resource type="Script" path="res://scripts/resources/fighter_data.gd" id="4_pyr0n"]
+[ext_resource type="Script" path="res://scripts/resources/projectile_data.gd" id="5_jvpge"]
+[ext_resource type="Texture2D" path="res://assets/processed/fx/chevy_bolt.png" id="6_fw4e3"]
+[ext_resource type="SpriteFrames" path="res://assets/processed/sami/sami_frames.tres" id="7_0td66"]
+
+[sub_resource type="Resource" id="Resource_0i7kg"]
+script = ExtResource("1_1ej22")
+row = &"block"
+frames = PackedInt32Array(0)
+
+[sub_resource type="Resource" id="Resource_pxvw3"]
+script = ExtResource("1_1ej22")
+row = &"block_hit"
+frames = PackedInt32Array(0, 1)
+fps = 9.0
+
+[sub_resource type="Resource" id="Resource_gum5k"]
+script = ExtResource("1_1ej22")
+row = &"crouch"
+frames = PackedInt32Array(0, 1)
+fps = 2.5
+loop = true
+
+[sub_resource type="Resource" id="Resource_hweoo"]
+script = ExtResource("1_1ej22")
+row = &"get_up"
+frames = PackedInt32Array(0, 1)
+fps = 9.0
+
+[sub_resource type="Resource" id="Resource_8q0i6"]
+script = ExtResource("1_1ej22")
+row = &"iron_haymaker"
+frames = PackedInt32Array(0, 1, 2, 3, 4)
+fps = 11.0
+
+[sub_resource type="Resource" id="Resource_jkni1"]
+script = ExtResource("2_vioc3")
+display_name = "Iron Haymaker"
+clip = SubResource("Resource_8q0i6")
+active_steps = Vector2i(2, 3)
+hit_rect = Rect2(10, -225, 150, 150)
+lunge = Vector2(340, 0)
+lunge_steps = Vector2i(1, 2)
+spawn_steps = PackedInt32Array()
+damage = 11.0
+knockback = Vector2(680, 0)
+hitstun = 0.5
+hitstop = 0.13
+
+[sub_resource type="Resource" id="Resource_67olw"]
+script = ExtResource("1_1ej22")
+row = &"hitstun"
+frames = PackedInt32Array(0, 1)
+fps = 8.0
+
+[sub_resource type="Resource" id="Resource_36cvi"]
+script = ExtResource("1_1ej22")
+row = &"idle"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8, 9)
+fps = 5.0
+loop = true
+
+[sub_resource type="Resource" id="Resource_to004"]
+script = ExtResource("1_1ej22")
+row = &"jump_rise"
+frames = PackedInt32Array(0, 1, 2)
+
+[sub_resource type="Resource" id="Resource_kadgy"]
+script = ExtResource("1_1ej22")
+row = &"launched"
+frames = PackedInt32Array(0)
+fps = 8.0
+
+[sub_resource type="Resource" id="Resource_70ied"]
+script = ExtResource("1_1ej22")
+row = &"knuckle_jab"
+frames = PackedInt32Array(0, 1, 2)
+fps = 15.0
+
+[sub_resource type="Resource" id="Resource_x1aan"]
+script = ExtResource("2_vioc3")
+display_name = "Knuckle Jab"
+clip = SubResource("Resource_70ied")
+active_steps = Vector2i(1, 1)
+hit_rect = Rect2(10, -210, 140, 80)
+spawn_steps = PackedInt32Array()
+knockback = Vector2(150, 0)
+
+[sub_resource type="Resource" id="Resource_qcwm5"]
+script = ExtResource("1_1ej22")
+row = &"body_blow"
+frames = PackedInt32Array(0, 1, 2)
+fps = 13.0
+
+[sub_resource type="Resource" id="Resource_nd2w7"]
+script = ExtResource("2_vioc3")
+display_name = "Body Blow"
+clip = SubResource("Resource_qcwm5")
+active_steps = Vector2i(1, 1)
+hit_rect = Rect2(10, -180, 145, 90)
+lunge = Vector2(260, 0)
+lunge_steps = Vector2i(0, 1)
+spawn_steps = PackedInt32Array()
+knockback = Vector2(170, 0)
+
+[sub_resource type="Resource" id="Resource_m3sb3"]
+script = ExtResource("1_1ej22")
+row = &"knuckle_hook"
+frames = PackedInt32Array(0, 1, 2, 3)
+fps = 13.0
+
+[sub_resource type="Resource" id="Resource_rlyik"]
+script = ExtResource("2_vioc3")
+display_name = "Knuckle Hook"
+clip = SubResource("Resource_m3sb3")
+active_steps = Vector2i(1, 2)
+hit_rect = Rect2(10, -215, 145, 90)
+lunge = Vector2(240, 0)
+lunge_steps = Vector2i(0, 1)
+spawn_steps = PackedInt32Array()
+damage = 6.0
+knockback = Vector2(480, 0)
+hitstun = 0.42
+
+[sub_resource type="Resource" id="Resource_mcgst"]
+script = ExtResource("1_1ej22")
+row = &"lying"
+frames = PackedInt32Array(0)
+fps = 8.0
+
+[sub_resource type="Resource" id="Resource_ne13h"]
+script = ExtResource("1_1ej22")
+row = &"run"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5)
+fps = 13.0
+loop = true
+
+[sub_resource type="Resource" id="Resource_mscoc"]
+script = ExtResource("1_1ej22")
+row = &"chevy_bolt"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7)
+
+[sub_resource type="Resource" id="Resource_24fx2"]
+script = ExtResource("5_jvpge")
+texture = ExtResource("6_fw4e3")
+box = Vector2(430, 170)
+spawn_offset = Vector2(-640, -90)
+speed = 1700.0
+lifetime = 1.05
+pierces = true
+damage = 13.0
+knockback = Vector2(760, -680)
+hitstop = 0.12
+launches = true
+
+[sub_resource type="Resource" id="Resource_xt468"]
+script = ExtResource("2_vioc3")
+display_name = "Chevy Bolt"
+clip = SubResource("Resource_mscoc")
+cooldown = 3.2
+projectile = SubResource("Resource_24fx2")
+spawn_steps = PackedInt32Array(2)
+ai_range = Vector2(180, 1000)
+
+[sub_resource type="Resource" id="Resource_8hkvn"]
+script = ExtResource("1_1ej22")
+row = &"bolt_drop"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6)
+
+[sub_resource type="Resource" id="Resource_b47b2"]
+script = ExtResource("5_jvpge")
+texture = ExtResource("6_fw4e3")
+box = Vector2(430, 170)
+spawn_offset = Vector2(310, -820)
+speed = 0.0
+lift = -350.0
+gravity = 2400.0
+explodes = true
+pierces = true
+damage = 10.5
+knockback = Vector2(420, -720)
+hitstop = 0.12
+launches = true
+
+[sub_resource type="Resource" id="Resource_ejwax"]
+script = ExtResource("2_vioc3")
+display_name = "Bolt Drop"
+clip = SubResource("Resource_8hkvn")
+cooldown = 3.0
+projectile = SubResource("Resource_b47b2")
+spawn_steps = PackedInt32Array(2)
+ai_range = Vector2(190, 430)
+
+[sub_resource type="Resource" id="Resource_phw56"]
+script = ExtResource("1_1ej22")
+row = &"dagger_rush"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7)
+fps = 14.0
+
+[sub_resource type="Resource" id="Resource_ao783"]
+script = ExtResource("2_vioc3")
+display_name = "Dagger Rush"
+clip = SubResource("Resource_phw56")
+active_steps = Vector2i(1, 6)
+hit_rect = Rect2(10, -205, 175, 100)
+cooldown = 1.5
+lunge = Vector2(330, 0)
+lunge_steps = Vector2i(0, 5)
+spawn_steps = PackedInt32Array()
+ai_range = Vector2(0, 230)
+damage = 3.3
+knockback = Vector2(520, -460)
+hitstun = 0.45
+hitstop = 0.05
+hits = 4
+launches = true
+
+[sub_resource type="Resource" id="Resource_04pqn"]
+script = ExtResource("1_1ej22")
+row = &"twin_fang"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5)
+fps = 12.0
+
+[sub_resource type="Resource" id="Resource_sd7hd"]
+script = ExtResource("2_vioc3")
+display_name = "Twin Fang"
+clip = SubResource("Resource_04pqn")
+active_steps = Vector2i(2, 3)
+hit_rect = Rect2(10, -280, 145, 260)
+cooldown = 1.5
+lunge = Vector2(240, 0)
+lunge_steps = Vector2i(1, 2)
+spawn_steps = PackedInt32Array()
+damage = 7.0
+knockback = Vector2(200, -860)
+hitstun = 0.45
+hitstop = 0.08
+hits = 2
+launches = true
+
+[sub_resource type="Resource" id="Resource_scx7h"]
+script = ExtResource("1_1ej22")
+row = &"bolt_rampage"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)
+
+[sub_resource type="Resource" id="Resource_1pn3y"]
+script = ExtResource("5_jvpge")
+texture = ExtResource("6_fw4e3")
+box = Vector2(430, 170)
+spawn_offset = Vector2(-640, -90)
+speed = 1700.0
+lifetime = 1.05
+pierces = true
+damage = 14.0
+knockback = Vector2(420, 0)
+hitstun = 0.62
+hitstop = 0.12
+
+[sub_resource type="Resource" id="Resource_cwk5n"]
+script = ExtResource("2_vioc3")
+display_name = "Bolt Rampage"
+clip = SubResource("Resource_scx7h")
+meter_cost = 100.0
+invulnerable = true
+projectile = SubResource("Resource_1pn3y")
+spawn_steps = PackedInt32Array(3, 5, 7)
+ai_range = Vector2(100, 1000)
+
+[sub_resource type="Resource" id="Resource_3whti"]
+script = ExtResource("1_1ej22")
+row = &"victory"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5)
+fps = 3.0
+
+[sub_resource type="Resource" id="Resource_qjh5b"]
+script = ExtResource("1_1ej22")
+row = &"walk"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5)
+fps = 8.333
+loop = true
+
+[resource]
+script = ExtResource("4_pyr0n")
+display_name = "Sami"
+style = "Street brawler"
+accent = Color(0.84705883, 0.3137255, 0.18039216, 1)
+walk_speed = 240.0
+run_speed = 550.0
+ratings = Vector3i(4, 4, 3)
+portrait = ExtResource("3_xoqa5")
+sprite_frames = ExtResource("7_0td66")
+sprite_offset_y = -145.0
+idle = SubResource("Resource_36cvi")
+walk = SubResource("Resource_qjh5b")
+run = SubResource("Resource_ne13h")
+crouch = SubResource("Resource_gum5k")
+jump = SubResource("Resource_to004")
+block = SubResource("Resource_0i7kg")
+block_hit = SubResource("Resource_pxvw3")
+hitstun = SubResource("Resource_67olw")
+launched = SubResource("Resource_kadgy")
+lying = SubResource("Resource_mcgst")
+get_up = SubResource("Resource_hweoo")
+victory = SubResource("Resource_3whti")
+lights = Array[ExtResource("2_vioc3")]([SubResource("Resource_x1aan"), SubResource("Resource_nd2w7"), SubResource("Resource_rlyik")])
+heavy = SubResource("Resource_jkni1")
+skill1 = SubResource("Resource_xt468")
+skill1_low = SubResource("Resource_ejwax")
+skill2 = SubResource("Resource_ao783")
+skill2_low = SubResource("Resource_sd7hd")
+special = SubResource("Resource_cwk5n")

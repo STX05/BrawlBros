@@ -1,0 +1,185 @@
+[gd_resource type="Resource" script_class="FighterLook3D" format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/3d/effects/fire_aura.tscn" id="1_1t3sg"]
+[ext_resource type="PackedScene" path="res://scenes/3d/weapons/metal_stick.tscn" id="1_ij0cn"]
+[ext_resource type="PackedScene" path="res://scenes/3d/weapons/war_hammer.tscn" id="2_n0g7f"]
+[ext_resource type="PackedScene" path="res://scenes/3d/weapons/iron_ball.tscn" id="3_n0g7f"]
+[ext_resource type="Texture2D" path="res://assets/3d/thrown_hammer.tres" id="4_cdst5"]
+[ext_resource type="PackedScene" path="res://scenes/3d/weapons/rolling_ball.tscn" id="4_gq3dc"]
+[ext_resource type="PackedScene" path="res://assets/models/Mo/mo_rigged.glb" id="4_o1f2t"]
+[ext_resource type="Script" path="res://scripts/3d/fighter/fighter_look_3d.gd" id="5_5vflq"]
+[ext_resource type="Script" path="res://scripts/resources/anim_clip.gd" id="8_cdst5"]
+[ext_resource type="Script" path="res://scripts/resources/projectile_data.gd" id="9_v8v4c"]
+[ext_resource type="Texture2D" path="res://assets/processed/fx/earthquake.png" id="10_3cmvj"]
+[ext_resource type="Script" path="res://scripts/resources/move_data.gd" id="11_sdr62"]
+
+[sub_resource type="Resource" id="Resource_3cmvj"]
+script = ExtResource("8_cdst5")
+row = &"pipe_guard_swing"
+frames = PackedInt32Array(0, 1, 2, 3, 4)
+fps = 12.0
+
+[sub_resource type="Resource" id="Resource_sdr62"]
+script = ExtResource("11_sdr62")
+display_name = "Pipe Guard Swing"
+clip = SubResource("Resource_3cmvj")
+active_steps = Vector2i(1, 2)
+hit_rect = Rect2(0, -215, 180, 130)
+lunge = Vector2(60, 0)
+lunge_steps = Vector2i(0, 1)
+spawn_steps = PackedInt32Array()
+ai_range = Vector2(0, 150)
+damage = 7.5
+knockback = Vector2(600, 0)
+hitstun = 0.36
+hitstop = 0.09
+
+[sub_resource type="Resource" id="Resource_4e6kh"]
+script = ExtResource("8_cdst5")
+row = &"hammer_toss"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6)
+fps = 13.0
+
+[sub_resource type="Resource" id="Resource_fldk6"]
+script = ExtResource("9_v8v4c")
+texture = ExtResource("4_cdst5")
+box = Vector2(90, 80)
+spawn_offset = Vector2(110, -165)
+speed = 760.0
+spin = 13.0
+lifetime = 1.0
+damage = 10.0
+knockback = Vector2(420, 0)
+hitstun = 0.45
+hitstop = 0.08
+
+[sub_resource type="Resource" id="Resource_3senv"]
+script = ExtResource("11_sdr62")
+display_name = "Hammer Toss"
+clip = SubResource("Resource_4e6kh")
+projectile = SubResource("Resource_fldk6")
+spawn_steps = PackedInt32Array(3)
+ai_range = Vector2(60, 560)
+knockback = Vector2(420, 0)
+hitstun = 0.45
+hitstop = 0.09
+
+[sub_resource type="Resource" id="Resource_n1fg7"]
+script = ExtResource("8_cdst5")
+row = &"shoulder_charge"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7)
+fps = 12.0
+
+[sub_resource type="Resource" id="Resource_266q0"]
+script = ExtResource("11_sdr62")
+display_name = "Shoulder Charge"
+clip = SubResource("Resource_n1fg7")
+active_steps = Vector2i(2, 4)
+hit_rect = Rect2(0, -220, 125, 190)
+lunge = Vector2(580, 0)
+lunge_steps = Vector2i(0, 4)
+spawn_steps = PackedInt32Array()
+ai_range = Vector2(120, 320)
+damage = 13.0
+knockback = Vector2(560, -480)
+hitstun = 0.4
+hitstop = 0.12
+launches = true
+
+[sub_resource type="Resource" id="Resource_fgdqo"]
+script = ExtResource("8_cdst5")
+row = &"pipe_uppercut"
+frames = PackedInt32Array(0, 1, 2, 3, 4)
+fps = 12.0
+
+[sub_resource type="Resource" id="Resource_tekn8"]
+script = ExtResource("11_sdr62")
+display_name = "Pipe Uppercut"
+clip = SubResource("Resource_fgdqo")
+active_steps = Vector2i(2, 2)
+hit_rect = Rect2(10, -270, 170, 240)
+lunge = Vector2(380, 0)
+lunge_steps = Vector2i(0, 2)
+spawn_steps = PackedInt32Array()
+ai_range = Vector2(80, 200)
+damage = 9.0
+knockback = Vector2(300, 0)
+hitstun = 0.42
+hitstop = 0.09
+
+[sub_resource type="Resource" id="Resource_1t3sg"]
+script = ExtResource("8_cdst5")
+row = &"ultimate"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)
+fps = 12.0
+
+[sub_resource type="Resource" id="Resource_cdst5"]
+script = ExtResource("9_v8v4c")
+texture = ExtResource("10_3cmvj")
+scale = 1.5
+box = Vector2(240, 150)
+spawn_offset = Vector2(180, -75)
+speed = 1300.0
+lifetime = 1.0
+pierces = true
+damage = 1.0
+knockback = Vector2(300, -1020)
+hitstun = 0.6
+hitstop = 0.24
+launches = true
+
+[sub_resource type="Resource" id="Resource_v8v4c"]
+script = ExtResource("11_sdr62")
+display_name = "World Breaker"
+clip = SubResource("Resource_1t3sg")
+meter_cost = 100.0
+invulnerable = true
+projectile = SubResource("Resource_cdst5")
+spawn_steps = PackedInt32Array(5)
+ai_range = Vector2(0, 1000)
+hitstun = 0.6
+hitstop = 0.24
+launches = true
+
+[resource]
+script = ExtResource("5_5vflq")
+model = ExtResource("4_o1f2t")
+ultimate = SubResource("Resource_v8v4c")
+forward = SubResource("Resource_tekn8")
+back = SubResource("Resource_sdr62")
+dash_forward = SubResource("Resource_266q0")
+dash_back = SubResource("Resource_3senv")
+homing = &"skill1_low"
+held = ExtResource("1_ij0cn")
+held_for = Dictionary[StringName, PackedScene]({
+&"hammer_slam": ExtResource("2_n0g7f"),
+&"hammer_spin": ExtResource("2_n0g7f"),
+&"hammer_toss": ExtResource("2_n0g7f"),
+&"iron_ball": ExtResource("3_n0g7f"),
+&"iron_earthquake": ExtResource("2_n0g7f"),
+&"rolling_ball": ExtResource("4_gq3dc"),
+&"ultimate": ExtResource("2_n0g7f"),
+&"ultimate_pose": ExtResource("2_n0g7f")
+})
+effect_for = Dictionary[StringName, PackedScene]({
+&"ultimate": ExtResource("1_1t3sg"),
+&"ultimate_pose": ExtResource("1_1t3sg")
+})
+effect_bone = Dictionary[StringName, StringName]({
+&"ultimate": &"RightHand",
+&"ultimate_pose": &"RightHand"
+})
+thrown = Array[StringName]([&"iron_ball", &"rolling_ball", &"hammer_toss"])
+trail_color = Color(0.85, 0.9, 1, 0.45)
+trail_from = 0.2
+trail_to = 0.8
+trail_to_for = Dictionary[StringName, float]({
+&"hammer_slam": 1.0,
+&"hammer_spin": 1.0,
+&"iron_earthquake": 1.0,
+&"ultimate": 1.0,
+&"ultimate_pose": 1.0
+})
+strike_bone = Dictionary[StringName, StringName]({
+&"shoulder_charge": &"LeftShoulder"
+})

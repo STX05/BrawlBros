@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/fighter_panel.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/fighter/fighter_sprite.gd" id="2"]
+
+[node name="FighterPanel" type="Control" node_paths=PackedStringArray("sprite", "title", "style_label", "ratings", "moves", "pick_button")]
+custom_minimum_size = Vector2(380, 400)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 380.0
+offset_bottom = 400.0
+script = ExtResource("1")
+sprite = NodePath("Sprite")
+title = NodePath("Title")
+style_label = NodePath("Style")
+ratings = NodePath("Ratings")
+moves = NodePath("Moves")
+pick_button = NodePath("Pick")
+
+[node name="Pick" type="Button" parent="."]
+layout_mode = 0
+offset_right = 380.0
+offset_bottom = 44.0
+theme_override_font_sizes/font_size = 20
+toggle_mode = true
+text = "PLAYER 1"
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_top = 54.0
+offset_right = 380.0
+offset_bottom = 92.0
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 32
+text = "NAME"
+horizontal_alignment = 1
+
+[node name="Style" type="Label" parent="."]
+layout_mode = 0
+offset_top = 90.0
+offset_right = 380.0
+offset_bottom = 116.0
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+position = Vector2(120, 330)
+scale = Vector2(1.08, 1.08)
+script = ExtResource("2")
+
+[node name="Ratings" type="Label" parent="."]
+layout_mode = 0
+offset_left = 226.0
+offset_top = 180.0
+offset_right = 380.0
+offset_bottom = 270.0
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 17
+
+[node name="Moves" type="Label" parent="."]
+layout_mode = 0
+offset_top = 338.0
+offset_right = 380.0
+offset_bottom = 412.0
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1

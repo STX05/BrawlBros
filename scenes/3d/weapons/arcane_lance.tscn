@@ -1,0 +1,154 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/3d/effects/spin_3d.gd" id="1_s886b"]
+[ext_resource type="Texture2D" path="res://assets/3d/soft_dot.tres" id="2_qixcc"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vork6"]
+albedo_color = Color(0.9, 0.7, 1, 1)
+emission_enabled = true
+emission = Color(0.9, 0.7, 1, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ujn8v"]
+radius = 0.02
+height = 1.7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h2k8y"]
+albedo_color = Color(0.7, 0.35, 1, 1)
+roughness = 0.4
+emission_enabled = true
+emission = Color(0.7, 0.35, 1, 1)
+emission_energy_multiplier = 1.6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_i2kl4"]
+top_radius = 0.0
+bottom_radius = 0.075
+height = 0.34
+radial_segments = 4
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nuvws"]
+albedo_color = Color(0.7, 0.35, 1, 1)
+roughness = 0.4
+emission_enabled = true
+emission = Color(0.7, 0.35, 1, 1)
+emission_energy_multiplier = 1.6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_87iuk"]
+top_radius = 0.075
+bottom_radius = 0.0
+height = 0.12
+radial_segments = 4
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jfc1u"]
+albedo_color = Color(0.7, 0.35, 1, 1)
+emission_enabled = true
+emission = Color(0.7, 0.35, 1, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="TorusMesh" id="TorusMesh_vifnq"]
+inner_radius = 0.084
+outer_radius = 0.096
+rings = 28
+ring_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k2ywj"]
+albedo_color = Color(0.7, 0.35, 1, 1)
+emission_enabled = true
+emission = Color(0.7, 0.35, 1, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="TorusMesh" id="TorusMesh_xi4uc"]
+inner_radius = 0.064
+outer_radius = 0.076
+rings = 28
+ring_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qb4wk"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("2_qixcc")
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="Gradient" id="Gradient_haevn"]
+offsets = PackedFloat32Array(0, 0.33333334, 0.6666667, 1)
+colors = PackedColorArray(0.95, 0.75, 1, 0.8, 0.65, 0.3, 1, 0.6, 0.35, 0.1, 0.9, 0.3, 0.15, 0, 0.5, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_awagx"]
+gradient = SubResource("Gradient_haevn")
+
+[sub_resource type="Curve" id="Curve_jitcy"]
+_limits = [0.0, 3.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_dhf5l"]
+curve = SubResource("Curve_jitcy")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_yw12t"]
+emission_shape = 3
+emission_box_extents = Vector3(0.03, 0.03, 0.7)
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_max = 0.4
+gravity = Vector3(0, 0, 0)
+scale_min = 0.6
+scale_max = 1.2
+scale_curve = SubResource("CurveTexture_dhf5l")
+color_ramp = SubResource("GradientTexture1D_awagx")
+
+[sub_resource type="QuadMesh" id="QuadMesh_83gae"]
+size = Vector2(0.16, 0.16)
+
+[node name="ArcaneLance" type="Node3D" unique_id=174892077]
+
+[node name="Core" type="MeshInstance3D" parent="." unique_id=729289241]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0.25)
+material_override = SubResource("StandardMaterial3D_vork6")
+mesh = SubResource("CapsuleMesh_ujn8v")
+
+[node name="Tip" type="MeshInstance3D" parent="." unique_id=37455544]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 1.18)
+material_override = SubResource("StandardMaterial3D_h2k8y")
+mesh = SubResource("CylinderMesh_i2kl4")
+
+[node name="TipBack" type="MeshInstance3D" parent="." unique_id=1501380780]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0.95)
+material_override = SubResource("StandardMaterial3D_nuvws")
+mesh = SubResource("CylinderMesh_87iuk")
+
+[node name="Rings" type="Node3D" parent="." unique_id=1110049589]
+script = ExtResource("1_s886b")
+turns_per_second = Vector3(0, 0, 2)
+
+[node name="Ring" type="MeshInstance3D" parent="Rings" unique_id=1251497063]
+transform = Transform3D(1, 0, 0, 0, 0.20791166, -0.9781476, 0, 0.9781476, 0.20791166, 0, 0, 0.72)
+material_override = SubResource("StandardMaterial3D_jfc1u")
+mesh = SubResource("TorusMesh_vifnq")
+
+[node name="Ring2" type="MeshInstance3D" parent="Rings" unique_id=1283708945]
+transform = Transform3D(1, 0, 0, 0, 0.20791166, -0.9781476, 0, 0.9781476, 0.20791166, 0, 0, 0.32)
+material_override = SubResource("StandardMaterial3D_k2ywj")
+mesh = SubResource("TorusMesh_xi4uc")
+
+[node name="Glow" type="GPUParticles3D" parent="." unique_id=154867987]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.5)
+material_override = SubResource("StandardMaterial3D_qb4wk")
+cast_shadow = 0
+amount = 40
+lifetime = 0.3
+visibility_aabb = AABB(-3, -3, -3, 6, 6, 6)
+process_material = SubResource("ParticleProcessMaterial_yw12t")
+draw_pass_1 = SubResource("QuadMesh_83gae")
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=2020644862]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.8)
+light_color = Color(0.7, 0.35, 1, 1)
+light_energy = 1.4
+omni_range = 2.5

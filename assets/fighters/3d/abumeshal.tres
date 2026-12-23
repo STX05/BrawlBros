@@ -1,0 +1,198 @@
+[gd_resource type="Resource" script_class="FighterLook3D" format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/3d/effects/tech_aura.tscn" id="1_6q6rn"]
+[ext_resource type="PackedScene" path="res://scenes/3d/weapons/machete.tscn" id="2_a44ux"]
+[ext_resource type="PackedScene" path="res://scenes/3d/weapons/pistol.tscn" id="3_3vnxn"]
+[ext_resource type="Texture2D" path="res://assets/processed/fx/bullet.png" id="4_d5q5v"]
+[ext_resource type="PackedScene" path="res://scenes/3d/weapons/shotgun.tscn" id="4_uadwt"]
+[ext_resource type="PackedScene" path="res://scenes/3d/weapons/plasma_rifle.tscn" id="5_rttye"]
+[ext_resource type="PackedScene" path="res://scenes/3d/weapons/drone.tscn" id="6_d5q5v"]
+[ext_resource type="PackedScene" path="res://scenes/3d/weapons/energy_blade.tscn" id="7_pl4j0"]
+[ext_resource type="PackedScene" path="res://scenes/3d/weapons/power_gauntlet.tscn" id="8_kopoh"]
+[ext_resource type="PackedScene" path="res://scenes/3d/weapons/beam_cannon.tscn" id="9_fxrcu"]
+[ext_resource type="PackedScene" path="res://assets/models/AbuMeshal/abumeshal_rigged.glb" id="10_ygqog"]
+[ext_resource type="PackedScene" path="res://scenes/3d/effects/muzzle_flash.tscn" id="11_ntumh"]
+[ext_resource type="PackedScene" path="res://scenes/3d/effects/plasma_flash.tscn" id="12_oyjdw"]
+[ext_resource type="Script" path="res://scripts/3d/fighter/fighter_look_3d.gd" id="13_yuaiy"]
+[ext_resource type="Script" path="res://scripts/resources/anim_clip.gd" id="14_rttye"]
+[ext_resource type="Script" path="res://scripts/resources/projectile_data.gd" id="15_d5q5v"]
+[ext_resource type="Texture2D" path="res://assets/processed/fx/hyper_beam.png" id="16_pl4j0"]
+[ext_resource type="Script" path="res://scripts/resources/move_data.gd" id="17_kopoh"]
+
+[sub_resource type="Resource" id="Resource_kopoh"]
+script = ExtResource("14_rttye")
+row = &"cross_cut"
+frames = PackedInt32Array(0, 1, 2, 3, 4)
+fps = 13.0
+
+[sub_resource type="Resource" id="Resource_fxrcu"]
+script = ExtResource("17_kopoh")
+display_name = "Cross Cut"
+clip = SubResource("Resource_kopoh")
+active_steps = Vector2i(1, 2)
+hit_rect = Rect2(10, -215, 165, 120)
+lunge = Vector2(60, 0)
+lunge_steps = Vector2i(0, 1)
+spawn_steps = PackedInt32Array()
+ai_range = Vector2(0, 140)
+damage = 7.0
+knockback = Vector2(500, 0)
+hitstun = 0.34
+hitstop = 0.09
+
+[sub_resource type="Resource" id="Resource_ygqog"]
+script = ExtResource("14_rttye")
+row = &"quick_draw"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5)
+fps = 14.0
+
+[sub_resource type="Resource" id="Resource_ntumh"]
+script = ExtResource("15_d5q5v")
+texture = ExtResource("4_d5q5v")
+scale = 1.2
+box = Vector2(60, 18)
+spawn_offset = Vector2(110, -188)
+speed = 1500.0
+lifetime = 0.7
+damage = 8.5
+knockback = Vector2(300, 0)
+hitstun = 0.4
+hitstop = 0.08
+
+[sub_resource type="Resource" id="Resource_oyjdw"]
+script = ExtResource("17_kopoh")
+display_name = "Quick Draw"
+clip = SubResource("Resource_ygqog")
+projectile = SubResource("Resource_ntumh")
+spawn_steps = PackedInt32Array(2)
+ai_range = Vector2(60, 700)
+knockback = Vector2(300, 0)
+hitstun = 0.4
+hitstop = 0.09
+
+[sub_resource type="Resource" id="Resource_yuaiy"]
+script = ExtResource("14_rttye")
+row = &"jet_knee"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7)
+fps = 14.0
+
+[sub_resource type="Resource" id="Resource_bxpmv"]
+script = ExtResource("17_kopoh")
+display_name = "Jet Knee"
+clip = SubResource("Resource_yuaiy")
+active_steps = Vector2i(2, 4)
+hit_rect = Rect2(0, -220, 125, 170)
+lunge = Vector2(700, 0)
+lunge_steps = Vector2i(0, 4)
+spawn_steps = PackedInt32Array()
+ai_range = Vector2(120, 350)
+damage = 12.0
+knockback = Vector2(440, -560)
+hitstun = 0.4
+hitstop = 0.12
+launches = true
+
+[sub_resource type="Resource" id="Resource_0uvuh"]
+script = ExtResource("14_rttye")
+row = &"machete_lunge"
+frames = PackedInt32Array(0, 1, 2, 3, 4)
+fps = 13.0
+
+[sub_resource type="Resource" id="Resource_kr02t"]
+script = ExtResource("17_kopoh")
+display_name = "Machete Lunge"
+clip = SubResource("Resource_0uvuh")
+active_steps = Vector2i(2, 2)
+hit_rect = Rect2(10, -205, 185, 90)
+lunge = Vector2(420, 0)
+lunge_steps = Vector2i(0, 2)
+spawn_steps = PackedInt32Array()
+ai_range = Vector2(90, 205)
+damage = 8.0
+knockback = Vector2(320, 0)
+hitstun = 0.38
+hitstop = 0.09
+
+[sub_resource type="Resource" id="Resource_rttye"]
+script = ExtResource("14_rttye")
+row = &"ultimate"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)
+fps = 12.0
+
+[sub_resource type="Resource" id="Resource_d5q5v"]
+script = ExtResource("15_d5q5v")
+texture = ExtResource("16_pl4j0")
+scale = 1.45
+box = Vector2(1430, 130)
+spawn_offset = Vector2(820, -132)
+speed = 0.0
+lifetime = 0.26
+pierces = true
+damage = 1.0
+knockback = Vector2(900, -760)
+hitstun = 0.6
+hitstop = 0.24
+launches = true
+
+[sub_resource type="Resource" id="Resource_pl4j0"]
+script = ExtResource("17_kopoh")
+display_name = "Orbital Cannon"
+clip = SubResource("Resource_rttye")
+meter_cost = 100.0
+invulnerable = true
+projectile = SubResource("Resource_d5q5v")
+spawn_steps = PackedInt32Array(4)
+ai_range = Vector2(0, 1300)
+hitstun = 0.6
+hitstop = 0.24
+launches = true
+
+[resource]
+script = ExtResource("13_yuaiy")
+model = ExtResource("10_ygqog")
+ultimate = SubResource("Resource_pl4j0")
+forward = SubResource("Resource_kr02t")
+back = SubResource("Resource_fxrcu")
+dash_forward = SubResource("Resource_bxpmv")
+dash_back = SubResource("Resource_oyjdw")
+homing = &"skill1_low"
+held = ExtResource("2_a44ux")
+held_for = Dictionary[StringName, PackedScene]({
+&"energy_blade": ExtResource("7_pl4j0"),
+&"hyper_beam": ExtResource("9_fxrcu"),
+&"pistol_shot": ExtResource("3_3vnxn"),
+&"plasma_rifle": ExtResource("5_rttye"),
+&"power_gauntlet": ExtResource("8_kopoh"),
+&"quick_draw": ExtResource("3_3vnxn"),
+&"shotgun_blast": ExtResource("4_uadwt"),
+&"strike_drone": ExtResource("6_d5q5v"),
+&"ultimate": ExtResource("9_fxrcu"),
+&"ultimate_pose": ExtResource("9_fxrcu")
+})
+effect_for = Dictionary[StringName, PackedScene]({
+&"jet_knee": ExtResource("1_6q6rn"),
+&"power_gauntlet": ExtResource("1_6q6rn")
+})
+effect_bone = Dictionary[StringName, StringName]({
+&"jet_knee": &"RightLowerLeg"
+})
+muzzle_for = Dictionary[StringName, PackedScene]({
+&"hyper_beam": ExtResource("12_oyjdw"),
+&"pistol_shot": ExtResource("11_ntumh"),
+&"plasma_rifle": ExtResource("12_oyjdw"),
+&"quick_draw": ExtResource("11_ntumh"),
+&"shotgun_blast": ExtResource("11_ntumh"),
+&"ultimate": ExtResource("12_oyjdw")
+})
+thrown = Array[StringName]([&"strike_drone"])
+trail_color = Color(0.7, 0.92, 1, 0.45)
+trail_from = 0.12
+trail_to = 0.6
+trail_to_for = Dictionary[StringName, float]({
+&"energy_blade": 1.05,
+&"jet_knee": 0.3,
+&"power_gauntlet": 0.2
+})
+strike_bone = Dictionary[StringName, StringName]({
+&"jet_knee": &"RightLowerLeg"
+})

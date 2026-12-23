@@ -1,0 +1,3814 @@
+{
+ "abumeshal": {
+  "clips": {
+   "back_slash": {
+    "active": [
+     1,
+     1
+    ],
+    "fps": 14.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     1
+    ],
+    "lunge": [
+     240.0,
+     0.0
+    ],
+    "n": 3,
+    "off": null,
+    "rect": [
+     10.0,
+     -215.0,
+     155.0,
+     110.0
+    ],
+    "spawn": []
+   },
+   "block": {
+    "fps": 10.0,
+    "loop": false,
+    "n": 1
+   },
+   "block_hit": {
+    "fps": 9.0,
+    "loop": false,
+    "n": 2
+   },
+   "cross_cut": {
+    "active": [
+     1,
+     2
+    ],
+    "fps": 13.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     1
+    ],
+    "lunge": [
+     60.0,
+     0.0
+    ],
+    "n": 5,
+    "off": null,
+    "rect": [
+     10.0,
+     -215.0,
+     165.0,
+     120.0
+    ],
+    "spawn": []
+   },
+   "crouch": {
+    "fps": 2.5,
+    "loop": true,
+    "n": 2
+   },
+   "energy_blade": {
+    "active": [
+     2,
+     5
+    ],
+    "fps": 13.0,
+    "hits": 2,
+    "loop": false,
+    "lsteps": [
+     1,
+     4
+    ],
+    "lunge": [
+     420.0,
+     0.0
+    ],
+    "n": 7,
+    "off": null,
+    "rect": [
+     10.0,
+     -240.0,
+     200.0,
+     170.0
+    ],
+    "spawn": []
+   },
+   "get_up": {
+    "fps": 9.0,
+    "loop": false,
+    "n": 2
+   },
+   "hitstun": {
+    "fps": 8.0,
+    "loop": false,
+    "n": 2
+   },
+   "hyper_beam": {
+    "active": [
+     -1,
+     -1
+    ],
+    "fps": 11.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 13,
+    "off": [
+     600.0,
+     -128.0
+    ],
+    "rect": [
+     20.0,
+     -170.0,
+     110.0,
+     70.0
+    ],
+    "spawn": [
+     5
+    ]
+   },
+   "idle": {
+    "fps": 5.0,
+    "loop": true,
+    "n": 10
+   },
+   "jet_knee": {
+    "active": [
+     2,
+     4
+    ],
+    "fps": 14.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     4
+    ],
+    "lunge": [
+     700.0,
+     0.0
+    ],
+    "n": 8,
+    "off": null,
+    "rect": [
+     0.0,
+     -220.0,
+     125.0,
+     170.0
+    ],
+    "spawn": []
+   },
+   "jump": {
+    "fps": 10.0,
+    "loop": false,
+    "n": 3
+   },
+   "launched": {
+    "fps": 8.0,
+    "loop": false,
+    "n": 1
+   },
+   "lying": {
+    "fps": 8.0,
+    "loop": false,
+    "n": 1
+   },
+   "machete_lunge": {
+    "active": [
+     2,
+     2
+    ],
+    "fps": 13.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     2
+    ],
+    "lunge": [
+     420.0,
+     0.0
+    ],
+    "n": 5,
+    "off": null,
+    "rect": [
+     10.0,
+     -205.0,
+     185.0,
+     90.0
+    ],
+    "spawn": []
+   },
+   "machete_slash": {
+    "active": [
+     1,
+     1
+    ],
+    "fps": 14.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 3,
+    "off": null,
+    "rect": [
+     10.0,
+     -215.0,
+     155.0,
+     100.0
+    ],
+    "spawn": []
+   },
+   "pistol_shot": {
+    "active": [
+     -1,
+     -1
+    ],
+    "fps": 14.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 4,
+    "off": [
+     110.0,
+     -188.0
+    ],
+    "rect": [
+     20.0,
+     -170.0,
+     110.0,
+     70.0
+    ],
+    "spawn": [
+     1
+    ]
+   },
+   "plasma_rifle": {
+    "active": [
+     -1,
+     -1
+    ],
+    "fps": 13.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 6,
+    "off": [
+     155.0,
+     -166.0
+    ],
+    "rect": [
+     20.0,
+     -170.0,
+     110.0,
+     70.0
+    ],
+    "spawn": [
+     1,
+     2,
+     3
+    ]
+   },
+   "power_gauntlet": {
+    "active": [
+     2,
+     3
+    ],
+    "fps": 12.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     1,
+     2
+    ],
+    "lunge": [
+     280.0,
+     0.0
+    ],
+    "n": 6,
+    "off": null,
+    "rect": [
+     10.0,
+     -285.0,
+     145.0,
+     265.0
+    ],
+    "spawn": []
+   },
+   "quick_draw": {
+    "active": [
+     -1,
+     -1
+    ],
+    "fps": 14.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 6,
+    "off": [
+     110.0,
+     -188.0
+    ],
+    "rect": [
+     20.0,
+     -170.0,
+     110.0,
+     70.0
+    ],
+    "spawn": [
+     2
+    ]
+   },
+   "run": {
+    "fps": 13.0,
+    "loop": true,
+    "n": 6
+   },
+   "shotgun_blast": {
+    "active": [
+     -1,
+     -1
+    ],
+    "fps": 13.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 6,
+    "off": [
+     105.0,
+     -178.0
+    ],
+    "rect": [
+     20.0,
+     -170.0,
+     110.0,
+     70.0
+    ],
+    "spawn": [
+     2
+    ]
+   },
+   "strike_drone": {
+    "active": [
+     -1,
+     -1
+    ],
+    "fps": 11.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 6,
+    "off": [
+     95.0,
+     -205.0
+    ],
+    "rect": [
+     20.0,
+     -170.0,
+     110.0,
+     70.0
+    ],
+    "spawn": [
+     2
+    ]
+   },
+   "victory": {
+    "fps": 3.0,
+    "loop": false,
+    "n": 6
+   },
+   "walk": {
+    "fps": 8.333,
+    "loop": true,
+    "n": 6
+   }
+  },
+  "run": 530.0,
+  "walk": 230.0
+ },
+ "belal": {
+  "clips": {
+   "block": {
+    "fps": 10.0,
+    "loop": false,
+    "n": 1
+   },
+   "block_hit": {
+    "fps": 9.0,
+    "loop": false,
+    "n": 2
+   },
+   "body_hook": {
+    "active": [
+     2,
+     2
+    ],
+    "fps": 14.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     2
+    ],
+    "lunge": [
+     420.0,
+     0.0
+    ],
+    "n": 5,
+    "off": null,
+    "rect": [
+     10.0,
+     -200.0,
+     145.0,
+     110.0
+    ],
+    "spawn": []
+   },
+   "brain_hack": {
+    "active": [
+     -1,
+     -1
+    ],
+    "fps": 12.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 7,
+    "off": [
+     140.0,
+     -170.0
+    ],
+    "rect": [
+     20.0,
+     -170.0,
+     110.0,
+     70.0
+    ],
+    "spawn": [
+     3
+    ]
+   },
+   "check_hook": {
+    "active": [
+     1,
+     2
+    ],
+    "fps": 14.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     1,
+     3
+    ],
+    "lunge": [
+     -200.0,
+     0.0
+    ],
+    "n": 5,
+    "off": null,
+    "rect": [
+     10.0,
+     -215.0,
+     145.0,
+     90.0
+    ],
+    "spawn": []
+   },
+   "cross": {
+    "active": [
+     1,
+     1
+    ],
+    "fps": 14.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     1
+    ],
+    "lunge": [
+     240.0,
+     0.0
+    ],
+    "n": 3,
+    "off": null,
+    "rect": [
+     10.0,
+     -210.0,
+     150.0,
+     70.0
+    ],
+    "spawn": []
+   },
+   "crouch": {
+    "fps": 2.5,
+    "loop": true,
+    "n": 2
+   },
+   "firewall": {
+    "active": [
+     -1,
+     -1
+    ],
+    "fps": 11.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 5,
+    "off": [
+     165.0,
+     0.0
+    ],
+    "rect": [
+     20.0,
+     -170.0,
+     110.0,
+     70.0
+    ],
+    "spawn": [
+     2
+    ]
+   },
+   "get_up": {
+    "fps": 9.0,
+    "loop": false,
+    "n": 2
+   },
+   "hitstun": {
+    "fps": 8.0,
+    "loop": false,
+    "n": 2
+   },
+   "hook": {
+    "active": [
+     1,
+     2
+    ],
+    "fps": 14.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     1
+    ],
+    "lunge": [
+     240.0,
+     0.0
+    ],
+    "n": 4,
+    "off": null,
+    "rect": [
+     10.0,
+     -215.0,
+     140.0,
+     80.0
+    ],
+    "spawn": []
+   },
+   "idle": {
+    "fps": 5.0,
+    "loop": true,
+    "n": 10
+   },
+   "jab": {
+    "active": [
+     1,
+     1
+    ],
+    "fps": 15.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 3,
+    "off": null,
+    "rect": [
+     10.0,
+     -210.0,
+     140.0,
+     70.0
+    ],
+    "spawn": []
+   },
+   "jump": {
+    "fps": 10.0,
+    "loop": false,
+    "n": 3
+   },
+   "launched": {
+    "fps": 8.0,
+    "loop": false,
+    "n": 1
+   },
+   "lying": {
+    "fps": 8.0,
+    "loop": false,
+    "n": 1
+   },
+   "overcharge": {
+    "active": [
+     2,
+     4
+    ],
+    "fps": 12.0,
+    "hits": 3,
+    "loop": false,
+    "lsteps": [
+     1,
+     2
+    ],
+    "lunge": [
+     420.0,
+     0.0
+    ],
+    "n": 6,
+    "off": null,
+    "rect": [
+     10.0,
+     -210.0,
+     160.0,
+     120.0
+    ],
+    "spawn": []
+   },
+   "phone_shock": {
+    "active": [
+     -1,
+     -1
+    ],
+    "fps": 12.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 6,
+    "off": [
+     285.0,
+     -178.0
+    ],
+    "rect": [
+     20.0,
+     -170.0,
+     110.0,
+     70.0
+    ],
+    "spawn": [
+     2
+    ]
+   },
+   "pull_counter": {
+    "active": [
+     2,
+     3
+    ],
+    "fps": 14.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     1,
+     3
+    ],
+    "lunge": [
+     880.0,
+     0.0
+    ],
+    "n": 6,
+    "off": null,
+    "rect": [
+     10.0,
+     -210.0,
+     150.0,
+     90.0
+    ],
+    "spawn": []
+   },
+   "run": {
+    "fps": 13.0,
+    "loop": true,
+    "n": 6
+   },
+   "superman_punch": {
+    "active": [
+     2,
+     4
+    ],
+    "fps": 14.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     4
+    ],
+    "lunge": [
+     660.0,
+     0.0
+    ],
+    "n": 8,
+    "off": null,
+    "rect": [
+     0.0,
+     -225.0,
+     140.0,
+     130.0
+    ],
+    "spawn": []
+   },
+   "system_crash": {
+    "active": [
+     -1,
+     -1
+    ],
+    "fps": 11.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 11,
+    "off": [
+     220.0,
+     -150.0
+    ],
+    "rect": [
+     20.0,
+     -170.0,
+     110.0,
+     70.0
+    ],
+    "spawn": [
+     4
+    ]
+   },
+   "uppercut": {
+    "active": [
+     2,
+     3
+    ],
+    "fps": 12.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     1,
+     2
+    ],
+    "lunge": [
+     280.0,
+     0.0
+    ],
+    "n": 5,
+    "off": null,
+    "rect": [
+     10.0,
+     -270.0,
+     130.0,
+     230.0
+    ],
+    "spawn": []
+   },
+   "victory": {
+    "fps": 3.0,
+    "loop": false,
+    "n": 6
+   },
+   "walk": {
+    "fps": 8.333,
+    "loop": true,
+    "n": 6
+   }
+  },
+  "run": 560.0,
+  "walk": 250.0
+ },
+ "elemental": {
+  "clips": {
+   "blazing_knee": {
+    "active": [
+     2,
+     4
+    ],
+    "fps": 14.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     4
+    ],
+    "lunge": [
+     640.0,
+     0.0
+    ],
+    "n": 8,
+    "off": null,
+    "rect": [
+     0.0,
+     -220.0,
+     120.0,
+     170.0
+    ],
+    "spawn": []
+   },
+   "block": {
+    "fps": 10.0,
+    "loop": false,
+    "n": 1
+   },
+   "block_hit": {
+    "fps": 9.0,
+    "loop": false,
+    "n": 2
+   },
+   "crouch": {
+    "fps": 5.0,
+    "loop": true,
+    "n": 1
+   },
+   "cyclone": {
+    "active": [
+     -1,
+     -1
+    ],
+    "fps": 11.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 5,
+    "off": [
+     120.0,
+     -112.0
+    ],
+    "rect": [
+     20.0,
+     -170.0,
+     110.0,
+     70.0
+    ],
+    "spawn": [
+     2
+    ]
+   },
+   "fireball": {
+    "active": [
+     -1,
+     -1
+    ],
+    "fps": 11.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 4,
+    "off": [
+     130.0,
+     -160.0
+    ],
+    "rect": [
+     20.0,
+     -170.0,
+     110.0,
+     70.0
+    ],
+    "spawn": [
+     2
+    ]
+   },
+   "flame_fist": {
+    "active": [
+     1,
+     2
+    ],
+    "fps": 13.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     1
+    ],
+    "lunge": [
+     240.0,
+     0.0
+    ],
+    "n": 4,
+    "off": null,
+    "rect": [
+     10.0,
+     -205.0,
+     165.0,
+     80.0
+    ],
+    "spawn": []
+   },
+   "four_element_orb": {
+    "active": [
+     -1,
+     -1
+    ],
+    "fps": 10.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 7,
+    "off": [
+     230.0,
+     -135.0
+    ],
+    "rect": [
+     20.0,
+     -170.0,
+     110.0,
+     70.0
+    ],
+    "spawn": [
+     3
+    ]
+   },
+   "frost_sweep": {
+    "active": [
+     1,
+     2
+    ],
+    "fps": 13.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     1
+    ],
+    "lunge": [
+     60.0,
+     0.0
+    ],
+    "n": 5,
+    "off": null,
+    "rect": [
+     10.0,
+     -170.0,
+     165.0,
+     150.0
+    ],
+    "spawn": []
+   },
+   "gale_kick": {
+    "active": [
+     2,
+     3
+    ],
+    "fps": 13.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     1,
+     3
+    ],
+    "lunge": [
+     820.0,
+     0.0
+    ],
+    "n": 6,
+    "off": null,
+    "rect": [
+     0.0,
+     -215.0,
+     165.0,
+     120.0
+    ],
+    "spawn": []
+   },
+   "get_up": {
+    "fps": 8.0,
+    "loop": false,
+    "n": 2
+   },
+   "gust_palm": {
+    "active": [
+     1,
+     2
+    ],
+    "fps": 16.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 4,
+    "off": null,
+    "rect": [
+     10.0,
+     -205.0,
+     155.0,
+     80.0
+    ],
+    "spawn": []
+   },
+   "hitstun": {
+    "fps": 8.0,
+    "loop": false,
+    "n": 2
+   },
+   "idle": {
+    "fps": 5.0,
+    "loop": true,
+    "n": 4
+   },
+   "jump": {
+    "fps": 10.0,
+    "loop": false,
+    "n": 3
+   },
+   "launched": {
+    "fps": 8.0,
+    "loop": false,
+    "n": 1
+   },
+   "lying": {
+    "fps": 8.0,
+    "loop": false,
+    "n": 2
+   },
+   "rock_wall": {
+    "active": [
+     -1,
+     -1
+    ],
+    "fps": 11.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 4,
+    "off": [
+     165.0,
+     0.0
+    ],
+    "rect": [
+     20.0,
+     -170.0,
+     110.0,
+     70.0
+    ],
+    "spawn": [
+     1
+    ]
+   },
+   "run": {
+    "fps": 11.0,
+    "loop": true,
+    "n": 4
+   },
+   "stone_fist": {
+    "active": [
+     2,
+     2
+    ],
+    "fps": 12.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     2
+    ],
+    "lunge": [
+     420.0,
+     0.0
+    ],
+    "n": 5,
+    "off": null,
+    "rect": [
+     10.0,
+     -205.0,
+     165.0,
+     90.0
+    ],
+    "spawn": []
+   },
+   "tidal_wave": {
+    "active": [
+     -1,
+     -1
+    ],
+    "fps": 11.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 5,
+    "off": [
+     120.0,
+     -80.0
+    ],
+    "rect": [
+     20.0,
+     -170.0,
+     110.0,
+     70.0
+    ],
+    "spawn": [
+     2
+    ]
+   },
+   "tide_ember_kick": {
+    "active": [
+     2,
+     4
+    ],
+    "fps": 13.0,
+    "hits": 2,
+    "loop": false,
+    "lsteps": [
+     1,
+     3
+    ],
+    "lunge": [
+     240.0,
+     0.0
+    ],
+    "n": 6,
+    "off": null,
+    "rect": [
+     10.0,
+     -220.0,
+     170.0,
+     200.0
+    ],
+    "spawn": []
+   },
+   "victory": {
+    "fps": 2.0,
+    "loop": false,
+    "n": 3
+   },
+   "walk": {
+    "fps": 6.0,
+    "loop": true,
+    "n": 2
+   },
+   "water_whip": {
+    "active": [
+     1,
+     2
+    ],
+    "fps": 15.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     1
+    ],
+    "lunge": [
+     240.0,
+     0.0
+    ],
+    "n": 4,
+    "off": null,
+    "rect": [
+     10.0,
+     -205.0,
+     165.0,
+     90.0
+    ],
+    "spawn": []
+   }
+  },
+  "run": 560.0,
+  "walk": 240.0
+ },
+ "mo": {
+  "clips": {
+   "block": {
+    "fps": 10.0,
+    "loop": false,
+    "n": 1
+   },
+   "block_hit": {
+    "fps": 9.0,
+    "loop": false,
+    "n": 2
+   },
+   "crouch": {
+    "fps": 2.5,
+    "loop": true,
+    "n": 2
+   },
+   "get_up": {
+    "fps": 9.0,
+    "loop": false,
+    "n": 2
+   },
+   "hammer_slam": {
+    "active": [
+     3,
+     4
+    ],
+    "fps": 11.75,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     1,
+     2
+    ],
+    "lunge": [
+     260.0,
+     0.0
+    ],
+    "n": 7,
+    "off": [
+     190.0,
+     -35.0
+    ],
+    "rect": [
+     15.0,
+     -240.0,
+     200.0,
+     240.0
+    ],
+    "spawn": [
+     3
+    ]
+   },
+   "hammer_spin": {
+    "active": [
+     2,
+     6
+    ],
+    "fps": 12.0,
+    "hits": 3,
+    "loop": false,
+    "lsteps": [
+     2,
+     6
+    ],
+    "lunge": [
+     260.0,
+     0.0
+    ],
+    "n": 8,
+    "off": null,
+    "rect": [
+     -185.0,
+     -200.0,
+     370.0,
+     130.0
+    ],
+    "spawn": []
+   },
+   "hammer_toss": {
+    "active": [
+     -1,
+     -1
+    ],
+    "fps": 13.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 7,
+    "off": [
+     110.0,
+     -165.0
+    ],
+    "rect": [
+     20.0,
+     -170.0,
+     110.0,
+     70.0
+    ],
+    "spawn": [
+     3
+    ]
+   },
+   "hitstun": {
+    "fps": 8.0,
+    "loop": false,
+    "n": 2
+   },
+   "idle": {
+    "fps": 5.0,
+    "loop": true,
+    "n": 10
+   },
+   "iron_ball": {
+    "active": [
+     -1,
+     -1
+    ],
+    "fps": 14.1,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 7,
+    "off": [
+     105.0,
+     -215.0
+    ],
+    "rect": [
+     20.0,
+     -170.0,
+     110.0,
+     70.0
+    ],
+    "spawn": [
+     3
+    ]
+   },
+   "iron_earthquake": {
+    "active": [
+     7,
+     7
+    ],
+    "fps": 11.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     2,
+     6
+    ],
+    "lunge": [
+     420.0,
+     -570.0
+    ],
+    "n": 10,
+    "off": [
+     190.0,
+     -75.0
+    ],
+    "rect": [
+     0.0,
+     -240.0,
+     230.0,
+     240.0
+    ],
+    "spawn": [
+     7
+    ]
+   },
+   "jump": {
+    "fps": 10.0,
+    "loop": false,
+    "n": 3
+   },
+   "launched": {
+    "fps": 8.0,
+    "loop": false,
+    "n": 1
+   },
+   "lying": {
+    "fps": 8.0,
+    "loop": false,
+    "n": 1
+   },
+   "pipe_backhand": {
+    "active": [
+     1,
+     1
+    ],
+    "fps": 13.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     1
+    ],
+    "lunge": [
+     240.0,
+     0.0
+    ],
+    "n": 3,
+    "off": null,
+    "rect": [
+     10.0,
+     -210.0,
+     170.0,
+     90.0
+    ],
+    "spawn": []
+   },
+   "pipe_guard_swing": {
+    "active": [
+     1,
+     2
+    ],
+    "fps": 12.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     1
+    ],
+    "lunge": [
+     60.0,
+     0.0
+    ],
+    "n": 5,
+    "off": null,
+    "rect": [
+     0.0,
+     -215.0,
+     180.0,
+     130.0
+    ],
+    "spawn": []
+   },
+   "pipe_smash": {
+    "active": [
+     2,
+     3
+    ],
+    "fps": 12.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     1,
+     2
+    ],
+    "lunge": [
+     240.0,
+     0.0
+    ],
+    "n": 6,
+    "off": null,
+    "rect": [
+     10.0,
+     -240.0,
+     170.0,
+     235.0
+    ],
+    "spawn": []
+   },
+   "pipe_swing": {
+    "active": [
+     1,
+     1
+    ],
+    "fps": 13.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 3,
+    "off": null,
+    "rect": [
+     10.0,
+     -210.0,
+     170.0,
+     90.0
+    ],
+    "spawn": []
+   },
+   "pipe_thrust": {
+    "active": [
+     1,
+     2
+    ],
+    "fps": 13.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     1
+    ],
+    "lunge": [
+     220.0,
+     0.0
+    ],
+    "n": 4,
+    "off": null,
+    "rect": [
+     10.0,
+     -195.0,
+     190.0,
+     70.0
+    ],
+    "spawn": []
+   },
+   "pipe_uppercut": {
+    "active": [
+     2,
+     2
+    ],
+    "fps": 12.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     2
+    ],
+    "lunge": [
+     380.0,
+     0.0
+    ],
+    "n": 5,
+    "off": null,
+    "rect": [
+     10.0,
+     -270.0,
+     170.0,
+     240.0
+    ],
+    "spawn": []
+   },
+   "rolling_ball": {
+    "active": [
+     -1,
+     -1
+    ],
+    "fps": 14.1,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 7,
+    "off": [
+     135.0,
+     -48.0
+    ],
+    "rect": [
+     20.0,
+     -170.0,
+     110.0,
+     70.0
+    ],
+    "spawn": [
+     3
+    ]
+   },
+   "run": {
+    "fps": 13.0,
+    "loop": true,
+    "n": 6
+   },
+   "shoulder_charge": {
+    "active": [
+     2,
+     4
+    ],
+    "fps": 12.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     4
+    ],
+    "lunge": [
+     580.0,
+     0.0
+    ],
+    "n": 8,
+    "off": null,
+    "rect": [
+     0.0,
+     -220.0,
+     125.0,
+     190.0
+    ],
+    "spawn": []
+   },
+   "victory": {
+    "fps": 3.0,
+    "loop": false,
+    "n": 6
+   },
+   "walk": {
+    "fps": 8.333,
+    "loop": true,
+    "n": 6
+   }
+  },
+  "run": 500.0,
+  "walk": 215.0
+ },
+ "ninja": {
+  "clips": {
+   "block": {
+    "fps": 10.0,
+    "loop": false,
+    "n": 1
+   },
+   "block_hit": {
+    "fps": 9.0,
+    "loop": false,
+    "n": 2
+   },
+   "crouch": {
+    "fps": 5.0,
+    "loop": true,
+    "n": 2
+   },
+   "dash_strike": {
+    "active": [
+     1,
+     3
+    ],
+    "fps": 13.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     3
+    ],
+    "lunge": [
+     1250.0,
+     0.0
+    ],
+    "n": 5,
+    "off": null,
+    "rect": [
+     -10.0,
+     -200.0,
+     120.0,
+     180.0
+    ],
+    "spawn": []
+   },
+   "flying_knee": {
+    "active": [
+     2,
+     4
+    ],
+    "fps": 14.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     4
+    ],
+    "lunge": [
+     640.0,
+     0.0
+    ],
+    "n": 8,
+    "off": null,
+    "rect": [
+     0.0,
+     -220.0,
+     120.0,
+     170.0
+    ],
+    "spawn": []
+   },
+   "get_up": {
+    "fps": 9.0,
+    "loop": false,
+    "n": 2
+   },
+   "heavy_strike": {
+    "active": [
+     2,
+     4
+    ],
+    "fps": 13.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     1,
+     2
+    ],
+    "lunge": [
+     260.0,
+     0.0
+    ],
+    "n": 6,
+    "off": null,
+    "rect": [
+     10.0,
+     -220.0,
+     160.0,
+     220.0
+    ],
+    "spawn": []
+   },
+   "hitstun": {
+    "fps": 8.0,
+    "loop": false,
+    "n": 2
+   },
+   "idle": {
+    "fps": 7.0,
+    "loop": true,
+    "n": 8
+   },
+   "jump": {
+    "fps": 10.0,
+    "loop": false,
+    "n": 3
+   },
+   "launched": {
+    "fps": 8.0,
+    "loop": false,
+    "n": 1
+   },
+   "lying": {
+    "fps": 8.0,
+    "loop": false,
+    "n": 2
+   },
+   "piercing_lunge": {
+    "active": [
+     2,
+     2
+    ],
+    "fps": 13.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     2
+    ],
+    "lunge": [
+     420.0,
+     0.0
+    ],
+    "n": 5,
+    "off": null,
+    "rect": [
+     20.0,
+     -200.0,
+     185.0,
+     80.0
+    ],
+    "spawn": []
+   },
+   "retreating_slash": {
+    "active": [
+     1,
+     2
+    ],
+    "fps": 13.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     1,
+     3
+    ],
+    "lunge": [
+     -240.0,
+     0.0
+    ],
+    "n": 5,
+    "off": null,
+    "rect": [
+     10.0,
+     -205.0,
+     170.0,
+     110.0
+    ],
+    "spawn": []
+   },
+   "returning_draw": {
+    "active": [
+     2,
+     3
+    ],
+    "fps": 13.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     1,
+     3
+    ],
+    "lunge": [
+     880.0,
+     0.0
+    ],
+    "n": 6,
+    "off": null,
+    "rect": [
+     10.0,
+     -205.0,
+     175.0,
+     120.0
+    ],
+    "spawn": []
+   },
+   "rising_cut": {
+    "active": [
+     1,
+     2
+    ],
+    "fps": 14.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 4,
+    "off": null,
+    "rect": [
+     10.0,
+     -260.0,
+     145.0,
+     200.0
+    ],
+    "spawn": []
+   },
+   "run": {
+    "fps": 12.0,
+    "loop": true,
+    "n": 4
+   },
+   "shuriken": {
+    "active": [
+     -1,
+     -1
+    ],
+    "fps": 13.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 4,
+    "off": [
+     125.0,
+     -165.0
+    ],
+    "rect": [
+     20.0,
+     -170.0,
+     110.0,
+     70.0
+    ],
+    "spawn": [
+     2
+    ]
+   },
+   "slash": {
+    "active": [
+     1,
+     1
+    ],
+    "fps": 15.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 3,
+    "off": null,
+    "rect": [
+     10.0,
+     -170.0,
+     150.0,
+     80.0
+    ],
+    "spawn": []
+   },
+   "smoke_escape": {
+    "active": [
+     -1,
+     -1
+    ],
+    "fps": 8.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 2,
+    "off": null,
+    "rect": [
+     20.0,
+     -170.0,
+     110.0,
+     70.0
+    ],
+    "spawn": []
+   },
+   "thrust": {
+    "active": [
+     1,
+     2
+    ],
+    "fps": 16.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     1
+    ],
+    "lunge": [
+     220.0,
+     0.0
+    ],
+    "n": 4,
+    "off": null,
+    "rect": [
+     20.0,
+     -200.0,
+     165.0,
+     80.0
+    ],
+    "spawn": []
+   },
+   "victory": {
+    "fps": 3.0,
+    "loop": false,
+    "n": 2
+   },
+   "walk": {
+    "fps": 7.0,
+    "loop": true,
+    "n": 4
+   },
+   "whirlwind_blade": {
+    "active": [
+     1,
+     6
+    ],
+    "fps": 12.0,
+    "hits": 5,
+    "loop": false,
+    "lsteps": [
+     0,
+     5
+    ],
+    "lunge": [
+     520.0,
+     0.0
+    ],
+    "n": 9,
+    "off": null,
+    "rect": [
+     -60.0,
+     -250.0,
+     230.0,
+     250.0
+    ],
+    "spawn": []
+   }
+  },
+  "run": 680.0,
+  "walk": 260.0
+ },
+ "rabaa": {
+  "clips": {
+   "arcane_burst": {
+    "active": [
+     1,
+     2
+    ],
+    "fps": 13.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     1
+    ],
+    "lunge": [
+     240.0,
+     0.0
+    ],
+    "n": 4,
+    "off": null,
+    "rect": [
+     10.0,
+     -210.0,
+     170.0,
+     100.0
+    ],
+    "spawn": []
+   },
+   "arcane_lance": {
+    "active": [
+     2,
+     3
+    ],
+    "fps": 12.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     1,
+     2
+    ],
+    "lunge": [
+     260.0,
+     0.0
+    ],
+    "n": 6,
+    "off": null,
+    "rect": [
+     10.0,
+     -205.0,
+     235.0,
+     80.0
+    ],
+    "spawn": []
+   },
+   "blink": {
+    "active": [
+     -1,
+     -1
+    ],
+    "fps": 8.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 2,
+    "off": null,
+    "rect": [
+     20.0,
+     -170.0,
+     110.0,
+     70.0
+    ],
+    "spawn": []
+   },
+   "block": {
+    "fps": 10.0,
+    "loop": false,
+    "n": 1
+   },
+   "block_hit": {
+    "fps": 9.0,
+    "loop": false,
+    "n": 2
+   },
+   "comet_kick": {
+    "active": [
+     2,
+     4
+    ],
+    "fps": 14.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     4
+    ],
+    "lunge": [
+     660.0,
+     0.0
+    ],
+    "n": 8,
+    "off": null,
+    "rect": [
+     0.0,
+     -210.0,
+     150.0,
+     150.0
+    ],
+    "spawn": []
+   },
+   "crouch": {
+    "fps": 2.5,
+    "loop": true,
+    "n": 2
+   },
+   "get_up": {
+    "fps": 9.0,
+    "loop": false,
+    "n": 2
+   },
+   "gravity_well": {
+    "active": [
+     -1,
+     -1
+    ],
+    "fps": 11.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 6,
+    "off": [
+     150.0,
+     -150.0
+    ],
+    "rect": [
+     20.0,
+     -170.0,
+     110.0,
+     70.0
+    ],
+    "spawn": [
+     3
+    ]
+   },
+   "hitstun": {
+    "fps": 8.0,
+    "loop": false,
+    "n": 2
+   },
+   "idle": {
+    "fps": 5.0,
+    "loop": true,
+    "n": 10
+   },
+   "jump": {
+    "fps": 10.0,
+    "loop": false,
+    "n": 3
+   },
+   "launched": {
+    "fps": 8.0,
+    "loop": false,
+    "n": 1
+   },
+   "little_dragon": {
+    "active": [
+     -1,
+     -1
+    ],
+    "fps": 12.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 9,
+    "off": [
+     150.0,
+     -188.0
+    ],
+    "rect": [
+     20.0,
+     -170.0,
+     110.0,
+     70.0
+    ],
+    "spawn": [
+     3,
+     5,
+     7
+    ]
+   },
+   "lying": {
+    "fps": 8.0,
+    "loop": false,
+    "n": 1
+   },
+   "meteor_storm": {
+    "active": [
+     -1,
+     -1
+    ],
+    "fps": 11.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 11,
+    "off": [
+     20.0,
+     -780.0
+    ],
+    "rect": [
+     20.0,
+     -170.0,
+     110.0,
+     70.0
+    ],
+    "spawn": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   "parting_spark": {
+    "active": [
+     -1,
+     -1
+    ],
+    "fps": 13.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 6,
+    "off": [
+     120.0,
+     -172.0
+    ],
+    "rect": [
+     20.0,
+     -170.0,
+     110.0,
+     70.0
+    ],
+    "spawn": [
+     2
+    ]
+   },
+   "run": {
+    "fps": 13.0,
+    "loop": true,
+    "n": 6
+   },
+   "rune_eruption": {
+    "active": [
+     -1,
+     -1
+    ],
+    "fps": 11.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 6,
+    "off": [
+     280.0,
+     -115.0
+    ],
+    "rect": [
+     20.0,
+     -170.0,
+     110.0,
+     70.0
+    ],
+    "spawn": [
+     3
+    ]
+   },
+   "rune_jab": {
+    "active": [
+     2,
+     2
+    ],
+    "fps": 13.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     2
+    ],
+    "lunge": [
+     360.0,
+     0.0
+    ],
+    "n": 5,
+    "off": null,
+    "rect": [
+     10.0,
+     -210.0,
+     185.0,
+     90.0
+    ],
+    "spawn": []
+   },
+   "rune_swipe": {
+    "active": [
+     1,
+     2
+    ],
+    "fps": 14.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     1
+    ],
+    "lunge": [
+     240.0,
+     0.0
+    ],
+    "n": 4,
+    "off": null,
+    "rect": [
+     10.0,
+     -220.0,
+     165.0,
+     100.0
+    ],
+    "spawn": []
+   },
+   "spark_palm": {
+    "active": [
+     1,
+     2
+    ],
+    "fps": 15.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 4,
+    "off": null,
+    "rect": [
+     10.0,
+     -210.0,
+     160.0,
+     80.0
+    ],
+    "spawn": []
+   },
+   "victory": {
+    "fps": 3.0,
+    "loop": false,
+    "n": 6
+   },
+   "walk": {
+    "fps": 8.333,
+    "loop": true,
+    "n": 6
+   },
+   "warding_pulse": {
+    "active": [
+     1,
+     2
+    ],
+    "fps": 13.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 5,
+    "off": null,
+    "rect": [
+     -20.0,
+     -235.0,
+     180.0,
+     220.0
+    ],
+    "spawn": []
+   }
+  },
+  "run": 520.0,
+  "walk": 230.0
+ },
+ "sami": {
+  "clips": {
+   "backhand": {
+    "active": [
+     1,
+     2
+    ],
+    "fps": 13.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     1
+    ],
+    "lunge": [
+     60.0,
+     0.0
+    ],
+    "n": 5,
+    "off": null,
+    "rect": [
+     0.0,
+     -215.0,
+     145.0,
+     90.0
+    ],
+    "spawn": []
+   },
+   "block": {
+    "fps": 10.0,
+    "loop": false,
+    "n": 1
+   },
+   "block_hit": {
+    "fps": 9.0,
+    "loop": false,
+    "n": 2
+   },
+   "body_blow": {
+    "active": [
+     1,
+     1
+    ],
+    "fps": 13.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     1
+    ],
+    "lunge": [
+     260.0,
+     0.0
+    ],
+    "n": 3,
+    "off": null,
+    "rect": [
+     10.0,
+     -180.0,
+     145.0,
+     90.0
+    ],
+    "spawn": []
+   },
+   "bolt_drop": {
+    "active": [
+     -1,
+     -1
+    ],
+    "fps": 10.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 7,
+    "off": [
+     310.0,
+     -820.0
+    ],
+    "rect": [
+     20.0,
+     -170.0,
+     110.0,
+     70.0
+    ],
+    "spawn": [
+     2
+    ]
+   },
+   "bolt_rampage": {
+    "active": [
+     -1,
+     -1
+    ],
+    "fps": 10.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 12,
+    "off": [
+     -640.0,
+     -90.0
+    ],
+    "rect": [
+     20.0,
+     -170.0,
+     110.0,
+     70.0
+    ],
+    "spawn": [
+     3,
+     5,
+     7
+    ]
+   },
+   "chevy_bolt": {
+    "active": [
+     -1,
+     -1
+    ],
+    "fps": 10.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 8,
+    "off": [
+     -640.0,
+     -90.0
+    ],
+    "rect": [
+     20.0,
+     -170.0,
+     110.0,
+     70.0
+    ],
+    "spawn": [
+     2
+    ]
+   },
+   "crouch": {
+    "fps": 2.5,
+    "loop": true,
+    "n": 2
+   },
+   "dagger_rush": {
+    "active": [
+     1,
+     6
+    ],
+    "fps": 14.0,
+    "hits": 4,
+    "loop": false,
+    "lsteps": [
+     0,
+     5
+    ],
+    "lunge": [
+     330.0,
+     0.0
+    ],
+    "n": 8,
+    "off": null,
+    "rect": [
+     10.0,
+     -205.0,
+     175.0,
+     100.0
+    ],
+    "spawn": []
+   },
+   "dagger_throw": {
+    "active": [
+     -1,
+     -1
+    ],
+    "fps": 14.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 6,
+    "off": [
+     110.0,
+     -172.0
+    ],
+    "rect": [
+     20.0,
+     -170.0,
+     110.0,
+     70.0
+    ],
+    "spawn": [
+     2
+    ]
+   },
+   "get_up": {
+    "fps": 9.0,
+    "loop": false,
+    "n": 2
+   },
+   "gut_punch": {
+    "active": [
+     2,
+     2
+    ],
+    "fps": 13.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     2
+    ],
+    "lunge": [
+     440.0,
+     0.0
+    ],
+    "n": 5,
+    "off": null,
+    "rect": [
+     10.0,
+     -190.0,
+     145.0,
+     110.0
+    ],
+    "spawn": []
+   },
+   "hitstun": {
+    "fps": 8.0,
+    "loop": false,
+    "n": 2
+   },
+   "idle": {
+    "fps": 5.0,
+    "loop": true,
+    "n": 10
+   },
+   "iron_haymaker": {
+    "active": [
+     2,
+     3
+    ],
+    "fps": 11.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     1,
+     2
+    ],
+    "lunge": [
+     340.0,
+     0.0
+    ],
+    "n": 5,
+    "off": null,
+    "rect": [
+     10.0,
+     -225.0,
+     150.0,
+     150.0
+    ],
+    "spawn": []
+   },
+   "jump": {
+    "fps": 10.0,
+    "loop": false,
+    "n": 3
+   },
+   "knuckle_hook": {
+    "active": [
+     1,
+     2
+    ],
+    "fps": 13.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     1
+    ],
+    "lunge": [
+     240.0,
+     0.0
+    ],
+    "n": 4,
+    "off": null,
+    "rect": [
+     10.0,
+     -215.0,
+     145.0,
+     90.0
+    ],
+    "spawn": []
+   },
+   "knuckle_jab": {
+    "active": [
+     1,
+     1
+    ],
+    "fps": 15.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 3,
+    "off": null,
+    "rect": [
+     10.0,
+     -210.0,
+     140.0,
+     80.0
+    ],
+    "spawn": []
+   },
+   "launched": {
+    "fps": 8.0,
+    "loop": false,
+    "n": 1
+   },
+   "lying": {
+    "fps": 8.0,
+    "loop": false,
+    "n": 1
+   },
+   "run": {
+    "fps": 13.0,
+    "loop": true,
+    "n": 6
+   },
+   "running_haymaker": {
+    "active": [
+     2,
+     4
+    ],
+    "fps": 13.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     4
+    ],
+    "lunge": [
+     620.0,
+     0.0
+    ],
+    "n": 8,
+    "off": null,
+    "rect": [
+     0.0,
+     -225.0,
+     145.0,
+     150.0
+    ],
+    "spawn": []
+   },
+   "twin_fang": {
+    "active": [
+     2,
+     3
+    ],
+    "fps": 12.0,
+    "hits": 2,
+    "loop": false,
+    "lsteps": [
+     1,
+     2
+    ],
+    "lunge": [
+     240.0,
+     0.0
+    ],
+    "n": 6,
+    "off": null,
+    "rect": [
+     10.0,
+     -280.0,
+     145.0,
+     260.0
+    ],
+    "spawn": []
+   },
+   "victory": {
+    "fps": 3.0,
+    "loop": false,
+    "n": 6
+   },
+   "walk": {
+    "fps": 8.333,
+    "loop": true,
+    "n": 6
+   }
+  },
+  "run": 550.0,
+  "walk": 240.0
+ },
+ "soldier": {
+  "clips": {
+   "bayonet_thrust": {
+    "active": [
+     2,
+     2
+    ],
+    "fps": 13.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     2
+    ],
+    "lunge": [
+     380.0,
+     0.0
+    ],
+    "n": 5,
+    "off": null,
+    "rect": [
+     10.0,
+     -200.0,
+     195.0,
+     80.0
+    ],
+    "spawn": []
+   },
+   "block": {
+    "fps": 10.0,
+    "loop": false,
+    "n": 1
+   },
+   "block_hit": {
+    "fps": 9.0,
+    "loop": false,
+    "n": 2
+   },
+   "crouch": {
+    "fps": 5.0,
+    "loop": true,
+    "n": 1
+   },
+   "elbow": {
+    "active": [
+     1,
+     2
+    ],
+    "fps": 15.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     1
+    ],
+    "lunge": [
+     260.0,
+     0.0
+    ],
+    "n": 4,
+    "off": null,
+    "rect": [
+     10.0,
+     -210.0,
+     135.0,
+     80.0
+    ],
+    "spawn": []
+   },
+   "front_kick": {
+    "active": [
+     1,
+     2
+    ],
+    "fps": 13.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     1
+    ],
+    "lunge": [
+     200.0,
+     0.0
+    ],
+    "n": 4,
+    "off": null,
+    "rect": [
+     10.0,
+     -170.0,
+     145.0,
+     90.0
+    ],
+    "spawn": []
+   },
+   "get_up": {
+    "fps": 9.0,
+    "loop": false,
+    "n": 2
+   },
+   "grenade": {
+    "active": [
+     -1,
+     -1
+    ],
+    "fps": 9.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 3,
+    "off": [
+     60.0,
+     -200.0
+    ],
+    "rect": [
+     20.0,
+     -170.0,
+     110.0,
+     70.0
+    ],
+    "spawn": [
+     1
+    ]
+   },
+   "hitstun": {
+    "fps": 8.0,
+    "loop": false,
+    "n": 2
+   },
+   "idle": {
+    "fps": 7.0,
+    "loop": true,
+    "n": 8
+   },
+   "jump": {
+    "fps": 10.0,
+    "loop": false,
+    "n": 3
+   },
+   "knife_stab": {
+    "active": [
+     1,
+     1
+    ],
+    "fps": 14.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 3,
+    "off": null,
+    "rect": [
+     10.0,
+     -205.0,
+     155.0,
+     70.0
+    ],
+    "spawn": []
+   },
+   "launched": {
+    "fps": 8.0,
+    "loop": false,
+    "n": 1
+   },
+   "lying": {
+    "fps": 8.0,
+    "loop": false,
+    "n": 1
+   },
+   "minigun": {
+    "active": [
+     -1,
+     -1
+    ],
+    "fps": 12.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 7,
+    "off": [
+     185.0,
+     -102.0
+    ],
+    "rect": [
+     20.0,
+     -170.0,
+     110.0,
+     70.0
+    ],
+    "spawn": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "missile_barrage": {
+    "active": [
+     -1,
+     -1
+    ],
+    "fps": 11.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 9,
+    "off": [
+     130.0,
+     -150.0
+    ],
+    "rect": [
+     20.0,
+     -170.0,
+     110.0,
+     70.0
+    ],
+    "spawn": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   "retreat_shot": {
+    "active": [
+     -1,
+     -1
+    ],
+    "fps": 13.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 6,
+    "off": [
+     150.0,
+     -180.0
+    ],
+    "rect": [
+     20.0,
+     -170.0,
+     110.0,
+     70.0
+    ],
+    "spawn": [
+     2
+    ]
+   },
+   "rifle_burst": {
+    "active": [
+     -1,
+     -1
+    ],
+    "fps": 13.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 5,
+    "off": [
+     150.0,
+     -180.0
+    ],
+    "rect": [
+     20.0,
+     -170.0,
+     110.0,
+     70.0
+    ],
+    "spawn": [
+     1,
+     2,
+     3
+    ]
+   },
+   "rifle_butt": {
+    "active": [
+     2,
+     3
+    ],
+    "fps": 12.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     1,
+     2
+    ],
+    "lunge": [
+     240.0,
+     0.0
+    ],
+    "n": 5,
+    "off": null,
+    "rect": [
+     10.0,
+     -215.0,
+     155.0,
+     140.0
+    ],
+    "spawn": []
+   },
+   "rocket_launcher": {
+    "active": [
+     -1,
+     -1
+    ],
+    "fps": 9.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 5,
+    "off": [
+     170.0,
+     -213.0
+    ],
+    "rect": [
+     20.0,
+     -170.0,
+     110.0,
+     70.0
+    ],
+    "spawn": [
+     3
+    ]
+   },
+   "run": {
+    "fps": 11.0,
+    "loop": true,
+    "n": 4
+   },
+   "sliding_tackle": {
+    "active": [
+     2,
+     5
+    ],
+    "fps": 14.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     5
+    ],
+    "lunge": [
+     660.0,
+     0.0
+    ],
+    "n": 9,
+    "off": null,
+    "rect": [
+     0.0,
+     -150.0,
+     150.0,
+     140.0
+    ],
+    "spawn": []
+   },
+   "stock_shove": {
+    "active": [
+     1,
+     2
+    ],
+    "fps": 13.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     1
+    ],
+    "lunge": [
+     60.0,
+     0.0
+    ],
+    "n": 5,
+    "off": null,
+    "rect": [
+     0.0,
+     -210.0,
+     140.0,
+     110.0
+    ],
+    "spawn": []
+   },
+   "victory": {
+    "fps": 2.0,
+    "loop": false,
+    "n": 2
+   },
+   "walk": {
+    "fps": 6.0,
+    "loop": true,
+    "n": 2
+   }
+  },
+  "run": 500.0,
+  "walk": 215.0
+ },
+ "wrestler": {
+  "clips": {
+   "back_fist": {
+    "active": [
+     1,
+     2
+    ],
+    "fps": 15.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     1
+    ],
+    "lunge": [
+     220.0,
+     0.0
+    ],
+    "n": 4,
+    "off": null,
+    "rect": [
+     10.0,
+     -195.0,
+     125.0,
+     70.0
+    ],
+    "spawn": []
+   },
+   "big_boot": {
+    "active": [
+     2,
+     3
+    ],
+    "fps": 12.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     1,
+     2
+    ],
+    "lunge": [
+     320.0,
+     0.0
+    ],
+    "n": 5,
+    "off": null,
+    "rect": [
+     10.0,
+     -215.0,
+     140.0,
+     110.0
+    ],
+    "spawn": []
+   },
+   "blazing_tackle": {
+    "active": [
+     2,
+     5
+    ],
+    "fps": 10.0,
+    "hits": 3,
+    "loop": false,
+    "lsteps": [
+     2,
+     5
+    ],
+    "lunge": [
+     820.0,
+     0.0
+    ],
+    "n": 8,
+    "off": null,
+    "rect": [
+     -60.0,
+     -240.0,
+     180.0,
+     230.0
+    ],
+    "spawn": []
+   },
+   "block": {
+    "fps": 10.0,
+    "loop": false,
+    "n": 1
+   },
+   "block_hit": {
+    "fps": 9.0,
+    "loop": false,
+    "n": 2
+   },
+   "crouch": {
+    "fps": 5.0,
+    "loop": true,
+    "n": 1
+   },
+   "elbow_check": {
+    "active": [
+     1,
+     2
+    ],
+    "fps": 13.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     1
+    ],
+    "lunge": [
+     80.0,
+     0.0
+    ],
+    "n": 5,
+    "off": null,
+    "rect": [
+     0.0,
+     -215.0,
+     130.0,
+     100.0
+    ],
+    "spawn": []
+   },
+   "flying_press": {
+    "active": [
+     1,
+     4
+    ],
+    "fps": 11.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     4
+    ],
+    "lunge": [
+     760.0,
+     -640.0
+    ],
+    "n": 6,
+    "off": null,
+    "rect": [
+     -30.0,
+     -150.0,
+     140.0,
+     130.0
+    ],
+    "spawn": []
+   },
+   "get_up": {
+    "fps": 8.0,
+    "loop": false,
+    "n": 2
+   },
+   "headbutt": {
+    "active": [
+     2,
+     2
+    ],
+    "fps": 12.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     2
+    ],
+    "lunge": [
+     460.0,
+     0.0
+    ],
+    "n": 5,
+    "off": null,
+    "rect": [
+     10.0,
+     -225.0,
+     130.0,
+     100.0
+    ],
+    "spawn": []
+   },
+   "hitstun": {
+    "fps": 8.0,
+    "loop": false,
+    "n": 2
+   },
+   "idle": {
+    "fps": 8.0,
+    "loop": true,
+    "n": 9
+   },
+   "jab": {
+    "active": [
+     1,
+     1
+    ],
+    "fps": 15.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 3,
+    "off": null,
+    "rect": [
+     10.0,
+     -195.0,
+     125.0,
+     60.0
+    ],
+    "spawn": []
+   },
+   "jump": {
+    "fps": 10.0,
+    "loop": false,
+    "n": 3
+   },
+   "launched": {
+    "fps": 8.0,
+    "loop": false,
+    "n": 1
+   },
+   "low_kick": {
+    "active": [
+     1,
+     2
+    ],
+    "fps": 14.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     1
+    ],
+    "lunge": [
+     200.0,
+     0.0
+    ],
+    "n": 4,
+    "off": null,
+    "rect": [
+     10.0,
+     -160.0,
+     135.0,
+     80.0
+    ],
+    "spawn": []
+   },
+   "lying": {
+    "fps": 8.0,
+    "loop": false,
+    "n": 1
+   },
+   "rebound_dropkick": {
+    "active": [
+     2,
+     4
+    ],
+    "fps": 13.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     1,
+     3
+    ],
+    "lunge": [
+     800.0,
+     0.0
+    ],
+    "n": 7,
+    "off": null,
+    "rect": [
+     0.0,
+     -205.0,
+     150.0,
+     120.0
+    ],
+    "spawn": []
+   },
+   "run": {
+    "fps": 11.0,
+    "loop": true,
+    "n": 4
+   },
+   "running_lariat": {
+    "active": [
+     2,
+     4
+    ],
+    "fps": 13.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     4
+    ],
+    "lunge": [
+     600.0,
+     0.0
+    ],
+    "n": 8,
+    "off": null,
+    "rect": [
+     0.0,
+     -225.0,
+     140.0,
+     120.0
+    ],
+    "spawn": []
+   },
+   "shove_throw": {
+    "active": [
+     1,
+     1
+    ],
+    "fps": 11.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     1
+    ],
+    "lunge": [
+     420.0,
+     0.0
+    ],
+    "n": 5,
+    "off": null,
+    "rect": [
+     10.0,
+     -190.0,
+     105.0,
+     100.0
+    ],
+    "spawn": []
+   },
+   "spinning_handstand": {
+    "active": [
+     1,
+     3
+    ],
+    "fps": 11.0,
+    "hits": 3,
+    "loop": false,
+    "lsteps": [
+     0,
+     0
+    ],
+    "lunge": [
+     0.0,
+     0.0
+    ],
+    "n": 5,
+    "off": null,
+    "rect": [
+     -120.0,
+     -250.0,
+     240.0,
+     240.0
+    ],
+    "spawn": []
+   },
+   "suplex": {
+    "active": [
+     1,
+     1
+    ],
+    "fps": 11.0,
+    "hits": 1,
+    "loop": false,
+    "lsteps": [
+     0,
+     1
+    ],
+    "lunge": [
+     420.0,
+     0.0
+    ],
+    "n": 6,
+    "off": null,
+    "rect": [
+     10.0,
+     -190.0,
+     105.0,
+     100.0
+    ],
+    "spawn": []
+   },
+   "victory": {
+    "fps": 2.0,
+    "loop": false,
+    "n": 2
+   },
+   "walk": {
+    "fps": 6.0,
+    "loop": true,
+    "n": 2
+   }
+  },
+  "run": 600.0,
+  "walk": 285.0
+ }
+}

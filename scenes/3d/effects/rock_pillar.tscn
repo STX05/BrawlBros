@@ -1,0 +1,189 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/3d/soft_dot.tres" id="1_g3qhw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xrnlc"]
+albedo_color = Color(0.42, 0.36, 0.3, 1)
+roughness = 0.95
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_gfbeo"]
+top_radius = 0.165
+bottom_radius = 0.3
+height = 1.65
+radial_segments = 5
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_727f4"]
+albedo_color = Color(0.33, 0.28, 0.24, 1)
+roughness = 0.95
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_p4xkc"]
+top_radius = 0.11
+bottom_radius = 0.2
+height = 1.2
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bwxqq"]
+top_radius = 0.1045
+bottom_radius = 0.19
+height = 1.05
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_jfa6t"]
+top_radius = 0.0935
+bottom_radius = 0.17
+height = 0.7
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ajw21"]
+top_radius = 0.121
+bottom_radius = 0.22
+height = 1.35
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ulqjk"]
+top_radius = 0.099
+bottom_radius = 0.18
+height = 0.9
+radial_segments = 6
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bd1fx"]
+vertex_color_use_as_albedo = true
+roughness = 0.9
+
+[sub_resource type="Gradient" id="Gradient_1s3eg"]
+colors = PackedColorArray(0.45, 0.38, 0.32, 1, 0.35, 0.3, 0.26, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_r75j3"]
+gradient = SubResource("Gradient_1s3eg")
+
+[sub_resource type="Curve" id="Curve_jrild"]
+_limits = [0.0, 3.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_ia71j"]
+curve = SubResource("Curve_jrild")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_6fb5w"]
+particle_flag_rotate_y = true
+emission_shape = 1
+emission_sphere_radius = 0.35
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 50.0
+initial_velocity_min = 1.5
+initial_velocity_max = 3.5
+angular_velocity_min = -300.0
+angular_velocity_max = 300.0
+gravity = Vector3(0, -9, 0)
+scale_min = 0.6
+scale_max = 1.2
+scale_curve = SubResource("CurveTexture_ia71j")
+color_ramp = SubResource("GradientTexture1D_r75j3")
+
+[sub_resource type="BoxMesh" id="BoxMesh_gjrt2"]
+size = Vector3(0.09, 0.072, 0.063)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mn7dq"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_g3qhw")
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="Gradient" id="Gradient_x5kia"]
+colors = PackedColorArray(0.62, 0.54, 0.45, 0.6, 0.5, 0.45, 0.4, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_oblth"]
+gradient = SubResource("Gradient_x5kia")
+
+[sub_resource type="Curve" id="Curve_cuvf4"]
+_limits = [0.0, 3.0, 0.0, 1.0]
+_data = [Vector2(0, 0.5), 0.0, 0.0, 0, 0, Vector2(1, 1.6), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_dwjsx"]
+curve = SubResource("Curve_cuvf4")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_2700c"]
+emission_shape = 1
+emission_sphere_radius = 0.35
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 80.0
+initial_velocity_min = 0.5
+initial_velocity_max = 1.6
+gravity = Vector3(0, 0, 0)
+damping_min = 1.5
+damping_max = 1.5
+scale_min = 0.6
+scale_max = 1.2
+scale_curve = SubResource("CurveTexture_dwjsx")
+color_ramp = SubResource("GradientTexture1D_oblth")
+
+[sub_resource type="QuadMesh" id="QuadMesh_d8a1x"]
+size = Vector2(0.6, 0.6)
+
+[node name="RockPillar" type="Node3D" unique_id=202719686]
+
+[node name="Rock" type="MeshInstance3D" parent="." unique_id=1665174220]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.785, 0)
+material_override = SubResource("StandardMaterial3D_xrnlc")
+mesh = SubResource("CylinderMesh_gfbeo")
+
+[node name="Rock2" type="MeshInstance3D" parent="." unique_id=1047038734]
+transform = Transform3D(0.78880304, -0.12493413, 0.601815, 0.15643448, 0.98768836, 0, -0.59440565, 0.09414461, 0.79863554, -0.22, 0.56, 0.14)
+material_override = SubResource("StandardMaterial3D_727f4")
+mesh = SubResource("CylinderMesh_p4xkc")
+
+[node name="Rock3" type="MeshInstance3D" parent="." unique_id=803413369]
+transform = Transform3D(0.27144983, 0.04786393, 0.9612617, -0.17364818, 0.9848077, 0, -0.94665796, -0.16692135, 0.2756374, 0.22, 0.485, 0.1)
+material_override = SubResource("StandardMaterial3D_xrnlc")
+mesh = SubResource("CylinderMesh_bwxqq")
+
+[node name="Rock4" type="MeshInstance3D" parent="." unique_id=1780466184]
+transform = Transform3D(-0.35749498, -0.024998484, 0.93358046, -0.06975647, 0.9975641, 0, -0.9313063, -0.065123275, -0.35836795, 0.05, 0.31, 0.27)
+material_override = SubResource("StandardMaterial3D_727f4")
+mesh = SubResource("CylinderMesh_jfa6t")
+
+[node name="Rock5" type="MeshInstance3D" parent="." unique_id=728346660]
+transform = Transform3D(-0.844821, 0.07391225, 0.5299193, 0.08715574, 0.9961947, 0, -0.52790284, 0.04618551, -0.84804803, -0.1, 0.635, -0.25)
+material_override = SubResource("StandardMaterial3D_xrnlc")
+mesh = SubResource("CylinderMesh_ajw21")
+
+[node name="Rock6" type="MeshInstance3D" parent="." unique_id=850622614]
+transform = Transform3D(-0.9864998, -0.13864352, -0.08715581, -0.1391731, 0.99026805, 0, 0.086307615, 0.0121297445, -0.9961947, 0.2, 0.41, -0.25)
+material_override = SubResource("StandardMaterial3D_727f4")
+mesh = SubResource("CylinderMesh_ulqjk")
+
+[node name="Rubble" type="GPUParticles3D" parent="." unique_id=1917298771]
+material_override = SubResource("StandardMaterial3D_bd1fx")
+cast_shadow = 0
+amount = 18
+lifetime = 0.8
+one_shot = true
+explosiveness = 1.0
+visibility_aabb = AABB(-3, -3, -3, 6, 6, 6)
+process_material = SubResource("ParticleProcessMaterial_6fb5w")
+draw_pass_1 = SubResource("BoxMesh_gjrt2")
+
+[node name="Dust" type="GPUParticles3D" parent="." unique_id=1540435533]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+material_override = SubResource("StandardMaterial3D_mn7dq")
+cast_shadow = 0
+amount = 26
+lifetime = 0.9
+one_shot = true
+explosiveness = 1.0
+visibility_aabb = AABB(-3, -3, -3, 6, 6, 6)
+process_material = SubResource("ParticleProcessMaterial_2700c")
+draw_pass_1 = SubResource("QuadMesh_d8a1x")

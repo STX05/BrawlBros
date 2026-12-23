@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_komfy"]
+albedo_color = Color(0.12, 0.12, 0.14, 1)
+metallic = 0.5
+roughness = 0.45
+
+[sub_resource type="BoxMesh" id="BoxMesh_ae6o8"]
+size = Vector3(0.032, 0.042, 0.22)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4fs26"]
+albedo_color = Color(0.05, 0.05, 0.06, 1)
+metallic = 0.3
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_0qk2a"]
+size = Vector3(0.028, 0.026, 0.17)
+
+[sub_resource type="BoxMesh" id="BoxMesh_b4018"]
+size = Vector3(0.028, 0.11, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_naumf"]
+albedo_color = Color(0.62, 0.65, 0.7, 1)
+metallic = 0.85
+roughness = 0.3
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fq0xt"]
+top_radius = 0.01
+bottom_radius = 0.01
+height = 0.03
+radial_segments = 8
+rings = 1
+
+[node name="Pistol" type="Node3D" unique_id=382192823]
+
+[node name="Slide" type="MeshInstance3D" parent="." unique_id=862000432]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.062, 0.07)
+material_override = SubResource("StandardMaterial3D_komfy")
+mesh = SubResource("BoxMesh_ae6o8")
+
+[node name="Frame" type="MeshInstance3D" parent="." unique_id=1284945623]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.032, 0.055)
+material_override = SubResource("StandardMaterial3D_4fs26")
+mesh = SubResource("BoxMesh_0qk2a")
+
+[node name="Grip" type="MeshInstance3D" parent="." unique_id=2101267089]
+transform = Transform3D(1, 0, 0, 0, 0.9702957, -0.2419219, 0, 0.2419219, 0.9702957, 0, -0.015, -0.008)
+material_override = SubResource("StandardMaterial3D_4fs26")
+mesh = SubResource("BoxMesh_b4018")
+
+[node name="Barrel" type="MeshInstance3D" parent="." unique_id=406883123]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.064, 0.19)
+material_override = SubResource("StandardMaterial3D_naumf")
+mesh = SubResource("CylinderMesh_fq0xt")
+
+[node name="Muzzle" type="Marker3D" parent="." unique_id=1083349504]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.064, 0.21)

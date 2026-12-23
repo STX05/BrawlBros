@@ -1,0 +1,182 @@
+[gd_resource type="Resource" script_class="FighterLook3D" format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/3d/effects/signal_aura.tscn" id="1_uqr0m"]
+[ext_resource type="PackedScene" path="res://scenes/3d/effects/electric_aura.tscn" id="2_xjinw"]
+[ext_resource type="PackedScene" path="res://scenes/3d/weapons/phone.tscn" id="3_m0ftt"]
+[ext_resource type="PackedScene" path="res://scenes/3d/weapons/laptop.tscn" id="4_r32m0"]
+[ext_resource type="PackedScene" path="res://assets/models/Belal/belal_rigged.glb" id="5_88hcp"]
+[ext_resource type="Script" path="res://scripts/3d/fighter/fighter_look_3d.gd" id="6_yupjb"]
+[ext_resource type="Script" path="res://scripts/resources/anim_clip.gd" id="7_88hcp"]
+[ext_resource type="Script" path="res://scripts/resources/projectile_data.gd" id="8_yupjb"]
+[ext_resource type="Texture2D" path="res://assets/processed/fx/mega_wave.png" id="9_wn6ii"]
+[ext_resource type="Script" path="res://scripts/resources/move_data.gd" id="10_px5te"]
+
+[sub_resource type="Resource" id="Resource_px5te"]
+script = ExtResource("7_88hcp")
+row = &"check_hook"
+frames = PackedInt32Array(0, 1, 2, 3, 4)
+fps = 14.0
+
+[sub_resource type="Resource" id="Resource_ipruf"]
+script = ExtResource("10_px5te")
+display_name = "Check Hook"
+clip = SubResource("Resource_px5te")
+active_steps = Vector2i(1, 2)
+hit_rect = Rect2(10, -215, 130, 90)
+lunge = Vector2(-200, 0)
+lunge_steps = Vector2i(2, 3)
+spawn_steps = PackedInt32Array()
+ai_range = Vector2(0, 125)
+damage = 6.5
+knockback = Vector2(480, 0)
+hitstun = 0.34
+hitstop = 0.09
+
+[sub_resource type="Resource" id="Resource_hx7kl"]
+script = ExtResource("7_88hcp")
+row = &"pull_counter"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5)
+fps = 14.0
+
+[sub_resource type="Resource" id="Resource_7n5ws"]
+script = ExtResource("10_px5te")
+display_name = "Pull Counter"
+clip = SubResource("Resource_hx7kl")
+active_steps = Vector2i(2, 3)
+hit_rect = Rect2(10, -210, 150, 90)
+lunge = Vector2(880, 0)
+lunge_steps = Vector2i(1, 3)
+spawn_steps = PackedInt32Array()
+ai_range = Vector2(0, 250)
+damage = 9.0
+knockback = Vector2(420, 0)
+hitstun = 0.42
+hitstop = 0.09
+
+[sub_resource type="Resource" id="Resource_q7eww"]
+script = ExtResource("7_88hcp")
+row = &"superman_punch"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7)
+fps = 14.0
+
+[sub_resource type="Resource" id="Resource_lg21s"]
+script = ExtResource("10_px5te")
+display_name = "Superman Punch"
+clip = SubResource("Resource_q7eww")
+active_steps = Vector2i(2, 4)
+hit_rect = Rect2(0, -225, 140, 130)
+lunge = Vector2(660, 0)
+lunge_steps = Vector2i(0, 4)
+spawn_steps = PackedInt32Array()
+ai_range = Vector2(120, 340)
+damage = 12.0
+knockback = Vector2(440, -520)
+hitstun = 0.4
+hitstop = 0.12
+launches = true
+
+[sub_resource type="Resource" id="Resource_re5l4"]
+script = ExtResource("7_88hcp")
+row = &"body_hook"
+frames = PackedInt32Array(0, 1, 2, 3, 4)
+fps = 14.0
+
+[sub_resource type="Resource" id="Resource_ssitu"]
+script = ExtResource("10_px5te")
+display_name = "Body Hook"
+clip = SubResource("Resource_re5l4")
+active_steps = Vector2i(2, 2)
+hit_rect = Rect2(10, -200, 145, 110)
+lunge = Vector2(420, 0)
+lunge_steps = Vector2i(0, 2)
+spawn_steps = PackedInt32Array()
+ai_range = Vector2(70, 185)
+damage = 7.5
+knockback = Vector2(280, 0)
+hitstun = 0.38
+hitstop = 0.09
+
+[sub_resource type="Resource" id="Resource_88hcp"]
+script = ExtResource("7_88hcp")
+row = &"ultimate"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)
+fps = 12.0
+
+[sub_resource type="Resource" id="Resource_yupjb"]
+script = ExtResource("8_yupjb")
+texture = ExtResource("9_wn6ii")
+scale = 1.5
+box = Vector2(230, 260)
+spawn_offset = Vector2(210, -150)
+speed = 1000.0
+lifetime = 1.5
+pierces = true
+damage = 1.0
+knockback = Vector2(720, -760)
+hitstun = 0.6
+hitstop = 0.24
+launches = true
+
+[sub_resource type="Resource" id="Resource_wn6ii"]
+script = ExtResource("10_px5te")
+display_name = "Total Blackout"
+clip = SubResource("Resource_88hcp")
+meter_cost = 100.0
+invulnerable = true
+projectile = SubResource("Resource_yupjb")
+spawn_steps = PackedInt32Array(4)
+ai_range = Vector2(0, 1100)
+hitstun = 0.6
+hitstop = 0.24
+launches = true
+
+[resource]
+script = ExtResource("6_yupjb")
+model = ExtResource("5_88hcp")
+ultimate = SubResource("Resource_wn6ii")
+forward = SubResource("Resource_ssitu")
+back = SubResource("Resource_ipruf")
+dash_forward = SubResource("Resource_lg21s")
+dash_back = SubResource("Resource_7n5ws")
+homing = &"skill1"
+held_for = Dictionary[StringName, PackedScene]({
+&"overcharge": ExtResource("3_m0ftt"),
+&"phone_shock": ExtResource("3_m0ftt")
+})
+held_left_for = Dictionary[StringName, PackedScene]({
+&"brain_hack": ExtResource("4_r32m0"),
+&"firewall": ExtResource("4_r32m0"),
+&"system_crash": ExtResource("4_r32m0"),
+&"ultimate": ExtResource("4_r32m0"),
+&"ultimate_pose": ExtResource("4_r32m0")
+})
+effect_for = Dictionary[StringName, PackedScene]({
+&"brain_hack": ExtResource("1_uqr0m"),
+&"firewall": ExtResource("1_uqr0m"),
+&"overcharge": ExtResource("2_xjinw"),
+&"phone_shock": ExtResource("2_xjinw"),
+&"system_crash": ExtResource("1_uqr0m"),
+&"ultimate": ExtResource("1_uqr0m"),
+&"ultimate_pose": ExtResource("1_uqr0m")
+})
+effect_bone = Dictionary[StringName, StringName]({
+&"brain_hack": &"LeftGrip",
+&"firewall": &"LeftGrip",
+&"system_crash": &"LeftGrip",
+&"ultimate": &"LeftGrip",
+&"ultimate_pose": &"LeftGrip"
+})
+trail_color = Color(1, 0.95, 0.85, 0.4)
+trail_from = -0.07
+trail_to = 0.09
+strike_bone = Dictionary[StringName, StringName]({
+&"body_hook": &"LeftHand",
+&"check_hook": &"LeftHand",
+&"cross": &"RightHand",
+&"hook": &"LeftHand",
+&"jab": &"LeftHand",
+&"overcharge": &"RightHand",
+&"pull_counter": &"RightHand",
+&"superman_punch": &"RightHand",
+&"uppercut": &"RightHand"
+})

@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/fighter/fighter.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/fighter/fighter_sprite.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/combat/hitbox.gd" id="4"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(70, 120)
+
+[sub_resource type="RectangleShape2D" id="hurt"]
+resource_local_to_scene = true
+size = Vector2(84, 235)
+
+[sub_resource type="RectangleShape2D" id="hit"]
+resource_local_to_scene = true
+size = Vector2(100, 70)
+
+[node name="Fighter" type="CharacterBody2D" node_paths=PackedStringArray("sprite", "hurtbox", "hitbox")]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1")
+sprite = NodePath("Sprite")
+hurtbox = NodePath("Hurtbox")
+hitbox = NodePath("Hitbox")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+scale = Vector2(1.4, 1.4)
+script = ExtResource("2")
+
+[node name="Body" type="CollisionShape2D" parent="."]
+position = Vector2(0, -60)
+shape = SubResource("body")
+
+[node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("fighter", "shape")]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("3")
+fighter = NodePath("..")
+shape = NodePath("Shape")
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -117.5)
+shape = SubResource("hurt")
+debug_color = Color(0.2, 0.8, 0.3, 0.35)
+
+[node name="Hitbox" type="Area2D" parent="." node_paths=PackedStringArray("fighter", "shape")]
+collision_layer = 8
+collision_mask = 4
+monitorable = false
+script = ExtResource("4")
+fighter = NodePath("..")
+shape = NodePath("Shape")
+
+[node name="Shape" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("hit")
+disabled = true
+debug_color = Color(1, 0.2, 0.2, 0.45)

@@ -1,0 +1,189 @@
+[gd_resource type="Resource" script_class="FighterLook3D" format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/3d/weapons/rifle.tscn" id="1_71nsl"]
+[ext_resource type="PackedScene" path="res://scenes/3d/weapons/knife.tscn" id="2_la226"]
+[ext_resource type="PackedScene" path="res://scenes/3d/weapons/grenade.tscn" id="3_8kmfd"]
+[ext_resource type="Texture2D" path="res://assets/processed/fx/bullet.png" id="4_4b0ew"]
+[ext_resource type="PackedScene" path="res://scenes/3d/weapons/rocket_launcher.tscn" id="4_s3sfg"]
+[ext_resource type="PackedScene" path="res://scenes/3d/weapons/minigun.tscn" id="5_ip3hu"]
+[ext_resource type="PackedScene" path="res://assets/models/soldier/soldier_rigged.glb" id="6_4b0ew"]
+[ext_resource type="PackedScene" path="res://scenes/3d/effects/muzzle_flash.tscn" id="7_34gp4"]
+[ext_resource type="Script" path="res://scripts/3d/fighter/fighter_look_3d.gd" id="8_k730x"]
+[ext_resource type="Script" path="res://scripts/resources/anim_clip.gd" id="9_ip3hu"]
+[ext_resource type="PackedScene" path="res://scenes/3d/weapons/missile_pods.tscn" id="9_ywjwt"]
+[ext_resource type="Script" path="res://scripts/resources/projectile_data.gd" id="10_4b0ew"]
+[ext_resource type="Texture2D" path="res://assets/processed/fx/rocket.png" id="11_34gp4"]
+[ext_resource type="Script" path="res://scripts/resources/move_data.gd" id="12_k730x"]
+
+[sub_resource type="Resource" id="Resource_k730x"]
+script = ExtResource("9_ip3hu")
+row = &"stock_shove"
+frames = PackedInt32Array(0, 1, 2, 3, 4)
+fps = 13.0
+
+[sub_resource type="Resource" id="Resource_ywjwt"]
+script = ExtResource("12_k730x")
+display_name = "Stock Shove"
+clip = SubResource("Resource_k730x")
+active_steps = Vector2i(1, 2)
+hit_rect = Rect2(0, -210, 140, 110)
+lunge = Vector2(60, 0)
+lunge_steps = Vector2i(0, 1)
+spawn_steps = PackedInt32Array()
+ai_range = Vector2(0, 125)
+damage = 6.5
+knockback = Vector2(600, 0)
+hitstun = 0.34
+hitstop = 0.09
+
+[sub_resource type="Resource" id="Resource_tc4dg"]
+script = ExtResource("9_ip3hu")
+row = &"retreat_shot"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5)
+fps = 13.0
+
+[sub_resource type="Resource" id="Resource_ga4il"]
+script = ExtResource("10_4b0ew")
+texture = ExtResource("4_4b0ew")
+scale = 1.2
+box = Vector2(50, 18)
+spawn_offset = Vector2(150, -180)
+speed = 1500.0
+lifetime = 1.0
+spread = 9.0
+damage = 9.0
+knockback = Vector2(320, 0)
+hitstun = 0.4
+hitstop = 0.08
+
+[sub_resource type="Resource" id="Resource_c5tvw"]
+script = ExtResource("12_k730x")
+display_name = "Retreat Shot"
+clip = SubResource("Resource_tc4dg")
+projectile = SubResource("Resource_ga4il")
+spawn_steps = PackedInt32Array(2)
+ai_range = Vector2(60, 700)
+knockback = Vector2(320, 0)
+hitstun = 0.4
+hitstop = 0.09
+
+[sub_resource type="Resource" id="Resource_n07wv"]
+script = ExtResource("9_ip3hu")
+row = &"sliding_tackle"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8)
+fps = 14.0
+
+[sub_resource type="Resource" id="Resource_w7krg"]
+script = ExtResource("12_k730x")
+display_name = "Sliding Tackle"
+clip = SubResource("Resource_n07wv")
+active_steps = Vector2i(2, 5)
+hit_rect = Rect2(0, -150, 150, 140)
+lunge = Vector2(660, 0)
+lunge_steps = Vector2i(0, 5)
+spawn_steps = PackedInt32Array()
+ai_range = Vector2(120, 340)
+damage = 11.0
+knockback = Vector2(300, -520)
+hitstun = 0.4
+hitstop = 0.12
+launches = true
+
+[sub_resource type="Resource" id="Resource_wtl16"]
+script = ExtResource("9_ip3hu")
+row = &"bayonet_thrust"
+frames = PackedInt32Array(0, 1, 2, 3, 4)
+fps = 13.0
+
+[sub_resource type="Resource" id="Resource_cb7wc"]
+script = ExtResource("12_k730x")
+display_name = "Bayonet Thrust"
+clip = SubResource("Resource_wtl16")
+active_steps = Vector2i(2, 2)
+hit_rect = Rect2(10, -200, 195, 80)
+lunge = Vector2(380, 0)
+lunge_steps = Vector2i(0, 2)
+spawn_steps = PackedInt32Array()
+ai_range = Vector2(90, 210)
+damage = 8.0
+knockback = Vector2(320, 0)
+hitstun = 0.38
+hitstop = 0.09
+
+[sub_resource type="Resource" id="Resource_ip3hu"]
+script = ExtResource("9_ip3hu")
+row = &"ultimate"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)
+fps = 12.0
+
+[sub_resource type="Resource" id="Resource_4b0ew"]
+script = ExtResource("10_4b0ew")
+texture = ExtResource("11_34gp4")
+scale = 2.1
+box = Vector2(150, 90)
+spawn_offset = Vector2(170, -150)
+speed = 1350.0
+lifetime = 1.2
+explodes = true
+damage = 1.0
+knockback = Vector2(900, -760)
+hitstun = 0.6
+hitstop = 0.24
+launches = true
+
+[sub_resource type="Resource" id="Resource_34gp4"]
+script = ExtResource("12_k730x")
+display_name = "Siege Rocket"
+clip = SubResource("Resource_ip3hu")
+meter_cost = 100.0
+invulnerable = true
+projectile = SubResource("Resource_4b0ew")
+spawn_steps = PackedInt32Array(4)
+ai_range = Vector2(0, 1100)
+hitstun = 0.6
+hitstop = 0.24
+launches = true
+
+[resource]
+script = ExtResource("8_k730x")
+model = ExtResource("6_4b0ew")
+ultimate = SubResource("Resource_34gp4")
+forward = SubResource("Resource_cb7wc")
+back = SubResource("Resource_ywjwt")
+dash_forward = SubResource("Resource_w7krg")
+dash_back = SubResource("Resource_c5tvw")
+homing = &"skill2"
+held = ExtResource("1_71nsl")
+held_for = Dictionary[StringName, PackedScene]({
+&"elbow": null,
+&"grenade": ExtResource("3_8kmfd"),
+&"knife_stab": ExtResource("2_la226"),
+&"minigun": ExtResource("5_ip3hu"),
+&"missile_barrage": null,
+&"rocket_launcher": ExtResource("4_s3sfg"),
+&"ultimate": ExtResource("4_s3sfg"),
+&"ultimate_pose": ExtResource("4_s3sfg")
+})
+worn_for = Dictionary[StringName, PackedScene]({
+&"missile_barrage": ExtResource("9_ywjwt")
+})
+muzzle_for = Dictionary[StringName, PackedScene]({
+&"minigun": ExtResource("7_34gp4"),
+&"missile_barrage": ExtResource("7_34gp4"),
+&"retreat_shot": ExtResource("7_34gp4"),
+&"rifle_burst": ExtResource("7_34gp4"),
+&"rocket_launcher": ExtResource("7_34gp4"),
+&"ultimate": ExtResource("7_34gp4")
+})
+thrown = Array[StringName]([&"grenade"])
+trail_color = Color(1, 1, 1, 0.35)
+trail_from = -0.05
+trail_to = 0.25
+trail_to_for = Dictionary[StringName, float]({
+&"bayonet_thrust": 0.7
+})
+strike_bone = Dictionary[StringName, StringName]({
+&"elbow": &"RightLowerArm",
+&"front_kick": &"RightFoot",
+&"sliding_tackle": &"RightFoot"
+})

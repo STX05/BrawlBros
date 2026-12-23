@@ -1,0 +1,202 @@
+class_name Projectile3D
+extends Area3D
+## A flying attack or a rising rock wall, driven by the shared ProjectileData.
+
+signal impact(at: Vector3, strength: float, blocked: bool)
+
+const DEPTH: float = 1.0
+## Height a small shot settles at, by the height of the hit, and how fast.
+const LANE_UPPER: float = 212.0
+const LANE_LOWER: float = 48.0
+const LANE_SPEED: float = 900.0
+## How fast a homing shot turns (radians a second). It never turns back.
+const TURN_SPEED: float = 7.0
+const EFFECTS: String = "res://scenes/3d/effects/%s.tscn"
+
+@export var shape: CollisionShape3D
+
+var data: ProjectileData
+var shooter: Fighter3D
+## Flat direction of flight. The node's own +X points along it.
+var line: Vector3 = Vector3.RIGHT
+var height: HitHeight.Kind = HitHeight.Kind.MIDDLE
+var is_ultimate: bool = false
+## Follows an opponent who sidesteps.
+var is_homing: bool = false
+
+var _lane: float = 0.0
+var _visual: Node3D
+var _velocity: Vector3
+var _age: float = 0.0
+var _wait: float = 0.0
+var _hits_left: int = 1
+var _toughness: int = 1
+
+
+func setup(new_data: ProjectileData, new_shooter: Fighter3D) -> void:
+	data = new_data
+	shooter = new_shooter
+	line = shooter.heading
+	rotation.y = FightAxis.yaw_of(line)
+	height = shooter.hit_height
+	is_ultimate = shooter.is_ultimate
+	is_homing = not is_ultimate and shooter.move == shooter.homing
+	_velocity = (line * data.speed + Vector3(0, data.lift, 0)) * WorldScale.M
+	_hits_left = data.hits
+	_toughness = Projectile.WALL_TOUGHNESS if data.is_tough() else data.hits
+	(shape.shape as BoxShape3D).size = WorldScale.size(data.box, DEPTH)
+	# The 3D effect shares its name with the 2D picture: fireball.png -> fireball.tscn
+	_visual = (load(EFFECTS % kind()) as PackedScene).instantiate()
+	add_child(_visual)
+	if is_ultimate:
+		_visual.scale = Vector3.ONE * data.scale
+	if data.is_wall:
+		position.y = data.box.y * WorldScale.M / 2.0
+		_visual.position.y = -position.y
+		_visual.scale.y = 0.1
+	_lane = _find_lane()
+	_fit_height()
+
+
+func kind() -> String:
+	return data.texture.resource_path.get_file().get_basename()
+
+
+func _physics_process(delta: float) -> void:
+	_age += delta
+	_wait -= delta
+	if _age > data.lifetime:
+		_fade_out()
+		return
+	if data.is_wall:
+		_visual.scale.y = minf(_visual.scale.y + delta * 8.0, 1.0)
+	if is_homing:
+		_follow(shooter.opponent, delta)
+	_velocity.y -= data.gravity * WorldScale.M * delta
+	position += _velocity * delta
+	if data.gravity == 0.0:
+		position.y = move_toward(position.y, _lane, LANE_SPEED * WorldScale.M * delta)
+		_fit_height()
+	if data.spin != 0.0:
+		_visual.rotate_object_local(Vector3.FORWARD, data.spin * delta)
+	if data.gravity > 0.0:
+		_fit_height()
+		if position.y < _floor_height():
+			if data.explodes:
+				_burst(false)
+			else:
+				_roll_out()
+			return
+	_check_contacts()
+
+
+func is_threat_to(target: Fighter3D) -> bool:
+	if shooter == target or data.is_wall:
+		return false
+	var offset: Vector3 = target.position - position
+	if absf(offset.dot(line.cross(Vector3.UP))) > Fighter3D.LANE:
+		return false
+	var gap: float = offset.dot(line) / WorldScale.M
+	var reach: float = data.threat_reach()
+	return gap > -40.0 - reach and gap < 420.0 + reach
+
+
+func _follow(target: Fighter3D, delta: float) -> void:
+	var way: Vector3 = FightAxis.flat(target.position - position)
+	if way.dot(line) <= 0.0:
+		return
+	line = line.rotated(Vector3.UP, clampf(line.signed_angle_to(way, Vector3.UP), -TURN_SPEED * delta, TURN_SPEED * delta))
+	rotation.y = FightAxis.yaw_of(line)
+	_velocity = line * data.speed * WorldScale.M + Vector3(0, _velocity.y, 0)
+
+
+## Small shots fly at head or shin height, beams tilt a little that way, and
+## anything big keeps to its place on the floor.
+func _find_lane() -> float:
+	var metres: float = WorldScale.M
+	if height == HitHeight.Kind.MIDDLE or data.is_wall or data.box.y > 100.0:
+		return position.y
+	if data.speed == 0.0:
+		return position.y + (30.0 if height == HitHeight.Kind.UPPER else -40.0) * metres
+	return (LANE_UPPER if height == HitHeight.Kind.UPPER else LANE_LOWER) * metres
+
+
+func _floor_height() -> float:
+	return (data.landing_height() if data.explodes else data.box.y / 2.0) * WorldScale.M
+
+
+## The hitbox reaches as high and low as its kind of hit does. Falling bombs
+## keep their real size.
+func _fit_height() -> void:
+	if data.gravity > 0.0 and data.explodes:
+		return
+	var centre: float = position.y / WorldScale.M
+	var span: Vector2 = HitHeight.reach(height, centre - data.box.y / 2.0, centre + data.box.y / 2.0)
+	(shape.shape as BoxShape3D).size.y = (span.y - span.x) * WorldScale.M
+	shape.position.y = ((span.x + span.y) / 2.0 - centre) * WorldScale.M
+
+
+## Another projectile ran into this one.
+func absorb(power: int) -> void:
+	_toughness -= power
+	if _toughness <= 0:
+		_burst(true)
+
+
+func _check_contacts() -> void:
+	for area: Area3D in get_overlapping_areas():
+		if area is Hurtbox3D:
+			_touch_fighter((area as Hurtbox3D).fighter)
+		elif area is Projectile3D:
+			var other: Projectile3D = area
+			# Only one of the pair resolves the clash.
+			if other.shooter != shooter and get_instance_id() < other.get_instance_id():
+				var power: int = mini(_toughness, other._toughness)
+				other.absorb(power)
+				absorb(power)
+		if is_queued_for_deletion():
+			return
+
+
+func _touch_fighter(target: Fighter3D) -> void:
+	if target == shooter or _wait > 0.0 or _hits_left <= 0:
+		return
+	if not is_homing and target.sidesteps(position, line, shooter):
+		return
+	if target.receive_hit(data, line, shooter, _hits_left == 1, height, is_ultimate) == Fighter.HitResult.MISS:
+		return
+	_hits_left -= 1
+	_wait = data.hit_interval
+	if _hits_left <= 0 and not data.is_tough():
+		_burst(false)
+
+
+## The fighter who was hit already shows a spark, so only clashes add their own.
+func _burst(clashed: bool) -> void:
+	if data.explodes:
+		impact.emit(position, maxf(3.0, data.box.x / 60.0), false)   # a car makes a bigger blast
+	elif clashed:
+		impact.emit(position, 0.6, true)
+	queue_free()
+
+
+## A thrown weight that missed: harmless once it is on the ground.
+func _roll_out() -> void:
+	set_physics_process(false)
+	shape.set_deferred(&"disabled", true)
+	position.y = _floor_height()
+	var tween: Tween = create_tween().set_parallel()
+	tween.tween_property(self, ^"position", position + line * 0.9, 0.6).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	tween.tween_property(_visual, ^"rotation:z", _visual.rotation.z - 4.0, 0.6).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	tween.chain().tween_property(_visual, ^"scale", Vector3.ONE * 0.05, 0.2)
+	tween.chain().tween_callback(queue_free)
+
+
+func _fade_out() -> void:
+	set_physics_process(false)
+	shape.set_deferred(&"disabled", true)
+	var tween: Tween = create_tween()
+	# A beam thins out along its whole length, everything else shrinks away.
+	var is_beam: bool = data.pierces and data.speed == 0.0
+	tween.tween_property(_visual, ^"scale", Vector3(1, 0.02, 0.02) if is_beam else Vector3.ONE * 0.05, 0.18)
+	tween.tween_callback(queue_free)

@@ -1,0 +1,160 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fcu5x"]
+albedo_color = Color(0.82, 0.86, 0.9, 1)
+metallic = 0.3
+roughness = 0.35
+
+[sub_resource type="BoxMesh" id="BoxMesh_uxetc"]
+size = Vector3(0.36, 0.018, 0.25)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_komfy"]
+albedo_color = Color(0.12, 0.12, 0.14, 1)
+metallic = 0.5
+roughness = 0.45
+
+[sub_resource type="BoxMesh" id="BoxMesh_c2p45"]
+size = Vector3(0.31, 0.006, 0.12)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sv3w0"]
+albedo_color = Color(0.55, 0.58, 0.62, 1)
+metallic = 0.3
+roughness = 0.4
+
+[sub_resource type="BoxMesh" id="BoxMesh_s23gt"]
+size = Vector3(0.1, 0.004, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x0p88"]
+size = Vector3(0.36, 0.25, 0.012)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ctbx4"]
+albedo_color = Color(0.05, 0.45, 0.3, 1)
+roughness = 0.6
+emission_enabled = true
+emission = Color(0.05, 0.45, 0.3, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_c0hjt"]
+size = Vector3(0.33, 0.21, 0.004)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vyp5a"]
+albedo_color = Color(0.5, 1, 0.75, 1)
+emission_enabled = true
+emission = Color(0.5, 1, 0.75, 1)
+emission_energy_multiplier = 1.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_63eak"]
+size = Vector3(0.2, 0.012, 0.003)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m7qjf"]
+albedo_color = Color(0.5, 1, 0.75, 1)
+emission_enabled = true
+emission = Color(0.5, 1, 0.75, 1)
+emission_energy_multiplier = 1.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_a0rod"]
+size = Vector3(0.13, 0.012, 0.003)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uqct8"]
+albedo_color = Color(0.5, 1, 0.75, 1)
+emission_enabled = true
+emission = Color(0.5, 1, 0.75, 1)
+emission_energy_multiplier = 1.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_71473"]
+size = Vector3(0.24, 0.012, 0.003)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t2m7j"]
+albedo_color = Color(0.5, 1, 0.75, 1)
+emission_enabled = true
+emission = Color(0.5, 1, 0.75, 1)
+emission_energy_multiplier = 1.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_y7ox2"]
+size = Vector3(0.16, 0.012, 0.003)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fkola"]
+albedo_color = Color(0.5, 1, 0.75, 1)
+emission_enabled = true
+emission = Color(0.5, 1, 0.75, 1)
+emission_energy_multiplier = 1.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_7tw1b"]
+size = Vector3(0.1, 0.012, 0.003)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u5xlk"]
+albedo_color = Color(0.15, 1, 0.6, 1)
+emission_enabled = true
+emission = Color(0.15, 1, 0.6, 1)
+emission_energy_multiplier = 1.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_gk6ud"]
+top_radius = 0.028
+bottom_radius = 0.028
+height = 0.004
+radial_segments = 6
+rings = 1
+
+[node name="Laptop" type="Node3D" unique_id=1354923480]
+
+[node name="Body" type="Node3D" parent="." unique_id=766219422]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0.08)
+
+[node name="Base" type="MeshInstance3D" parent="Body" unique_id=1062976614]
+material_override = SubResource("StandardMaterial3D_fcu5x")
+mesh = SubResource("BoxMesh_uxetc")
+
+[node name="Keys" type="MeshInstance3D" parent="Body" unique_id=1839905174]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.011, 0.045)
+material_override = SubResource("StandardMaterial3D_komfy")
+mesh = SubResource("BoxMesh_c2p45")
+
+[node name="Pad" type="MeshInstance3D" parent="Body" unique_id=1368555900]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.011, -0.075)
+material_override = SubResource("StandardMaterial3D_sv3w0")
+mesh = SubResource("BoxMesh_s23gt")
+
+[node name="Lid" type="Node3D" parent="Body" unique_id=1471038640]
+transform = Transform3D(1, 0, 0, 0, 0.9702957, -0.2419219, 0, 0.2419219, 0.9702957, 0, 0.005, 0.125)
+
+[node name="Shell" type="MeshInstance3D" parent="Body/Lid" unique_id=1714638484]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
+material_override = SubResource("StandardMaterial3D_fcu5x")
+mesh = SubResource("BoxMesh_x0p88")
+
+[node name="Screen" type="MeshInstance3D" parent="Body/Lid" unique_id=590870475]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.128, -0.008)
+material_override = SubResource("StandardMaterial3D_ctbx4")
+mesh = SubResource("BoxMesh_c0hjt")
+
+[node name="Code" type="MeshInstance3D" parent="Body/Lid" unique_id=54407687]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.2, -0.011)
+material_override = SubResource("StandardMaterial3D_vyp5a")
+mesh = SubResource("BoxMesh_63eak")
+
+[node name="Code2" type="MeshInstance3D" parent="Body/Lid" unique_id=557498902]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.085, 0.166, -0.011)
+material_override = SubResource("StandardMaterial3D_m7qjf")
+mesh = SubResource("BoxMesh_a0rod")
+
+[node name="Code3" type="MeshInstance3D" parent="Body/Lid" unique_id=2097427907]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 0.132, -0.011)
+material_override = SubResource("StandardMaterial3D_uqct8")
+mesh = SubResource("BoxMesh_71473")
+
+[node name="Code4" type="MeshInstance3D" parent="Body/Lid" unique_id=380863185]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07, 0.098, -0.011)
+material_override = SubResource("StandardMaterial3D_t2m7j")
+mesh = SubResource("BoxMesh_y7ox2")
+
+[node name="Code5" type="MeshInstance3D" parent="Body/Lid" unique_id=394232185]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.064, -0.011)
+material_override = SubResource("StandardMaterial3D_fkola")
+mesh = SubResource("BoxMesh_7tw1b")
+
+[node name="Logo" type="MeshInstance3D" parent="Body/Lid" unique_id=1524210296]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.13, 0.008)
+material_override = SubResource("StandardMaterial3D_u5xlk")
+mesh = SubResource("CylinderMesh_gk6ud")
+
+[node name="Muzzle" type="Marker3D" parent="." unique_id=1553236214]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0.3)

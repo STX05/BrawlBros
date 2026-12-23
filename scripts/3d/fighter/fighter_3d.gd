@@ -1,0 +1,849 @@
+class_name Fighter3D
+extends CharacterBody3D
+## 3D port of Fighter. Same state machine and rules, and it reads the numbers
+## from Fighter's constants and the shared FighterData, so both versions stay in
+## step. Positions are metres (y up); data stays in pixels. Fighters move along
+## their heading and may sidestep off the line, which the camera then follows.
+
+signal health_changed(current: float, maximum: float)
+signal meter_changed(current: float)
+## Hits this fighter has taken in a row.
+signal combo_taken(count: int)
+signal projectile_fired(data: ProjectileData, origin: Vector3, shooter: Fighter3D)
+signal effect_requested(texture: Texture2D, at: Vector3)
+signal impact(at: Vector3, strength: float, blocked: bool)
+signal knocked_out
+## The ultimate's cutscene begins, and ends right before the strike.
+signal ultimate_started(fighter: Fighter3D)
+signal ultimate_released(fighter: Fighter3D)
+
+const M: float = WorldScale.M
+## The same for everyone. FighterData.max_health belongs to the 2D version.
+const MAX_HEALTH: float = 150.0
+## A sidestep: metres, seconds, how soon it can turn into an attack, and the
+## pause before the next one.
+const STEP_DISTANCE: float = 1.0
+const STEP_TIME: float = 0.22
+const STEP_CANCEL: float = 0.11
+const STEP_DELAY: float = 0.2
+## Someone who was stepped around keeps looking the old way for this long, and at
+## least this long after an attack that missed because of it.
+const TURN_DELAY: float = 0.32
+const TURN_AFTER_ATTACK: float = 0.1
+## A backdash can turn into its attack after this many seconds.
+const BACKDASH_CANCEL: float = 0.08
+## A homing skill closes in this fast (2D pixels a second) on someone who
+## stepped at most HOMING_MEMORY seconds ago, until it is HOMING_GAP away.
+const HOMING_PACE: float = 520.0
+const HOMING_MEMORY: float = 0.3
+const HOMING_GAP: float = 90.0
+## Direction moves step in no closer than this (2D pixels), so bodies do not overlap.
+const LUNGE_GAP: float = 105.0
+## Two steps this close together count as made at the same time.
+const STEP_TOGETHER: float = 0.1
+## Attacks run along a lane this wide to each side of their line (metres).
+const LANE: float = 0.55
+## Fighters stay inside a circle of this radius (metres).
+const RING: float = 7.3
+## A direction pressed this soon after the attack still sets its height.
+const LATE_AIM: float = 0.05
+## The first half of the meter pays for a special, the full meter for an ultimate.
+const SPECIAL_COST: float = 50.0
+const ULTIMATE: StringName = &"ultimate"
+## An ultimate takes this share of the victim's current health, or a fixed
+## amount once they are below ULTIMATE_LOW health points. The latter can finish them.
+const ULTIMATE_SHARE: float = 0.6
+const ULTIMATE_LOW: float = 50.0
+const ULTIMATE_LOW_DAMAGE: float = 30.0
+const POSE_TIME: float = 1.5
+## Share of the damage dealt that every clean hit gives back as health.
+const LIFE_STEAL: float = 0.15
+
+@export var model: FighterModel3D
+@export var hurtbox: Hurtbox3D
+@export var hitbox: Hitbox3D
+
+var data: FighterData
+var controller: FighterController
+var opponent: Fighter3D
+var state: Fighter.State = Fighter.State.IDLE
+## Where this fighter looks, flat on the floor. Attacks and walking follow it.
+var heading: Vector3 = Vector3.RIGHT
+## 1 when that is toward the right of the screen, -1 toward the left.
+var facing: int:
+	get:
+		return 1 if heading.dot(axis.right) >= 0.0 else -1
+## Shared with the opponent and the camera.
+var axis: FightAxis = FightAxis.new()
+var health: float = MAX_HEALTH
+var meter: float = 0.0
+var move: MoveData
+var hit_height: HitHeight.Kind = HitHeight.Kind.MIDDLE
+var look: FighterLook3D
+var ultimate: MoveData
+## The one skill that follows a sidestep.
+var homing: MoveData
+## True from the cutscene until the strike is over.
+var is_ultimate: bool = false
+## Held still while the opponent has their cutscene.
+var frozen: bool = false
+
+var _hitstop: float = 0.0
+var _stun: float = 0.0
+var _grace: float = 0.0
+var _lie: float = 0.0
+var _combo: int = 0
+var _chain: int = 0
+var _connected: bool = false
+var _seen_step: int = -1
+var _action: StringName
+var _attack_age: float = 0.0
+var _step_left: float = 0.0
+var _step_way: Vector3 = Vector3.ZERO
+var _step_delay: float = 0.0
+var _since_step: float = INF
+## Time left until this fighter turns to an opponent who stepped aside.
+var _turn_delay: float = 0.0
+## The current attack goes down the old line.
+var _off_line: bool = false
+## Whether the current block is a ducking one.
+var _ducked: bool = false
+var _pose_left: float = 0.0
+var _attack_delay: float = 0.0
+var _dash_left: float = 0.0
+var _dash_delay: float = 0.0
+var _cooldowns: Dictionary[MoveData, float] = {}
+
+
+func setup(new_data: FighterData, new_controller: FighterController, tint: Color) -> void:
+	data = new_data
+	controller = new_controller
+	if controller is AIController3D:
+		(controller as AIController3D).body = self
+	add_child(controller)
+	look = FighterLook3D.for_fighter(data)
+	ultimate = look.ultimate
+	homing = data.get(look.homing)
+	model.setup(look, tint)
+
+
+## Puts the fighter back on their feet for a new round. Meter carries over.
+func reset(start_x: float, new_facing: int) -> void:
+	position = Vector3(start_x * M, 0, 0)
+	velocity = Vector3.ZERO
+	axis.reset()
+	heading = Vector3(new_facing, 0, 0)
+	health = MAX_HEALTH
+	_hitstop = 0.0
+	_stun = 0.0
+	_grace = 0.0
+	_combo = 0
+	_attack_delay = 0.0
+	_dash_delay = 0.0
+	_step_left = 0.0
+	_step_delay = 0.0
+	_since_step = INF
+	_turn_delay = 0.0
+	_off_line = false
+	_pose_left = 0.0
+	frozen = false
+	_cooldowns.clear()
+	controller.clear()
+	_enter(Fighter.State.IDLE, data.idle, &"idle")
+	_update_look(0.0)
+	health_changed.emit(health, MAX_HEALTH)
+	meter_changed.emit(meter)
+
+
+func _physics_process(delta: float) -> void:
+	if data == null or frozen:
+		return
+	if _pose_left > 0.0:
+		_tick_pose(delta)
+		return
+	controller.tick(null, delta)      # controllers only pass the 2D fighter through
+	if _hitstop > 0.0:
+		_hitstop -= delta
+		return
+	_grace = maxf(_grace - delta, 0.0)
+	_attack_delay -= delta
+	_dash_delay -= delta
+	_step_delay -= delta
+	_since_step += delta
+	_turn_delay -= delta
+	for key: MoveData in _cooldowns:
+		_cooldowns[key] -= delta
+
+	match state:
+		Fighter.State.IDLE, Fighter.State.WALK, Fighter.State.RUN, Fighter.State.CROUCH, Fighter.State.BLOCK:
+			_tick_neutral(delta)
+		Fighter.State.JUMP:
+			_tick_jump()
+		Fighter.State.LIGHT, Fighter.State.HEAVY, Fighter.State.SKILL1, Fighter.State.SKILL2, Fighter.State.SPECIAL:
+			_tick_attack(delta)
+		Fighter.State.BACKDASH:
+			if _step_left > 0.0:
+				_tick_step(delta)
+			else:
+				_tick_backdash(delta)
+		Fighter.State.HITSTUN:
+			_tick_hitstun(delta)
+		Fighter.State.KNOCKDOWN, Fighter.State.KO:
+			_tick_knockdown(delta)
+		Fighter.State.VICTORY:
+			_move_along(0.0)
+
+	if not is_on_floor():
+		velocity.y -= Fighter.GRAVITY * M * delta
+	move_and_slide()
+	_stay_in_ring()
+	model.advance(delta)
+	_update_look(delta)
+
+
+# --- Queries -----------------------------------------------------------------
+
+func is_attacking() -> bool:
+	return state in Fighter.ATTACK_STATES.values()
+
+
+func is_down() -> bool:
+	return state == Fighter.State.KNOCKDOWN or state == Fighter.State.KO
+
+
+func is_resting() -> bool:
+	return is_down() and is_on_floor() and velocity.y <= 0.0
+
+
+func has_connected() -> bool:
+	return _connected
+
+
+## In 2D pixels, so AI ranges and guard distances keep their values.
+func distance_to_opponent() -> float:
+	return FightAxis.flat(opponent.position - position).length() / M
+
+
+func can_use(wanted: MoveData) -> bool:
+	return wanted != null and meter >= cost_of(wanted) and _cooldowns.get(wanted, 0.0) <= 0.0
+
+
+func cost_of(wanted: MoveData) -> float:
+	return SPECIAL_COST if wanted.meter_cost > 0.0 else 0.0
+
+
+func can_ultimate() -> bool:
+	return ultimate != null and meter >= Fighter.MAX_METER and is_on_floor() and not is_ultimate
+
+
+func is_posing() -> bool:
+	return _pose_left > 0.0
+
+
+func is_stepping() -> bool:
+	return state == Fighter.State.BACKDASH and _step_left > 0.0
+
+
+## Still looking at the place the opponent stepped away from.
+func is_turned_away() -> bool:
+	return _off_line or _turn_delay > 0.0
+
+
+## A homing skill that has not finished striking yet: it keeps following.
+func is_tracking() -> bool:
+	return is_attacking() and move == homing and model.step <= _last_live_step()
+
+
+## Whether an attack along `line` from `origin` goes past this fighter's side.
+func sidesteps(origin: Vector3, line: Vector3, attacker: Fighter3D) -> bool:
+	if absf((position - origin).dot(line.cross(Vector3.UP))) > LANE:
+		return true
+	return is_stepping() and attacker.is_turned_away()
+
+
+func is_threatened() -> bool:
+	return threat() != null
+
+
+## The attacking opponent or the projectile that is about to arrive, if any.
+func threat() -> Node3D:
+	if opponent.is_attacking() and distance_to_opponent() < Fighter.GUARD_DISTANCE:
+		return opponent
+	for node: Node in get_tree().get_nodes_in_group(&"projectiles_3d"):
+		if (node as Projectile3D).is_threat_to(self):
+			return node
+	return null
+
+
+func threat_height() -> HitHeight.Kind:
+	var source: Node3D = threat()
+	if source is Projectile3D:
+		return (source as Projectile3D).height
+	return opponent.hit_height
+
+
+func is_ducking() -> bool:
+	if not is_on_floor():
+		return false
+	return state == Fighter.State.CROUCH or (state == Fighter.State.BLOCK and _stun > 0.0 and _ducked)
+
+
+# --- States ------------------------------------------------------------------
+
+func _tick_neutral(delta: float) -> void:
+	if state == Fighter.State.BLOCK and _stun > 0.0:
+		_stun -= delta
+		_slow_down(delta)
+		_switch_guard()
+		return
+	if not is_on_floor():
+		_enter(Fighter.State.JUMP, data.jump, &"jump_rise")
+		return
+	face_opponent()
+	if _try_attack():
+		return
+	var way: int = _wanted_step()
+	if way != 0 and _step_delay <= 0.0:
+		_start_step(way)
+		return
+	if controller.jump:
+		_jump()
+		return
+	if controller.dash == -facing and _dash_delay <= 0.0:
+		controller.dash = 0.0
+		_dash_left = Fighter.BACKDASH_TIME
+		_move_along(-Fighter.BACKDASH_SPEED * M)
+		_enter(Fighter.State.BACKDASH, data.jump, &"backdash")
+	elif controller.down:
+		_move_along(0.0)
+		_enter(Fighter.State.CROUCH, data.crouch, &"block_low" if is_threatened() else &"crouch", false)
+	elif _holds_back() and is_threatened():
+		_move_along(0.0)
+		_ducked = false
+		_enter(Fighter.State.BLOCK, data.block, &"block", false)
+	elif controller.move != 0.0 and controller.run and not _holds_back():
+		_move_along(controller.move * facing * data.run_speed * M)
+		_enter(Fighter.State.RUN, data.run, &"run", false)
+	elif controller.move != 0.0:
+		_move_along(controller.move * facing * data.walk_speed * M * (0.8 if _holds_back() else 1.0))
+		_enter(Fighter.State.WALK, data.walk, &"walk_back" if _holds_back() else &"walk", false)
+	else:
+		_slow_down(delta)
+		_enter(Fighter.State.IDLE, data.idle, &"idle", false)
+
+
+func _jump() -> void:
+	_move_along(controller.move * facing * maxf(data.walk_speed * 1.35 * M, FightAxis.flat(velocity).length()))
+	velocity.y = data.jump_velocity * M
+	_enter(Fighter.State.JUMP, data.jump, &"jump_rise")
+
+
+# --- Sidestep ----------------------------------------------------------------
+
+## -1 steps away from the camera, 1 toward it.
+func _start_step(way: int) -> void:
+	_clear_step_wish()
+	_turn_delay = 0.0
+	_off_line = false
+	_attack_delay = 0.0          # a hit may follow at once
+	face_opponent()
+	_step_way = axis.depth * way
+	_step_left = STEP_TIME
+	opponent.on_opponent_step()
+	var to_the_right: bool = _step_way.dot(heading.cross(Vector3.UP)) > 0.0
+	_enter(Fighter.State.BACKDASH, data.jump, &"step_right" if to_the_right else &"step_left")
+
+
+## Quick at first, slower toward the end. Always looks at the opponent.
+func _tick_step(delta: float) -> void:
+	face_opponent()
+	_step_left -= delta
+	var pace: float = 2.0 * STEP_DISTANCE / STEP_TIME * maxf(_step_left / STEP_TIME, 0.0)
+	velocity = _step_way * pace + Vector3(0, velocity.y, 0)
+	if _step_left <= STEP_TIME - STEP_CANCEL:
+		_since_step = 0.0
+		if _try_attack():
+			velocity = _step_way * pace * 0.35
+			_step_delay = STEP_DELAY
+			return
+	if _step_left <= 0.0:
+		_since_step = 0.0
+		_step_delay = STEP_DELAY
+		_move_along(0.0)
+		_enter(Fighter.State.IDLE, data.idle, &"idle")
+
+
+## The other one stepped aside. Unless this fighter stepped too, they keep
+## looking the old way for a moment, and a running attack misses.
+func on_opponent_step() -> void:
+	if is_tracking() or is_stepping() or _since_step < STEP_TOGETHER:
+		return
+	_turn_delay = TURN_DELAY
+	_off_line = is_attacking()
+
+
+func _wanted_step() -> int:
+	if controller is PlayerController3D:
+		return (controller as PlayerController3D).step
+	if controller is AIController3D:
+		return (controller as AIController3D).step
+	return 0
+
+
+func _clear_step_wish() -> void:
+	if controller is PlayerController3D:
+		(controller as PlayerController3D).step = 0
+	elif controller is AIController3D:
+		(controller as AIController3D).step = 0
+
+
+## A blocker may change between standing and ducking from one hit to the next.
+func _switch_guard() -> void:
+	var ducks: bool = controller.down
+	if ducks == _ducked or not (ducks or _holds_back()):
+		return
+	_ducked = ducks
+	_enter(Fighter.State.BLOCK, data.block, &"block_low" if _ducked else &"block")
+
+
+func _tick_jump() -> void:
+	if is_on_floor() and velocity.y <= 0.0:
+		_enter(Fighter.State.IDLE, data.idle, &"idle")
+		return
+	var pose: int = 0 if velocity.y > 350.0 * M else (1 if velocity.y > -350.0 * M else 2)
+	model.show_step(pose)
+	if controller.wanted_action() in [&"light", &"heavy"]:
+		_try_attack()
+
+
+func _tick_attack(delta: float) -> void:
+	_attack_age += delta
+	if _attack_age <= LATE_AIM and not is_ultimate and hit_height == HitHeight.Kind.MIDDLE:
+		_apply_late_aim()
+	var step: int = model.step
+	# Follows an opponent who moves during the windup, unless they stepped away.
+	var follows: bool = step < _first_live_step() or is_tracking()
+	if not _off_line and is_on_floor() and opponent.is_on_floor() and follows:
+		face_opponent()
+	hitbox.aim(heading)
+	if step != _seen_step:
+		_seen_step = step
+		_on_attack_step(step)
+	if move.lunge != Vector2.ZERO and step >= move.lunge_steps.x and step <= move.lunge_steps.y:
+		_move_along(_lunge_speed() * M)
+	elif _is_chasing():
+		_move_along(HOMING_PACE * M)
+	elif is_on_floor():
+		_slow_down(delta)
+	if hitbox.tick(step, delta):
+		_connected = true
+	if _connected and not move.is_active(step) and _try_attack():
+		return
+	var whiffed: bool = move.whiff_step >= 0 and step >= move.whiff_step and not _connected
+	if model.finished or whiffed:
+		hitbox.disarm()
+		_attack_delay = Fighter.ATTACK_DELAY
+		if _off_line:
+			_off_line = false
+			_turn_delay = maxf(_turn_delay, TURN_AFTER_ATTACK)
+		if is_on_floor():
+			_enter(Fighter.State.IDLE, data.idle, &"idle")
+		else:
+			_enter(Fighter.State.JUMP, data.jump, &"jump_fall")
+
+
+func _first_live_step() -> int:
+	if move.active_steps.x >= 0:
+		return move.active_steps.x
+	return move.spawn_steps[0] if not move.spawn_steps.is_empty() else 0
+
+
+func _last_live_step() -> int:
+	return move.active_steps.y if move.active_steps.x >= 0 else _first_live_step()
+
+
+func _lunge_speed() -> float:
+	if _is_chasing():
+		return maxf(move.lunge.x, HOMING_PACE)
+	if move.lunge.x > 0.0 and distance_to_opponent() <= LUNGE_GAP and move in look.direction_moves():
+		return 0.0
+	return move.lunge.x
+
+
+## A homing strike makes up for the distance a sidestep has opened.
+func _is_chasing() -> bool:
+	if move.active_steps.x < 0 or not is_tracking() or distance_to_opponent() <= HOMING_GAP:
+		return false
+	return opponent.is_stepping() or opponent._since_step < HOMING_MEMORY
+
+
+## A quick step away that cannot block. Light and heavy turn it into its own attack.
+func _tick_backdash(delta: float) -> void:
+	_slow_down(delta)
+	_dash_left -= delta
+	if _dash_left <= Fighter.BACKDASH_TIME - BACKDASH_CANCEL and controller.wanted_action() in [&"light", &"heavy"]:
+		if _try_attack():
+			_dash_delay = Fighter.BACKDASH_DELAY
+			return
+	if _dash_left <= 0.0:
+		_dash_delay = Fighter.BACKDASH_DELAY
+		_enter(Fighter.State.IDLE, data.idle, &"idle")
+
+
+func _tick_hitstun(delta: float) -> void:
+	_slow_down(delta * 0.5)
+	_stun -= delta
+	if _stun <= 0.0:
+		_end_combo()
+		_enter(Fighter.State.IDLE, data.idle, &"idle")
+
+
+func _tick_knockdown(delta: float) -> void:
+	if not is_on_floor() or velocity.y > 0.0:
+		return
+	_slow_down(delta)
+	if model.clip == data.launched:
+		model.play_clip(data.lying, &"lying")
+		_lie = Fighter.LIE_TIME
+	_lie -= delta
+	if state == Fighter.State.KO or _lie > 0.0:
+		return
+	if model.clip == data.lying:
+		_end_combo()
+		model.play_clip(data.get_up, &"get_up")
+	elif model.finished:
+		_grace = Fighter.WAKE_GRACE
+		_enter(Fighter.State.IDLE, data.idle, &"idle")
+
+
+# --- Attacking ---------------------------------------------------------------
+
+func _try_attack() -> bool:
+	var action: StringName = controller.wanted_action()
+	if action == &"" or (_attack_delay > 0.0 and not is_attacking()):
+		return false
+	if action == ULTIMATE:
+		return _start_ultimate()
+	var next_chain: int = 0
+	var directed: MoveData = _direction_move(action)
+	if directed:
+		action = &"heavy"          # the same rank for cancels
+	if is_attacking():
+		# Cancels only go upward (light > heavy > skills > special) or along the light chain.
+		var next: Fighter.State = Fighter.ATTACK_STATES[action]
+		if next == Fighter.State.LIGHT and state == Fighter.State.LIGHT:
+			next_chain = _chain + 1
+			if next_chain >= data.lights.size():
+				return false
+		elif next <= state or (state == Fighter.State.SKILL1 and next == Fighter.State.SKILL2):
+			return false
+	var wanted: MoveData = directed if directed else data.get_move(action, controller.wants_low(), next_chain)
+	if not can_use(wanted):
+		return false
+	controller.consume_action()
+	_chain = next_chain
+	_action = action
+	hit_height = _wanted_height()
+	_add_meter(-cost_of(wanted))
+	_start_move(wanted)
+	return true
+
+
+## The attack that belongs to the direction held with light or heavy, or to the
+## dash they come out of. Never in the middle of a combo or in the air.
+func _direction_move(action: StringName) -> MoveData:
+	if action not in [&"light", &"heavy"] or is_attacking() or not is_on_floor():
+		return null
+	if state == Fighter.State.BACKDASH and not is_stepping():
+		return look.dash_back
+	if controller.move == 0.0:
+		return null
+	if _holds_back():
+		return look.back
+	return look.dash_forward if controller.run else look.forward
+
+
+func _start_ultimate() -> bool:
+	if not can_ultimate():
+		return false
+	controller.consume_action()
+	_add_meter(-Fighter.MAX_METER)
+	face_opponent()
+	hitbox.disarm()
+	velocity = Vector3.ZERO
+	move = ultimate
+	hit_height = HitHeight.Kind.MIDDLE
+	_connected = false
+	_off_line = is_turned_away()
+	_pose_left = POSE_TIME
+	_enter(Fighter.State.SPECIAL, ultimate.clip, &"ultimate_pose")
+	is_ultimate = true
+	ultimate_started.emit(self)
+	return true
+
+
+## The cutscene: only this fighter moves.
+func _tick_pose(delta: float) -> void:
+	_pose_left -= delta
+	model.advance(delta)
+	_update_look(delta)
+	if _pose_left > 0.0:
+		return
+	_seen_step = -1
+	_enter(Fighter.State.SPECIAL, ultimate.clip, ULTIMATE)
+	hitbox.arm(ultimate, hit_height)
+	ultimate_released.emit(self)
+
+
+func _wanted_height() -> HitHeight.Kind:
+	if controller is PlayerController3D:
+		return (controller as PlayerController3D).aim
+	if controller is AIController3D:
+		return (controller as AIController3D).aim
+	return HitHeight.Kind.MIDDLE
+
+
+## Attack and direction are rarely pressed in the very same frame.
+func _apply_late_aim() -> void:
+	if not controller is PlayerController3D:
+		return
+	var aim: HitHeight.Kind = (controller as PlayerController3D).held_aim()
+	if aim == HitHeight.Kind.MIDDLE:
+		return
+	var wanted: MoveData = move
+	if move not in look.direction_moves():
+		wanted = data.get_move(_action, aim == HitHeight.Kind.LOWER, _chain)
+	if wanted != move:
+		if not can_use(wanted):
+			return
+		_cooldowns.erase(move)
+	hit_height = aim
+	_start_move(wanted)
+
+
+func _start_move(new_move: MoveData) -> void:
+	move = new_move
+	if move == homing:
+		_turn_delay = 0.0          # finds someone who has just stepped, too
+		_off_line = false
+	if is_on_floor():
+		face_opponent()
+	_connected = false
+	is_ultimate = false
+	_seen_step = -1
+	_attack_age = 0.0
+	_off_line = is_turned_away()
+	_cooldowns[move] = move.cooldown
+	if move.effect:
+		effect_requested.emit(move.effect, position + Vector3(0, 110.0 * M, 0))
+	if move.escape_distance > 0.0:
+		move_and_collide(-heading * move.escape_distance * M)
+	var clip: StringName = clip_name_of(move) + HitHeight.SUFFIX[hit_height]
+	_enter(Fighter.ATTACK_STATES[_action], move.clip, clip if model.has_clip(clip) else clip_name_of(move))
+	hitbox.arm(move, hit_height)
+
+
+func _on_attack_step(step: int) -> void:
+	if step == move.lunge_steps.x and move.lunge.y != 0.0:
+		velocity.y = -move.lunge.y * M
+	if move.projectile and step in move.spawn_steps:
+		var shot: int = move.spawn_steps.find(step)
+		var offset: Vector2 = move.projectile.spawn_offset
+		offset.y += move.projectile.spread * (shot % 3 - 1)
+		offset.x += move.projectile.scatter * shot
+		projectile_fired.emit(move.projectile, position + heading * offset.x * M + Vector3(0, -offset.y * M, 0), self)
+
+
+# --- Taking damage -----------------------------------------------------------
+
+## `line` is the flat direction the attack travels in.
+func receive_hit(hit: HitData, line: Vector3, attacker: Fighter3D, last_hit: bool = true,
+		height: HitHeight.Kind = HitHeight.Kind.MIDDLE, ultimate_hit: bool = false) -> Fighter.HitResult:
+	if is_down() or state == Fighter.State.VICTORY or _grace > 0.0 or (is_attacking() and move.invulnerable):
+		return Fighter.HitResult.MISS
+	if hit.is_grab and not is_on_floor():
+		return Fighter.HitResult.MISS
+	# Grabs cannot be blocked, so the height does not matter for them. Ultimates
+	# are middle hits that go through a block.
+	var result: Fighter.HitResult = Fighter.HitResult.HIT if hit.is_grab else _defend(height)
+	if ultimate_hit and result == Fighter.HitResult.BLOCKED:
+		result = Fighter.HitResult.HIT
+	var contact: Vector3 = position - line * 25.0 * M + axis.depth * 0.25 + Vector3(0, hurtbox.height() * HitHeight.CONTACT[height], 0)
+	if result == Fighter.HitResult.BLOCKED:
+		_take_blocked_hit(hit, line, attacker, contact)
+	elif result == Fighter.HitResult.HIT:
+		_take_clean_hit(hit, line, attacker, last_hit, contact, ultimate_hit)
+	return result
+
+
+## What the current stance does against a hit of this height (see HitHeight).
+func _defend(height: HitHeight.Kind) -> Fighter.HitResult:
+	var airborne: bool = not is_on_floor()
+	match height:
+		HitHeight.Kind.UPPER:
+			if is_ducking():
+				return Fighter.HitResult.MISS
+		HitHeight.Kind.MIDDLE:
+			if airborne and position.y >= HitHeight.HIGH_JUMP * M:
+				return Fighter.HitResult.MISS
+		HitHeight.Kind.LOWER:
+			if airborne:
+				return Fighter.HitResult.MISS
+			return Fighter.HitResult.BLOCKED if is_ducking() else Fighter.HitResult.HIT
+	return Fighter.HitResult.BLOCKED if _is_guarding() else Fighter.HitResult.HIT
+
+
+func _take_blocked_hit(hit: HitData, line: Vector3, attacker: Fighter3D, contact: Vector3) -> void:
+	# Chip damage wears a blocker down but never finishes them.
+	_set_health(maxf(health - hit.damage * Fighter.CHIP_RATIO, minf(health, 1.0)))
+	_add_meter(Fighter.METER_GUARD)
+	attacker._add_meter(hit.damage * Fighter.METER_BLOCKED)
+	_stun = hit.blockstun
+	_ducked = state == Fighter.State.CROUCH or (state == Fighter.State.BLOCK and _ducked)
+	velocity = line * absf(hit.knockback.x) * 0.7 * M
+	_enter(Fighter.State.BLOCK, data.block_hit, &"block_low_hit" if _ducked else &"block_hit")
+	_freeze(hit, attacker, 0.7)
+	impact.emit(contact, 0.6, true)
+
+
+func _take_clean_hit(hit: HitData, line: Vector3, attacker: Fighter3D, last_hit: bool, contact: Vector3,
+		ultimate_hit: bool = false) -> void:
+	_combo += 1
+	combo_taken.emit(_combo)
+	var damage: float = hit.damage * maxf(1.0 - 0.08 * (_combo - 1), 0.4)
+	if ultimate_hit:
+		damage = health * ULTIMATE_SHARE if health >= ULTIMATE_LOW else ULTIMATE_LOW_DAMAGE
+	else:
+		attacker._add_meter(hit.damage * Fighter.METER_HIT)
+	attacker.heal(minf(damage, health) * LIFE_STEAL)
+	_set_health(health - damage)
+	_add_meter(damage * Fighter.METER_HURT)
+	hitbox.disarm()
+	_off_line = false
+	_freeze(hit, attacker, 1.0)
+	impact.emit(contact, 5.5 if ultimate_hit else clampf(hit.damage / 8.0, 0.6, 2.2), false)
+
+	var push: Vector2 = hit.knockback * Vector2(-1.0 if hit.throws_behind else 1.0, 1.0)
+	var falls: bool = (hit.launches and last_hit) or not is_on_floor() or _combo >= Fighter.MAX_COMBO
+	if health <= 0.0:
+		_fall(Fighter.State.KO, push, line)
+		knocked_out.emit()
+	elif falls:
+		_fall(Fighter.State.KNOCKDOWN, push, line)
+	else:
+		velocity = line * push.x * M * (1.0 if last_hit else 0.3) + Vector3(0, velocity.y, 0)
+		_stun = hit.hitstun
+		_enter(Fighter.State.HITSTUN, data.hitstun, &"hitstun")
+
+
+func _fall(new_state: Fighter.State, push: Vector2, line: Vector3) -> void:
+	# Data uses negative y for up; 3D flips it.
+	velocity = (line * push.x + Vector3(0, -minf(push.y, -420.0), 0)) * M
+	_enter(new_state, data.launched, &"launched")
+
+
+## Hitstop. A projectile's shooter is far away and keeps moving.
+func _freeze(hit: HitData, attacker: Fighter3D, ratio: float) -> void:
+	_hitstop = hit.hitstop * ratio
+	if hit is MoveData:
+		attacker._hitstop = _hitstop
+
+
+func _end_combo() -> void:
+	_combo = 0
+	combo_taken.emit(0)
+
+
+# --- Helpers -----------------------------------------------------------------
+
+func heal(amount: float) -> void:
+	if health > 0.0:
+		_set_health(health + amount)
+
+
+## Full health, and meter for the one who practises.
+func refill(with_meter: bool) -> void:
+	_set_health(MAX_HEALTH)
+	if with_meter:
+		_add_meter(Fighter.MAX_METER)
+
+
+func celebrate() -> void:
+	hitbox.disarm()
+	face_opponent()
+	_enter(Fighter.State.VICTORY, data.victory, &"victory")
+
+
+func face_opponent() -> void:
+	if opponent == null or _turn_delay > 0.0:
+		return
+	var line: Vector3 = FightAxis.flat(opponent.position - position)
+	if line.length() > 4.0 * M:
+		heading = line.normalized()
+
+
+## Flat speed along the heading; jumping and falling are left alone.
+func _move_along(speed: float) -> void:
+	velocity = heading * speed + Vector3(0, velocity.y, 0)
+
+
+func _stay_in_ring() -> void:
+	var spot: Vector3 = FightAxis.flat(position)
+	if spot.length() > RING:
+		spot = spot.normalized() * RING
+		position = Vector3(spot.x, position.y, spot.z)
+
+
+func _holds_back() -> bool:
+	return controller.move != 0.0 and signf(controller.move) == -facing
+
+
+func _is_guarding() -> bool:
+	if not is_on_floor() or state not in Fighter.NEUTRAL_STATES or state == Fighter.State.RUN:
+		return false
+	if state == Fighter.State.BLOCK and _stun > 0.0:
+		return not _ducked
+	return _holds_back() and not controller.down
+
+
+## clip carries the shared step timing, clip_name the skeletal animation.
+func _enter(new_state: Fighter.State, clip: AnimClip, clip_name: StringName, restart: bool = true) -> void:
+	state = new_state
+	model.play_clip(clip, clip_name, restart)
+	model.set_guard(state == Fighter.State.BLOCK)
+	if state != Fighter.State.SPECIAL:
+		is_ultimate = false
+	if state != Fighter.State.BACKDASH:
+		_step_left = 0.0
+	if state != Fighter.State.BLOCK:
+		_ducked = false
+	var low: bool = state == Fighter.State.CROUCH or _ducked or is_down()
+	hurtbox.set_height(Fighter.LOW_HEIGHT if low else Fighter.STAND_HEIGHT)
+
+
+func _slow_down(delta: float) -> void:
+	var slide: Vector3 = FightAxis.flat(velocity).move_toward(Vector3.ZERO, Fighter.FRICTION * M * delta)
+	velocity = Vector3(slide.x, velocity.y, slide.z)
+
+
+func _set_health(value: float) -> void:
+	health = clampf(value, 0.0, MAX_HEALTH)
+	health_changed.emit(health, MAX_HEALTH)
+
+
+func _add_meter(amount: float) -> void:
+	meter = clampf(meter + amount, 0.0, Fighter.MAX_METER)
+	meter_changed.emit(meter)
+
+
+## "Tide & Ember Kick" -> tide_ember_kick
+static func clip_name_of(wanted: MoveData) -> StringName:
+	return StringName(wanted.display_name.to_lower().replace("& ", "").replace(" ", "_"))
+
+
+func _update_look(delta: float) -> void:
+	model.face(heading, facing, delta)
+	model.set_striking(is_attacking() and move.is_active(model.step), hit_height, delta)
+	# Blink while protected after getting up; vanish in the smoke.
+	var hidden: bool = is_attacking() and move.escape_distance > 0.0 and model.step == 0
+	model.visible = not hidden and (_grace <= 0.0 or fmod(_grace, 0.12) < 0.07)

@@ -1,0 +1,144 @@
+[gd_resource type="Resource" script_class="FighterLook3D" format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/3d/effects/wind_aura.tscn" id="1_nx1ju"]
+[ext_resource type="PackedScene" path="res://scenes/3d/weapons/katana.tscn" id="1_rjcgs"]
+[ext_resource type="PackedScene" path="res://assets/models/ninja/ninja_rigged.glb" id="2_ofu7b"]
+[ext_resource type="Script" path="res://scripts/3d/fighter/fighter_look_3d.gd" id="3_6oju7"]
+[ext_resource type="Script" path="res://scripts/resources/anim_clip.gd" id="5_iivmf"]
+[ext_resource type="Script" path="res://scripts/resources/move_data.gd" id="6_nvj6w"]
+
+[sub_resource type="Resource" id="Resource_nvj6w"]
+script = ExtResource("5_iivmf")
+row = &"retreating_slash"
+frames = PackedInt32Array(0, 1, 2, 3, 4)
+fps = 13.0
+
+[sub_resource type="Resource" id="Resource_mmpi6"]
+script = ExtResource("6_nvj6w")
+display_name = "Retreating Slash"
+clip = SubResource("Resource_nvj6w")
+active_steps = Vector2i(1, 2)
+hit_rect = Rect2(10, -205, 170, 110)
+lunge = Vector2(-240, 0)
+lunge_steps = Vector2i(1, 3)
+spawn_steps = PackedInt32Array()
+ai_range = Vector2(0, 140)
+damage = 6.5
+knockback = Vector2(480, 0)
+hitstun = 0.34
+hitstop = 0.09
+
+[sub_resource type="Resource" id="Resource_2plgm"]
+script = ExtResource("5_iivmf")
+row = &"returning_draw"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5)
+fps = 13.0
+
+[sub_resource type="Resource" id="Resource_cs180"]
+script = ExtResource("6_nvj6w")
+display_name = "Returning Draw"
+clip = SubResource("Resource_2plgm")
+active_steps = Vector2i(2, 3)
+hit_rect = Rect2(10, -205, 175, 120)
+lunge = Vector2(880, 0)
+lunge_steps = Vector2i(1, 3)
+spawn_steps = PackedInt32Array()
+ai_range = Vector2(0, 260)
+damage = 9.0
+knockback = Vector2(420, 0)
+hitstun = 0.42
+hitstop = 0.09
+
+[sub_resource type="Resource" id="Resource_4rlp2"]
+script = ExtResource("5_iivmf")
+row = &"flying_knee"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7)
+fps = 14.0
+
+[sub_resource type="Resource" id="Resource_dkrgu"]
+script = ExtResource("6_nvj6w")
+display_name = "Flying Knee"
+clip = SubResource("Resource_4rlp2")
+active_steps = Vector2i(2, 4)
+hit_rect = Rect2(0, -220, 120, 170)
+lunge = Vector2(640, 0)
+lunge_steps = Vector2i(0, 4)
+spawn_steps = PackedInt32Array()
+ai_range = Vector2(120, 330)
+damage = 11.0
+knockback = Vector2(420, -560)
+hitstun = 0.4
+hitstop = 0.12
+launches = true
+
+[sub_resource type="Resource" id="Resource_y7mfy"]
+script = ExtResource("5_iivmf")
+row = &"piercing_lunge"
+frames = PackedInt32Array(0, 1, 2, 3, 4)
+fps = 13.0
+
+[sub_resource type="Resource" id="Resource_kuh84"]
+script = ExtResource("6_nvj6w")
+display_name = "Piercing Lunge"
+clip = SubResource("Resource_y7mfy")
+active_steps = Vector2i(2, 2)
+hit_rect = Rect2(20, -200, 185, 80)
+lunge = Vector2(420, 0)
+lunge_steps = Vector2i(0, 2)
+spawn_steps = PackedInt32Array()
+ai_range = Vector2(90, 210)
+damage = 8.0
+knockback = Vector2(320, 0)
+hitstun = 0.38
+hitstop = 0.09
+
+[sub_resource type="Resource" id="Resource_nx1ju"]
+script = ExtResource("5_iivmf")
+row = &"ultimate"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)
+fps = 12.0
+
+[sub_resource type="Resource" id="Resource_iivmf"]
+script = ExtResource("6_nvj6w")
+display_name = "Thousand Cuts"
+clip = SubResource("Resource_nx1ju")
+active_steps = Vector2i(3, 6)
+hit_rect = Rect2(-10, -220, 170, 200)
+meter_cost = 100.0
+invulnerable = true
+lunge = Vector2(2300, 0)
+lunge_steps = Vector2i(3, 6)
+spawn_steps = PackedInt32Array()
+ai_range = Vector2(0, 760)
+knockback = Vector2(360, -880)
+hitstun = 0.6
+hitstop = 0.24
+launches = true
+
+[resource]
+script = ExtResource("3_6oju7")
+model = ExtResource("2_ofu7b")
+ultimate = SubResource("Resource_iivmf")
+forward = SubResource("Resource_kuh84")
+back = SubResource("Resource_mmpi6")
+dash_forward = SubResource("Resource_dkrgu")
+dash_back = SubResource("Resource_cs180")
+homing = &"skill2"
+held = ExtResource("1_rjcgs")
+effect_for = Dictionary[StringName, PackedScene]({
+&"ultimate": ExtResource("1_nx1ju"),
+&"ultimate_pose": ExtResource("1_nx1ju")
+})
+effect_bone = Dictionary[StringName, StringName]({
+&"ultimate": &"RightHand",
+&"ultimate_pose": &"RightHand"
+})
+trail_color = Color(0.75, 0.88, 1, 0.5)
+trail_from = 0.2
+trail_to = 0.86
+trail_to_for = Dictionary[StringName, float]({
+&"flying_knee": 0.34
+})
+strike_bone = Dictionary[StringName, StringName]({
+&"flying_knee": &"RightLowerLeg"
+})

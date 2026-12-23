@@ -1,0 +1,59 @@
+extends Node
+## Choices that survive scene changes: who fights, and who controls player 2.
+
+const ROUNDS_TO_WIN: int = 2
+const SETTINGS: String = "user://settings.cfg"
+const MAIN_MENU: String = "res://scenes/ui/main_menu.tscn"
+const CHARACTER_SELECT: String = "res://scenes/ui/character_select.tscn"
+const MATCH_2D: String = "res://scenes/match/match.tscn"
+const MATCH_3D: String = "res://scenes/3d/match_3d.tscn"
+const ROSTER_PATHS: Array[String] = [
+	"res://assets/fighters/ninja.tres",
+	"res://assets/fighters/wrestler.tres",
+	"res://assets/fighters/elemental.tres",
+	"res://assets/fighters/soldier.tres",
+	"res://assets/fighters/mo.tres",
+	"res://assets/fighters/belal.tres",
+	"res://assets/fighters/sami.tres",
+	"res://assets/fighters/rabaa.tres",
+	"res://assets/fighters/abumeshal.tres",
+]
+
+## The version the menus start. Set to MATCH_2D to play the original.
+var match_scene: String = MATCH_3D
+var roster: Array[FighterData] = []
+var picks: Array[int] = [0, 1]
+var vs_ai: bool = true
+## Practice against a fighter who stands still (3D version only).
+var training: bool = false
+
+
+func _ready() -> void:
+	for path: String in ROSTER_PATHS:
+		if ResourceLoader.exists(path):
+			roster.append(load(path))
+	var settings: ConfigFile = ConfigFile.new()
+	if settings.load(SETTINGS) == OK and settings.get_value("video", "fullscreen", false):
+		set_fullscreen(true)
+
+
+func is_fullscreen() -> bool:
+	return DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
+
+
+## Remembered for the next start.
+func set_fullscreen(on: bool) -> void:
+	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if on else DisplayServer.WINDOW_MODE_WINDOWED)
+	var settings: ConfigFile = ConfigFile.new()
+	settings.set_value("video", "fullscreen", on)
+	settings.save(SETTINGS)
+
+
+func fighter(player: int) -> FighterData:
+	return roster[picks[player] % roster.size()]
+
+
+func go_to(scene: String) -> void:
+	get_tree().paused = false
+	Engine.time_scale = 1.0
+	get_tree().change_scene_to_file(scene)

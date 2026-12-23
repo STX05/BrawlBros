@@ -1,0 +1,184 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/ui/stat_bar.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/ui/round_pips.gd" id="3"]
+[ext_resource type="Theme" path="res://assets/theme/game_theme.tres" id="4"]
+
+[node name="Hud" type="CanvasLayer" node_paths=PackedStringArray("health_bars", "meter_bars", "pips", "names", "combos", "timer_label", "message", "sub_message")]
+script = ExtResource("1")
+health_bars = [NodePath("Root/Health1"), NodePath("Root/Health2")]
+meter_bars = [NodePath("Root/Meter1"), NodePath("Root/Meter2")]
+pips = [NodePath("Root/Pips1"), NodePath("Root/Pips2")]
+names = [NodePath("Root/Name1"), NodePath("Root/Name2")]
+combos = [NodePath("Root/Combo1"), NodePath("Root/Combo2")]
+timer_label = NodePath("Root/Timer")
+message = NodePath("Root/Message")
+sub_message = NodePath("Root/SubMessage")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("4")
+[node name="Health1" type="Control" parent="Root"]
+offset_left = 50.0
+offset_top = 34.0
+offset_right = 560.0
+offset_bottom = 62.0
+mouse_filter = 2
+script = ExtResource("2")
+fill = Color(0.95, 0.7, 0.24, 1)
+full_color = Color(1, 1, 1, 1)
+mirrored = false
+highlight_full = false
+[node name="Health2" type="Control" parent="Root"]
+offset_left = 720.0
+offset_top = 34.0
+offset_right = 1230.0
+offset_bottom = 62.0
+mouse_filter = 2
+script = ExtResource("2")
+fill = Color(0.95, 0.7, 0.24, 1)
+full_color = Color(1, 1, 1, 1)
+mirrored = true
+highlight_full = false
+[node name="Meter1" type="Control" parent="Root"]
+offset_left = 50.0
+offset_top = 674.0
+offset_right = 370.0
+offset_bottom = 690.0
+mouse_filter = 2
+script = ExtResource("2")
+fill = Color(0.3, 0.65, 0.95, 1)
+full_color = Color(1, 0.95, 0.6, 1)
+mirrored = false
+highlight_full = true
+[node name="Meter2" type="Control" parent="Root"]
+offset_left = 910.0
+offset_top = 674.0
+offset_right = 1230.0
+offset_bottom = 690.0
+mouse_filter = 2
+script = ExtResource("2")
+fill = Color(0.3, 0.65, 0.95, 1)
+full_color = Color(1, 0.95, 0.6, 1)
+mirrored = true
+highlight_full = true
+[node name="Pips1" type="Control" parent="Root"]
+offset_left = 470.0
+offset_top = 72.0
+offset_right = 574.0
+offset_bottom = 100.0
+mouse_filter = 2
+script = ExtResource("3")
+mirrored = false
+[node name="Pips2" type="Control" parent="Root"]
+offset_left = 706.0
+offset_top = 72.0
+offset_right = 810.0
+offset_bottom = 100.0
+mouse_filter = 2
+script = ExtResource("3")
+mirrored = true
+[node name="Name1" type="Label" parent="Root"]
+offset_left = 56.0
+offset_top = 70.0
+offset_right = 466.0
+offset_bottom = 100.0
+mouse_filter = 2
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 22
+text = "P1"
+horizontal_alignment = 0
+vertical_alignment = 1
+[node name="Name2" type="Label" parent="Root"]
+offset_left = 814.0
+offset_top = 70.0
+offset_right = 1224.0
+offset_bottom = 100.0
+mouse_filter = 2
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 22
+text = "P2"
+horizontal_alignment = 2
+vertical_alignment = 1
+[node name="MeterLabel1" type="Label" parent="Root"]
+offset_left = 50.0
+offset_top = 644.0
+offset_right = 250.0
+offset_bottom = 670.0
+mouse_filter = 2
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 16
+text = "SPECIAL"
+horizontal_alignment = 0
+vertical_alignment = 1
+[node name="MeterLabel2" type="Label" parent="Root"]
+offset_left = 1030.0
+offset_top = 644.0
+offset_right = 1230.0
+offset_bottom = 670.0
+mouse_filter = 2
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 16
+text = "SPECIAL"
+horizontal_alignment = 2
+vertical_alignment = 1
+[node name="Timer" type="Label" parent="Root"]
+offset_left = 580.0
+offset_top = 18.0
+offset_right = 700.0
+offset_bottom = 84.0
+mouse_filter = 2
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 56
+text = "99"
+horizontal_alignment = 1
+vertical_alignment = 1
+[node name="Combo1" type="Label" parent="Root"]
+offset_left = 56.0
+offset_top = 170.0
+offset_right = 356.0
+offset_bottom = 230.0
+mouse_filter = 2
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 44
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+[node name="Combo2" type="Label" parent="Root"]
+offset_left = 924.0
+offset_top = 170.0
+offset_right = 1224.0
+offset_bottom = 230.0
+mouse_filter = 2
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 44
+text = ""
+horizontal_alignment = 2
+vertical_alignment = 1
+[node name="Message" type="Label" parent="Root"]
+offset_left = 140.0
+offset_top = 210.0
+offset_right = 1140.0
+offset_bottom = 330.0
+mouse_filter = 2
+theme_override_constants/outline_size = 22
+theme_override_font_sizes/font_size = 96
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+[node name="SubMessage" type="Label" parent="Root"]
+offset_left = 140.0
+offset_top = 326.0
+offset_right = 1140.0
+offset_bottom = 372.0
+mouse_filter = 2
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 28
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1

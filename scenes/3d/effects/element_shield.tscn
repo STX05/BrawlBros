@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/3d/energy.gdshader" id="1_1732j"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_f2xfu"]
+render_priority = 0
+shader = ExtResource("1_1732j")
+shader_parameter/color = Color(0.45, 0.8, 1, 0.75)
+shader_parameter/bands = 5.0
+shader_parameter/twist = 1.0
+shader_parameter/speed = 0.8
+shader_parameter/rim = 1.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_as8jw"]
+radius = 0.62
+height = 1.24
+radial_segments = 28
+rings = 14
+
+[node name="ElementShield" type="Node3D" unique_id=1474796332]
+
+[node name="Disc" type="MeshInstance3D" parent="." unique_id=1544965082]
+transform = Transform3D(1, 0, 0, 0, 1.25, 0, 0, 0, 0.22, 0, 1.05, 0.42)
+material_override = SubResource("ShaderMaterial_f2xfu")
+mesh = SubResource("SphereMesh_as8jw")

@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/3d/ui/hud_3d.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/3d/ui/split_meter.gd" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/3d/ultimate_banner.tscn" id="4"]
+
+[node name="Hud" node_paths=PackedStringArray("root", "meter_labels", "banner", "health_bars", "meter_bars", "pips", "names", "combos", "timer_label", "message", "sub_message") instance=ExtResource("1")]
+script = ExtResource("2")
+root = NodePath("Root")
+meter_labels = [NodePath("Root/MeterLabel1"), NodePath("Root/MeterLabel2")]
+banner = NodePath("UltimateBanner")
+health_bars = [NodePath("Root/Health1"), NodePath("Root/Health2")]
+meter_bars = [NodePath("Root/Meter1"), NodePath("Root/Meter2")]
+pips = [NodePath("Root/Pips1"), NodePath("Root/Pips2")]
+names = [NodePath("Root/Name1"), NodePath("Root/Name2")]
+combos = [NodePath("Root/Combo1"), NodePath("Root/Combo2")]
+timer_label = NodePath("Root/Timer")
+message = NodePath("Root/Message")
+sub_message = NodePath("Root/SubMessage")
+
+[node name="Meter1" parent="Root" index="2"]
+script = ExtResource("3")
+fill = Color(0.3, 0.65, 0.95, 1)
+highlight_full = true
+
+[node name="Meter2" parent="Root" index="3"]
+script = ExtResource("3")
+fill = Color(0.3, 0.65, 0.95, 1)
+mirrored = true
+highlight_full = true
+
+[node name="UltimateBanner" parent="." index="1" instance=ExtResource("4")]

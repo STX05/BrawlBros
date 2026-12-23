@@ -1,0 +1,335 @@
+[gd_resource type="Resource" script_class="FighterData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/anim_clip.gd" id="1_cfwld"]
+[ext_resource type="Script" path="res://scripts/resources/move_data.gd" id="2_me4yf"]
+[ext_resource type="Script" path="res://scripts/resources/fighter_data.gd" id="3_idynp"]
+[ext_resource type="Script" path="res://scripts/resources/projectile_data.gd" id="4_so5nn"]
+[ext_resource type="Texture2D" path="res://assets/processed/fx/bullet.png" id="5_wjo34"]
+[ext_resource type="Texture2D" path="res://assets/processed/fx/grenade.png" id="6_pd80d"]
+[ext_resource type="Texture2D" path="res://assets/processed/fx/rocket.png" id="7_vro3c"]
+[ext_resource type="Texture2D" path="res://assets/processed/fx/missile.png" id="8_ngxbj"]
+[ext_resource type="SpriteFrames" path="res://assets/processed/soldier/soldier_frames.tres" id="9_cjmyo"]
+
+[sub_resource type="Resource" id="Resource_pwtqw"]
+script = ExtResource("1_cfwld")
+row = &"block_reaction"
+frames = PackedInt32Array(0)
+
+[sub_resource type="Resource" id="Resource_unq4p"]
+script = ExtResource("1_cfwld")
+row = &"block_reaction"
+frames = PackedInt32Array(0, 0)
+fps = 9.0
+
+[sub_resource type="Resource" id="Resource_lo0gn"]
+script = ExtResource("1_cfwld")
+row = &"block_reaction"
+frames = PackedInt32Array(7)
+fps = 5.0
+loop = true
+
+[sub_resource type="Resource" id="Resource_mn5vl"]
+script = ExtResource("1_cfwld")
+row = &"defeat_victory"
+frames = PackedInt32Array(1, 2)
+fps = 9.0
+
+[sub_resource type="Resource" id="Resource_huvxt"]
+script = ExtResource("1_cfwld")
+row = &"heavy_strikes"
+frames = PackedInt32Array(3, 3, 7, 6, 5)
+fps = 12.0
+
+[sub_resource type="Resource" id="Resource_27ptp"]
+script = ExtResource("2_me4yf")
+display_name = "Rifle Butt"
+clip = SubResource("Resource_huvxt")
+active_steps = Vector2i(2, 3)
+hit_rect = Rect2(10, -215, 155, 140)
+lunge = Vector2(240, 0)
+lunge_steps = Vector2i(1, 2)
+spawn_steps = PackedInt32Array()
+damage = 12.5
+knockback = Vector2(900, 0)
+hitstun = 0.5
+hitstop = 0.12
+
+[sub_resource type="Resource" id="Resource_quv8a"]
+script = ExtResource("1_cfwld")
+row = &"block_reaction"
+frames = PackedInt32Array(2, 3)
+fps = 8.0
+
+[sub_resource type="Resource" id="Resource_12leu"]
+script = ExtResource("1_cfwld")
+row = &"stand_idle"
+frames = PackedInt32Array(0, 1, 2, 7, 8, 7, 2, 1)
+fps = 7.0
+loop = true
+
+[sub_resource type="Resource" id="Resource_cm1s8"]
+script = ExtResource("1_cfwld")
+row = &"special_moves"
+frames = PackedInt32Array(6, 6, 6)
+
+[sub_resource type="Resource" id="Resource_fjewo"]
+script = ExtResource("1_cfwld")
+row = &"block_reaction"
+frames = PackedInt32Array(4)
+fps = 8.0
+
+[sub_resource type="Resource" id="Resource_f8t1m"]
+script = ExtResource("1_cfwld")
+row = &"light_strikes"
+frames = PackedInt32Array(7, 8, 7)
+fps = 14.0
+
+[sub_resource type="Resource" id="Resource_lxv5b"]
+script = ExtResource("2_me4yf")
+display_name = "Knife Stab"
+clip = SubResource("Resource_f8t1m")
+active_steps = Vector2i(1, 1)
+hit_rect = Rect2(10, -205, 155, 70)
+spawn_steps = PackedInt32Array()
+knockback = Vector2(170, 0)
+
+[sub_resource type="Resource" id="Resource_j7hd0"]
+script = ExtResource("1_cfwld")
+row = &"light_strikes"
+frames = PackedInt32Array(0, 3, 3, 7)
+fps = 15.0
+
+[sub_resource type="Resource" id="Resource_epn04"]
+script = ExtResource("2_me4yf")
+display_name = "Elbow"
+clip = SubResource("Resource_j7hd0")
+active_steps = Vector2i(1, 2)
+hit_rect = Rect2(10, -210, 135, 80)
+lunge = Vector2(260, 0)
+lunge_steps = Vector2i(0, 1)
+spawn_steps = PackedInt32Array()
+damage = 4.0
+knockback = Vector2(180, 0)
+
+[sub_resource type="Resource" id="Resource_s0uox"]
+script = ExtResource("1_cfwld")
+row = &"light_strikes"
+frames = PackedInt32Array(6, 4, 4, 6)
+fps = 13.0
+
+[sub_resource type="Resource" id="Resource_pihqi"]
+script = ExtResource("2_me4yf")
+display_name = "Front Kick"
+clip = SubResource("Resource_s0uox")
+active_steps = Vector2i(1, 2)
+hit_rect = Rect2(10, -170, 145, 90)
+lunge = Vector2(200, 0)
+lunge_steps = Vector2i(0, 1)
+spawn_steps = PackedInt32Array()
+damage = 6.0
+knockback = Vector2(560, 0)
+hitstun = 0.42
+
+[sub_resource type="Resource" id="Resource_qjqq3"]
+script = ExtResource("1_cfwld")
+row = &"defeat_victory"
+frames = PackedInt32Array(0)
+fps = 8.0
+
+[sub_resource type="Resource" id="Resource_hglsr"]
+script = ExtResource("1_cfwld")
+row = &"walk_run"
+frames = PackedInt32Array(2, 4, 7, 6)
+fps = 11.0
+loop = true
+
+[sub_resource type="Resource" id="Resource_qyp2y"]
+script = ExtResource("1_cfwld")
+row = &"guns_firearms"
+frames = PackedInt32Array(7, 0, 4, 0, 7)
+fps = 13.0
+
+[sub_resource type="Resource" id="Resource_srw56"]
+script = ExtResource("4_so5nn")
+texture = ExtResource("5_wjo34")
+scale = 1.2
+box = Vector2(50, 18)
+spawn_offset = Vector2(150, -180)
+speed = 1500.0
+lifetime = 1.0
+spread = 9.0
+damage = 3.5
+knockback = Vector2(260, 0)
+hitstun = 0.3
+hitstop = 0.03
+
+[sub_resource type="Resource" id="Resource_m1toy"]
+script = ExtResource("2_me4yf")
+display_name = "Rifle Burst"
+clip = SubResource("Resource_qyp2y")
+cooldown = 1.0
+projectile = SubResource("Resource_srw56")
+spawn_steps = PackedInt32Array(1, 2, 3)
+ai_range = Vector2(260, 1100)
+
+[sub_resource type="Resource" id="Resource_5k1uw"]
+script = ExtResource("1_cfwld")
+row = &"guns_firearms"
+frames = PackedInt32Array(3, 3, 7)
+fps = 9.0
+
+[sub_resource type="Resource" id="Resource_vp5lj"]
+script = ExtResource("4_so5nn")
+texture = ExtResource("6_pd80d")
+scale = 1.6
+box = Vector2(46, 40)
+spawn_offset = Vector2(60, -200)
+speed = 520.0
+lift = 620.0
+gravity = 1900.0
+spin = 12.0
+explodes = true
+damage = 11.0
+knockback = Vector2(420, -640)
+hitstop = 0.1
+launches = true
+
+[sub_resource type="Resource" id="Resource_uyutp"]
+script = ExtResource("2_me4yf")
+display_name = "Grenade"
+clip = SubResource("Resource_5k1uw")
+cooldown = 1.3
+projectile = SubResource("Resource_vp5lj")
+spawn_steps = PackedInt32Array(1)
+ai_range = Vector2(280, 520)
+
+[sub_resource type="Resource" id="Resource_7kjc1"]
+script = ExtResource("1_cfwld")
+row = &"heavy_machines"
+frames = PackedInt32Array(1, 1, 2, 1, 1)
+fps = 9.0
+
+[sub_resource type="Resource" id="Resource_ft61q"]
+script = ExtResource("4_so5nn")
+texture = ExtResource("7_vro3c")
+scale = 1.6
+box = Vector2(80, 40)
+spawn_offset = Vector2(170, -213)
+speed = 900.0
+explodes = true
+damage = 15.0
+knockback = Vector2(900, -560)
+hitstop = 0.12
+launches = true
+
+[sub_resource type="Resource" id="Resource_caxre"]
+script = ExtResource("2_me4yf")
+display_name = "Rocket Launcher"
+clip = SubResource("Resource_7kjc1")
+cooldown = 1.8
+projectile = SubResource("Resource_ft61q")
+spawn_steps = PackedInt32Array(3)
+ai_range = Vector2(320, 1100)
+
+[sub_resource type="Resource" id="Resource_p2yry"]
+script = ExtResource("1_cfwld")
+row = &"heavy_machines"
+frames = PackedInt32Array(6, 0, 0, 0, 0, 0, 6)
+fps = 12.0
+
+[sub_resource type="Resource" id="Resource_qp8y4"]
+script = ExtResource("4_so5nn")
+texture = ExtResource("5_wjo34")
+scale = 1.2
+box = Vector2(50, 18)
+spawn_offset = Vector2(185, -102)
+speed = 1500.0
+lifetime = 0.8
+spread = 7.0
+damage = 3.0
+knockback = Vector2(420, 0)
+hitstun = 0.3
+hitstop = 0.02
+
+[sub_resource type="Resource" id="Resource_dnqd1"]
+script = ExtResource("2_me4yf")
+display_name = "Minigun"
+clip = SubResource("Resource_p2yry")
+cooldown = 2.2
+projectile = SubResource("Resource_qp8y4")
+spawn_steps = PackedInt32Array(1, 2, 3, 4, 5)
+ai_range = Vector2(200, 700)
+
+[sub_resource type="Resource" id="Resource_cy8bi"]
+script = ExtResource("1_cfwld")
+row = &"special_moves"
+frames = PackedInt32Array(5, 5, 1, 1, 1, 1, 1, 1, 5)
+fps = 11.0
+
+[sub_resource type="Resource" id="Resource_yknpy"]
+script = ExtResource("4_so5nn")
+texture = ExtResource("8_ngxbj")
+scale = 1.9
+box = Vector2(72, 26)
+spawn_offset = Vector2(130, -150)
+speed = 1050.0
+spread = 45.0
+explodes = true
+damage = 7.5
+knockback = Vector2(520, 0)
+hitstun = 0.4
+hitstop = 0.05
+
+[sub_resource type="Resource" id="Resource_w22kn"]
+script = ExtResource("2_me4yf")
+display_name = "Missile Barrage"
+clip = SubResource("Resource_cy8bi")
+meter_cost = 100.0
+invulnerable = true
+projectile = SubResource("Resource_yknpy")
+spawn_steps = PackedInt32Array(2, 3, 4, 5, 6, 7)
+ai_range = Vector2(160, 1000)
+
+[sub_resource type="Resource" id="Resource_kuy0p"]
+script = ExtResource("1_cfwld")
+row = &"defeat_victory"
+frames = PackedInt32Array(5, 6)
+fps = 2.0
+
+[sub_resource type="Resource" id="Resource_kj353"]
+script = ExtResource("1_cfwld")
+row = &"walk_run"
+frames = PackedInt32Array(0, 1)
+fps = 6.0
+loop = true
+
+[resource]
+script = ExtResource("3_idynp")
+display_name = "Soldier"
+style = "Ranged firepower"
+accent = Color(0.56078434, 0.627451, 0.3137255, 1)
+walk_speed = 215.0
+run_speed = 500.0
+jump_velocity = 1020.0
+ratings = Vector3i(4, 2, 5)
+sprite_frames = ExtResource("9_cjmyo")
+sprite_offset_y = -107.5
+idle = SubResource("Resource_12leu")
+walk = SubResource("Resource_kj353")
+run = SubResource("Resource_hglsr")
+crouch = SubResource("Resource_lo0gn")
+jump = SubResource("Resource_cm1s8")
+block = SubResource("Resource_pwtqw")
+block_hit = SubResource("Resource_unq4p")
+hitstun = SubResource("Resource_quv8a")
+launched = SubResource("Resource_fjewo")
+lying = SubResource("Resource_qjqq3")
+get_up = SubResource("Resource_mn5vl")
+victory = SubResource("Resource_kuy0p")
+lights = Array[ExtResource("2_me4yf")]([SubResource("Resource_lxv5b"), SubResource("Resource_epn04"), SubResource("Resource_pihqi")])
+heavy = SubResource("Resource_27ptp")
+skill1 = SubResource("Resource_m1toy")
+skill1_low = SubResource("Resource_uyutp")
+skill2 = SubResource("Resource_caxre")
+skill2_low = SubResource("Resource_dnqd1")
+special = SubResource("Resource_w22kn")

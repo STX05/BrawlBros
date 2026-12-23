@@ -1,0 +1,272 @@
+[gd_resource type="Resource" script_class="FighterData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/anim_clip.gd" id="1_lr0ig"]
+[ext_resource type="Script" path="res://scripts/resources/move_data.gd" id="2_a5nnc"]
+[ext_resource type="Script" path="res://scripts/resources/fighter_data.gd" id="3_0gpho"]
+[ext_resource type="Script" path="res://scripts/resources/projectile_data.gd" id="4_48ktu"]
+[ext_resource type="Texture2D" path="res://assets/processed/fx/shuriken.png" id="5_8mxw5"]
+[ext_resource type="Texture2D" path="res://assets/processed/fx/smoke.png" id="6_ussbd"]
+[ext_resource type="SpriteFrames" path="res://assets/processed/ninja/ninja_frames.tres" id="7_wuner"]
+
+[sub_resource type="Resource" id="Resource_icrw6"]
+script = ExtResource("1_lr0ig")
+row = &"block_reaction"
+frames = PackedInt32Array(2)
+
+[sub_resource type="Resource" id="Resource_7i2c7"]
+script = ExtResource("1_lr0ig")
+row = &"block_reaction"
+frames = PackedInt32Array(1, 2)
+fps = 9.0
+
+[sub_resource type="Resource" id="Resource_7laxp"]
+script = ExtResource("1_lr0ig")
+row = &"crouch_jump"
+frames = PackedInt32Array(0, 1)
+fps = 5.0
+loop = true
+
+[sub_resource type="Resource" id="Resource_1vv2v"]
+script = ExtResource("1_lr0ig")
+row = &"defeat_victory"
+frames = PackedInt32Array(3, 4)
+fps = 9.0
+
+[sub_resource type="Resource" id="Resource_m141d"]
+script = ExtResource("1_lr0ig")
+row = &"heavy_strikes"
+frames = PackedInt32Array(0, 1, 2, 7, 7, 8)
+fps = 13.0
+
+[sub_resource type="Resource" id="Resource_c7bt8"]
+script = ExtResource("2_a5nnc")
+display_name = "Heavy Strike"
+clip = SubResource("Resource_m141d")
+active_steps = Vector2i(2, 4)
+hit_rect = Rect2(10, -220, 160, 220)
+lunge = Vector2(260, 0)
+lunge_steps = Vector2i(1, 2)
+spawn_steps = PackedInt32Array()
+damage = 12.5
+knockback = Vector2(520, 0)
+hitstun = 0.45
+hitstop = 0.11
+
+[sub_resource type="Resource" id="Resource_4oqhd"]
+script = ExtResource("1_lr0ig")
+row = &"block_reaction"
+frames = PackedInt32Array(3, 4)
+fps = 8.0
+
+[sub_resource type="Resource" id="Resource_cyuec"]
+script = ExtResource("1_lr0ig")
+row = &"stand_idle"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 3, 2, 1)
+fps = 7.0
+loop = true
+
+[sub_resource type="Resource" id="Resource_sma5y"]
+script = ExtResource("1_lr0ig")
+row = &"crouch_jump"
+frames = PackedInt32Array(4, 7, 8)
+
+[sub_resource type="Resource" id="Resource_cbr5l"]
+script = ExtResource("1_lr0ig")
+row = &"block_reaction"
+frames = PackedInt32Array(6)
+fps = 8.0
+
+[sub_resource type="Resource" id="Resource_tvfi6"]
+script = ExtResource("1_lr0ig")
+row = &"light_slashes"
+frames = PackedInt32Array(2, 3, 7)
+fps = 15.0
+
+[sub_resource type="Resource" id="Resource_ah3xl"]
+script = ExtResource("2_a5nnc")
+display_name = "Slash"
+clip = SubResource("Resource_tvfi6")
+active_steps = Vector2i(1, 1)
+hit_rect = Rect2(10, -170, 150, 80)
+spawn_steps = PackedInt32Array()
+damage = 6.0
+knockback = Vector2(170, 0)
+
+[sub_resource type="Resource" id="Resource_8xw34"]
+script = ExtResource("1_lr0ig")
+row = &"light_slashes"
+frames = PackedInt32Array(8, 5, 6, 7)
+fps = 16.0
+
+[sub_resource type="Resource" id="Resource_1ox0l"]
+script = ExtResource("2_a5nnc")
+display_name = "Thrust"
+clip = SubResource("Resource_8xw34")
+active_steps = Vector2i(1, 2)
+hit_rect = Rect2(20, -200, 165, 80)
+lunge = Vector2(220, 0)
+lunge_steps = Vector2i(0, 1)
+spawn_steps = PackedInt32Array()
+damage = 6.0
+knockback = Vector2(190, 0)
+
+[sub_resource type="Resource" id="Resource_4coe4"]
+script = ExtResource("1_lr0ig")
+row = &"light_slashes"
+frames = PackedInt32Array(1, 4, 4, 8)
+fps = 14.0
+
+[sub_resource type="Resource" id="Resource_raqti"]
+script = ExtResource("2_a5nnc")
+display_name = "Rising Cut"
+clip = SubResource("Resource_4coe4")
+active_steps = Vector2i(1, 2)
+hit_rect = Rect2(10, -260, 145, 200)
+spawn_steps = PackedInt32Array()
+damage = 6.0
+knockback = Vector2(420, 0)
+hitstun = 0.4
+
+[sub_resource type="Resource" id="Resource_d101d"]
+script = ExtResource("1_lr0ig")
+row = &"defeat_victory"
+frames = PackedInt32Array(1, 2)
+fps = 8.0
+
+[sub_resource type="Resource" id="Resource_6wlbl"]
+script = ExtResource("1_lr0ig")
+row = &"walk_run"
+frames = PackedInt32Array(4, 5, 7, 8)
+fps = 12.0
+loop = true
+
+[sub_resource type="Resource" id="Resource_ijstr"]
+script = ExtResource("1_lr0ig")
+row = &"ninjutsu_skills"
+frames = PackedInt32Array(1, 1, 0, 0)
+fps = 13.0
+
+[sub_resource type="Resource" id="Resource_xfhyx"]
+script = ExtResource("4_48ktu")
+texture = ExtResource("5_8mxw5")
+scale = 1.5
+box = Vector2(42, 42)
+spawn_offset = Vector2(125, -165)
+speed = 1050.0
+spin = 24.0
+damage = 10.0
+knockback = Vector2(200, 0)
+
+[sub_resource type="Resource" id="Resource_impt4"]
+script = ExtResource("2_a5nnc")
+display_name = "Shuriken"
+clip = SubResource("Resource_ijstr")
+cooldown = 0.7
+projectile = SubResource("Resource_xfhyx")
+spawn_steps = PackedInt32Array(2)
+ai_range = Vector2(260, 900)
+
+[sub_resource type="Resource" id="Resource_syqsv"]
+script = ExtResource("1_lr0ig")
+row = &"ninjutsu_skills"
+frames = PackedInt32Array(4, 5, 5, 5, 7)
+fps = 13.0
+
+[sub_resource type="Resource" id="Resource_ph7gt"]
+script = ExtResource("2_a5nnc")
+display_name = "Dash Strike"
+clip = SubResource("Resource_syqsv")
+active_steps = Vector2i(1, 3)
+hit_rect = Rect2(-10, -200, 120, 180)
+cooldown = 1.2
+lunge = Vector2(1250, 0)
+lunge_steps = Vector2i(0, 3)
+spawn_steps = PackedInt32Array()
+ai_range = Vector2(180, 460)
+damage = 13.0
+knockback = Vector2(380, -520)
+launches = true
+
+[sub_resource type="Resource" id="Resource_7an4l"]
+script = ExtResource("1_lr0ig")
+row = &"ninjutsu_skills"
+frames = PackedInt32Array(3, 4)
+fps = 8.0
+
+[sub_resource type="Resource" id="Resource_f3s83"]
+script = ExtResource("2_a5nnc")
+display_name = "Smoke Escape"
+clip = SubResource("Resource_7an4l")
+cooldown = 2.5
+invulnerable = true
+escape_distance = 380.0
+spawn_steps = PackedInt32Array()
+effect = ExtResource("6_ussbd")
+ai_range = Vector2(0, 130)
+
+[sub_resource type="Resource" id="Resource_kc1qw"]
+script = ExtResource("1_lr0ig")
+row = &"special_moves"
+frames = PackedInt32Array(0, 2, 2, 2, 2, 3, 3, 5, 8)
+fps = 12.0
+
+[sub_resource type="Resource" id="Resource_ykk0y"]
+script = ExtResource("2_a5nnc")
+display_name = "Whirlwind Blade"
+clip = SubResource("Resource_kc1qw")
+active_steps = Vector2i(1, 6)
+hit_rect = Rect2(-60, -250, 230, 250)
+meter_cost = 100.0
+invulnerable = true
+lunge = Vector2(520, 0)
+lunge_steps = Vector2i(0, 5)
+spawn_steps = PackedInt32Array()
+ai_range = Vector2(0, 330)
+damage = 7.0
+knockback = Vector2(560, -620)
+hitstun = 0.4
+hitstop = 0.06
+hits = 5
+launches = true
+
+[sub_resource type="Resource" id="Resource_8j786"]
+script = ExtResource("1_lr0ig")
+row = &"defeat_victory"
+frames = PackedInt32Array(6, 7)
+fps = 3.0
+
+[sub_resource type="Resource" id="Resource_o6p6e"]
+script = ExtResource("1_lr0ig")
+row = &"walk_run"
+frames = PackedInt32Array(0, 1, 2, 3)
+fps = 7.0
+loop = true
+
+[resource]
+script = ExtResource("3_0gpho")
+display_name = "Samurai/Ninja"
+style = "Balanced blade"
+accent = Color(0.84705883, 0.28235295, 0.24313726, 1)
+walk_speed = 260.0
+run_speed = 680.0
+jump_velocity = 1100.0
+ratings = Vector3i(3, 5, 3)
+sprite_frames = ExtResource("7_wuner")
+idle = SubResource("Resource_cyuec")
+walk = SubResource("Resource_o6p6e")
+run = SubResource("Resource_6wlbl")
+crouch = SubResource("Resource_7laxp")
+jump = SubResource("Resource_sma5y")
+block = SubResource("Resource_icrw6")
+block_hit = SubResource("Resource_7i2c7")
+hitstun = SubResource("Resource_4oqhd")
+launched = SubResource("Resource_cbr5l")
+lying = SubResource("Resource_d101d")
+get_up = SubResource("Resource_1vv2v")
+victory = SubResource("Resource_8j786")
+lights = Array[ExtResource("2_a5nnc")]([SubResource("Resource_ah3xl"), SubResource("Resource_1ox0l"), SubResource("Resource_raqti")])
+heavy = SubResource("Resource_c7bt8")
+skill1 = SubResource("Resource_impt4")
+skill2 = SubResource("Resource_ph7gt")
+skill2_low = SubResource("Resource_f3s83")
+special = SubResource("Resource_ykk0y")

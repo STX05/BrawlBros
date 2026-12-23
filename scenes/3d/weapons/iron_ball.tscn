@@ -1,0 +1,135 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k7h4i"]
+albedo_color = Color(0.36, 0.37, 0.41, 1)
+metallic = 0.45
+roughness = 0.42
+
+[sub_resource type="SphereMesh" id="SphereMesh_gh7xd"]
+radius = 0.18
+height = 0.36
+radial_segments = 24
+rings = 12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pk3lv"]
+albedo_color = Color(0.68, 0.7, 0.75, 1)
+metallic = 0.5
+roughness = 0.35
+
+[sub_resource type="TorusMesh" id="TorusMesh_wegom"]
+inner_radius = 0.1746
+outer_radius = 0.189
+rings = 28
+ring_segments = 6
+
+[sub_resource type="TorusMesh" id="TorusMesh_pddmo"]
+inner_radius = 0.1746
+outer_radius = 0.189
+rings = 28
+ring_segments = 6
+
+[sub_resource type="SphereMesh" id="SphereMesh_ai1mo"]
+radius = 0.0234
+height = 0.0468
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="SphereMesh_vuu6l"]
+radius = 0.0234
+height = 0.0468
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="SphereMesh_dsiti"]
+radius = 0.0234
+height = 0.0468
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="SphereMesh_cdod6"]
+radius = 0.0234
+height = 0.0468
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="SphereMesh_22bu0"]
+radius = 0.0234
+height = 0.0468
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="SphereMesh_4kj7p"]
+radius = 0.0234
+height = 0.0468
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="SphereMesh_wqgjq"]
+radius = 0.0234
+height = 0.0468
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="SphereMesh_81x1d"]
+radius = 0.0234
+height = 0.0468
+radial_segments = 8
+rings = 4
+
+[node name="IronBall" type="Node3D" unique_id=1812641932]
+
+[node name="Body" type="Node3D" parent="." unique_id=1829337695]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.17)
+
+[node name="Ball" type="MeshInstance3D" parent="Body" unique_id=1229729795]
+material_override = SubResource("StandardMaterial3D_k7h4i")
+mesh = SubResource("SphereMesh_gh7xd")
+
+[node name="Band" type="MeshInstance3D" parent="Body" unique_id=816754505]
+material_override = SubResource("StandardMaterial3D_pk3lv")
+mesh = SubResource("TorusMesh_wegom")
+
+[node name="Band2" type="MeshInstance3D" parent="Body" unique_id=1284147987]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_pk3lv")
+mesh = SubResource("TorusMesh_pddmo")
+
+[node name="Rivet" type="MeshInstance3D" parent="Body" unique_id=1878866096]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.10392305, -0.10392305, -0.10392305)
+material_override = SubResource("StandardMaterial3D_pk3lv")
+mesh = SubResource("SphereMesh_ai1mo")
+
+[node name="Rivet2" type="MeshInstance3D" parent="Body" unique_id=508127070]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10392305, -0.10392305, -0.10392305)
+material_override = SubResource("StandardMaterial3D_pk3lv")
+mesh = SubResource("SphereMesh_vuu6l")
+
+[node name="Rivet3" type="MeshInstance3D" parent="Body" unique_id=1266582462]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.10392305, 0.10392305, -0.10392305)
+material_override = SubResource("StandardMaterial3D_pk3lv")
+mesh = SubResource("SphereMesh_dsiti")
+
+[node name="Rivet4" type="MeshInstance3D" parent="Body" unique_id=1248116497]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10392305, 0.10392305, -0.10392305)
+material_override = SubResource("StandardMaterial3D_pk3lv")
+mesh = SubResource("SphereMesh_cdod6")
+
+[node name="Rivet5" type="MeshInstance3D" parent="Body" unique_id=1981886730]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.10392305, -0.10392305, 0.10392305)
+material_override = SubResource("StandardMaterial3D_pk3lv")
+mesh = SubResource("SphereMesh_22bu0")
+
+[node name="Rivet6" type="MeshInstance3D" parent="Body" unique_id=1987546326]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10392305, -0.10392305, 0.10392305)
+material_override = SubResource("StandardMaterial3D_pk3lv")
+mesh = SubResource("SphereMesh_4kj7p")
+
+[node name="Rivet7" type="MeshInstance3D" parent="Body" unique_id=1241447709]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.10392305, 0.10392305, 0.10392305)
+material_override = SubResource("StandardMaterial3D_pk3lv")
+mesh = SubResource("SphereMesh_wqgjq")
+
+[node name="Rivet8" type="MeshInstance3D" parent="Body" unique_id=118317488]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10392305, 0.10392305, 0.10392305)
+material_override = SubResource("StandardMaterial3D_pk3lv")
+mesh = SubResource("SphereMesh_81x1d")

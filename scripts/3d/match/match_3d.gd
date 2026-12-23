@@ -1,0 +1,304 @@
+class_name Match3D
+extends Node3D
+## 3D port of Match: the same best-of-3 flow, timer, menus and HUD, with 3D
+## fighters, effects and camera. Distances come from Match's own constants.
+
+const M: float = WorldScale.M
+## Seconds without a hit before training restores health and meter.
+const TRAINING_REST: float = 0.8
+
+@export var fighter_scene: PackedScene
+@export var projectile_scene: PackedScene
+@export var hit_effect: PackedScene
+@export var block_effect: PackedScene
+@export var blast_effect: PackedScene
+@export var burst_effect: PackedScene
+@export var backdrop_scene: PackedScene
+@export var fighter_root: Node3D
+@export var effect_root: Node3D
+@export var camera: FightCamera3D
+@export var hud: Hud3D
+@export var pause_menu: OverlayMenu
+@export var result_screen: OverlayMenu
+
+var fighters: Array[Fighter3D] = []
+var axis: FightAxis = FightAxis.new()
+var wins: Array[int] = [0, 0]
+var round_number: int = 1
+var time_left: float = Match.ROUND_TIME
+var fighting: bool = false
+var finished: bool = false
+
+var _rest: float = 0.0
+## Whoever has their ultimate cutscene right now.
+var _star: Fighter3D
+var _backdrop: Node3D
+
+
+func _ready() -> void:
+	pause_menu.chosen.connect(_on_menu_choice)
+	result_screen.chosen.connect(_on_menu_choice)
+	for player: int in 2:
+		_spawn_fighter(player)
+	fighters[0].opponent = fighters[1]
+	fighters[1].opponent = fighters[0]
+	camera.targets = fighters
+	camera.axis = axis
+	_start_round()
+
+
+func _exit_tree() -> void:
+	Engine.time_scale = 1.0
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed(&"pause") and not finished:
+		get_viewport().set_input_as_handled()
+		get_tree().paused = true
+		pause_menu.open()
+
+
+func _physics_process(delta: float) -> void:
+	if _star:
+		return
+	_separate_fighters()
+	axis.follow(fighters[0].position, fighters[1].position)
+	if not fighting:
+		return
+	if Game.training:
+		_tick_training(delta)
+		return
+	time_left -= delta
+	hud.set_time(time_left)
+	if time_left <= 0.0:
+		_end_round("TIME UP")
+
+
+# --- Setup -------------------------------------------------------------------
+
+func _spawn_fighter(player: int) -> void:
+	var fighter: Fighter3D = fighter_scene.instantiate()
+	fighter.name = "Fighter%d" % (player + 1)
+	fighter.axis = axis
+	fighter_root.add_child(fighter)
+	var mirror: bool = player == 1 and Game.fighter(0) == Game.fighter(1)
+	fighter.setup(Game.fighter(player), _make_controller(player), Match.MIRROR_TINT if mirror else Color.WHITE)
+	fighter.projectile_fired.connect(_on_projectile_fired)
+	fighter.effect_requested.connect(_on_effect_requested)
+	fighter.impact.connect(_on_impact)
+	fighter.knocked_out.connect(_on_knocked_out)
+	fighter.ultimate_started.connect(_on_ultimate_started)
+	fighter.ultimate_released.connect(_on_ultimate_released)
+	fighters.append(fighter)
+	hud.bind_3d(player, fighter, "P1" if player == 0 else ("DUMMY" if Game.training else ("CPU" if Game.vs_ai else "P2")))
+
+
+func _make_controller(player: int) -> FighterController:
+	if player == 1 and Game.training:
+		return FighterController.new()          # stands still and takes it
+	if player == 1 and Game.vs_ai:
+		return AIController3D.new()
+	var controller: PlayerController3D = PlayerController3D.new()
+	controller.prefix = "p%d" % (player + 1)
+	return controller
+
+
+# --- Rounds ------------------------------------------------------------------
+
+func _start_round() -> void:
+	for child: Node in effect_root.get_children():
+		child.queue_free()
+	fighters[0].reset(-Match.START_X, 1)
+	fighters[1].reset(Match.START_X, -1)
+	camera.snap()
+	time_left = Match.ROUND_TIME
+	hud.set_time(time_left)
+	if Game.training:
+		hud.timer_label.text = "∞"
+		hud.announce("TRAINING")
+		_set_controls(true)
+		fighting = true
+		await _wait(0.9)
+		hud.announce("")
+		return
+	hud.announce("FINAL ROUND" if wins[0] + wins[1] == 2 else "ROUND %d" % round_number)
+	await _wait(1.2)
+	hud.announce("FIGHT!")
+	_set_controls(true)
+	fighting = true
+	await _wait(0.7)
+	if fighting:
+		hud.announce("")
+
+
+## Training never ends: everything refills once the last combo is over.
+func _tick_training(delta: float) -> void:
+	var busy: bool = false
+	for fighter: Fighter3D in fighters:
+		busy = busy or fighter.is_attacking() or fighter.is_down() or fighter.state == Fighter.State.HITSTUN
+	_rest = 0.0 if busy else _rest + delta
+	if _rest >= TRAINING_REST:
+		fighters[0].refill(true)
+		fighters[1].refill(false)
+
+
+func _on_knocked_out() -> void:
+	if Game.training:
+		fighting = false
+		await _wait(1.4)
+		_start_round()
+	elif fighting:
+		_end_round("K.O.")
+
+
+func _end_round(reason: String) -> void:
+	fighting = false
+	_set_controls(false)
+	camera.shake(16.0)
+	hud.announce(reason)
+	Engine.time_scale = 0.35
+	await get_tree().create_timer(0.8, false, false, true).timeout
+	Engine.time_scale = 1.0
+	await _wait(0.7)
+
+	var winner: int = _round_winner()
+	if winner < 0:
+		hud.announce("DRAW", "The round will be replayed")
+		await _wait(1.8)
+		_start_round()
+		return
+	wins[winner] += 1
+	round_number += 1
+	hud.set_rounds(winner, wins[winner])
+	fighters[winner].celebrate()
+	var side: String = _player_name(winner)
+	hud.announce("%s WINS" % side, "Perfect!" if fighters[winner].health >= Fighter3D.MAX_HEALTH else "")
+	await _wait(2.0)
+	if wins[winner] < Game.ROUNDS_TO_WIN:
+		_start_round()
+		return
+	finished = true
+	hud.announce("")
+	var title: String = "DEFEAT" if Game.vs_ai and winner == 1 else "VICTORY"
+	result_screen.open(title, "%s (%s) wins %d - %d" % [
+		fighters[winner].data.display_name, side, wins[winner], wins[1 - winner]])
+
+
+## -1 for a draw. Compared by remaining share of health.
+func _round_winner() -> int:
+	var a: float = fighters[0].health / Fighter3D.MAX_HEALTH
+	var b: float = fighters[1].health / Fighter3D.MAX_HEALTH
+	if is_equal_approx(a, b):
+		return -1
+	return 0 if a > b else 1
+
+
+func _player_name(player: int) -> String:
+	if player == 0:
+		return "PLAYER 1"
+	return "CPU" if Game.vs_ai else "PLAYER 2"
+
+
+func _set_controls(on: bool) -> void:
+	for fighter: Fighter3D in fighters:
+		fighter.controller.enabled = on
+
+
+func _wait(seconds: float) -> Signal:
+	return get_tree().create_timer(seconds, false).timeout
+
+
+# --- Fighter events -------------------------------------------------------------
+
+## Fighters cannot stand inside each other or walk out of the camera's reach.
+func _separate_fighters() -> void:
+	var a: Fighter3D = fighters[0]
+	var b: Fighter3D = fighters[1]
+	var line: Vector3 = FightAxis.flat(b.position - a.position)
+	var gap: float = line.length()
+	line = line / gap if gap > 0.001 else axis.right
+	if gap > Match.MAX_GAP * M:
+		var excess: Vector3 = line * (gap - Match.MAX_GAP * M)
+		if a.velocity.dot(line) < 0.0:
+			a.position += excess
+		else:
+			b.position -= excess
+	if a.is_down() or b.is_down() or absf(a.position.y - b.position.y) > 150.0 * M:
+		return
+	var overlap: float = Match.BODY_WIDTH * M - gap
+	if overlap > 0.0:
+		a.move_and_collide(-line * overlap / 2.0)
+		b.move_and_collide(line * overlap / 2.0)
+
+
+## The cutscene: everything but the star stops, and the camera moves in.
+func _on_ultimate_started(star: Fighter3D) -> void:
+	_star = star
+	_hold_others(true)
+	var look: FighterLook3D = FighterLook3D.for_fighter(star.data)
+	camera.focus(star, look.closeup_room)
+	_backdrop = backdrop_scene.instantiate()
+	add_child(_backdrop)
+	_backdrop.setup(star.position, camera.closeup().origin, star.data.accent, look.backdrop_distance)
+	var burst: Node3D = burst_effect.instantiate()
+	burst.position = star.position + Vector3(0, 0.05, 0)
+	add_child(burst)
+	hud.show_ultimate(star)
+
+
+func _on_ultimate_released(_fighter: Fighter3D) -> void:
+	_hold_others(false)
+	_star.opponent.controller.clear()       # nothing pressed during the cutscene counts
+	_star = null
+	_backdrop.queue_free()
+	camera.release()
+	hud.hide_ultimate()
+
+
+func _hold_others(on: bool) -> void:
+	_star.opponent.frozen = on
+	_star.opponent.visible = not on
+	for node: Node in effect_root.get_children():
+		node.process_mode = Node.PROCESS_MODE_DISABLED if on else Node.PROCESS_MODE_INHERIT
+		(node as Node3D).visible = not on
+
+
+func _on_projectile_fired(data: ProjectileData, origin: Vector3, shooter: Fighter3D) -> void:
+	var projectile: Projectile3D = projectile_scene.instantiate()
+	projectile.position = origin
+	projectile.impact.connect(_on_impact)
+	projectile.setup(data, shooter)
+	effect_root.add_child(projectile)
+	var flash: Node3D = shooter.model.release_shot()
+	if flash:
+		flash.rotation.y = FightAxis.yaw_of(shooter.heading)
+		effect_root.add_child(flash)
+
+
+func _on_impact(at: Vector3, strength: float, blocked: bool) -> void:
+	var scene: PackedScene = block_effect if blocked else (blast_effect if strength >= 3.0 else hit_effect)
+	var effect: OneShot3D = scene.instantiate()
+	effect.position = at
+	effect.strength = strength / 3.0 if strength >= 3.0 else 0.6 + strength * 0.4
+	effect_root.add_child(effect)
+	camera.shake(minf(strength, 4.0) * (2.0 if blocked else 5.0))
+
+
+## Shares its name with the 2D picture, like projectiles do.
+func _on_effect_requested(texture: Texture2D, at: Vector3) -> void:
+	var file: String = texture.resource_path.get_file().get_basename()
+	var puff: Node3D = (load(Projectile3D.EFFECTS % file) as PackedScene).instantiate()
+	puff.position = at
+	effect_root.add_child(puff)
+
+
+func _on_menu_choice(action: StringName) -> void:
+	match action:
+		&"resume":
+			get_tree().paused = false
+		&"rematch":
+			Game.go_to(Game.MATCH_3D)
+		&"select":
+			Game.go_to(Game.CHARACTER_SELECT)
+		&"menu":
+			Game.go_to(Game.MAIN_MENU)

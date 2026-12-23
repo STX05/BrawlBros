@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "skills": {
+    "agent-sprite-forge-generate2dsprite": {
+      "version": "1.0.5",
+      "installedAt": "2026-12-22T18:41:44.156Z",
+      "platform": "claude-code"
+    }
+  }
+}

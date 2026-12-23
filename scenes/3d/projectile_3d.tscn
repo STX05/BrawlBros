@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/3d/combat/projectile_3d.gd" id="1"]
+
+[sub_resource type="BoxShape3D" id="box"]
+resource_local_to_scene = true
+
+[node name="Projectile3D" type="Area3D" node_paths=PackedStringArray("shape") groups=["projectiles_3d"]]
+collision_layer = 16
+collision_mask = 20
+script = ExtResource("1")
+shape = NodePath("Shape")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+shape = SubResource("box")
+debug_color = Color(1, 0.6, 0.1, 0.45)

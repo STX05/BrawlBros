@@ -1,0 +1,92 @@
+[gd_scene format=4]
+
+[ext_resource type="Texture2D" path="res://assets/3d/soft_dot.tres" id="1_kufoj"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e6kou"]
+albedo_color = Color(0.75, 0.8, 0.88, 1)
+metallic = 0.8
+roughness = 0.25
+emission_enabled = true
+emission = Color(0.75, 0.8, 0.88, 1)
+emission_energy_multiplier = 0.15
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_fmflh"]
+_surfaces = [{
+"aabb": AABB(-0.16, -0.16, -0.009, 0.32, 0.32, 0.018),
+"attribute_data": PackedByteArray("w9AQPcPQED0K1yM+AAAAAMHQED3E0BC9w9AQvcPQED1PTvCxCtcjPsPQED3D0BA9w9AQvcLQEL0K1yO+T05wssPQEL3D0BA9wdAQPcTQEL2OHQMxCtcjvsPQEL3C0BC9w9AQvcPQED3D0BA9w9AQPcHQED3E0BC9wdAQPcTQEL3D0BC9wtAQvcPQEL3D0BA9wdAQPcTQEL0K1yM+AAAAAMPQED3D0BA9w9AQPcPQED1PTvCxCtcjPsPQEL3D0BA9w9AQvcPQED0K1yO+T05wssPQEL3C0BC9w9AQvcLQEL2OHQMxCtcjvsHQED3E0BC9wdAQPcTQEL3D0BA9w9AQPcPQEL3D0BA9w9AQvcPQED3D0BC9wtAQvcHQED3E0BC9AAAAAAAAAAAAAAA+AAAAAAAAAD4AAIA/AAAAAAAAAAAAAAA+AACAPwAAAAAAAIA/AAAAPgAAAAAAAIA+AAAAAAAAgD4AAIA/AAAAPgAAAAAAAIA+AACAPwAAAD4AAIA/AACAPgAAAAAAAMA+AAAAAAAAwD4AAIA/AACAPgAAAAAAAMA+AACAPwAAgD4AAIA/AADAPgAAAAAAAAA/AAAAAAAAAD8AAIA/AADAPgAAAAAAAAA/AACAPwAAwD4AAIA/AAAAPwAAAAAAACA/AAAAAAAAID8AAIA/AAAAPwAAAAAAACA/AACAPwAAAD8AAIA/AAAgPwAAAAAAAEA/AAAAAAAAQD8AAIA/AAAgPwAAAAAAAEA/AACAPwAAID8AAIA/AABAPwAAAAAAAGA/AAAAAAAAYD8AAIA/AABAPwAAAAAAAGA/AACAPwAAQD8AAIA/AABgPwAAAAAAAIA/AAAAAAAAgD8AAIA/AABgPwAAAAAAAIA/AACAPwAAYD8AAIA/"),
+"format": 34359738391,
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 84,
+"vertex_data": PackedByteArray("w9AQPcPQED28dBM8CtcjPgAAAAC8dBM8wdAQPcTQEL28dBM8w9AQvcPQED28dBM8T07wsQrXIz68dBM8w9AQPcPQED28dBM8w9AQvcLQEL28dBM8Ctcjvk9OcLK8dBM8w9AQvcPQED28dBM8wdAQPcTQEL28dBM8jh0DMQrXI768dBM8w9AQvcLQEL28dBM8w9AQvcPQED28dBM8w9AQPcPQED28dBM8wdAQPcTQEL28dBM8wdAQPcTQEL28dBM8w9AQvcLQEL28dBM8w9AQvcPQED28dBM8wdAQPcTQEL28dBO8CtcjPgAAAAC8dBO8w9AQPcPQED28dBO8w9AQPcPQED28dBO8T07wsQrXIz68dBO8w9AQvcPQED28dBO8w9AQvcPQED28dBO8Ctcjvk9OcLK8dBO8w9AQvcLQEL28dBO8w9AQvcLQEL28dBO8jh0DMQrXI768dBO8wdAQPcTQEL28dBO8wdAQPcTQEL28dBO8w9AQPcPQED28dBO8w9AQvcPQED28dBO8w9AQvcPQED28dBO8w9AQvcLQEL28dBO8wdAQPcTQEL28dBO8CtcjPgAAAAC8dBM8w9AQPcPQED28dBM8w9AQPcPQED28dBO8CtcjPgAAAAC8dBM8w9AQPcPQED28dBO8CtcjPgAAAAC8dBO8w9AQPcPQED28dBM8T07wsQrXIz68dBM8T07wsQrXIz68dBO8w9AQPcPQED28dBM8T07wsQrXIz68dBO8w9AQPcPQED28dBO8T07wsQrXIz68dBM8w9AQvcPQED28dBM8w9AQvcPQED28dBO8T07wsQrXIz68dBM8w9AQvcPQED28dBO8T07wsQrXIz68dBO8w9AQvcPQED28dBM8Ctcjvk9OcLK8dBM8Ctcjvk9OcLK8dBO8w9AQvcPQED28dBM8Ctcjvk9OcLK8dBO8w9AQvcPQED28dBO8Ctcjvk9OcLK8dBM8w9AQvcLQEL28dBM8w9AQvcLQEL28dBO8Ctcjvk9OcLK8dBM8w9AQvcLQEL28dBO8Ctcjvk9OcLK8dBO8w9AQvcLQEL28dBM8jh0DMQrXI768dBM8jh0DMQrXI768dBO8w9AQvcLQEL28dBM8jh0DMQrXI768dBO8w9AQvcLQEL28dBO8jh0DMQrXI768dBM8wdAQPcTQEL28dBM8wdAQPcTQEL28dBO8jh0DMQrXI768dBM8wdAQPcTQEL28dBO8jh0DMQrXI768dBO8wdAQPcTQEL28dBM8CtcjPgAAAAC8dBM8CtcjPgAAAAC8dBO8wdAQPcTQEL28dBM8CtcjPgAAAAC8dBO8wdAQPcTQEL28dBO8/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCASJy24yoiTs1InLbjKiJOzUictuMqIk7NSJy24yoiTs1InLbjKiJOzUictuMqIk7NtuNInHJ4Ts2240iccnhOzbbjSJxyeE7NtuNInHJ4Ts2240iccnhOzbbjSJxyeE7NSBxInHJ4sLJIHEiccniwskgcSJxyeLCySBxInHJ4sLJIHEiccniwskgcSJxyeLCytmO24yoisLK2Y7bjKiKwsrZjtuMqIrCytmO24yoisLK2Y7bjKiKwsrZjtuMqIrCytmNIHCoiTs22Y0gcKiJOzbZjSBwqIk7NtmNIHCoiTs22Y0gcKiJOzbZjSBwqIk7NSBy2Y3J4Ts1IHLZjcnhOzUgctmNyeE7NSBy2Y3J4Ts1IHLZjcnhOzUgctmNyeE7NtuO2Y3J4sLK247ZjcniwsrbjtmNyeLCytuO2Y3J4sLK247ZjcniwsrbjtmNyeLCySJxIHCoisLJInEgcKiKwskicSBwqIrCySJxIHCoisLJInEgcKiKwskicSBwqIrCy")
+}]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cvm7f"]
+albedo_color = Color(0.2, 0.2, 0.22, 1)
+metallic = 0.8
+roughness = 0.4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_d15hm"]
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.024
+radial_segments = 10
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fpnff"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_kufoj")
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="Gradient" id="Gradient_4uxxa"]
+colors = PackedColorArray(0.8, 0.9, 1, 0.5, 0.6, 0.8, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_fi0v4"]
+gradient = SubResource("Gradient_4uxxa")
+
+[sub_resource type="Curve" id="Curve_wh5ig"]
+_limits = [0.0, 3.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_qhbb0"]
+curve = SubResource("Curve_wh5ig")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_pwpu5"]
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_max = 0.1
+gravity = Vector3(0, 0, 0)
+scale_min = 0.6
+scale_max = 1.2
+scale_curve = SubResource("CurveTexture_qhbb0")
+color_ramp = SubResource("GradientTexture1D_fi0v4")
+
+[sub_resource type="QuadMesh" id="QuadMesh_aojxw"]
+size = Vector2(0.16, 0.16)
+
+[node name="Shuriken" type="Node3D" unique_id=767511695]
+
+[node name="Star" type="MeshInstance3D" parent="." unique_id=988175467]
+material_override = SubResource("StandardMaterial3D_e6kou")
+mesh = SubResource("ArrayMesh_fmflh")
+
+[node name="Hub" type="MeshInstance3D" parent="." unique_id=430625786]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_cvm7f")
+mesh = SubResource("CylinderMesh_d15hm")
+
+[node name="Streak" type="GPUParticles3D" parent="." unique_id=420570232]
+material_override = SubResource("StandardMaterial3D_fpnff")
+cast_shadow = 0
+amount = 16
+lifetime = 0.14
+visibility_aabb = AABB(-3, -3, -3, 6, 6, 6)
+process_material = SubResource("ParticleProcessMaterial_pwpu5")
+draw_pass_1 = SubResource("QuadMesh_aojxw")

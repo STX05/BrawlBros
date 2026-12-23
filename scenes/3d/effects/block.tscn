@@ -1,0 +1,114 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/3d/effects/one_shot_3d.gd" id="1_gy233"]
+[ext_resource type="Texture2D" path="res://assets/3d/soft_dot.tres" id="2_3frbt"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ff7vf"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("2_3frbt")
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="Gradient" id="Gradient_0pt00"]
+colors = PackedColorArray(0.5, 0.8, 1, 0.8, 0.2, 0.5, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_dtu62"]
+gradient = SubResource("Gradient_0pt00")
+
+[sub_resource type="Curve" id="Curve_bgi1g"]
+_limits = [0.0, 3.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_lemkl"]
+curve = SubResource("Curve_bgi1g")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_f5hy3"]
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 180.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.6
+scale_max = 1.2
+scale_curve = SubResource("CurveTexture_lemkl")
+color_ramp = SubResource("GradientTexture1D_dtu62")
+
+[sub_resource type="QuadMesh" id="QuadMesh_ao7iw"]
+size = Vector2(0.9, 0.9)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7x5f2"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="Gradient" id="Gradient_3pc5a"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.9, 0.98, 1, 1, 0.4, 0.75, 1, 1, 0.2, 0.5, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_cbdkc"]
+gradient = SubResource("Gradient_3pc5a")
+
+[sub_resource type="Curve" id="Curve_7j6qv"]
+_limits = [0.0, 3.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_pcomc"]
+curve = SubResource("Curve_7j6qv")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_j2ibv"]
+particle_flag_align_y = true
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 2.0
+initial_velocity_max = 4.5
+angular_velocity_min = -300.0
+angular_velocity_max = 300.0
+gravity = Vector3(0, 0, 0)
+damping_min = 8.0
+damping_max = 8.0
+scale_min = 0.6
+scale_max = 1.2
+scale_curve = SubResource("CurveTexture_pcomc")
+color_ramp = SubResource("GradientTexture1D_cbdkc")
+
+[sub_resource type="BoxMesh" id="BoxMesh_jsdxa"]
+size = Vector3(0.022, 0.26, 0.022)
+
+[node name="Block" type="Node3D" unique_id=322239350]
+script = ExtResource("1_gy233")
+life = 0.5
+
+[node name="Glow" type="GPUParticles3D" parent="." unique_id=543339816]
+material_override = SubResource("StandardMaterial3D_ff7vf")
+cast_shadow = 0
+amount = 3
+lifetime = 0.18
+one_shot = true
+explosiveness = 1.0
+visibility_aabb = AABB(-3, -3, -3, 6, 6, 6)
+process_material = SubResource("ParticleProcessMaterial_f5hy3")
+draw_pass_1 = SubResource("QuadMesh_ao7iw")
+
+[node name="Sparks" type="GPUParticles3D" parent="." unique_id=1827265838]
+material_override = SubResource("StandardMaterial3D_7x5f2")
+cast_shadow = 0
+amount = 12
+lifetime = 0.22
+one_shot = true
+explosiveness = 1.0
+visibility_aabb = AABB(-3, -3, -3, 6, 6, 6)
+process_material = SubResource("ParticleProcessMaterial_j2ibv")
+draw_pass_1 = SubResource("BoxMesh_jsdxa")
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=1155265653]
+light_color = Color(0.5, 0.8, 1, 1)
+light_energy = 1.6
+omni_range = 2.5

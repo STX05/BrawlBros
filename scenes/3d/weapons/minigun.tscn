@@ -1,0 +1,168 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/3d/effects/spin_3d.gd" id="1_7ov1v"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3noxr"]
+albedo_color = Color(0.24, 0.27, 0.16, 1)
+metallic = 0.1
+roughness = 0.75
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_yti0t"]
+top_radius = 0.085
+bottom_radius = 0.085
+height = 0.26
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dcai5"]
+albedo_color = Color(0.1, 0.1, 0.11, 1)
+metallic = 0.5
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_rsjib"]
+size = Vector3(0.13, 0.15, 0.14)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d8gab"]
+albedo_color = Color(0.05, 0.05, 0.06, 1)
+metallic = 0.3
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_lhlrh"]
+size = Vector3(0.03, 0.12, 0.04)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xkgyu"]
+size = Vector3(0.025, 0.03, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_077q4"]
+size = Vector3(0.14, 0.2, 0.22)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_8m8ab"]
+top_radius = 0.014
+bottom_radius = 0.014
+height = 0.56
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_nsvg6"]
+top_radius = 0.014
+bottom_radius = 0.014
+height = 0.56
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_61m8b"]
+top_radius = 0.014
+bottom_radius = 0.014
+height = 0.56
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_j3oij"]
+top_radius = 0.014
+bottom_radius = 0.014
+height = 0.56
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_r4d8b"]
+top_radius = 0.014
+bottom_radius = 0.014
+height = 0.56
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_j6a7g"]
+top_radius = 0.014
+bottom_radius = 0.014
+height = 0.56
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_mlsoi"]
+top_radius = 0.072
+bottom_radius = 0.072
+height = 0.025
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_p1fea"]
+top_radius = 0.072
+bottom_radius = 0.072
+height = 0.025
+radial_segments = 16
+rings = 1
+
+[node name="Minigun" type="Node3D" unique_id=1746338075]
+
+[node name="Motor" type="MeshInstance3D" parent="." unique_id=12273406]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.12, 0.1)
+material_override = SubResource("StandardMaterial3D_3noxr")
+mesh = SubResource("CylinderMesh_yti0t")
+
+[node name="Rear" type="MeshInstance3D" parent="." unique_id=1727170916]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, -0.08)
+material_override = SubResource("StandardMaterial3D_dcai5")
+mesh = SubResource("BoxMesh_rsjib")
+
+[node name="Handle" type="MeshInstance3D" parent="." unique_id=1861228238]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
+material_override = SubResource("StandardMaterial3D_d8gab")
+mesh = SubResource("BoxMesh_lhlrh")
+
+[node name="TopHandle" type="MeshInstance3D" parent="." unique_id=2022889741]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, 0.1)
+material_override = SubResource("StandardMaterial3D_d8gab")
+mesh = SubResource("BoxMesh_xkgyu")
+
+[node name="AmmoBox" type="MeshInstance3D" parent="." unique_id=980324371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13, 0.04, -0.02)
+material_override = SubResource("StandardMaterial3D_3noxr")
+mesh = SubResource("BoxMesh_077q4")
+
+[node name="Barrels" type="Node3D" parent="." unique_id=1515414169]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0.5)
+script = ExtResource("1_7ov1v")
+turns_per_second = Vector3(0, 0, 4)
+
+[node name="Barrel" type="MeshInstance3D" parent="Barrels" unique_id=1001289500]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.05, 0, 0)
+material_override = SubResource("StandardMaterial3D_dcai5")
+mesh = SubResource("CylinderMesh_8m8ab")
+
+[node name="Barrel2" type="MeshInstance3D" parent="Barrels" unique_id=1493148758]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.025, 0.04330127, 0)
+material_override = SubResource("StandardMaterial3D_dcai5")
+mesh = SubResource("CylinderMesh_nsvg6")
+
+[node name="Barrel3" type="MeshInstance3D" parent="Barrels" unique_id=2121829903]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.025, 0.04330127, 0)
+material_override = SubResource("StandardMaterial3D_dcai5")
+mesh = SubResource("CylinderMesh_61m8b")
+
+[node name="Barrel4" type="MeshInstance3D" parent="Barrels" unique_id=1637935690]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.05, 6.123032e-18, 0)
+material_override = SubResource("StandardMaterial3D_dcai5")
+mesh = SubResource("CylinderMesh_j3oij")
+
+[node name="Barrel5" type="MeshInstance3D" parent="Barrels" unique_id=635013535]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.025, -0.04330127, 0)
+material_override = SubResource("StandardMaterial3D_dcai5")
+mesh = SubResource("CylinderMesh_r4d8b")
+
+[node name="Barrel6" type="MeshInstance3D" parent="Barrels" unique_id=938988941]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.025, -0.04330127, 0)
+material_override = SubResource("StandardMaterial3D_dcai5")
+mesh = SubResource("CylinderMesh_j6a7g")
+
+[node name="Clamp" type="MeshInstance3D" parent="Barrels" unique_id=235676650]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -0.1)
+material_override = SubResource("StandardMaterial3D_d8gab")
+mesh = SubResource("CylinderMesh_mlsoi")
+
+[node name="Clamp2" type="MeshInstance3D" parent="Barrels" unique_id=111515170]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0.2)
+material_override = SubResource("StandardMaterial3D_d8gab")
+mesh = SubResource("CylinderMesh_p1fea")
+
+[node name="Muzzle" type="Marker3D" parent="." unique_id=1669121228]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0.8)

@@ -1,0 +1,182 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/3d/soft_dot.tres" id="1_pvqr3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6ko8w"]
+albedo_color = Color(0.36, 0.37, 0.41, 1)
+metallic = 0.45
+roughness = 0.42
+
+[sub_resource type="SphereMesh" id="SphereMesh_odstu"]
+radius = 0.2
+height = 0.4
+radial_segments = 24
+rings = 12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8by0s"]
+albedo_color = Color(0.68, 0.7, 0.75, 1)
+metallic = 0.5
+roughness = 0.35
+
+[sub_resource type="TorusMesh" id="TorusMesh_k1lnc"]
+inner_radius = 0.194
+outer_radius = 0.21
+rings = 28
+ring_segments = 6
+
+[sub_resource type="TorusMesh" id="TorusMesh_gh8j3"]
+inner_radius = 0.194
+outer_radius = 0.21
+rings = 28
+ring_segments = 6
+
+[sub_resource type="SphereMesh" id="SphereMesh_o3r7w"]
+radius = 0.026
+height = 0.052
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="SphereMesh_4s6o1"]
+radius = 0.026
+height = 0.052
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="SphereMesh_m7ipm"]
+radius = 0.026
+height = 0.052
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="SphereMesh_s3lfh"]
+radius = 0.026
+height = 0.052
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="SphereMesh_p8d6p"]
+radius = 0.026
+height = 0.052
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="SphereMesh_1wjjy"]
+radius = 0.026
+height = 0.052
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="SphereMesh_knmop"]
+radius = 0.026
+height = 0.052
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="SphereMesh_sbgif"]
+radius = 0.026
+height = 0.052
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_symm3"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_pvqr3")
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="Gradient" id="Gradient_64g7n"]
+colors = PackedColorArray(0.8, 0.82, 0.9, 0.35, 0.6, 0.62, 0.7, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_85oqw"]
+gradient = SubResource("Gradient_64g7n")
+
+[sub_resource type="Curve" id="Curve_h5hxq"]
+_limits = [0.0, 3.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_myr0h"]
+curve = SubResource("Curve_h5hxq")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_u0qha"]
+emission_shape = 1
+emission_sphere_radius = 0.12
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_max = 0.2
+gravity = Vector3(0, 0, 0)
+scale_min = 0.6
+scale_max = 1.2
+scale_curve = SubResource("CurveTexture_myr0h")
+color_ramp = SubResource("GradientTexture1D_85oqw")
+
+[sub_resource type="QuadMesh" id="QuadMesh_8a7xa"]
+size = Vector2(0.3, 0.3)
+
+[node name="IronBall" type="Node3D" unique_id=480979913]
+
+[node name="Ball" type="MeshInstance3D" parent="." unique_id=749729959]
+material_override = SubResource("StandardMaterial3D_6ko8w")
+mesh = SubResource("SphereMesh_odstu")
+
+[node name="Band" type="MeshInstance3D" parent="." unique_id=16367469]
+material_override = SubResource("StandardMaterial3D_8by0s")
+mesh = SubResource("TorusMesh_k1lnc")
+
+[node name="Band2" type="MeshInstance3D" parent="." unique_id=1424961750]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_8by0s")
+mesh = SubResource("TorusMesh_gh8j3")
+
+[node name="Rivet" type="MeshInstance3D" parent="." unique_id=1666270174]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11547005, -0.11547005, -0.11547005)
+material_override = SubResource("StandardMaterial3D_8by0s")
+mesh = SubResource("SphereMesh_o3r7w")
+
+[node name="Rivet2" type="MeshInstance3D" parent="." unique_id=2145990332]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11547005, -0.11547005, -0.11547005)
+material_override = SubResource("StandardMaterial3D_8by0s")
+mesh = SubResource("SphereMesh_4s6o1")
+
+[node name="Rivet3" type="MeshInstance3D" parent="." unique_id=1465776865]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11547005, 0.11547005, -0.11547005)
+material_override = SubResource("StandardMaterial3D_8by0s")
+mesh = SubResource("SphereMesh_m7ipm")
+
+[node name="Rivet4" type="MeshInstance3D" parent="." unique_id=1931076145]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11547005, 0.11547005, -0.11547005)
+material_override = SubResource("StandardMaterial3D_8by0s")
+mesh = SubResource("SphereMesh_s3lfh")
+
+[node name="Rivet5" type="MeshInstance3D" parent="." unique_id=1280353598]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11547005, -0.11547005, 0.11547005)
+material_override = SubResource("StandardMaterial3D_8by0s")
+mesh = SubResource("SphereMesh_p8d6p")
+
+[node name="Rivet6" type="MeshInstance3D" parent="." unique_id=1414541773]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11547005, -0.11547005, 0.11547005)
+material_override = SubResource("StandardMaterial3D_8by0s")
+mesh = SubResource("SphereMesh_1wjjy")
+
+[node name="Rivet7" type="MeshInstance3D" parent="." unique_id=1603762069]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11547005, 0.11547005, 0.11547005)
+material_override = SubResource("StandardMaterial3D_8by0s")
+mesh = SubResource("SphereMesh_knmop")
+
+[node name="Rivet8" type="MeshInstance3D" parent="." unique_id=283474949]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11547005, 0.11547005, 0.11547005)
+material_override = SubResource("StandardMaterial3D_8by0s")
+mesh = SubResource("SphereMesh_sbgif")
+
+[node name="Air" type="GPUParticles3D" parent="." unique_id=2013197884]
+material_override = SubResource("StandardMaterial3D_symm3")
+cast_shadow = 0
+amount = 18
+lifetime = 0.22
+visibility_aabb = AABB(-3, -3, -3, 6, 6, 6)
+process_material = SubResource("ParticleProcessMaterial_u0qha")
+draw_pass_1 = SubResource("QuadMesh_8a7xa")

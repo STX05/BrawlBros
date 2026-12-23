@@ -1,0 +1,108 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cqfpi"]
+albedo_color = Color(0.85, 0.62, 0.2, 1)
+metallic = 0.8
+roughness = 0.3
+
+[sub_resource type="TorusMesh" id="TorusMesh_n0xu2"]
+inner_radius = 0.011
+outer_radius = 0.023
+rings = 14
+ring_segments = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_i4csi"]
+top_radius = 0.004
+bottom_radius = 0.012
+height = 0.03
+radial_segments = 6
+rings = 1
+
+[sub_resource type="TorusMesh" id="TorusMesh_7o3n6"]
+inner_radius = 0.011
+outer_radius = 0.023
+rings = 14
+ring_segments = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ombbv"]
+top_radius = 0.004
+bottom_radius = 0.012
+height = 0.03
+radial_segments = 6
+rings = 1
+
+[sub_resource type="TorusMesh" id="TorusMesh_durh4"]
+inner_radius = 0.011
+outer_radius = 0.023
+rings = 14
+ring_segments = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5yafb"]
+top_radius = 0.004
+bottom_radius = 0.012
+height = 0.03
+radial_segments = 6
+rings = 1
+
+[sub_resource type="TorusMesh" id="TorusMesh_0ov5j"]
+inner_radius = 0.011
+outer_radius = 0.023
+rings = 14
+ring_segments = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_urtwi"]
+top_radius = 0.004
+bottom_radius = 0.012
+height = 0.03
+radial_segments = 6
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_t08om"]
+size = Vector3(0.026, 0.1, 0.014)
+
+[node name="Knuckles" type="Node3D" unique_id=156150113]
+
+[node name="Loop" type="MeshInstance3D" parent="." unique_id=1703013720]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, -0.036, 0.045)
+material_override = SubResource("StandardMaterial3D_cqfpi")
+mesh = SubResource("TorusMesh_n0xu2")
+
+[node name="Stud" type="MeshInstance3D" parent="." unique_id=848155715]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.036, 0.078)
+material_override = SubResource("StandardMaterial3D_cqfpi")
+mesh = SubResource("CylinderMesh_i4csi")
+
+[node name="Loop2" type="MeshInstance3D" parent="." unique_id=196642502]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, -0.012, 0.045)
+material_override = SubResource("StandardMaterial3D_cqfpi")
+mesh = SubResource("TorusMesh_7o3n6")
+
+[node name="Stud2" type="MeshInstance3D" parent="." unique_id=597247614]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.012, 0.078)
+material_override = SubResource("StandardMaterial3D_cqfpi")
+mesh = SubResource("CylinderMesh_ombbv")
+
+[node name="Loop3" type="MeshInstance3D" parent="." unique_id=286665824]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0.012, 0.045)
+material_override = SubResource("StandardMaterial3D_cqfpi")
+mesh = SubResource("TorusMesh_durh4")
+
+[node name="Stud3" type="MeshInstance3D" parent="." unique_id=2091072036]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.012, 0.078)
+material_override = SubResource("StandardMaterial3D_cqfpi")
+mesh = SubResource("CylinderMesh_5yafb")
+
+[node name="Loop4" type="MeshInstance3D" parent="." unique_id=541822519]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0.036, 0.045)
+material_override = SubResource("StandardMaterial3D_cqfpi")
+mesh = SubResource("TorusMesh_0ov5j")
+
+[node name="Stud4" type="MeshInstance3D" parent="." unique_id=1206067841]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.036, 0.078)
+material_override = SubResource("StandardMaterial3D_cqfpi")
+mesh = SubResource("CylinderMesh_urtwi")
+
+[node name="Front" type="MeshInstance3D" parent="." unique_id=202267015]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.062)
+material_override = SubResource("StandardMaterial3D_cqfpi")
+mesh = SubResource("BoxMesh_t08om")

@@ -1,0 +1,69 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/3d/soft_dot.tres" id="1_0lbjf"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8lvmd"]
+albedo_color = Color(1, 0.85, 0.45, 1)
+emission_enabled = true
+emission = Color(1, 0.85, 0.45, 1)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ej7s7"]
+radius = 0.025
+height = 0.34
+radial_segments = 8
+rings = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h2ki8"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_0lbjf")
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="Gradient" id="Gradient_lsb4r"]
+colors = PackedColorArray(1, 0.8, 0.4, 0.7, 1, 0.5, 0.1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_w88fk"]
+gradient = SubResource("Gradient_lsb4r")
+
+[sub_resource type="Curve" id="Curve_tdspg"]
+_limits = [0.0, 3.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_xiaib"]
+curve = SubResource("Curve_tdspg")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_wtyyy"]
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_max = 0.1
+gravity = Vector3(0, 0, 0)
+scale_min = 0.6
+scale_max = 1.2
+scale_curve = SubResource("CurveTexture_xiaib")
+color_ramp = SubResource("GradientTexture1D_w88fk")
+
+[sub_resource type="QuadMesh" id="QuadMesh_ejgte"]
+size = Vector2(0.14, 0.14)
+
+[node name="Bullet" type="Node3D" unique_id=1354173100]
+
+[node name="Tracer" type="MeshInstance3D" parent="." unique_id=1130980500]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_8lvmd")
+mesh = SubResource("CapsuleMesh_ej7s7")
+
+[node name="Streak" type="GPUParticles3D" parent="." unique_id=2140524156]
+material_override = SubResource("StandardMaterial3D_h2ki8")
+cast_shadow = 0
+amount = 12
+lifetime = 0.1
+visibility_aabb = AABB(-3, -3, -3, 6, 6, 6)
+process_material = SubResource("ParticleProcessMaterial_wtyyy")
+draw_pass_1 = SubResource("QuadMesh_ejgte")

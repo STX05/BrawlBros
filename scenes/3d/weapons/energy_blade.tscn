@@ -1,0 +1,73 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_komfy"]
+albedo_color = Color(0.12, 0.12, 0.14, 1)
+metallic = 0.5
+roughness = 0.45
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_gxb05"]
+top_radius = 0.022
+bottom_radius = 0.02
+height = 0.22
+radial_segments = 10
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fcu5x"]
+albedo_color = Color(0.82, 0.86, 0.9, 1)
+metallic = 0.3
+roughness = 0.35
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_p0vgb"]
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.04
+radial_segments = 10
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qg13s"]
+albedo_color = Color(0.9, 1, 1, 1)
+emission_enabled = true
+emission = Color(0.9, 1, 1, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_clnkw"]
+radius = 0.016
+height = 0.95
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q2sy5"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.2, 0.8, 1, 0.45)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_iy8l3"]
+radius = 0.038
+height = 1.0
+
+[node name="EnergyBlade" type="Node3D" unique_id=29882434]
+
+[node name="Handle" type="MeshInstance3D" parent="." unique_id=1719477234]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -0.03)
+material_override = SubResource("StandardMaterial3D_komfy")
+mesh = SubResource("CylinderMesh_gxb05")
+
+[node name="Collar" type="MeshInstance3D" parent="." unique_id=973307451]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0.09)
+material_override = SubResource("StandardMaterial3D_fcu5x")
+mesh = SubResource("CylinderMesh_p0vgb")
+
+[node name="Core" type="MeshInstance3D" parent="." unique_id=926458784]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0.56)
+material_override = SubResource("StandardMaterial3D_qg13s")
+mesh = SubResource("CapsuleMesh_clnkw")
+
+[node name="Halo" type="MeshInstance3D" parent="." unique_id=1213308349]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0.56)
+material_override = SubResource("StandardMaterial3D_q2sy5")
+mesh = SubResource("CapsuleMesh_iy8l3")
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=1482895029]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.6)
+light_color = Color(0.25, 0.85, 1, 1)
+light_energy = 1.5
+omni_range = 2.5

@@ -120,22 +120,23 @@ def soldier(k, st):
 
 def mo(k, st):
     c = {}
-    two = dict(g2=-.2, g2w=1)
-    c["pipe_uppercut"] = jab(k["pipe_uppercut"], st,
-        P(st, yaw=58, tw=18, hip=(-.02, -.36, 0), bend=26, RA=(-.2, -.8, .25), wd=(-.2, -.7, .6), RH=22, **SQUAT),
-        P(st, yaw=4, tw=-14, hip=(.2, -.08, 0), bend=-8, RA=(.72, .55, -.15), wd=(.62, .78, .0), LA=(.1, -.4, -.2), LF=(.46, 0, -.14), RH=38))
-    c["pipe_guard_swing"] = check(k["pipe_guard_swing"], st,
-        P(st, yaw=14, tw=-22, hip=(-.04, -.2, 0), RA=(.3, .1, -.6), wd=(-.2, .85, -.5), **two),
-        P(st, yaw=34, tw=6, hip=(.06, -.2, 0), RA=(.84, .04, .1), wd=(.8, .1, .6), LA=(.4, -.2, .0), LF=(.34, 0, -.15), RH=16),
-        P(st, yaw=58, tw=20, hip=(.04, -.2, 0), RA=(.4, .04, .8), wd=(.0, .2, 1), LA=(.4, -.3, .0), LF=(.34, 0, -.15), RH=16))
-    c["shoulder_charge"] = rush(k["shoulder_charge"], st,
-        P(st, yaw=46, pitch=16, hip=(-.02, -.26, 0), bend=14, RA=(-.3, -.6, .3), wd=(-.8, .4, .3), LA=(.25, -.1, .5), RH=40, lc=1),
-        P(st, yaw=68, pitch=22, bend=12, hip=(.24, -.26, 0), RA=(-.4, -.5, .4), wd=(-.8, .4, .3), LA=(.2, -.12, .56), LP=(1, -.3, -.2), LF=(.56, 0, -.12), RF=(-.4, 0, .16), RH=46, look=(0, 4), lc=1),
-        P(st, yaw=50, pitch=10, bend=22, hip=(.2, -.32, 0), RA=(-.1, -.6, .4), wd=(-.6, .6, .3), LA=(.3, -.4, .2), LF=(.52, 0, -.13), RH=36, lc=1))
-    c["hammer_toss"] = steps(k["hammer_toss"], (0, P(st, hip=(-.06, -.2, 0), RA=(.1, -.5, .3), wd=(-.3, .8, .4))),
-        (1.8, P(st, yaw=74, tw=26, hip=(-.12, -.28, 0), bend=6, RA=(-.6, .1, .5), wd=(-.8, .5, .3), LA=(.7, .2, .1), RF=(-.36, 0, .18)), "o"),
-        (3.05, P(st, yaw=-10, tw=-18, hip=(.16, -.18, 0), RA=(.94, .2, .0), wd=(1, .2, 0), LA=(-.1, -.3, -.4), LF=(.44, 0, -.14), RH=42, rc=.2), "l"),
-        (4.6, P(st, yaw=-30, tw=-28, hip=(.18, -.24, 0), bend=24, RA=(.6, -.3, -.6), wd=(.6, -.4, -.6), LA=(-.1, -.3, -.4), LF=(.44, 0, -.14), RH=46, rc=.2), "o"), (7, st))
+    step = dict(LF=(.5, 0, -.16), RH=40)
+    c["lunging_uppercut"] = jab(k["lunging_uppercut"], st,
+        P(st, yaw=58, tw=18, hip=(-.02, -.42, 0), bend=30, RA=(-.05, -.8, .15), LA=(.5, .06, .1), RH=24, **SQUAT),
+        P(st, yaw=-10, tw=-18, hip=(.24, -.08, 0), bend=-8, RA=(.66, .62, -.12), RP=(.4, -.8, .4), LA=(.3, .02, .16), look=(0, 10), **step))
+    c["stiff_arm"] = check(k["stiff_arm"], st,
+        P(st, yaw=26, hip=(-.05, -.2, 0), LA=(.3, .06, .1), lc=.1),
+        P(st, yaw=52, tw=14, hip=(.08, -.19, 0), pitch=4, LA=(.98, .16, .12), RA=(.32, .1, -.2), lpalm=1, lc=0, LF=(.4, 0, -.17), RH=22))
+    c["blitz_hook"] = rush(k["blitz_hook"], st,
+        P(st, yaw=-2, tw=-22, pitch=14, hip=(.0, -.24, 0), bend=16, LA=(-.1, .05, -.75), LP=(-.4, -.2, -1), RA=(.4, .14, -.1), RH=40),
+        P(st, yaw=58, tw=22, hip=(.26, -.2, 0), pitch=12, LA=(.86, .16, .2), LP=(.2, .2, -1), RA=(.3, .16, -.16), LF=(.5, 0, -.18), RF=(-.42, 0, .2), LH=10, RH=48),
+        P(st, yaw=84, tw=34, hip=(.24, -.3, 0), bend=24, LA=(.4, -.05, .8), LP=(.5, .1, -1), RA=(.3, .16, -.16), LF=(.5, 0, -.18), LH=24, RH=44))
+    # A full turn over the right shoulder; the arms and legs turn with the body.
+    whirl = P(st, bf=1, Lb=1, Rb=1, hip=(.02, -.09, 0), bend=10, LL=(.16, -.92, -.2), RL=(-.12, -.92, .24), LH=14, RH=14, LA=(.35, .0, .1), RA=(.3, .0, -.1))
+    c["spinning_backfist"] = steps(k["spinning_backfist"], (0, P(st, hip=(-.06, -.22, 0), bend=24)),
+        (1, P(st, yaw=74, tw=16, hip=(-.06, -.24, 0), RA=(.3, .0, -.2), LA=(.4, .0, .2)), "o"),
+        (2.2, P(whirl, yaw=196), "l"), (3.05, P(whirl, yaw=296, tw=14, RA=(.16, .1, .97), RP=(-1, -.3, .2), LA=(.1, -.2, -.5)), "l"),
+        (4.6, P(whirl, yaw=336, tw=18, RA=(.05, .06, .95), RP=(-1, -.3, .2), LA=(.1, -.2, -.5)), "o"), (7, P(st, yaw=st["yaw"] + 360)))
     return c
 
 

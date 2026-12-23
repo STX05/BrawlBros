@@ -47,6 +47,9 @@ func _test_models() -> void:
 		var moves: Array[MoveData] = data.lights.duplicate()
 		moves.append_array([data.heavy, data.skill1, data.skill1_low, data.skill2, data.skill2_low, data.special])
 		moves.append_array(_a.look.direction_moves())
+		for move: MoveData in moves.duplicate():
+			if move and move.follow_up:
+				moves.append(move.follow_up)
 		var worst: float = 0.0
 		for move: MoveData in moves:
 			if move == null:
@@ -355,7 +358,63 @@ func _test_moves() -> void:
 				_check("%s hits for %.1f" % [label, before - _b.health], _b.health < before)
 			await _settle()
 			_check(label + " recovers", _a.state == Fighter.State.IDLE)
+			if move.follow_up:
+				await _test_throw("p1_" + action, move)
+			if move.middle_only:
+				await _place(gap)
+				_key("p1_up", true)
+				await _frames(1)
+				await _tap("p1_" + action)
+				_check(label + " stays a middle hit", _a.move == move and _a.hit_height == HitHeight.Kind.MIDDLE)
+				_key("p1_up", false)
 		await _end()
+
+
+## A grab that carries its victim: the slam only follows a catch, a block does
+## not help, a jump does, and both come out of it on their feet.
+func _test_throw(button: String, grab: MoveData) -> void:
+	var slam: MoveData = grab.follow_up
+	var label: String = "%s %s" % [_a.data.display_name, grab.display_name]
+	var held: Callable = func() -> bool: return _b.holder == _a
+	await _place(260)
+	_key("p2_right", true)
+	await _tap(button)
+	await _until(held, 60)
+	_check(label + " catches a blocker", held.call() and _a.move == slam and _b.health == Fighter3D.MAX_HEALTH)
+	_key("p2_right", false)
+	var highest: float = 0.0
+	var ticks: int = 0
+	while held.call() and ticks < 90:
+		if ticks == 10:
+			_key("p2_light", true)
+		highest = maxf(highest, _b.position.y)
+		ticks += 1
+		await _frames(1)
+	_key("p2_light", false)
+	var hurt: float = Fighter3D.MAX_HEALTH - _b.health
+	_check("%s lifts (%.2f m) and slams for %.1f" % [label, highest, hurt], highest > 0.6 and hurt > slam.damage * 0.9)
+	_check(label + " leaves them on the floor", _b.state == Fighter.State.KNOCKDOWN and _b.position.y < 0.1 and _b.model.clip == _b.data.lying)
+	await _settle()
+	_check(label + ": both get up", _a.state == Fighter.State.IDLE and _b.state == Fighter.State.IDLE and _b.is_on_floor() and _b.holder == null)
+	await _place(260)
+	_b.position.y = 1.2
+	_b.velocity.y = 6.0
+	await _tap(button)
+	await _frames(70)
+	_check(label + " misses someone in the air, no slam", _b.health == Fighter3D.MAX_HEALTH and _a.move == grab)
+	# With the edge of the ring behind them.
+	await _place(260)
+	_a.position.x = Fighter3D.RING - 1.4
+	_b.position.x = Fighter3D.RING - 0.2
+	await _tap(button)
+	await _frames(100)
+	_check(label + " works at the edge", _b.health < Fighter3D.MAX_HEALTH and _b.position.length() <= Fighter3D.RING + 0.05)
+	await _place(260)
+	_b.health = 5.0
+	await _tap(button)
+	await _until(func() -> bool: return _b.state == Fighter.State.KO, 120)
+	_check(label + " can end the round", _b.state == Fighter.State.KO and _b.holder == null and not _match.fighting)
+	await _until(func() -> bool: return _match.fighting, 900)
 
 
 ## Player 1 attacks while holding toward or away, out of a run or a backdash.
@@ -534,10 +593,13 @@ func _test_heights() -> void:
 					var full: float = move.damage * move.hits if move.active_steps.x >= 0 else 0.0
 					if move.projectile:
 						full += move.projectile.damage * move.projectile.hits * move.spawn_steps.size()
+					if move.follow_up:
+						full = move.follow_up.damage
+					var landed: HitHeight.Kind = MID if move.middle_only else kind
 					var blocked: bool = hurt <= full * (Fighter.CHIP_RATIO + 0.02)
 					var ok: bool = hurt > 0.0
 					if ducks and not move.is_grab:
-						ok = hurt == 0.0 if kind == U else (hurt > 0.0 and not blocked if kind == MID else hurt > 0.0 and blocked)
+						ok = hurt == 0.0 if landed == U else (hurt > 0.0 and not blocked if landed == MID else hurt > 0.0 and blocked)
 					tried += 1
 					if not ok:
 						wrong.append("%s %s vs %s: %.1f" % [HitHeight.Kind.keys()[kind], move.display_name, "duck" if ducks else "stand", hurt])

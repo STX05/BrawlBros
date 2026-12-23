@@ -68,14 +68,16 @@ def soldier(st):
 
 
 def mo(st):
-    two = dict(g2=-.2, g2w=1)
-    plant = P(st, yaw=26, hip=(0, -.04, 0), bend=4, RA=(.52, -.18, -.05), wd=(.05, -1, .0), g2=.12, g2w=1, LF=(.16, 0, -.2), RF=(-.12, 0, .2), look=(0, -10))
-    lift = P(st, yaw=24, hip=(-.02, -.08, 0), bend=-8, RA=(-.12, .86, .2), wd=(-.98, .16, .1), LF=(.26, 0, -.18), look=(0, 8), **two)
-    back = P(st, yaw=46, hip=(-.1, -.1, 0), bend=-20, RA=(-.04, .88, .05), wd=(-.95, .3, .05), LF=(.36, .06, -.17), **two)
-    slam = P(st, yaw=4, tw=-8, hip=(.22, -.42, 0), bend=42, RA=(.72, -.48, -.22), wd=(.88, -.46, 0), LF=(.56, 0, -.18), RH=36, **two)
-    c = {"ultimate_pose": pose((0, plant), (.55, P(plant, look=(0, 2)), "s"), (.95, lift, "o"), *shaking(1.0, 1.45, lift, hip=(0, -.015, 0), wd=(.02, 0, .03)))}
-    c["ultimate"] = steps(STRIKE, (0, lift), (3, back, "o"), (4.4, P(back, bend=-24)), (5.05, P(slam, hip=(.18, -.3, 0), bend=26, RA=(.88, -.06, -.22), wd=(.98, -.05, 0)), "i"),
-        (5.4, slam, "o"), (9.6, P(slam, hip=(.22, -.41, 0))), (12, st))
+    wide = dict(LF=(.2, 0, -.2), RF=(-.16, 0, .22))
+    apart = P(st, yaw=20, hip=(0, -.1, 0), bend=6, LA=(.42, -.1, -.45), RA=(.42, -.1, .45), LP=(-.2, -.5, -1), RP=(-.2, -.5, 1), look=(0, -6), **wide)
+    clash = P(apart, LA=(.52, -.06, .22), RA=(.52, -.06, -.22), bend=12)
+    roar = P(st, yaw=20, hip=(0, -.12, 0), bend=-18, LA=(.12, .4, -.7), RA=(.12, .4, .7), LP=(-.2, .0, -1), RP=(-.2, .0, 1), look=(0, 20), **wide)
+    lift = P(st, yaw=16, hip=(-.04, -.04, 0), bend=-20, LA=(-.02, .95, .2), RA=(-.02, .95, -.2), LP=(.2, .2, -1), RP=(.2, .2, 1), LF=(.34, .05, -.18), look=(0, 6))
+    slam = P(st, yaw=4, hip=(.24, -.52, 0), pitch=12, bend=48, LA=(.66, -.7, .16), RA=(.66, -.7, -.16), LP=(0, .1, -1), RP=(0, .1, 1), LF=(.52, 0, -.2), RF=(-.3, 0, .2), RH=48, look=(0, 10), **CROUCH)
+    c = {"ultimate_pose": pose((0, st), (.25, apart, "o"), (.38, clash, "i"), (.6, P(clash, look=(0, -12))), (.85, roar, "o"),
+        *shaking(.9, 1.45, roar, hip=(0, -.018, 0), RA=(0, .03, .02), LA=(0, .03, -.02)))}
+    c["ultimate"] = steps(STRIKE, (0, roar), (1.4, P(st, hip=(-.04, -.36, 0), bend=34, LA=(.1, -.7, -.1), RA=(.1, -.7, .1), RH=24, **CROUCH), "o"),
+        (3.2, lift, "o"), (4.4, P(lift, bend=-25)), (5.05, slam, "i"), (5.6, P(slam, hip=(.24, -.55, 0), bend=52), "o"), (9.6, P(slam, hip=(.24, -.52, 0))), (12, st))
     return c
 
 

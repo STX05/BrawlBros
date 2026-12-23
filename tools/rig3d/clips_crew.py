@@ -8,8 +8,8 @@ from pose import DEFAULT
 FIST = dict(lc=1, rc=1)
 
 STANCE = {
-    "mo": P(DEFAULT, yaw=36, hip=(0, -.13, 0), bend=12, LF=(.28, 0, -.14), RF=(-.27, 0, .17), LY=0, RY=45, RH=6,
-            RA=(.4, -.52, .05), wd=(.7, .7, .1), LA=(.52, -.22, .12), lc=.9, rc=1),
+    "mo": P(DEFAULT, yaw=32, hip=(0, -.17, 0), bend=18, LF=(.3, 0, -.17), RF=(-.26, 0, .2), LY=0, RY=42, RH=8,
+            LA=(.6, .02, .06), RA=(.42, .0, -.2), LP=(-.1, -1, -.4), RP=(-.1, -1, .4), **FIST),
     "belal": P(DEFAULT, yaw=36, hip=(0, -.1, 0), bend=11, LF=(.24, 0, -.12), RF=(-.25, 0, .15), LY=0, RY=46, RH=12,
                LA=(.62, .06, .14), RA=(.4, .04, -.2), LP=(-.1, -1, -.3), RP=(-.1, -1, .35), **FIST),
     "sami": P(DEFAULT, yaw=34, hip=(0, -.14, 0), bend=15, LF=(.27, 0, -.15), RF=(-.26, 0, .18), LY=0, RY=44, RH=8,
@@ -19,10 +19,9 @@ STANCE = {
     "abumeshal": P(DEFAULT, yaw=36, hip=(0, -.11, 0), bend=9, LF=(.26, 0, -.12), RF=(-.26, 0, .15), LY=0, RY=46, RH=7,
                    RA=(.42, -.48, .0), wd=(.85, .5, .05), LA=(.5, -.12, .16), lc=.85, rc=1),
 }
-WEAPON = {"mo": "blade", "belal": None, "sami": "fist", "rabaa": None, "abumeshal": "blade"}
+WEAPON = {"mo": None, "belal": None, "sami": "fist", "rabaa": None, "abumeshal": "blade"}
 # Right arm on the run, for those with a weapon out.
 CARRY = {
-    "mo": dict(RA=(.16, -.32, .3), wd=(-.62, .76, .12)),
     "abumeshal": dict(RA=(-.5, -.66, .3), wd=(-.9, -.05, .35)),
 }
 
@@ -31,7 +30,7 @@ def guards():
     st = STANCE
     high = dict(LP=(.1, -1, -.1), RP=(.1, -1, .1), look=(0, -8), **FIST)
     return {
-        "mo": P(st["mo"], RA=(.55, .1, -.3), wd=(-.1, .75, -.65), g2=.42, g2w=1, hip=(-.05, -.19, 0), bend=12),
+        "mo": P(st["mo"], LA=(.44, .26, .3), RA=(.42, .3, -.32), hip=(-.05, -.22, 0), bend=22, **high),
         "belal": P(st["belal"], LA=(.42, .3, .28), RA=(.4, .26, -.3), hip=(-.05, -.17, 0), bend=19, **high),
         "sami": P(st["sami"], LA=(.44, .2, .4), RA=(.46, .3, -.38), hip=(-.05, -.19, 0), bend=20, **high),
         "rabaa": P(st["rabaa"], LA=(.72, .16, .14), RA=(.66, .06, -.2), lpalm=1, rpalm=1, rc=.1, hip=(-.06, -.16, 0)),
@@ -40,63 +39,84 @@ def guards():
 
 
 def mo(k):
+    """MMA and wrestling: boxing for light and heavy, an elbow out of the air, shots at the legs."""
     st = STANCE["mo"]
-    two = dict(g2=-.2, g2w=1)                                # both hands on the shaft
-    step = dict(LF=(.42, 0, -.14), RH=24)
+    step = dict(LF=(.42, 0, -.16), RH=26)
+    deep = dict(LK=(1, 0, -.4), RK=(1, 0, .5))
     c = {}
-    c["pipe_swing"] = steps(k["pipe_swing"], (0, st),
-        (.7, P(st, yaw=56, tw=20, RA=(-.05, .28, .4), wd=(-.45, .8, .4)), "o"),
-        (1.2, P(st, yaw=4, tw=-18, hip=(.1, -.17, 0), RA=(.9, .06, -.05), wd=(.96, .1, -.2), LA=(.1, -.3, .0), **step), "l"),
-        (2, P(st, yaw=-8, tw=-30, hip=(.1, -.17, 0), RA=(.5, -.18, -.62), wd=(.15, -.15, -.98), LA=(.0, -.4, -.1), **step), "o"), (3, st))
-    c["pipe_backhand"] = steps(k["pipe_backhand"], (0, P(st, yaw=8, tw=-20, RA=(.4, -.1, -.6), wd=(-.1, .3, -.95), LA=(.2, -.4, .0))),
-        (.65, P(st, yaw=4, tw=-26, hip=(.02, -.17, 0), RA=(.3, .05, -.66), wd=(-.5, .4, -.77), LA=(.2, -.4, .0)), "o"),
-        (1.2, P(st, yaw=30, tw=4, hip=(.13, -.17, 0), RA=(.92, .08, .05), wd=(.95, .12, .15), LA=(.2, -.45, -.1), **step), "l"),
-        (2, P(st, yaw=52, tw=18, hip=(.13, -.17, 0), RA=(.5, .02, .75), wd=(.05, .1, 1), LA=(.4, -.3, .0), **step), "o"), (3, st))
-    c["pipe_thrust"] = steps(k["pipe_thrust"], (0, st),
-        (.8, P(st, yaw=58, tw=12, hip=(-.05, -.18, 0), RA=(-.15, -.3, .1), wd=(1, .05, -.05), g2=.3, g2w=1), "o"),
-        (1.25, P(st, yaw=2, tw=-18, hip=(.2, -.23, 0), RA=(.94, -.02, -.22), wd=(1, .02, 0), LF=(.52, 0, -.12), RH=32, g2=.3, g2w=0, LA=(.3, -.3, .0)), "l"),
-        (2.8, P(st, yaw=2, tw=-18, hip=(.21, -.24, 0), RA=(.94, -.03, -.22), wd=(1, 0, 0), LF=(.52, 0, -.12), RH=34, LA=(.3, -.3, .0))), (4, st))
-    c["pipe_smash"] = steps(k["pipe_smash"], (0, st),
-        (1.2, P(st, yaw=32, hip=(-.05, -.05, 0), bend=-10, RA=(.1, .86, -.1), wd=(-.55, .8, .05), g2=-.13, g2w=1, LF=(.32, .08, -.14)), "o"),
-        (1.6, P(st, yaw=28, hip=(.0, -.04, 0), bend=-13, RA=(.06, .9, -.1), wd=(-.75, .65, .05), g2=-.13, g2w=1, LF=(.45, .1, -.14))),
-        (2.2, P(st, yaw=8, tw=-8, hip=(.21, -.24, 0), bend=22, RA=(.88, .02, -.3), wd=(.97, .1, 0), g2=-.13, g2w=1, LF=(.54, 0, -.14), RH=28), "i"),
-        (3, P(st, yaw=4, tw=-10, hip=(.23, -.32, 0), bend=32, RA=(.68, -.56, -.3), wd=(.82, -.57, 0), g2=-.13, g2w=1, LF=(.54, 0, -.14), RH=32), "o"),
-        (4.6, P(st, yaw=4, tw=-10, hip=(.23, -.31, 0), bend=30, RA=(.67, -.57, -.3), wd=(.82, -.57, 0), g2=-.13, g2w=1, LF=(.54, 0, -.14), RH=32)), (6, st))
+    c["power_jab"] = steps(k["power_jab"], (0, st),
+        (.65, P(st, yaw=24, hip=(-.02, -.18, 0), LA=(.38, .02, .12)), "o"),
+        (1.15, P(st, yaw=54, tw=12, hip=(.13, -.18, 0), LA=(.99, .08, .12), RA=(.36, .14, -.22), **step), "l"),
+        (1.9, P(st, yaw=54, tw=12, hip=(.13, -.18, 0), LA=(.98, .08, .12), RA=(.36, .14, -.22), **step)), (3, st))
+    c["straight_cross"] = steps(k["straight_cross"], (0, P(st, yaw=48, tw=8, LA=(.7, .06, .1))),
+        (.6, P(st, yaw=54, tw=14, hip=(-.02, -.19, 0), RA=(.16, .04, .0)), "o"),
+        (1.15, P(st, yaw=-18, tw=-20, hip=(.18, -.19, 0), RA=(.99, .07, -.1), LA=(.34, .16, .2), LF=(.42, 0, -.16), RH=40), "l"),
+        (1.9, P(st, yaw=-18, tw=-20, hip=(.18, -.19, 0), RA=(.98, .07, -.1), LA=(.34, .16, .2), LF=(.42, 0, -.16), RH=40)), (3, st))
+    c["liver_hook"] = steps(k["liver_hook"], (0, P(st, yaw=4, tw=-10)),
+        (.65, P(st, yaw=-6, tw=-22, side=-12, hip=(.05, -.34, 0), bend=26, LA=(.08, -.5, -.5), LP=(-.3, -.3, -1), **deep), "o"),
+        (1.25, P(st, yaw=60, tw=20, side=-6, hip=(.17, -.3, 0), bend=20, LA=(.8, -.24, .22), LP=(.2, -.3, -1), RA=(.36, .22, -.18), LF=(.44, 0, -.16), LH=18, RH=20), "l"),
+        (2.6, P(st, yaw=70, tw=24, hip=(.17, -.26, 0), bend=16, LA=(.62, -.1, .55), LP=(.4, -.2, -1), RA=(.36, .22, -.18), LF=(.44, 0, -.16), LH=22, RH=20), "o"), (4, st))
+    c["overhand_right"] = steps(k["overhand_right"], (0, st),
+        (1.4, P(st, yaw=66, tw=22, hip=(-.05, -.26, 0), bend=12, RA=(-.35, .3, .5), RP=(-.4, -.1, 1), LA=(.66, .06, .1), RH=14), "o"),
+        (1.8, P(st, yaw=40, tw=8, hip=(.08, -.18, 0), bend=10, RA=(.2, .72, .4), RP=(-.1, .5, 1), LA=(.5, .0, .1), LF=(.46, .04, -.17), RH=26), "l"),
+        (2.3, P(st, yaw=-18, tw=-22, hip=(.24, -.24, 0), pitch=8, bend=24, RA=(.92, .2, -.1), RP=(.1, .5, 1), LA=(.3, .1, .22), LF=(.52, 0, -.17), RH=44), "l"),
+        (3.2, P(st, yaw=-40, tw=-32, hip=(.26, -.3, 0), pitch=8, bend=34, RA=(.6, -.34, -.55), RP=(.4, .3, 1), LA=(.3, .1, .22), LF=(.52, 0, -.17), RH=48), "o"),
+        (4.4, P(st, yaw=-36, tw=-28, hip=(.24, -.3, 0), pitch=6, bend=32, RA=(.55, -.34, -.5), RP=(.4, .3, 1), LA=(.3, .1, .22), LF=(.52, 0, -.17), RH=46)), (6, st))
 
-    lift = P(st, yaw=34, hip=(-.07, -.05, 0), bend=-14, RA=(.04, .86, .0), wd=(-.8, .58, .1), LF=(.34, 0, -.16), **two)
-    slam = P(st, yaw=6, tw=-8, hip=(.2, -.36, 0), bend=36, RA=(.7, -.5, -.22), wd=(.86, -.5, 0), LF=(.52, 0, -.18), RH=34, **two)
-    c["hammer_slam"] = steps(k["hammer_slam"], (0, P(st, yaw=46, bend=18, hip=(-.02, -.22, 0), RA=(.05, -.8, .25), wd=(-.5, -.5, .6), **two)),
-        (1.7, lift, "o"), (2.4, P(lift, hip=(.0, -.03, 0), RA=(.0, .9, .0), wd=(-.9, .42, .1), LF=(.46, .12, -.16))),
-        (3.05, P(slam, hip=(.17, -.26, 0), bend=22, RA=(.86, -.08, -.22), wd=(.98, .0, 0)), "i"), (3.4, slam, "o"), (5.6, P(slam, hip=(.2, -.35, 0))), (7, st))
-    whirl = P(st, bf=1, Lb=1, Rb=1, hip=(0, -.03, 0), bend=12, RA=(.8, -.05, .3), wd=(.85, .0, .5), g2=-.24, g2w=1,
-              LL=(.2, -.91, -.24), RL=(-.2, -.91, .24), LH=15, RH=15)
-    c["hammer_spin"] = steps(k["hammer_spin"], (0, st),
-        (1.4, P(st, yaw=78, tw=24, hip=(-.02, -.22, 0), RA=(-.05, -.3, .6), wd=(-.5, -.1, .85), **two), "o"),
-        (2, P(whirl, yaw=20), "l"), (6.9, P(whirl, yaw=-700, RA=(.8, .05, .3)), "l"),
-        (7.4, P(st, yaw=-712, tw=-14, hip=(.05, -.22, 0), bend=18, RA=(.6, -.45, -.4), wd=(.8, -.4, -.4), **two), "o"), (8, P(st, yaw=st["yaw"] - 720)))
-    # Shot put: the ball rests on the palm by the neck, then the whole body pushes.
-    carry = P(st, yaw=40, RA=(.3, -.5, .05), wd=(.3, 1, 0), LA=(.45, -.3, .1))
-    c["iron_ball"] = steps(k["iron_ball"], (0, carry),
-        (1.9, P(st, yaw=78, tw=24, side=12, hip=(-.12, -.26, 0), bend=4, RA=(-.12, .3, .22), wd=(-.1, 1, .1), LA=(.7, .45, .1), RF=(-.3, 0, .17), LF=(.3, .04, -.14)), "o"),
-        (2.4, P(st, yaw=70, tw=22, side=10, hip=(-.12, -.28, 0), RA=(-.12, .28, .22), wd=(-.1, 1, .1), LA=(.72, .4, .1), LF=(.34, .02, -.14))),
-        (3.05, P(st, yaw=-10, tw=-18, hip=(.2, -.12, 0), bend=4, RA=(.88, .46, -.05), wd=(1, .4, 0), LA=(.0, -.2, -.35), LF=(.46, 0, -.14), RH=44, rc=.3), "l"),
-        (4.4, P(st, yaw=-26, tw=-26, hip=(.24, -.2, 0), bend=22, RA=(.8, -.05, -.3), wd=(1, -.1, 0), LA=(-.1, -.35, -.4), LF=(.46, 0, -.14), RH=48, rc=.3), "o"),
-        (7, P(st, wd=(.3, 1, 0))), weapon=None)
-    # Bowling: a long swing from behind, released at the floor.
-    c["rolling_ball"] = steps(k["rolling_ball"], (0, P(st, yaw=30, RA=(.45, -.5, .05), wd=(.4, -1, 0), LA=(.5, -.4, -.05))),
-        (1.8, P(st, yaw=52, tw=16, hip=(-.05, -.2, 0), bend=20, RA=(-.68, -.6, .18), wd=(-.6, -.8, 0), LA=(.6, -.1, -.1), LF=(.3, 0, -.14)), "o"),
-        (3.05, P(st, yaw=8, tw=-10, hip=(.18, -.46, 0), bend=40, RA=(.5, -.86, .1), wd=(.9, -.45, 0), LA=(-.2, -.2, -.7), LF=(.52, 0, -.16), RF=(-.44, 0, .12), RH=46, look=(0, 14), rc=.2), "i"),
-        (4.6, P(st, yaw=2, tw=-16, hip=(.2, -.42, 0), bend=30, RA=(.86, .1, -.1), wd=(1, .1, 0), LA=(-.2, -.2, -.7), LF=(.52, 0, -.16), RF=(-.44, 0, .12), RH=46, look=(0, 10), rc=.2), "o"),
-        (7, P(st, wd=(.4, -1, 0))), weapon=None)
-    leap = P(lift, Lb=1, Rb=1, hip=(0, .05, 0), bend=-20, RA=(-.05, .9, .0), wd=(-.95, .3, .05), LL=(.35, -.55, -.16), RL=(-.25, -.62, .16), LH=35, RH=45)
-    c["iron_earthquake"] = steps(k["iron_earthquake"], (0, st),
-        (1.7, P(st, yaw=48, hip=(-.05, -.42, 0), bend=28, RA=(-.05, -.8, .3), wd=(-.6, -.4, .6), RH=30, LK=(1, 0, -.4), RK=(1, 0, .5), **two), "o"),
-        (2.9, leap, "o"), (6.3, P(leap, bend=-24, wd=(-1, .12, .05))), (7, P(slam, hip=(.17, -.3, 0), RA=(.86, -.1, -.22), wd=(.97, -.15, 0)), "i"),
-        (7.3, P(slam, hip=(.2, -.42, 0), bend=42), "o"), (8.8, P(slam, hip=(.2, -.41, 0), bend=41)), (10, st))
-    rest = P(st, yaw=24, hip=(0, -.02, 0), bend=-4, RA=(.2, -.22, .3), wd=(-.62, .74, .15), LA=(-.02, -.68, -.42), LF=(.1, 0, -.16), RF=(-.08, 0, .16), look=(0, 8), lc=1)
-    c["victory"] = Clip([(0, st, "s"), (.4, P(st, yaw=20, hip=(0, -.02, 0), bend=-8, RA=(.3, .9, .1), wd=(.2, 1, .05), LA=(-.05, -.7, -.4), look=(0, 14)), "o"),
-        (.9, P(st, yaw=20, hip=(0, -.03, 0), bend=-6, RA=(.3, .86, .1), wd=(.3, .95, .05), LA=(-.05, -.7, -.4), look=(0, 12)), "s"),
-        (1.5, rest, "s"), (1.95, P(rest, bend=-6, look=(0, 11)), "s")], 2.0)
+    # The hand stays at the ear, so the point of the elbow leads.
+    rise = P(st, yaw=52, tw=16, Lb=1, Rb=1, hip=(0, .0, 0), bend=-12, RA=(-.05, .42, .2), RP=(.3, 1, .7), LA=(.7, .1, .05), LL=(.2, -.86, -.1), RL=(.36, -.5, .12), LH=40, RH=30)
+    drop = P(st, yaw=-26, tw=-20, Lb=1, Rb=1, hip=(.12, .0, 0), pitch=20, bend=34, RA=(.34, -.1, -.4), RP=(1, -.6, .2), LA=(.1, -.3, -.3),
+             LL=(.1, -.8, -.12), RL=(-.42, -.7, .14), LH=20, RH=45, look=(0, -14))
+    c["flying_elbow"] = steps(k["flying_elbow"], (0, st),
+        (.9, P(st, yaw=46, hip=(-.03, -.42, 0), bend=32, RA=(-.1, -.3, .3), LA=(.4, -.3, .0), RH=34, **deep), "o"),
+        (2.7, rise, "o"), (3.5, P(rise, bend=-16, RA=(-.08, .46, .2))), (4.15, drop, "l"), (5.8, P(drop, bend=42, pitch=24)),
+        (6.8, P(st, yaw=-10, tw=-12, hip=(.1, -.42, 0), bend=38, RA=(.4, -.2, -.4), RP=(1, .1, .3), LA=(.1, -.5, -.3), LF=(.36, 0, -.18), RH=40, **deep), "o"), (9, st))
+    chop = dict(LF=(.14, 0, -.08), LY=-40, LA=(.44, .2, .1), RA=(-.25, -.4, .5), Rb=1)
+    c["calf_kick"] = steps(k["calf_kick"], (0, st),
+        (1.4, P(st, yaw=42, tw=8, hip=(.02, -.2, 0), RL=(-.2, -.72, .4), **{**chop, "RA": (.35, .1, -.1)}), "o"),
+        (2.1, P(st, yaw=-26, hip=(.1, -.24, 0), pitch=-10, bend=14, RL=(.88, -.46, .06), RH=-10, **chop), "l"),
+        (3.8, P(st, yaw=-46, tw=-6, hip=(.1, -.24, 0), pitch=-8, bend=16, RL=(.78, -.44, -.36), RH=-10, **chop), "o"),
+        (5.2, P(st, yaw=10, hip=(.04, -.18, 0), RL=(.2, -.66, .16), **chop)), (7, st))
+
+    def shoot(i, a):                                         # sprinting under the guard, arms open for the legs
+        return P(st, yaw=8 * np.cos(a), pitch=38, bend=16, hip=(.06, -.3 + .02 * np.cos(2 * a), 0), look=(0, 14), LY=0, RY=6, LH=25, RH=25,
+                 LA=(.72, -.2, -.42), RA=(.72, -.2, .42), LP=(-.2, -.6, -1), RP=(-.2, -.6, 1), lc=.15, rc=.15,
+                 LF=(.5 * np.cos(a), max(0, .24 * np.sin(-a)), -.09), RF=(-.5 * np.cos(a), max(0, .24 * np.sin(a)), .09))
+    c["double_leg_takedown"] = steps(k["double_leg_takedown"], (0, st),
+        (1.0, P(st, yaw=20, hip=(-.04, -.42, 0), bend=34, LA=(.45, -.45, -.2), RA=(.4, -.45, .2), RH=30, lc=.3, rc=.3, **deep), "o"),
+        *[(1.6 + i * .5, shoot(i, i * np.pi / 5), "l") for i in range(13)],
+        (8.8, P(st, yaw=10, pitch=30, hip=(.12, -.5, 0), bend=40, LA=(.7, -.6, -.1), RA=(.7, -.6, .1), LF=(.5, 0, -.18), RF=(-.4, 0, .18), RH=50, **deep), "o"),
+        (10.6, P(st, yaw=14, hip=(.04, -.42, 0), bend=32, LA=(.5, -.5, -.1), RA=(.5, -.5, .1), RH=36, **deep)), (13, st))
+    # The other one is carried along FighterData's path: hug the legs, lift, slam, stay on top.
+    hug = dict(LP=(-.1, -.5, -1), RP=(-.1, -.5, 1), lc=.8, rc=.8)
+    high = P(st, yaw=6, hip=(.02, -.03, 0), bend=-16, LA=(.62, .42, -.2), RA=(.62, .42, .2), LF=(.3, 0, -.19), RF=(-.24, 0, .2), RH=16, look=(0, 14), **hug)
+    pin = P(st, yaw=4, pitch=26, hip=(.24, -.5, 0), bend=42, LA=(.74, -.62, -.16), RA=(.74, -.62, .16), LF=(.54, 0, -.24), RF=(-.36, 0, .2), RH=56, look=(0, 6), LK=(1, .2, -.5), RK=(1, -.4, .4), **hug)
+    c["takedown_slam"] = steps(k["takedown_slam"], (0, P(st, yaw=6, pitch=36, hip=(.12, -.34, 0), bend=22, LA=(.8, -.3, -.2), RA=(.8, -.3, .2), LF=(.42, 0, -.18), RF=(-.36, 0, .2), RH=40, look=(12, 14), **hug)),
+        (1, P(st, yaw=6, pitch=24, hip=(.12, -.4, 0), bend=22, LA=(.66, -.36, -.2), RA=(.66, -.36, .2), LF=(.38, 0, -.19), RH=30, look=(12, 14), **hug), "o"),
+        (2.2, P(st, yaw=6, pitch=4, hip=(.08, -.16, 0), bend=0, LA=(.68, .06, -.2), RA=(.68, .06, .2), LF=(.34, 0, -.19), RH=20, **hug)),
+        (3.2, high, "o"), (4.1, P(high, bend=-20, hip=(.0, .0, 0), LH=12, RH=24)), (5, pin, "i"), (7.4, P(pin, hip=(.24, -.48, 0))),
+        (8.6, P(st, yaw=20, hip=(.08, -.36, 0), bend=26, LF=(.42, 0, -.18), RH=30)), (10, st))
+    c["ankle_pick"] = steps(k["ankle_pick"], (0, st),
+        (1.6, P(st, yaw=30, hip=(.0, -.44, 0), bend=36, LA=(.5, -.5, .0), RA=(.3, -.5, .1), RH=34, lc=.3, rc=.3, **deep), "o"),
+        (3, P(st, yaw=-8, pitch=30, hip=(.2, -.52, 0), bend=36, RA=(.84, -.52, .0), RP=(.0, -.2, 1), LA=(.62, .2, -.1), LF=(.52, 0, -.2), RF=(-.46, 0, .2), RH=56, lc=.2, rc=.1, look=(0, 14), **deep), "l"),
+        (4.6, P(st, yaw=4, pitch=26, hip=(.18, -.5, 0), bend=36, RA=(.66, -.6, .0), RP=(-.2, -.1, 1), LA=(.86, .0, -.05), LF=(.52, 0, -.2), RF=(-.4, 0, .2), RH=54, lc=.1, rc=1, look=(0, 14), **deep)),
+        (6, P(st, yaw=40, tw=10, hip=(.0, -.26, 0), bend=14, RA=(.3, -.2, .5), RP=(-.4, -.2, 1), LA=(.8, .06, .1), LF=(.42, 0, -.18), RH=24, rc=1), "o"), (9, st))
+
+    # Five punches, one for each hit of the move.
+    c["cage_blitz"] = steps(k["cage_blitz"], (0, st),
+        (1.4, P(st, yaw=22, hip=(-.04, -.24, 0), bend=22, LA=(.34, .02, .1), RH=20), "o"),
+        (2.1, P(st, yaw=56, tw=14, hip=(.16, -.18, 0), LA=(.99, .1, .12), RA=(.26, .1, -.1), **step), "l"),
+        (3.5, P(st, yaw=-18, tw=-20, hip=(.2, -.19, 0), RA=(.99, .1, -.1), LA=(.26, .08, -.1), LF=(.46, 0, -.16), RH=42), "i"),
+        (4.95, P(st, yaw=62, tw=20, hip=(.2, -.2, 0), LA=(.82, .16, .24), LP=(.2, .1, -1), RA=(.2, .08, .1), RP=(-.4, -.4, 1), LF=(.46, 0, -.16), LH=16, RH=24), "i"),
+        (6.35, P(st, yaw=-26, tw=-22, side=8, hip=(.2, -.28, 0), bend=22, RA=(.82, -.16, -.2), RP=(.2, -.2, 1), LA=(.1, -.5, -.3), LF=(.46, 0, -.16), RH=44), "i"),
+        (7.1, P(st, yaw=-12, tw=-20, side=-8, hip=(.16, -.4, 0), bend=30, LA=(.16, -.8, -.1), RA=(.36, .16, -.2), LF=(.46, 0, -.16), RH=36, **deep), "o"),
+        (7.85, P(st, yaw=56, tw=16, hip=(.22, -.02, 0), bend=-12, LA=(.6, .72, .14), LP=(.4, -.7, -.4), RA=(.34, .1, -.2), LF=(.46, 0, -.16), LH=24, RH=40, look=(0, 12)), "l"),
+        (10.4, P(st, yaw=60, tw=18, hip=(.22, .0, 0), bend=-14, LA=(.48, .82, .14), LP=(.4, -.7, -.4), RA=(.34, .1, -.2), LF=(.46, 0, -.16), LH=28, RH=40, look=(0, 14))),
+        (12.4, P(st, hip=(.06, -.22, 0), bend=22)), (14, st))
+    proud = P(st, yaw=22, hip=(0, -.04, 0), bend=-8, LF=(.14, 0, -.19), RF=(-.1, 0, .2), look=(0, 12))
+    belt = P(proud, LA=(.2, -.42, .42), RA=(.2, -.42, -.42), LP=(-.1, -.3, -1), RP=(-.1, -.3, 1), bend=-4, look=(0, 6))
+    c["victory"] = Clip([(0, st, "s"), (.45, P(proud, LA=(.05, .92, -.32), RA=(.05, .92, .32)), "o"), (.8, P(proud, hip=(0, -.08, 0), LA=(.05, .82, -.4), RA=(.05, .82, .4)), "s"),
+        (1.1, P(proud, LA=(.05, .92, -.32), RA=(.05, .92, .32)), "s"), (1.6, belt, "s"), (1.95, P(belt, bend=-6, look=(0, 9)), "s")], 2.0)
     return c
 
 

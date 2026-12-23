@@ -87,6 +87,8 @@ var homing: MoveData
 var is_ultimate: bool = false
 ## Held still while the opponent has their cutscene.
 var frozen: bool = false
+## The opponent who carries this fighter through a throw.
+var holder: Fighter3D
 
 var _hitstop: float = 0.0
 var _stun: float = 0.0
@@ -95,6 +97,8 @@ var _lie: float = 0.0
 var _combo: int = 0
 var _chain: int = 0
 var _connected: bool = false
+## How far away the opponent was when the throw began.
+var _grab_gap: float = 0.0
 var _seen_step: int = -1
 var _action: StringName
 var _attack_age: float = 0.0
@@ -147,6 +151,7 @@ func reset(start_x: float, new_facing: int) -> void:
 	_off_line = false
 	_pose_left = 0.0
 	frozen = false
+	holder = null
 	_cooldowns.clear()
 	controller.clear()
 	_enter(Fighter.State.IDLE, data.idle, &"idle")
@@ -173,6 +178,9 @@ func _physics_process(delta: float) -> void:
 	_turn_delay -= delta
 	for key: MoveData in _cooldowns:
 		_cooldowns[key] -= delta
+	if holder:
+		_tick_held(delta)
+		return
 
 	match state:
 		Fighter.State.IDLE, Fighter.State.WALK, Fighter.State.RUN, Fighter.State.CROUCH, Fighter.State.BLOCK:
@@ -247,6 +255,11 @@ func is_stepping() -> bool:
 ## Still looking at the place the opponent stepped away from.
 func is_turned_away() -> bool:
 	return _off_line or _turn_delay > 0.0
+
+
+## In the middle of a throw, with or without the opponent still in hand.
+func is_throwing() -> bool:
+	return is_attacking() and not move.carry.is_empty()
 
 
 ## A homing skill that has not finished striking yet: it keeps following.
@@ -418,12 +431,12 @@ func _tick_jump() -> void:
 
 func _tick_attack(delta: float) -> void:
 	_attack_age += delta
-	if _attack_age <= LATE_AIM and not is_ultimate and hit_height == HitHeight.Kind.MIDDLE:
+	if _attack_age <= LATE_AIM and not is_ultimate and not is_throwing() and hit_height == HitHeight.Kind.MIDDLE:
 		_apply_late_aim()
 	var step: int = model.step
 	# Follows an opponent who moves during the windup, unless they stepped away.
 	var follows: bool = step < _first_live_step() or is_tracking()
-	if not _off_line and is_on_floor() and opponent.is_on_floor() and follows:
+	if not _off_line and (is_on_floor() or is_tracking()) and opponent.is_on_floor() and follows:
 		face_opponent()
 	hitbox.aim(heading)
 	if step != _seen_step:
@@ -435,8 +448,13 @@ func _tick_attack(delta: float) -> void:
 		_move_along(HOMING_PACE * M)
 	elif is_on_floor():
 		_slow_down(delta)
+	if opponent.holder == self:
+		_carry()
 	if hitbox.tick(step, delta):
 		_connected = true
+		if opponent.holder == self:
+			_start_throw()
+			return
 	if _connected and not move.is_active(step) and _try_attack():
 		return
 	var whiffed: bool = move.whiff_step >= 0 and step >= move.whiff_step and not _connected
@@ -475,6 +493,49 @@ func _is_chasing() -> bool:
 	if move.active_steps.x < 0 or not is_tracking() or distance_to_opponent() <= HOMING_GAP:
 		return false
 	return opponent.is_stepping() or opponent._since_step < HOMING_MEMORY
+
+
+# --- Throws ------------------------------------------------------------------
+
+func _start_throw() -> void:
+	_grab_gap = distance_to_opponent()
+	_start_move(move.follow_up)
+	hitbox.disarm()          # the throw hits by letting go
+
+
+## Moves the opponent along the throw's path, and drops them at its end.
+func _carry() -> void:
+	var at: float = minf(model.progress(), move.carry.size() - 1)
+	var from: int = mini(int(at), move.carry.size() - 2)
+	var start: Vector2 = move.carry[from] if from > 0 else Vector2(_grab_gap, 0.0)
+	var spot: Vector2 = start.lerp(move.carry[from + 1], at - from)
+	opponent.position = Vector3(position.x, 0.0, position.z) + heading * spot.x * M + Vector3(0, spot.y * M, 0)
+	opponent._stay_in_ring()
+	if model.step >= move.active_steps.x:
+		opponent.be_thrown(move, heading, self)
+	elif from == move.carry.size() - 2:
+		opponent.model.play_clip(opponent.data.lying, &"lying", false)
+	elif spot.y > 0.0:
+		opponent.model.play_clip(opponent.data.launched, &"launched", false)
+
+
+## Helpless until the throw lets go. The holder does the moving.
+func _tick_held(delta: float) -> void:
+	if not holder.is_throwing():
+		holder = null
+		_end_combo()
+		_enter(Fighter.State.IDLE, data.idle, &"idle")
+	model.advance(delta)
+	_update_look(delta)
+
+
+## Slammed flat on the floor, without the flight of a normal knockdown.
+func be_thrown(hit: MoveData, line: Vector3, attacker: Fighter3D) -> void:
+	holder = null
+	_take_clean_hit(hit, line, attacker, true, position + axis.depth * 0.25 + Vector3(0, 0.15, 0))
+	velocity = line * hit.knockback.x * M
+	model.play_clip(data.lying, &"lying")
+	_lie = Fighter.LIE_TIME
 
 
 ## A quick step away that cannot block. Light and heavy turn it into its own attack.
@@ -543,7 +604,7 @@ func _try_attack() -> bool:
 	controller.consume_action()
 	_chain = next_chain
 	_action = action
-	hit_height = _wanted_height()
+	hit_height = HitHeight.Kind.MIDDLE if wanted.middle_only else _wanted_height()
 	_add_meter(-cost_of(wanted))
 	_start_move(wanted)
 	return true
@@ -613,6 +674,8 @@ func _apply_late_aim() -> void:
 	var wanted: MoveData = move
 	if move not in look.direction_moves():
 		wanted = data.get_move(_action, aim == HitHeight.Kind.LOWER, _chain)
+	if wanted.middle_only:
+		return
 	if wanted != move:
 		if not can_use(wanted):
 			return
@@ -659,7 +722,7 @@ func _on_attack_step(step: int) -> void:
 ## `line` is the flat direction the attack travels in.
 func receive_hit(hit: HitData, line: Vector3, attacker: Fighter3D, last_hit: bool = true,
 		height: HitHeight.Kind = HitHeight.Kind.MIDDLE, ultimate_hit: bool = false) -> Fighter.HitResult:
-	if is_down() or state == Fighter.State.VICTORY or _grace > 0.0 or (is_attacking() and move.invulnerable):
+	if is_down() or holder or state == Fighter.State.VICTORY or _grace > 0.0 or (is_attacking() and move.invulnerable):
 		return Fighter.HitResult.MISS
 	if hit.is_grab and not is_on_floor():
 		return Fighter.HitResult.MISS
@@ -723,6 +786,11 @@ func _take_clean_hit(hit: HitData, line: Vector3, attacker: Fighter3D, last_hit:
 	_freeze(hit, attacker, 1.0)
 	impact.emit(contact, 5.5 if ultimate_hit else clampf(hit.damage / 8.0, 0.6, 2.2), false)
 
+	if hit is MoveData and (hit as MoveData).follow_up:
+		holder = attacker
+		velocity = Vector3.ZERO
+		_enter(Fighter.State.HITSTUN, data.hitstun, &"hitstun")
+		return
 	var push: Vector2 = hit.knockback * Vector2(-1.0 if hit.throws_behind else 1.0, 1.0)
 	var falls: bool = (hit.launches and last_hit) or not is_on_floor() or _combo >= Fighter.MAX_COMBO
 	if health <= 0.0:
@@ -770,6 +838,7 @@ func refill(with_meter: bool) -> void:
 
 func celebrate() -> void:
 	hitbox.disarm()
+	holder = null
 	face_opponent()
 	_enter(Fighter.State.VICTORY, data.victory, &"victory")
 

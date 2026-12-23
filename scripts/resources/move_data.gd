@@ -13,12 +13,21 @@ extends HitData
 @export var invulnerable: bool = false
 ## Without a hit the move stops at this step (-1 = plays in full).
 @export var whiff_step: int = -1
+## Always a middle hit, also while up is held.
+@export var middle_only: bool = false
 
 @export_group("Motion")
 @export var lunge: Vector2 = Vector2.ZERO
 @export var lunge_steps: Vector2i = Vector2i(0, 0)
 ## Instant hop away from the opponent, in pixels.
 @export var escape_distance: float = 0.0
+
+@export_group("Throw")
+## A grab that connects turns into this move, and its victim is carried along.
+@export var follow_up: MoveData
+## For a follow-up: where the victim is at each step, in pixels (forward, up).
+## They are let go, and take the hit, on the first active step.
+@export var carry: PackedVector2Array = PackedVector2Array()
 
 @export_group("Extras")
 @export var projectile: ProjectileData

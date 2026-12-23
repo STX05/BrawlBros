@@ -223,7 +223,7 @@ func _separate_fighters() -> void:
 			a.position += excess
 		else:
 			b.position -= excess
-	if a.is_down() or b.is_down() or absf(a.position.y - b.position.y) > 150.0 * M:
+	if a.is_down() or b.is_down() or a.holder or b.holder or absf(a.position.y - b.position.y) > 150.0 * M:
 		return
 	var overlap: float = Match.BODY_WIDTH * M - gap
 	if overlap > 0.0:

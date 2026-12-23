@@ -16,7 +16,7 @@
 | Wrestler | Headbutt | Elbow Check | Running Lariat | Rebound Dropkick | Spinning Handstand |
 | Elemental User | Stone Fist | Frost Sweep | Blazing Knee | Gale Kick | Cyclone |
 | Soldier | Bayonet Thrust | Stock Shove | Sliding Tackle | Retreat Shot | Rocket Launcher |
-| Mo | Pipe Uppercut | Pipe Guard Swing | Shoulder Charge | Hammer Toss | Hammer Spin |
+| Mo | Lunging Uppercut | Stiff Arm | Blitz Hook | Spinning Backfist | Flying Elbow |
 | Belal | Body Hook | Check Hook | Superman Punch | Pull Counter | Brain Hack |
 | Sami | Gut Punch | Backhand | Running Haymaker | Dagger Throw | Dagger Rush |
 | Rabaa | Rune Jab | Warding Pulse | Comet Kick | Parting Spark | Gravity Well |

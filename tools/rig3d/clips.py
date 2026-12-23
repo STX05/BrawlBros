@@ -377,9 +377,16 @@ def aimed(clip, info, upper):
     return Clip(keys, clip.length, weapon=clip.weapon)
 
 
+# Moves with a single height are drawn the way they look.
+ONE_HEIGHT = ("flying_elbow", "calf_kick", "double_leg_takedown", "takedown_slam", "ankle_pick")
+
+
 def all_clips(name, info):
     moves = {**MOVES[name](info["clips"]), **clips_direction.MAKERS[name](info["clips"], STANCE[name])}
     for move in [m for m in moves if m != "victory"]:
+        if move in ONE_HEIGHT:
+            moves[move + "_upper"] = moves[move + "_lower"] = moves[move]
+            continue
         moves[move + "_upper"] = aimed(moves[move], info["clips"][move], True)
         moves[move + "_lower"] = aimed(moves[move], info["clips"][move], False)
     return {**common(name, info), **moves, **clips_ultimate.MAKERS[name](STANCE[name])}

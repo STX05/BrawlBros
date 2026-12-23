@@ -116,6 +116,11 @@ func show_step(index: int) -> void:
 		_show(JUMP_POSES[step])
 
 
+## Steps played so far, with the part of the running one.
+func progress() -> float:
+	return step + minf(_time * clip.fps, 1.0)
+
+
 func advance(delta: float) -> void:
 	tree.advance(delta)
 	if finished:

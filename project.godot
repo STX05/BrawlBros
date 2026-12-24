@@ -19,6 +19,7 @@ config/icon="res://assets/ui/icon.png"
 [autoload]
 
 Game="*res://scripts/autoload/game.gd"
+Sfx="*res://scripts/autoload/sfx.gd"
 
 [debug]
 

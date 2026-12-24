@@ -17,9 +17,11 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	var pulse: float = 0.5 + 0.5 * sin(_clock * 9.0)
 	for half: int in 2:
-		draw_colored_polygon(_part(half, 1.0, 4.0), Color(0.06, 0.05, 0.1, 0.92))
+		draw_colored_polygon(_part(half, 1.0, 4.0), STEEL)
 	for half: int in 2:
-		draw_colored_polygon(_part(half, 1.0, 0.0), Color(0.24, 0.17, 0.26))
+		draw_colored_polygon(_part(half, 1.0, 2.8), GROOVE)
+	for half: int in 2:
+		draw_colored_polygon(_part(half, 1.0, 0.0), EMPTY)
 		var filled: float = clampf(ratio * 2.0 - half, 0.0, 1.0)
 		if filled <= 0.004:
 			continue

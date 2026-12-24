@@ -1,12 +1,12 @@
 extends Control
-## Title screen. The picture holds the logo; the buttons stand below it, in the
-## logo's style ("LogoButton" in the theme, drawn by tools/menu_art.gd).
+## Title screen. The picture holds the logo; the buttons stand below it.
 
 @export var buttons: Control
 @export var controls_panel: Control
 @export var close_button: Button
 @export var fullscreen_button: Button
 @export var version_label: Label
+@export var volume_slider: HSlider
 
 
 func _ready() -> void:
@@ -23,6 +23,8 @@ func _ready() -> void:
 	(buttons.get_child(0) as Button).grab_focus()
 	version_label.text = "v%s  •  © 2026 BRAWLBROS TEAM" % ProjectSettings.get_setting("application/config/version")
 	_label_fullscreen()
+	volume_slider.set_value_no_signal(Sfx.volume * 100.0)
+	volume_slider.value_changed.connect(_on_volume)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -64,6 +66,12 @@ func _show_options(on: bool) -> void:
 func _toggle_fullscreen() -> void:
 	Game.set_fullscreen(not Game.is_fullscreen())
 	_label_fullscreen()
+
+
+## A sound at the new volume shows what it is like.
+func _on_volume(percent: float) -> void:
+	Sfx.set_volume(percent / 100.0)
+	Sfx.play(&"press")
 
 
 func _label_fullscreen() -> void:

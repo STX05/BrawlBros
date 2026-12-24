@@ -2,6 +2,11 @@ class_name StatBar
 extends Control
 ## Slanted health / meter bar. Drains toward the screen edge, with a damage trail.
 
+const STEEL: Color = Color(0.5, 0.55, 0.61)
+const GROOVE: Color = Color(0.035, 0.04, 0.055)
+const EMPTY: Color = Color(0.12, 0.145, 0.175)
+const TRAIL: Color = Color(1.0, 0.82, 0.84)
+
 @export var fill: Color = Color("f2b33d")
 @export var full_color: Color = Color("ffffff")
 ## Player 2 bars are mirrored.
@@ -36,23 +41,26 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	draw_colored_polygon(_slab(1.0, 4.0), Color(0.06, 0.05, 0.1, 0.92))
-	draw_colored_polygon(_slab(1.0, 0.0), Color(0.24, 0.17, 0.26))
+	draw_colored_polygon(_slab(1.0, 5.0), STEEL)
+	draw_colored_polygon(_slab(1.0, 3.5), GROOVE)
+	draw_colored_polygon(_slab(1.0, 0.0), EMPTY)
 	if _trail > ratio:
-		draw_colored_polygon(_slab(_trail, 0.0), Color("d8483e"))
+		draw_colored_polygon(_slab(_trail, 0.0), TRAIL)
 	if ratio > 0.002:
 		var color: Color = fill
 		if highlight_full and ratio >= 1.0:
 			color = fill.lerp(full_color, 0.5 + 0.5 * sin(_clock * 9.0))
 		draw_colored_polygon(_slab(ratio, 0.0), color)
+		draw_colored_polygon(_slab(ratio, 0.0, 0.42), color.lightened(0.22))
 
 
 ## The filled part is anchored at the inner (centre-screen) end.
-func _slab(amount: float, grow: float) -> PackedVector2Array:
+## `down` below 1 leaves only the upper part, for the shine.
+func _slab(amount: float, grow: float, down: float = 1.0) -> PackedVector2Array:
 	var left: float = size.x * (1.0 - amount)
 	var points: PackedVector2Array = [
 		Vector2(left - grow, -grow), Vector2(size.x + grow, -grow),
-		Vector2(size.x + slant + grow, size.y + grow), Vector2(left + slant - grow, size.y + grow),
+		Vector2(size.x + slant * down + grow, size.y * down + grow), Vector2(left + slant * down - grow, size.y * down + grow),
 	]
 	if mirrored:
 		for i: int in points.size():

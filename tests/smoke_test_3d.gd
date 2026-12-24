@@ -1,10 +1,10 @@
 extends Node
 ## Automated check of the whole game, driven by real key and mouse events.
 ## godot --headless --path . --fixed-fps 60 res://tests/smoke_test_3d.tscn [-- only=<part> ids=0,4 seed=7]
-## ids limits the models, moves and ai parts to some roster entries (as player 1).
+## ids limits the models, moves, sounds and ai parts to some roster entries (as player 1).
 ## Exit code = number of failed checks.
 
-const PARTS: Array[String] = ["models", "controls", "steps", "moves", "directions", "heights", "ultimate", "combat", "floor", "rounds", "ai", "menus"]
+const PARTS: Array[String] = ["models", "controls", "steps", "moves", "directions", "heights", "ultimate", "combat", "floor", "rounds", "sounds", "ai", "menus"]
 const MATCH: String = "res://scenes/3d/match_3d.tscn"
 const M: float = WorldScale.M
 ## The four direction moves (FighterLook3D properties) and a distance each should hit from.
@@ -15,6 +15,8 @@ var _passed: int = 0
 var _match: Match3D
 var _a: Fighter3D
 var _b: Fighter3D
+## What was heard since _hush, and in which physics frame: ["ninja/slash", 120].
+var _heard: Array[Array] = []
 
 
 func _ready() -> void:
@@ -1108,6 +1110,216 @@ func _test_rounds() -> void:
 	await _end()
 
 
+## Every move has its sounds, and they are heard when it is used: the swing no
+## later than the hit, a shot for every projectile, the impact with the damage.
+func _test_sounds() -> void:
+	for id: int in _wanted_fighters():
+		await _begin(id, 0, false)
+		_match.sounds.played.connect(_on_sound)
+		var data: FighterData = _a.data
+		var folder: String = data.resource_path.get_file().get_basename()
+		var missing: PackedStringArray = []
+		var moves: Array[MoveData] = data.lights.duplicate()
+		moves.append_array([data.heavy, data.skill1, data.skill1_low, data.skill2, data.skill2_low, data.special, _a.ultimate])
+		moves.append_array(_a.look.direction_moves())
+		for move: MoveData in moves.duplicate():
+			if move and move.follow_up:
+				moves.append(move.follow_up)
+		for move: MoveData in moves:
+			if move == null:
+				continue
+			var sound: String = "%s/%s" % [folder, "ultimate" if move == _a.ultimate else String(Fighter3D.clip_name_of(move))]
+			for ending: String in _endings_of(move):
+				if not _match.sounds.has_sound(sound + ending):
+					missing.append(sound + ending)
+		if not _match.sounds.has_sound(folder + "/ultimate_pose"):
+			missing.append(folder + "/ultimate_pose")
+		_check("%s has every sound, missing: %s" % [data.display_name, missing], missing.is_empty())
+
+		await _place(110)
+		_hush()
+		for i: int in 40:
+			if _a.move == data.lights.back():
+				break
+			_b.position = _a.position + _a.heading * 110.0 * M
+			await _tap("p1_light")
+		await _frames(60)
+		for light: MoveData in data.lights:
+			_check_heard(folder, light)
+		var named: Dictionary[String, MoveData] = { "heavy": data.heavy, "skill1": data.skill1, "skill2": data.skill2, "special": data.special }
+		for action: String in named:
+			await _hear(folder, named[action], action, false)
+		await _hear(folder, data.skill1_low, "skill1", true)
+		await _hear(folder, data.skill2_low, "skill2", true)
+		for way: StringName in WAYS:
+			await _place(WAYS[way])
+			_hush()
+			await _strike(way, "heavy")
+			await _frames(100)
+			_check_heard(folder, _a.look.get(way))
+		await _place(420)
+		_a.meter = 100.0
+		_hush()
+		await _tap("p1_ultimate")
+		await _frames(4)
+		_check("%s ultimate builds up during the cutscene" % data.display_name, _a.is_posing() and _count(folder + "/ultimate_pose") == 1)
+		await _frames(200)
+		_check_heard(folder, _a.ultimate)
+		await _settle()
+		await _end()
+	if 0 in _wanted_fighters():
+		await _test_shared_sounds()
+
+
+func _test_shared_sounds() -> void:
+	await _begin(0, 2, false)
+	_match.sounds.played.connect(_on_sound)
+	await _place(110)
+	_hush()
+	_key("p2_right", true)
+	await _frames(2)
+	await _tap("p1_light")
+	await _frames(20)
+	_key("p2_right", false)
+	_check("a shield is heard instead of the hit", _count("common/block_shield") == 1 and _count("ninja/slash_hit") == 0)
+	await _place(110)
+	_hush()
+	_key("p1_left", true)
+	await _frames(2)
+	await _tap("p2_light")
+	await _frames(20)
+	_key("p1_left", false)
+	_check("a block is heard instead of the hit", _count("common/block_1") + _count("common/block_2") + _count("common/block_3") == 1 and _count("elemental/gust_palm_hit") == 0)
+	await _place(500)
+	_hush()
+	await _tap("p1_up")
+	await _frames(30)
+	_check("sidestep is heard once", _count("common/step") == 1)
+	await _hold("p1_up", 12)
+	_key("p1_up", false)
+	await _frames(80)
+	_check("jump and landing are heard once", _count("common/jump") == 1 and _count("common/land") == 1)
+	await _knock_down(110)
+	_check("a fall is heard", _count("common/fall") == 1)
+	_hush()
+	await _tap("p2_light")
+	await _frames(30)
+	_check("the rising kick is heard", _count("common/rising_kick") == 1)
+	# A height chosen a moment late starts the attack again, but not its sound.
+	await _place(500)
+	_hush()
+	_key("p1_heavy", true)
+	await _frames(2)
+	_key("p1_up", true)
+	await _frames(40)
+	_key("p1_heavy", false)
+	_key("p1_up", false)
+	_check("a late height does not double the swing", _match.sounds.voices_of("ninja/heavy_strike") <= 1)
+	# A car or bomb that hits the floor is still heard.
+	await _end()
+	await _begin(3, 0, false)
+	_match.sounds.played.connect(_on_sound)
+	await _place(1100)
+	_hush()
+	await _hold("p1_down", 2)
+	await _tap("p1_skill1")
+	_key("p1_down", false)
+	await _frames(130)
+	_check("a grenade that hits nobody explodes once", _count("soldier/grenade_hit") == 1 and _b.health == Fighter3D.MAX_HEALTH)
+	await _place(110)
+	_hush()
+	_b.health = 1.0
+	await _tap("p1_heavy")
+	await _frames(30)
+	_check("a K.O. is heard once", _count("death") == 1)
+	await _until(func() -> bool: return _match.fighting, 900)
+	_check("nobody lands when a round starts", _count("common/land") == 0)
+	_check("the next round is announced", _count("common/round") == 1 and _count("common/fight") == 1)
+	await _end()
+
+	var before: float = Sfx.volume
+	var full: bool = Game.setting("video", "fullscreen", false)
+	Sfx.set_volume(0.5)
+	var bus: int = AudioServer.get_bus_index(Sfx.BUS)
+	_check("half volume is quieter, not silent", bus > 0 and AudioServer.get_bus_volume_linear(bus) < 0.5 and not AudioServer.is_bus_mute(bus))
+	Sfx.set_volume(0.0)
+	_check("no volume is silence", AudioServer.is_bus_mute(bus))
+	_check("volume is remembered next to the other settings", Game.setting("audio", "volume", 1.0) == 0.0 and Game.setting("video", "fullscreen", false) == full)
+	Sfx.set_volume(before)
+
+
+## Player 1 uses a skill or heavy attack from a distance it hits at.
+func _hear(folder: String, move: MoveData, action: String, low: bool) -> void:
+	if move == null:
+		return
+	var gap: float = 110.0 if action == "heavy" else clampf((move.ai_range.x + move.ai_range.y) / 2.0, 100.0, 420.0)
+	await _place(gap)
+	_a.meter = 100.0
+	_hush()
+	if low:
+		await _hold("p1_down", 2)
+	await _tap("p1_" + action)
+	_key("p1_down", false)
+	await _frames(110)
+	_check_heard(folder, move)
+	if move.follow_up:
+		_check_heard(folder, move.follow_up)
+
+
+func _endings_of(move: MoveData) -> PackedStringArray:
+	var endings: PackedStringArray = [""]
+	if move.projectile:
+		endings.append("_shot")
+	if move.projectile or move.active_steps.x >= 0:
+		endings.append("_hit")
+	return endings
+
+
+func _check_heard(folder: String, move: MoveData) -> void:
+	var sound: String = "%s/%s" % [folder, "ultimate" if move == _a.ultimate else String(Fighter3D.clip_name_of(move))]
+	var wrong: PackedStringArray = []
+	var endings: PackedStringArray = _endings_of(move)
+	if _count(sound) != 1:
+		wrong.append("swing %d times" % _count(sound))
+	if "_shot" in endings and _count(sound + "_shot") != move.spawn_steps.size():
+		wrong.append("%d of %d shots" % [_count(sound + "_shot"), move.spawn_steps.size()])
+	if "_hit" in endings:
+		if _count(sound + "_hit") == 0:
+			wrong.append("no impact")
+		elif _frame_of(sound + "_hit") < _frame_of(sound):
+			wrong.append("impact before the swing")
+		elif move.damage > 0.0 and _frame_of("hurt") >= 0 and not _heard.any(func(entry: Array) -> bool:
+				return entry[0] == "hurt" and entry[1] == _frame_of(sound + "_hit")):
+			wrong.append("impact without damage")
+	_check("%s is heard, wrong: %s" % [sound, wrong], wrong.is_empty())
+
+
+func _on_sound(sound: String) -> void:
+	_heard.append([sound, Engine.get_physics_frames()])
+
+
+func _on_hurt(current: float, _maximum: float) -> void:
+	if current < Fighter3D.MAX_HEALTH:
+		_heard.append(["hurt", Engine.get_physics_frames()])
+
+
+func _hush() -> void:
+	_heard.clear()
+	if not _b.health_changed.is_connected(_on_hurt):
+		_b.health_changed.connect(_on_hurt)
+
+
+func _count(sound: String) -> int:
+	return _heard.filter(func(entry: Array) -> bool: return entry[0] == sound).size()
+
+
+func _frame_of(sound: String) -> int:
+	for entry: Array in _heard:
+		if entry[0] == sound:
+			return entry[1]
+	return -1
+
+
 ## Every pairing fights itself with two AIs. Also a rough balance report.
 func _test_ai() -> void:
 	var chance: int = 7
@@ -1173,6 +1385,16 @@ func _test_menus() -> void:
 	await _click("Buttons/Controls")
 	_check("controls panel opens", (tree.current_scene.get_node(^"ControlsPanel") as Control).visible)
 	await _snap("menu_controls")
+	var slider: HSlider = tree.current_scene.get_node(^"ControlsPanel/Center/Panel/Box/Settings/Slider")
+	var loud: float = Sfx.volume
+	_check("the slider shows the volume", is_equal_approx(slider.value, loud * 100.0))
+	slider.value = 40.0
+	_check("the slider sets the volume", is_equal_approx(Sfx.volume, 0.4))
+	slider.value = loud * 100.0
+	await _tap("ui_up")
+	_check("the keyboard reaches the slider", _focused() == "Slider")
+	await _tap("ui_up")
+	_check("and the fullscreen button above it", _focused() == "Fullscreen")
 	await _click("ControlsPanel/Center/Panel/Box/Close")
 	await _click("Buttons/Fight")
 	await _until(func() -> bool: return _scene_is("CharacterSelect"), 60)
@@ -1182,9 +1404,14 @@ func _test_menus() -> void:
 	await _click_node(tree.current_scene.get_node(^"Cards").get_child(3) as Control)
 	await _click_node(tree.current_scene.get_node(^"Cards").get_child(1) as Control)
 	_check("both fighters picked", Game.picks[0] == 3 and Game.picks[1] == 1)
-	var stage: Button = tree.current_scene.get_node(^"Stage")
+	var stage: Label = tree.current_scene.get_node(^"Stage/Name")
 	await _click("Stage")
-	_check("the stage button picks the next stage", Game.stage == 1 and stage.text.contains(Game.STAGES[1]["name"]))
+	_check("the stage button picks the next stage", Game.stage == 1 and stage.text == (Game.STAGES[1]["name"] as String).to_upper())
+	await _click("StageNext")
+	_check("the arrows change the stage, too", Game.stage == 2 % Game.STAGES.size())
+	await _click("StageBefore")
+	_check("and back again", Game.stage == 1)
+	_check("every button can be reached with the keys %s" % [_unreachable()], _unreachable().is_empty())
 	await _snap("menu_select")
 	await _click("Fight")
 	await _until(func() -> bool: return _scene_is("Match3D"), 60)
@@ -1232,6 +1459,7 @@ func _test_menus() -> void:
 	await _click("Buttons/Training")
 	await _until(func() -> bool: return _scene_is("CharacterSelect"), 60)
 	_check("training entry", Game.training and not (tree.current_scene.get_node(^"Modes") as Control).visible)
+	_check("training: every button can be reached with the keys %s" % [_unreachable()], _unreachable().is_empty())
 	await _snap("menu_select_training")
 	await _click("Fight")
 	await _until(func() -> bool: return _scene_is("Match3D"), 60)
@@ -1262,6 +1490,21 @@ func _test_menus() -> void:
 	await _click("PauseMenu/Dim/Center/Panel/Box/Buttons/menu")
 	await _until(func() -> bool: return _scene_is("MainMenu"), 60)
 	Game.training = false
+
+
+## Buttons of this screen that the arrow keys never get to from where the focus is.
+func _unreachable() -> Array[String]:
+	var seen: Array[Control] = [get_viewport().gui_get_focus_owner()]
+	for from: Control in seen:
+		for side: Side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
+			var next: Control = from.find_valid_focus_neighbor(side)
+			if next and next not in seen:
+				seen.append(next)
+	var missing: Array[String] = []
+	for button: Node in get_tree().current_scene.find_children("*", "Button", true, false):
+		if (button as Button).is_visible_in_tree() and button not in seen:
+			missing.append(String(button.name))
+	return missing
 
 
 func _focused() -> String:
@@ -1382,7 +1625,8 @@ func _hold(action: String, count: int) -> void:
 func _key(action: String, pressed: bool) -> void:
 	var event: InputEvent = InputMap.action_get_events(action)[0].duplicate()
 	event.set(&"pressed", pressed)
-	event.device = 0
+	if not action.begins_with("ui_"):          # those only listen to the real keyboard
+		event.device = 0
 	Input.parse_input_event(event)
 
 

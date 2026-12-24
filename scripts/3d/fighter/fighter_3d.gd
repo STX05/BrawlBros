@@ -12,6 +12,11 @@ signal combo_taken(count: int)
 signal projectile_fired(data: ProjectileData, origin: Vector3, shooter: Fighter3D)
 signal effect_requested(texture: Texture2D, at: Vector3)
 signal impact(at: Vector3, strength: float, blocked: bool)
+## For the ears: the swing or cast of a move begins, this fighter is hit or
+## blocks, or makes a noise of their own (a name in assets/audio/common).
+signal move_heard(move: MoveData)
+signal struck(hit: HitData, blocked: bool)
+signal stirred(sound: StringName)
 signal knocked_out
 ## The ultimate's cutscene begins, and ends right before the strike.
 signal ultimate_started(fighter: Fighter3D)
@@ -414,6 +419,7 @@ func _tick_neutral(delta: float) -> void:
 		_dash_left = BACKDASH_TIME
 		_move_along(-BACKDASH_SPEED * M)
 		_enter(State.BACKDASH, data.jump, &"backdash")
+		stirred.emit(&"step")
 	elif controller.down:
 		_move_along(0.0)
 		_enter(State.CROUCH, data.crouch, &"block_low" if is_threatened() else &"crouch", false)
@@ -436,6 +442,7 @@ func _jump() -> void:
 	_move_along(controller.move * facing * maxf(data.walk_speed * 1.35 * M, FightAxis.flat(velocity).length()))
 	velocity.y = data.jump_velocity * M
 	_enter(State.JUMP, data.jump, &"jump_rise")
+	stirred.emit(&"jump")
 
 
 # --- Sidestep ----------------------------------------------------------------
@@ -452,6 +459,7 @@ func _start_step(way: int) -> void:
 	opponent.on_opponent_step()
 	var to_the_right: bool = _step_way.dot(heading.cross(Vector3.UP)) > 0.0
 	_enter(State.BACKDASH, data.jump, &"step_right" if to_the_right else &"step_left")
+	stirred.emit(&"step")
 
 
 ## Quick at first, slower toward the end. Always looks at the opponent.
@@ -508,6 +516,9 @@ func _switch_guard() -> void:
 
 func _tick_jump() -> void:
 	if is_on_floor() and velocity.y <= 0.0:
+		# Fighters touch down unheard when a round puts them on the floor.
+		if model.step == 2:
+			stirred.emit(&"land")
 		_enter(State.IDLE, data.idle, &"idle")
 		return
 	var pose: int = 0 if velocity.y > 350.0 * M else (1 if velocity.y > -350.0 * M else 2)
@@ -664,6 +675,7 @@ func _tick_knockdown(delta: float) -> void:
 # --- On the floor ------------------------------------------------------------
 
 func _land() -> void:
+	stirred.emit(&"fall")
 	model.play_clip(data.lying, &"lying")
 	_lie = LIE_TIME
 	_set_left = SET_TIME          # hits on the floor may still add to the combo
@@ -700,6 +712,7 @@ func _start_roll(way: int) -> void:
 	_roll_left = ROLL_TIME
 	_roll_way = heading * way
 	_enter(State.ROLL, data.get_up, &"roll_forward" if way > 0 else &"roll_back")
+	stirred.emit(&"roll")
 
 
 func _tick_roll(delta: float) -> void:
@@ -844,7 +857,14 @@ func _start_move(new_move: MoveData) -> void:
 	hitbox.arm(move, hit_height)
 
 
+## A swing is heard from one step before it can hit, a cast from the start.
+func _heard_step() -> int:
+	return maxi(move.active_steps.x - 1, 0)
+
+
 func _on_attack_step(step: int) -> void:
+	if step == _heard_step():
+		move_heard.emit(move)
 	if step == move.lunge_steps.x and move.lunge.y != 0.0:
 		velocity.y = -move.lunge.y * M
 	if move.projectile and step in move.spawn_steps:
@@ -932,6 +952,7 @@ func _take_blocked_hit(hit: HitData, line: Vector3, attacker: Fighter3D, contact
 	_enter(State.BLOCK, data.block_hit, &"block_low_hit" if _ducked else &"block_hit")
 	_freeze(hit, attacker, 0.7)
 	impact.emit(contact, 0.6, true)
+	struck.emit(hit, true)
 
 
 func _take_clean_hit(hit: HitData, line: Vector3, attacker: Fighter3D, last_hit: bool, contact: Vector3,
@@ -951,6 +972,7 @@ func _take_clean_hit(hit: HitData, line: Vector3, attacker: Fighter3D, last_hit:
 	_add_meter(damage * METER_HURT)
 	_freeze(hit, attacker, 1.0)
 	impact.emit(contact, 5.5 if ultimate_hit else clampf(hit.damage / 8.0, 0.6, 2.2), false)
+	struck.emit(hit, false)
 	if not _completes_set(basic) and health > 0.0:
 		# Hurt, but still in control: whatever they are doing goes on.
 		_shove = line * hit.knockback.x * FLINCH_PUSH * M
@@ -1017,6 +1039,7 @@ func _take_floor_hit(hit: HitData, attacker: Fighter3D) -> void:
 	_add_meter(damage * METER_HURT)
 	_freeze(hit, attacker, 0.7)
 	impact.emit(position + axis.depth * 0.25 + Vector3(0, 0.2, 0), clampf(damage / 8.0, 0.4, 1.5), false)
+	struck.emit(hit, false)
 	model.play_clip(data.lying, &"lying")
 	if health <= 0.0:
 		state = State.KO

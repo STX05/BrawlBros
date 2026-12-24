@@ -4,13 +4,15 @@ extends Hud
 ## title shown during an ultimate.
 
 @export var root: Control
+## Who plays: "P1", "CPU"...
+@export var tags: Array[Label] = []
 @export var meter_labels: Array[Label] = []
 @export var banner: UltimateBanner
 
 
 func bind_3d(player: int, fighter: Fighter3D, tag: String) -> void:
-	var title: String = fighter.data.display_name.to_upper()
-	names[player].text = "%s   %s" % ([tag, title] if player == 0 else [title, tag])
+	names[player].text = fighter.data.display_name.to_upper()
+	tags[player].text = tag
 	fighter.health_changed.connect(_on_health.bind(player))
 	fighter.meter_changed.connect(_on_meter.bind(player))
 	fighter.combo_taken.connect(_on_combo.bind(1 - player))

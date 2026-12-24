@@ -23,6 +23,7 @@ const TRAINING_REST: float = 0.8
 @export var effect_root: Node3D
 @export var camera: FightCamera3D
 @export var hud: Hud3D
+@export var sounds: FightSounds
 @export var pause_menu: OverlayMenu
 @export var result_screen: OverlayMenu
 
@@ -77,6 +78,7 @@ func _physics_process(delta: float) -> void:
 	time_left -= delta
 	hud.set_time(time_left)
 	if time_left <= 0.0:
+		sounds.announce("common/time_up")
 		_end_round("TIME UP")
 
 
@@ -95,6 +97,7 @@ func _spawn_fighter(player: int) -> void:
 	fighter.knocked_out.connect(_on_knocked_out)
 	fighter.ultimate_started.connect(_on_ultimate_started)
 	fighter.ultimate_released.connect(_on_ultimate_released)
+	sounds.bind(fighter)
 	fighters.append(fighter)
 	hud.bind_3d(player, fighter, "P1" if player == 0 else ("DUMMY" if Game.training else ("CPU" if Game.vs_ai else "P2")))
 
@@ -127,8 +130,10 @@ func _start_round() -> void:
 		await _wait(0.9)
 		hud.announce("")
 		return
+	sounds.announce("common/round")
 	hud.announce("FINAL ROUND" if wins[0] + wins[1] == 2 else "ROUND %d" % round_number)
 	await _wait(1.2)
+	sounds.announce("common/fight")
 	hud.announce("FIGHT!")
 	_set_controls(true)
 	fighting = true
@@ -177,6 +182,7 @@ func _end_round(reason: String) -> void:
 	round_number += 1
 	hud.set_rounds(winner, wins[winner])
 	fighters[winner].celebrate()
+	sounds.announce("common/win")
 	var side: String = _player_name(winner)
 	hud.announce("%s WINS" % side, "Perfect!" if fighters[winner].health >= Fighter3D.MAX_HEALTH else "")
 	await _wait(2.0)
@@ -273,6 +279,7 @@ func _on_projectile_fired(data: ProjectileData, origin: Vector3, shooter: Fighte
 	var projectile: Projectile3D = projectile_scene.instantiate()
 	projectile.position = origin
 	projectile.impact.connect(_on_impact)
+	projectile.exploded.connect(sounds.burst)
 	projectile.setup(data, shooter)
 	effect_root.add_child(projectile)
 	var flash: Node3D = shooter.model.release_shot()

@@ -2,14 +2,17 @@ extends Control
 ## Pick both fighters, who controls the second one, and the stage.
 
 @export var card_scene: PackedScene
-@export var cards_box: HBoxContainer
+@export var cards_box: HFlowContainer
 @export var panels: Array[FighterPanel] = []
 @export var ai_button: Button
 @export var versus_button: Button
 @export var fight_button: Button
 @export var back_button: Button
 @export var stage_button: Button
+@export var stage_name: Label
 @export var stage_picture: TextureRect
+## Before and next.
+@export var stage_arrows: Array[Button] = []
 
 var _cards: Array[FighterCard] = []
 ## Which side the next card click fills.
@@ -30,7 +33,9 @@ func _ready() -> void:
 	fight_button.pressed.connect(Game.go_to.bind(Game.MATCH_3D))
 	(ai_button.get_parent() as Control).visible = not Game.training
 	back_button.pressed.connect(Game.go_to.bind(Game.MAIN_MENU))
-	stage_button.pressed.connect(_next_stage)
+	stage_button.pressed.connect(_change_stage.bind(1))
+	stage_arrows[0].pressed.connect(_change_stage.bind(-1))
+	stage_arrows[1].pressed.connect(_change_stage.bind(1))
 	_refresh()
 	_cards[Game.picks[0]].grab_focus()
 
@@ -55,8 +60,8 @@ func _set_side(side: int) -> void:
 	_refresh()
 
 
-func _next_stage() -> void:
-	Game.stage = (Game.stage + 1) % Game.STAGES.size()
+func _change_stage(by: int) -> void:
+	Game.stage = posmod(Game.stage + by, Game.STAGES.size())
 	_refresh()
 
 
@@ -66,18 +71,18 @@ func _set_mode(vs_ai: bool) -> void:
 
 
 func _refresh() -> void:
-	var names: Array[String] = ["PLAYER 1", "DUMMY" if Game.training else ("CPU" if Game.vs_ai else "PLAYER 2")]
+	var names: Array[String] = ["PLAYER 1", "DUMMY" if Game.training else ("COMPUTER" if Game.vs_ai else "PLAYER 2")]
+	var tags: Array[String] = ["P1", "CPU" if Game.vs_ai and not Game.training else "P2"]
 	for side: int in 2:
 		panels[side].show_fighter(Game.fighter(side))
-		panels[side].pick_button.text = names[side] + ("  -  CHOOSING" if side == _side else "")
-		panels[side].pick_button.set_pressed_no_signal(side == _side)
+		panels[side].show_player(tags[side], names[side], side == _side)
 	for i: int in _cards.size():
 		var marks: PackedStringArray = []
 		for side: int in 2:
 			if Game.picks[side] == i:
-				marks.append(names[side])
+				marks.append(tags[side])
 		_cards[i].show_marks(" + ".join(marks))
-	stage_button.text = "Stage:  %s" % Game.STAGES[Game.stage]["name"]
+	stage_name.text = (Game.STAGES[Game.stage]["name"] as String).to_upper()
 	stage_picture.texture = load(Game.STAGES[Game.stage]["picture"])
 	ai_button.set_pressed_no_signal(Game.vs_ai)
 	versus_button.set_pressed_no_signal(not Game.vs_ai)

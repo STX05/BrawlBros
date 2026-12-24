@@ -2,6 +2,12 @@
 
 [ext_resource type="Script" path="res://scripts/ui/overlay_menu.gd" id="1"]
 [ext_resource type="Theme" path="res://assets/theme/game_theme.tres" id="2"]
+[ext_resource type="Shader" path="res://assets/ui/metal_text.gdshader" id="metal"]
+
+[sub_resource type="ShaderMaterial" id="metal"]
+shader = ExtResource("metal")
+shader_parameter/top = 10.0
+shader_parameter/bottom = 46.0
 
 [node name="ResultScreen" type="CanvasLayer" node_paths=PackedStringArray("title", "detail", "buttons")]
 process_mode = 3
@@ -12,6 +18,7 @@ detail = NodePath("Dim/Center/Panel/Box/Detail")
 buttons = NodePath("Dim/Center/Panel/Box/Buttons")
 
 [node name="Dim" type="ColorRect" parent="."]
+texture_filter = 4
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -25,7 +32,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 
 [node name="Panel" type="PanelContainer" parent="Dim/Center"]
-custom_minimum_size = Vector2(460, 0)
+custom_minimum_size = Vector2(440, 0)
 layout_mode = 2
 
 [node name="Box" type="VBoxContainer" parent="Dim/Center/Panel"]
@@ -33,7 +40,9 @@ layout_mode = 2
 theme_override_constants/separation = 16
 
 [node name="Title" type="Label" parent="Dim/Center/Panel/Box"]
+material = SubResource("metal")
 layout_mode = 2
+theme_type_variation = &"HeadingLabel"
 theme_override_font_sizes/font_size = 46
 text = "VICTORY"
 horizontal_alignment = 1
@@ -46,13 +55,19 @@ horizontal_alignment = 1
 
 [node name="Buttons" type="VBoxContainer" parent="Dim/Center/Panel/Box"]
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 14
 [node name="rematch" type="Button" parent="Dim/Center/Panel/Box/Buttons"]
+custom_minimum_size = Vector2(330, 46)
 layout_mode = 2
-text = "Rematch"
+size_flags_horizontal = 4
+text = "REMATCH"
 [node name="select" type="Button" parent="Dim/Center/Panel/Box/Buttons"]
+custom_minimum_size = Vector2(330, 46)
 layout_mode = 2
-text = "Character select"
+size_flags_horizontal = 4
+text = "CHARACTER SELECT"
 [node name="menu" type="Button" parent="Dim/Center/Panel/Box/Buttons"]
+custom_minimum_size = Vector2(330, 46)
 layout_mode = 2
-text = "Main menu"
+size_flags_horizontal = 4
+text = "MAIN MENU"

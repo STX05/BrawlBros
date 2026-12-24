@@ -2,67 +2,291 @@
 
 [ext_resource type="Script" path="res://scripts/ui/fighter_panel.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/fighter/fighter_sprite.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/ui/rating_bar.gd" id="3"]
+[ext_resource type="Texture2D" path="res://assets/ui/fighter_panel.png" id="4"]
+[ext_resource type="Shader" path="res://assets/ui/metal_text.gdshader" id="5"]
 
-[node name="FighterPanel" type="Control" node_paths=PackedStringArray("sprite", "title", "style_label", "ratings", "moves", "pick_button")]
-custom_minimum_size = Vector2(380, 400)
+[sub_resource type="ShaderMaterial" id="name"]
+shader = ExtResource("5")
+shader_parameter/top = 8.0
+shader_parameter/bottom = 32.0
+
+[sub_resource type="ShaderMaterial" id="badge"]
+shader = ExtResource("5")
+shader_parameter/top = 6.0
+shader_parameter/bottom = 30.0
+
+[node name="FighterPanel" type="Control" node_paths=PackedStringArray("sprite", "badge", "tab", "title", "style_label", "ratings", "moves", "pick_button")]
+texture_filter = 4
+custom_minimum_size = Vector2(326, 700)
 layout_mode = 3
 anchors_preset = 0
-offset_right = 380.0
-offset_bottom = 400.0
+offset_right = 326.0
+offset_bottom = 700.0
 script = ExtResource("1")
-sprite = NodePath("Sprite")
+sprite = NodePath("Photo/Sprite")
+badge = NodePath("Badge")
+tab = NodePath("Tab")
 title = NodePath("Title")
 style_label = NodePath("Style")
-ratings = NodePath("Ratings")
+ratings = [NodePath("Power"), NodePath("Speed"), NodePath("Range"), NodePath("Health")]
 moves = NodePath("Moves")
 pick_button = NodePath("Pick")
 
-[node name="Pick" type="Button" parent="."]
+[node name="Picture" type="TextureRect" parent="."]
 layout_mode = 0
-offset_right = 380.0
-offset_bottom = 44.0
-theme_override_font_sizes/font_size = 20
-toggle_mode = true
+offset_left = -20.6
+offset_top = -18.5
+offset_right = 345.7
+offset_bottom = 718.3
+mouse_filter = 2
+texture = ExtResource("4")
+expand_mode = 1
+
+[node name="Photo" type="Control" parent="."]
+clip_contents = true
+layout_mode = 0
+offset_left = 45.0
+offset_top = 141.0
+offset_right = 292.0
+offset_bottom = 391.0
+mouse_filter = 2
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Photo"]
+position = Vector2(123, 240)
+scale = Vector2(1.16, 1.16)
+script = ExtResource("2")
+
+[node name="Badge" type="Label" parent="."]
+material = SubResource("badge")
+layout_mode = 0
+offset_left = 10.0
+offset_top = 6.0
+offset_right = 98.0
+offset_bottom = 43.0
+mouse_filter = 2
+theme_type_variation = &"HeadingLabel"
+theme_override_font_sizes/font_size = 29
+text = "P1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tab" type="Label" parent="."]
+layout_mode = 0
+offset_left = 110.0
+offset_top = 9.0
+offset_right = 202.0
+offset_bottom = 28.0
+mouse_filter = 2
+theme_type_variation = &"SmallText"
+theme_override_colors/font_color = Color(0.8, 0.84, 0.88, 1)
+theme_override_font_sizes/font_size = 14
 text = "PLAYER 1"
+horizontal_alignment = 0
+vertical_alignment = 1
 
 [node name="Title" type="Label" parent="."]
+material = SubResource("name")
 layout_mode = 0
-offset_top = 54.0
-offset_right = 380.0
-offset_bottom = 92.0
-theme_override_constants/outline_size = 10
-theme_override_font_sizes/font_size = 32
+offset_left = 34.0
+offset_top = 50.0
+offset_right = 306.0
+offset_bottom = 90.0
+mouse_filter = 2
+theme_type_variation = &"HeadingLabel"
+theme_override_font_sizes/font_size = 29
+clip_text = true
 text = "NAME"
 horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Style" type="Label" parent="."]
 layout_mode = 0
-offset_top = 90.0
-offset_right = 380.0
-offset_bottom = 116.0
-theme_override_constants/outline_size = 8
-theme_override_font_sizes/font_size = 18
+offset_left = 34.0
+offset_top = 88.0
+offset_right = 306.0
+offset_bottom = 108.0
+mouse_filter = 2
+theme_type_variation = &"SmallText"
+theme_override_colors/font_color = Color(0.66, 0.71, 0.76, 1)
+theme_override_font_sizes/font_size = 14
+text = ""
 horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Sprite" type="AnimatedSprite2D" parent="."]
-position = Vector2(120, 330)
-scale = Vector2(1.08, 1.08)
-script = ExtResource("2")
-
-[node name="Ratings" type="Label" parent="."]
+[node name="Power" type="Control" parent="."]
 layout_mode = 0
-offset_left = 226.0
-offset_top = 180.0
-offset_right = 380.0
-offset_bottom = 270.0
-theme_override_constants/outline_size = 8
-theme_override_font_sizes/font_size = 17
+offset_left = 43.0
+offset_top = 424.0
+offset_right = 159.0
+offset_bottom = 454.0
+mouse_filter = 2
+script = ExtResource("3")
+title = "POWER"
 
-[node name="Moves" type="Label" parent="."]
+[node name="Speed" type="Control" parent="."]
 layout_mode = 0
-offset_top = 338.0
-offset_right = 380.0
-offset_bottom = 412.0
-theme_override_constants/outline_size = 8
-theme_override_font_sizes/font_size = 15
-horizontal_alignment = 1
+offset_left = 178.0
+offset_top = 424.0
+offset_right = 294.0
+offset_bottom = 454.0
+mouse_filter = 2
+script = ExtResource("3")
+title = "SPEED"
+
+[node name="Range" type="Control" parent="."]
+layout_mode = 0
+offset_left = 43.0
+offset_top = 460.0
+offset_right = 159.0
+offset_bottom = 490.0
+mouse_filter = 2
+script = ExtResource("3")
+title = "RANGE"
+
+[node name="Health" type="Control" parent="."]
+layout_mode = 0
+offset_left = 178.0
+offset_top = 460.0
+offset_right = 294.0
+offset_bottom = 490.0
+mouse_filter = 2
+script = ExtResource("3")
+title = "HEALTH"
+
+[node name="Key0" type="Label" parent="."]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 516.0
+offset_right = 102.0
+offset_bottom = 549.0
+mouse_filter = 2
+theme_type_variation = &"SmallText"
+theme_override_colors/font_color = Color(0.6, 0.65, 0.7, 1)
+theme_override_font_sizes/font_size = 13
+text = "SKILL 1:"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Key1" type="Label" parent="."]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 549.0
+offset_right = 102.0
+offset_bottom = 582.0
+mouse_filter = 2
+theme_type_variation = &"SmallText"
+theme_override_colors/font_color = Color(0.6, 0.65, 0.7, 1)
+theme_override_font_sizes/font_size = 13
+text = "SKILL 2:"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Line1" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 549.0
+offset_right = 295.0
+offset_bottom = 550.0
+mouse_filter = 2
+color = Color(0.42, 0.47, 0.52, 0.45)
+
+[node name="Key2" type="Label" parent="."]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 582.0
+offset_right = 102.0
+offset_bottom = 615.0
+mouse_filter = 2
+theme_type_variation = &"SmallText"
+theme_override_colors/font_color = Color(0.6, 0.65, 0.7, 1)
+theme_override_font_sizes/font_size = 13
+text = "SPECIAL:"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Line2" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 582.0
+offset_right = 295.0
+offset_bottom = 583.0
+mouse_filter = 2
+color = Color(0.42, 0.47, 0.52, 0.45)
+
+[node name="Key3" type="Label" parent="."]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 615.0
+offset_right = 102.0
+offset_bottom = 648.0
+mouse_filter = 2
+theme_type_variation = &"SmallText"
+theme_override_colors/font_color = Color(0.6, 0.65, 0.7, 1)
+theme_override_font_sizes/font_size = 13
+text = "ULTIMATE:"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Line3" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 615.0
+offset_right = 295.0
+offset_bottom = 616.0
+mouse_filter = 2
+color = Color(0.42, 0.47, 0.52, 0.45)
+
+[node name="Moves" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 98.0
+offset_top = 516.0
+offset_right = 298.0
+offset_bottom = 648.0
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Move0" type="Label" parent="Moves"]
+custom_minimum_size = Vector2(0, 33)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SmallText"
+theme_override_font_sizes/font_size = 14
+clip_text = true
+vertical_alignment = 1
+
+[node name="Move1" type="Label" parent="Moves"]
+custom_minimum_size = Vector2(0, 33)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SmallText"
+theme_override_font_sizes/font_size = 14
+clip_text = true
+vertical_alignment = 1
+
+[node name="Move2" type="Label" parent="Moves"]
+custom_minimum_size = Vector2(0, 33)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SmallText"
+theme_override_font_sizes/font_size = 14
+clip_text = true
+vertical_alignment = 1
+
+[node name="Move3" type="Label" parent="Moves"]
+custom_minimum_size = Vector2(0, 33)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SmallText"
+theme_override_font_sizes/font_size = 14
+clip_text = true
+vertical_alignment = 1
+
+[node name="Pick" type="Button" parent="."]
+layout_mode = 0
+offset_left = 94.5
+offset_top = 662.5
+offset_right = 243.0
+offset_bottom = 700.0
+theme_type_variation = &"PlateButton"
+text = "READY"

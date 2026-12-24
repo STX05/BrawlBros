@@ -38,9 +38,22 @@ func _ready() -> void:
 	for path: String in ROSTER_PATHS:
 		if ResourceLoader.exists(path):
 			roster.append(load(path))
-	var settings: ConfigFile = ConfigFile.new()
-	if settings.load(SETTINGS) == OK and settings.get_value("video", "fullscreen", false):
+	if setting("video", "fullscreen", false):
 		set_fullscreen(true)
+
+
+func setting(section: String, key: String, otherwise: Variant) -> Variant:
+	var settings: ConfigFile = ConfigFile.new()
+	settings.load(SETTINGS)          # there is no file before the first change
+	return settings.get_value(section, key, otherwise)
+
+
+## Keeps all the other settings.
+func save_setting(section: String, key: String, value: Variant) -> void:
+	var settings: ConfigFile = ConfigFile.new()
+	settings.load(SETTINGS)
+	settings.set_value(section, key, value)
+	settings.save(SETTINGS)
 
 
 func is_fullscreen() -> bool:
@@ -50,9 +63,7 @@ func is_fullscreen() -> bool:
 ## Remembered for the next start.
 func set_fullscreen(on: bool) -> void:
 	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if on else DisplayServer.WINDOW_MODE_WINDOWED)
-	var settings: ConfigFile = ConfigFile.new()
-	settings.set_value("video", "fullscreen", on)
-	settings.save(SETTINGS)
+	save_setting("video", "fullscreen", on)
 
 
 func fighter(player: int) -> FighterData:

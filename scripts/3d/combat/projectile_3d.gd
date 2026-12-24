@@ -3,6 +3,8 @@ extends Area3D
 ## A flying attack or a rising rock wall, driven by the shared ProjectileData.
 
 signal impact(at: Vector3, strength: float, blocked: bool)
+## It went off, on a fighter or anywhere else.
+signal exploded(data: ProjectileData, at: Vector3)
 
 const DEPTH: float = 1.0
 const WALL_TOUGHNESS: int = 4
@@ -187,6 +189,7 @@ func _touch_fighter(target: Fighter3D) -> void:
 func _burst(clashed: bool) -> void:
 	if data.explodes:
 		impact.emit(position, maxf(3.0, data.box.x / 60.0), false)   # a car makes a bigger blast
+		exploded.emit(data, position)
 	elif clashed:
 		impact.emit(position, 0.6, true)
 	queue_free()

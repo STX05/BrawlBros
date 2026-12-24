@@ -18,8 +18,9 @@ func _draw() -> void:
 		if not mirrored:
 			x = size.x - x
 		var center: Vector2 = Vector2(x, size.y / 2.0)
-		_diamond(center, 12.0, Color(0.06, 0.05, 0.1))
-		_diamond(center, 8.0, Color("ffc85c") if i < won else Color(0.3, 0.24, 0.34))
+		_diamond(center, 13.0, StatBar.STEEL)
+		_diamond(center, 11.0, StatBar.GROOVE)
+		_diamond(center, 8.0, Color(0.95, 0.2, 0.32) if i < won else StatBar.EMPTY)
 
 
 func _diamond(at: Vector2, r: float, color: Color) -> void:

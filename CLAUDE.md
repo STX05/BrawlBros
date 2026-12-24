@@ -31,7 +31,7 @@ $godot = "$env:USERPROFILE\Downloads\Godot_v4.8-stable_win64.exe\Godot_v4.8-stab
 & $godot --headless --path . --fixed-fps 60 res://tests/balance_3d.tscn -- shard=0/8 rounds=2 seed=1 only=4
 ```
 
-- Test parts: `models controls steps moves directions heights ultimate combat floor rounds sounds ai menus`. Without `only=` all of them run one after another, which is slow. For the full suite, start one process per part, at most 8 at once, and split `models`, `moves`, `sounds` and `ai` by `ids`.
+- Test parts: `models controls steps moves directions heights ultimate combat floor rounds stages sounds ai menus`. Without `only=` all of them run one after another, which is slow. For the full suite, start one process per part, at most 8 at once, and split `models`, `moves`, `sounds` and `ai` by `ids`.
 - Roster numbers: 0 Samurai/Ninja, 1 Wrestler, 2 Elemental User, 3 Soldier, 4 Mo, 5 Belal, 6 Sami, 7 Rabaa, 8 AbuMeshal (`Game.ROSTER_PATHS`).
 - For balance, run all shards of a split in parallel and add up their JSON. Win rates from a few dozen rounds are mostly noise; compare changes over about 300 rounds per fighter.
 - To look at something, `tests/strip_3d.tscn` plays scripted inputs and saves chosen frames as one picture. It needs a window (no `--headless`); its arguments are described at the top of `tests/strip_3d.gd`.
@@ -56,7 +56,7 @@ $godot = "$env:USERPROFILE\Downloads\Godot_v4.8-stable_win64.exe\Godot_v4.8-stab
 
 **Heights.** Attacks are upper, middle or lower (`HitHeight`), chosen by the direction held. Its header lists what blocks or avoids each.
 
-**Stages.** `Game.STAGES` lists them and character select picks one (`Game.stage`); `Match3D` adds the scene. A stage's root is an `Arena3D`: everything that can stand between the camera and the fighters goes under its `yard`, and `lights` turns with the view. It needs a floor with collision, and no walls: fighters stay within 7.3 m of the middle by themselves. `Cage3D` builds the Brawl Arena in code with `ShapeBuilder`; its shaders are in `assets/3d/cage`.
+**Stages.** `Game.STAGES` lists them and character select picks one (`Game.stage`); `Match3D` adds the scene. A stage's root is an `Arena3D`: everything that can stand between the camera and the fighters goes under its `yard`, and `lights` turns with the view. It needs a floor with collision, and no walls: fighters stay within 7.3 m of the middle by themselves. Both are modelled in Blender (see below); the scene holds the exported `.glb` as `Stage`, whose `Yard` is the `yard`. The `.glb` carries no materials of its own: its `.import` file replaces them by name with the `.tres` files in `assets/3d/courtyard` and `assets/3d/cage`. All props of a stage share one atlas and `stage.gdshader` (glow mask in the alpha of the colours), so a prop is one draw. `Cage3D` only fills the stands: 3D people beside the fence, flat pictures behind. The test part `stages` has the budgets for draws and triangles.
 
 **Sounds.** Found by name, like clips: `assets/audio/moves/<fighter>/<clip name>.ogg` is the swing or cast, `_shot` a projectile leaving, `_hit` the impact; ultimates are `ultimate_pose` and `ultimate`. A move without its files is silent, so renaming a move means renaming its sounds. `FightSounds` (in the match scene) plays them from signals of `Fighter3D` and `Projectile3D`; the autoload `Sfx` does the menus and the volume. All of it goes through the bus `SFX`. `tools/sfx/recipes.py` says what each sound is mixed from and how loud it is, `build.py` makes the files; change those, not the `.ogg` files. The downloaded sources are not in the project (`assets/audio/CREDITS.md`).
 
@@ -81,6 +81,19 @@ The models of Mo, Belal, Sami, Rabaa and AbuMeshal (`<Name>2.glb`) came without 
 `build.py` needs numpy and scipy, which the system Python does not have; use a virtual environment outside the project. The elemental fighter is called `element` here and `elemental` in the data.
 
 Projectile and effect pictures in `assets/processed/fx` are photographed from the 3D effect scenes by `tools/bake_sprites.gd`. Make and import the picture before a `.tres` refers to it.
+
+## Changing the stages
+
+`tools/stages` builds them in Blender: `courtyard.py` and `arena.py` model the props, bake their procedural materials into the atlas and write `<name>.blend` and the `.glb`; `surfaces.py` renders the pictures that repeat (paving, concrete) and the cut-outs (blossom, crowd); `kit.py` has the shapes, materials and baking. Import afterwards.
+
+```powershell
+$blender = "$env:ProgramFiles\Blender Foundation\Blender 5.3\blender.exe"
+& $blender --background --factory-startup --python tools/stages/courtyard.py            # -- draft: small, grainy atlas; -- quick: keep the atlas
+& $blender --background --factory-startup --python tools/stages/surfaces.py -- paving
+& $blender --background tools/stages/courtyard.blend --python tools/stages/export.py    # after editing the .blend by hand
+```
+
+Building again overwrites edits made by hand in the `.blend`. Keep the names of materials, of the empties `Yard`, `Ground` and `Library`, and of props that the scenes or `Cage3D` look for (`Lantern1`, `Stand1`, `Fence1`, `Post1` ...). Atlas pictures need `fix_alpha_border` off, or Godot repaints everything that does not glow. The pictures on character select (`assets/ui/stage_*.png`) are screenshots; take them again after a visible change.
 
 ## Working in parallel (subagents)
 

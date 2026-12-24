@@ -1,16 +1,10 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/3d/arena/cage_3d.gd" id="1"]
-[ext_resource type="Shader" path="res://assets/3d/cage/floor.gdshader" id="2"]
-[ext_resource type="Shader" path="res://assets/3d/cage/crowd.gdshader" id="3"]
-[ext_resource type="Shader" path="res://assets/3d/cage/ribbon.gdshader" id="4"]
-[ext_resource type="Shader" path="res://assets/3d/cage/screen.gdshader" id="5"]
-[ext_resource type="Shader" path="res://assets/3d/cage/beam.gdshader" id="6"]
-[ext_resource type="Shader" path="res://assets/3d/cage/chain_link.gdshader" id="7"]
 [ext_resource type="Shader" path="res://assets/3d/cage/night_sky.gdshader" id="8"]
-[ext_resource type="Shader" path="res://assets/3d/cage/tower.gdshader" id="9"]
 [ext_resource type="Texture2D" path="res://assets/3d/soft_dot.tres" id="10"]
-[ext_resource type="Shader" path="res://assets/3d/cage/banner.gdshader" id="11"]
+[ext_resource type="PackedScene" path="res://assets/3d/cage/cage.glb" id="20"]
+[ext_resource type="Material" path="res://assets/3d/cage/crowd_card.tres" id="21"]
 
 [sub_resource type="ShaderMaterial" id="sky_look"]
 shader = ExtResource("8")
@@ -39,52 +33,6 @@ fog_density = 0.8
 fog_sky_affect = 0.0
 fog_depth_begin = 16.0
 fog_depth_end = 55.0
-
-[sub_resource type="StandardMaterial3D" id="metal"]
-vertex_color_use_as_albedo = true
-metallic = 0.25
-roughness = 0.55
-
-[sub_resource type="StandardMaterial3D" id="glow"]
-shading_mode = 0
-vertex_color_use_as_albedo = true
-albedo_color = Color(1.7, 1.7, 1.7, 1)
-disable_fog = true
-
-[sub_resource type="ShaderMaterial" id="chain_link"]
-shader = ExtResource("7")
-
-[sub_resource type="ShaderMaterial" id="ribbon"]
-shader = ExtResource("4")
-shader_parameter/height = 1.08
-
-[sub_resource type="ShaderMaterial" id="screen"]
-shader = ExtResource("5")
-
-[sub_resource type="ShaderMaterial" id="red_beam"]
-shader = ExtResource("6")
-shader_parameter/color = Color(1, 0.2, 0.22, 1)
-shader_parameter/strength = 0.42
-
-[sub_resource type="ShaderMaterial" id="white_beam"]
-shader = ExtResource("6")
-shader_parameter/color = Color(0.72, 0.78, 1, 1)
-shader_parameter/strength = 0.4
-
-[sub_resource type="ShaderMaterial" id="crowd"]
-shader = ExtResource("3")
-
-[sub_resource type="ShaderMaterial" id="tower"]
-shader = ExtResource("9")
-
-[sub_resource type="ShaderMaterial" id="banner"]
-shader = ExtResource("11")
-
-[sub_resource type="ShaderMaterial" id="floor"]
-shader = ExtResource("2")
-
-[sub_resource type="PlaneMesh" id="ground"]
-size = Vector2(44, 44)
 
 [sub_resource type="WorldBoundaryShape3D" id="bounds"]
 
@@ -159,21 +107,17 @@ disable_fog = true
 [sub_resource type="QuadMesh" id="haze"]
 size = Vector2(3.2, 1.7)
 
-[node name="ArenaCage" type="Node3D" node_paths=PackedStringArray("city", "lights", "yard")]
+[sub_resource type="QuadMesh" id="card"]
+material = ExtResource("21")
+size = Vector2(1.05, 2.1)
+center_offset = Vector3(0, 1.05, 0)
+
+[node name="ArenaCage" type="Node3D" node_paths=PackedStringArray("library", "lights", "yard")]
 script = ExtResource("1")
-metal = SubResource("metal")
-glow = SubResource("glow")
-chain_link = SubResource("chain_link")
-ribbon = SubResource("ribbon")
-screen = SubResource("screen")
-red_beam = SubResource("red_beam")
-white_beam = SubResource("white_beam")
-crowd = SubResource("crowd")
-tower_glass = SubResource("tower")
-banner = SubResource("banner")
-city = NodePath("City")
+library = NodePath("Stage/Library")
+card = SubResource("card")
 lights = NodePath("Lights")
-yard = NodePath("Yard")
+yard = NodePath("Stage/Yard")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("night")
@@ -201,15 +145,18 @@ collision_mask = 0
 [node name="Floor" type="CollisionShape3D" parent="Bounds"]
 shape = SubResource("bounds")
 
-[node name="Ground" type="MeshInstance3D" parent="."]
+[node name="Stage" parent="." instance=ExtResource("20")]
+
+[node name="Floor" parent="Stage/Ground"]
 layers = 2
-material_override = SubResource("floor")
 cast_shadow = 0
-mesh = SubResource("ground")
 
-[node name="Yard" type="Node3D" parent="."]
+[node name="Grates" parent="Stage/Ground"]
+layers = 2
+cast_shadow = 0
 
-[node name="City" type="Node3D" parent="."]
+[node name="City" parent="Stage/Ground"]
+cast_shadow = 0
 
 [node name="Embers" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
@@ -232,3 +179,5 @@ preprocess = 12.0
 visibility_aabb = AABB(-14, -2, -14, 28, 6, 28)
 process_material = SubResource("haze_drift")
 draw_pass_1 = SubResource("haze")
+
+[editable path="Stage"]

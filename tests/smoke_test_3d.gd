@@ -4,7 +4,7 @@ extends Node
 ## ids limits the models, moves, sounds and ai parts to some roster entries (as player 1).
 ## Exit code = number of failed checks.
 
-const PARTS: Array[String] = ["models", "controls", "steps", "moves", "directions", "heights", "ultimate", "combat", "floor", "rounds", "sounds", "ai", "menus"]
+const PARTS: Array[String] = ["models", "controls", "steps", "moves", "directions", "heights", "ultimate", "combat", "floor", "rounds", "stages", "sounds", "ai", "menus"]
 const MATCH: String = "res://scenes/3d/match_3d.tscn"
 const M: float = WorldScale.M
 ## The four direction moves (FighterLook3D properties) and a distance each should hit from.
@@ -1150,6 +1150,49 @@ func _test_rounds() -> void:
 	_check("match ends with result screen", _match.finished and _match.result_screen.visible)
 	_check("winner celebrates", _a.state == Fighter3D.State.VICTORY)
 	await _end()
+
+
+## What a stage may cost all around: surfaces (each is a draw, about a third of
+## them in view) and triangles, the crowd included. In the order of Game.STAGES.
+const STAGE_SURFACES: Array[int] = [80, 114]
+const STAGE_TRIANGLES: Array[int] = [36000, 130000]
+
+
+func _test_stages() -> void:
+	for i: int in Game.STAGES.size():
+		var stage: Arena3D = (load(Game.STAGES[i]["scene"]) as PackedScene).instantiate()
+		add_child(stage)
+		await _frames(2)
+		var surfaces: int = 0
+		var triangles: int = 0
+		var bare: Array[String] = []
+		for node: Node in stage.find_children("*", "GeometryInstance3D", true, false):
+			var mesh: Mesh = null
+			var copies: int = 1
+			if node is MeshInstance3D:
+				mesh = (node as MeshInstance3D).mesh
+			elif node is MultiMeshInstance3D:
+				mesh = (node as MultiMeshInstance3D).multimesh.mesh
+				copies = (node as MultiMeshInstance3D).multimesh.instance_count
+			if mesh == null:
+				continue
+			surfaces += mesh.get_surface_count()
+			triangles += mesh.get_faces().size() / 3 * copies
+			for surface: int in mesh.get_surface_count():
+				var look: Material = (node as GeometryInstance3D).material_override
+				if look == null:
+					look = mesh.surface_get_material(surface)
+				if look == null or not look.resource_path.begins_with("res://assets/3d/"):
+					bare.append("%s/%d" % [node.name, surface])
+		var title: String = Game.STAGES[i]["name"]
+		_check("%s has at most %d surfaces (%d)" % [title, STAGE_SURFACES[i], surfaces], surfaces > 0 and surfaces <= STAGE_SURFACES[i])
+		_check("%s has at most %d triangles (%d)" % [title, STAGE_TRIANGLES[i], triangles], triangles <= STAGE_TRIANGLES[i])
+		_check("%s: everything has its material, not: %s" % [title, bare.slice(0, 5)], bare.is_empty())
+		_check("%s has props that can make way for the camera (%d)" % [title, stage.yard.get_child_count()], stage.yard.get_child_count() >= 20)
+		var floors: Array[Node] = stage.find_children("*", "CollisionShape3D", true, false)
+		_check("%s has a floor to stand on" % title, floors.size() == 1 and (floors[0] as CollisionShape3D).shape is WorldBoundaryShape3D)
+		stage.queue_free()
+		await _frames(2)
 
 
 ## Every move has its sounds, and they are heard when it is used: the swing no

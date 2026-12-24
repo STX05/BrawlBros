@@ -1,0 +1,98 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://csryh4ces84of"
+path="res://.godot/imported/cage.glb-5d8cd3f00a937cc62caca7cd22fe23de.scn"
+
+[deps]
+
+source_file="res://assets/3d/cage/cage.glb"
+dest_files=["res://.godot/imported/cage.glb-5d8cd3f00a937cc62caca7cd22fe23de.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+mesh_library/create_categories_from_hierarchy=false
+array_mesh/deduplicate_surfaces=true
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=true
+meshes/generate_lods=true
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=false
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"materials": {
+"banner": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/3d/cage/banner.tres"
+},
+"cage": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/3d/cage/cage.tres",
+"use_external/path": "res://assets/3d/cage/cage.tres"
+},
+"chain_link": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/3d/cage/chain_link.tres",
+"use_external/path": "res://assets/3d/cage/chain_link.tres"
+},
+"concrete": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/3d/cage/concrete.tres",
+"use_external/path": "res://assets/3d/cage/concrete.tres"
+},
+"crowd": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/3d/cage/crowd.tres",
+"use_external/path": "res://assets/3d/cage/crowd.tres"
+},
+"red_beam": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/3d/cage/red_beam.tres",
+"use_external/path": "res://assets/3d/cage/red_beam.tres"
+},
+"ribbon": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/3d/cage/ribbon.tres",
+"use_external/path": "res://assets/3d/cage/ribbon.tres"
+},
+"screen": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/3d/cage/screen.tres",
+"use_external/path": "res://assets/3d/cage/screen.tres"
+},
+"tower": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/3d/cage/tower.tres",
+"use_external/path": "res://assets/3d/cage/tower.tres"
+},
+"white_beam": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/3d/cage/white_beam.tres",
+"use_external/path": "res://assets/3d/cage/white_beam.tres"
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=1
+gltf/texture_map_mode=1

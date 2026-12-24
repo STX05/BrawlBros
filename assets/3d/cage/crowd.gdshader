@@ -1,9 +1,9 @@
 shader_type spatial;
 render_mode shadows_disabled, vertex_lighting, specular_disabled;
-// One spectator. INSTANCE_CUSTOM: when they bob, whether the arms are up, how lively.
-// UV.x is 2 on skin; UV.y is 1 on the arms.
+// One 3D spectator. INSTANCE_CUSTOM: when they bob, whether the arms are up, how lively.
+// UV.x is light and shade, plus 1 on skin; UV.y is 1 on the arms. COLOR is what they wear.
 
-uniform float shoulder = 1.32;
+uniform float shoulder = 1.38;
 
 varying vec3 tint;
 
@@ -20,7 +20,7 @@ void vertex() {
 	VERTEX.y += abs(sin(beat)) * 0.1 * INSTANCE_CUSTOM.z;
 	VERTEX.x += sin(beat * 0.5) * 0.05 * VERTEX.y;
 	vec3 skin = mix(vec3(0.13, 0.075, 0.06), vec3(0.32, 0.19, 0.15), fract(INSTANCE_CUSTOM.x * 7.0));
-	tint = UV.x > 1.5 ? skin : COLOR.rgb;
+	tint = (UV.x >= 1.0 ? skin : COLOR.rgb) * fract(UV.x) / 0.9;
 }
 
 void fragment() {

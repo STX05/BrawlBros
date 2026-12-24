@@ -128,7 +128,7 @@ MOVES = {
         "straight_cross": melee("L", "swish-12 p0.75", f"qubodupPunch04 | {PM}1 g-3"),
         "liver_hook": melee("L", "swish-5 p0.9", f"qubodupPunch02 p0.9 | {PM}2 g-2 | hit27 g-6 l0.3"),
         "overhand_right": melee("H", "swish-7 p0.75 | sfx100v2_air_03 p0.75 g-5", f"{PH}0 | qubodupPunch05 g-1 | hit33 g-3 l0.4"),
-        "flying_elbow": melee("S", "sfx100v2_air_02 p0.85 l0.5 | swish-3 p0.8 g-1", f"{PH}1 | sfx100v2_wood_hit_01 g-3 | hit25 g-4 l0.4"),
+        "elbow_strike": melee("S", "sfx100v2_air_02 p0.85 l0.5 | swish-3 p0.8 g-1", f"{PH}1 | sfx100v2_wood_hit_01 g-3 | hit25 g-4 l0.4"),
         "calf_kick": melee("S", "swish-3 p0.9 | swish-9 g-3", f"wet_towel_on_floor-03 l0.35 | {PH}2 | sfx100v2_wood_hit_03 g-9 l0.2"),
         "double_leg_takedown": melee("S", "sfx100v2_air_02 p0.7 l0.6 g-2 | bfh1_rock_falling_09 p0.8 g-7 l0.4", f"wet_towel_on_floor-06 p0.9 l0.3 | {PM}3 p0.8 | paper_02 g-8 l0.3"),
         "takedown_slam": melee("S", "swish-8 p0.65 | paper_02 p0.7 g-5", f"{PH}3 p0.75 | wet_towel_on_floor-03 p0.8 | hit21 g-2 l0.5 | explosion_crunch_000 g-8 l0.5"),

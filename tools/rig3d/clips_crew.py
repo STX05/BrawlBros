@@ -39,7 +39,7 @@ def guards():
 
 
 def mo(k):
-    """MMA and wrestling: boxing for light and heavy, an elbow out of the air, shots at the legs."""
+    """MMA and wrestling: boxing for light and heavy, a stepping elbow, shots at the legs."""
     st = STANCE["mo"]
     step = dict(LF=(.42, 0, -.16), RH=26)
     deep = dict(LK=(1, 0, -.4), RK=(1, 0, .5))
@@ -63,14 +63,12 @@ def mo(k):
         (3.2, P(st, yaw=-40, tw=-32, hip=(.26, -.3, 0), pitch=8, bend=34, RA=(.6, -.34, -.55), RP=(.4, .3, 1), LA=(.3, .1, .22), LF=(.52, 0, -.17), RH=48), "o"),
         (4.4, P(st, yaw=-36, tw=-28, hip=(.24, -.3, 0), pitch=6, bend=32, RA=(.55, -.34, -.5), RP=(.4, .3, 1), LA=(.3, .1, .22), LF=(.52, 0, -.17), RH=46)), (6, st))
 
-    # The hand stays at the ear, so the point of the elbow leads.
-    rise = P(st, yaw=52, tw=16, Lb=1, Rb=1, hip=(0, .0, 0), bend=-12, RA=(-.05, .42, .2), RP=(.3, 1, .7), LA=(.7, .1, .05), LL=(.2, -.86, -.1), RL=(.36, -.5, .12), LH=40, RH=30)
-    drop = P(st, yaw=-26, tw=-20, Lb=1, Rb=1, hip=(.12, .0, 0), pitch=20, bend=34, RA=(.34, -.1, -.4), RP=(1, -.6, .2), LA=(.1, -.3, -.3),
-             LL=(.1, -.8, -.12), RL=(-.42, -.7, .14), LH=20, RH=45, look=(0, -14))
-    c["flying_elbow"] = steps(k["flying_elbow"], (0, st),
-        (.9, P(st, yaw=46, hip=(-.03, -.42, 0), bend=32, RA=(-.1, -.3, .3), LA=(.4, -.3, .0), RH=34, **deep), "o"),
-        (2.7, rise, "o"), (3.5, P(rise, bend=-16, RA=(-.08, .46, .2))), (4.15, drop, "l"), (5.8, P(drop, bend=42, pitch=24)),
-        (6.8, P(st, yaw=-10, tw=-12, hip=(.1, -.42, 0), bend=38, RA=(.4, -.2, -.4), RP=(1, .1, .3), LA=(.1, -.5, -.3), LF=(.36, 0, -.18), RH=40, **deep), "o"), (9, st))
+    # A step in, then the hips turn and the point of the elbow cuts across; the fist stays at the chest.
+    cut = P(st, yaw=-34, tw=-24, hip=(.11, -.19, 0), pitch=2, bend=6, RA=(.3, .16, -.44), RP=(1, .3, .35), LA=(.32, .2, .18), LF=(.38, 0, -.17), RH=36)
+    c["elbow_strike"] = steps(k["elbow_strike"], (0, st),
+        (1.8, P(st, yaw=58, tw=18, hip=(.02, -.24, 0), bend=16, RA=(.06, .06, -.04), RP=(-.5, .15, 1), LA=(.56, .1, .1), LF=(.36, .03, -.17), RH=20), "o"),
+        (3.15, cut, "l"), (4.8, P(cut, yaw=-46, tw=-30, bend=10, RA=(.24, .1, -.5)), "o"),
+        (6.2, P(st, yaw=-6, tw=-10, hip=(.06, -.19, 0), RA=(.36, .1, -.3), LF=(.34, 0, -.17), RH=22)), (8, st))
     chop = dict(LF=(.14, 0, -.08), LY=-40, LA=(.44, .2, .1), RA=(-.25, -.4, .5), Rb=1)
     c["calf_kick"] = steps(k["calf_kick"], (0, st),
         (1.4, P(st, yaw=42, tw=8, hip=(.02, -.2, 0), RL=(-.2, -.72, .4), **{**chop, "RA": (.35, .1, -.1)}), "o"),

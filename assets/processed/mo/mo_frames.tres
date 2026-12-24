@@ -234,213 +234,209 @@ region = Rect2(880, 2220, 440, 370)
 atlas = ExtResource("1")
 region = Rect2(1320, 2220, 440, 370)
 
-[sub_resource type="AtlasTexture" id="flying_elbow_0"]
+[sub_resource type="AtlasTexture" id="elbow_strike_0"]
 atlas = ExtResource("1")
 region = Rect2(1760, 2220, 440, 370)
 
-[sub_resource type="AtlasTexture" id="flying_elbow_1"]
+[sub_resource type="AtlasTexture" id="elbow_strike_1"]
 atlas = ExtResource("1")
 region = Rect2(2200, 2220, 440, 370)
 
-[sub_resource type="AtlasTexture" id="flying_elbow_2"]
+[sub_resource type="AtlasTexture" id="elbow_strike_2"]
 atlas = ExtResource("1")
 region = Rect2(2640, 2220, 440, 370)
 
-[sub_resource type="AtlasTexture" id="flying_elbow_3"]
+[sub_resource type="AtlasTexture" id="elbow_strike_3"]
 atlas = ExtResource("1")
 region = Rect2(3080, 2220, 440, 370)
 
-[sub_resource type="AtlasTexture" id="flying_elbow_4"]
+[sub_resource type="AtlasTexture" id="elbow_strike_4"]
 atlas = ExtResource("1")
 region = Rect2(3520, 2220, 440, 370)
 
-[sub_resource type="AtlasTexture" id="flying_elbow_5"]
+[sub_resource type="AtlasTexture" id="elbow_strike_5"]
 atlas = ExtResource("1")
 region = Rect2(0, 2590, 440, 370)
 
-[sub_resource type="AtlasTexture" id="flying_elbow_6"]
+[sub_resource type="AtlasTexture" id="elbow_strike_6"]
 atlas = ExtResource("1")
 region = Rect2(440, 2590, 440, 370)
 
-[sub_resource type="AtlasTexture" id="flying_elbow_7"]
+[sub_resource type="AtlasTexture" id="elbow_strike_7"]
 atlas = ExtResource("1")
 region = Rect2(880, 2590, 440, 370)
 
-[sub_resource type="AtlasTexture" id="flying_elbow_8"]
+[sub_resource type="AtlasTexture" id="calf_kick_0"]
 atlas = ExtResource("1")
 region = Rect2(1320, 2590, 440, 370)
 
-[sub_resource type="AtlasTexture" id="calf_kick_0"]
+[sub_resource type="AtlasTexture" id="calf_kick_1"]
 atlas = ExtResource("1")
 region = Rect2(1760, 2590, 440, 370)
 
-[sub_resource type="AtlasTexture" id="calf_kick_1"]
+[sub_resource type="AtlasTexture" id="calf_kick_2"]
 atlas = ExtResource("1")
 region = Rect2(2200, 2590, 440, 370)
 
-[sub_resource type="AtlasTexture" id="calf_kick_2"]
+[sub_resource type="AtlasTexture" id="calf_kick_3"]
 atlas = ExtResource("1")
 region = Rect2(2640, 2590, 440, 370)
 
-[sub_resource type="AtlasTexture" id="calf_kick_3"]
+[sub_resource type="AtlasTexture" id="calf_kick_4"]
 atlas = ExtResource("1")
 region = Rect2(3080, 2590, 440, 370)
 
-[sub_resource type="AtlasTexture" id="calf_kick_4"]
+[sub_resource type="AtlasTexture" id="calf_kick_5"]
 atlas = ExtResource("1")
 region = Rect2(3520, 2590, 440, 370)
 
-[sub_resource type="AtlasTexture" id="calf_kick_5"]
+[sub_resource type="AtlasTexture" id="calf_kick_6"]
 atlas = ExtResource("1")
 region = Rect2(0, 2960, 440, 370)
 
-[sub_resource type="AtlasTexture" id="calf_kick_6"]
+[sub_resource type="AtlasTexture" id="double_leg_takedown_0"]
 atlas = ExtResource("1")
 region = Rect2(440, 2960, 440, 370)
 
-[sub_resource type="AtlasTexture" id="double_leg_takedown_0"]
+[sub_resource type="AtlasTexture" id="double_leg_takedown_1"]
 atlas = ExtResource("1")
 region = Rect2(880, 2960, 440, 370)
 
-[sub_resource type="AtlasTexture" id="double_leg_takedown_1"]
+[sub_resource type="AtlasTexture" id="double_leg_takedown_2"]
 atlas = ExtResource("1")
 region = Rect2(1320, 2960, 440, 370)
 
-[sub_resource type="AtlasTexture" id="double_leg_takedown_2"]
+[sub_resource type="AtlasTexture" id="double_leg_takedown_3"]
 atlas = ExtResource("1")
 region = Rect2(1760, 2960, 440, 370)
 
-[sub_resource type="AtlasTexture" id="double_leg_takedown_3"]
+[sub_resource type="AtlasTexture" id="double_leg_takedown_4"]
 atlas = ExtResource("1")
 region = Rect2(2200, 2960, 440, 370)
 
-[sub_resource type="AtlasTexture" id="double_leg_takedown_4"]
+[sub_resource type="AtlasTexture" id="double_leg_takedown_5"]
 atlas = ExtResource("1")
 region = Rect2(2640, 2960, 440, 370)
 
-[sub_resource type="AtlasTexture" id="double_leg_takedown_5"]
+[sub_resource type="AtlasTexture" id="double_leg_takedown_6"]
 atlas = ExtResource("1")
 region = Rect2(3080, 2960, 440, 370)
 
-[sub_resource type="AtlasTexture" id="double_leg_takedown_6"]
+[sub_resource type="AtlasTexture" id="double_leg_takedown_7"]
 atlas = ExtResource("1")
 region = Rect2(3520, 2960, 440, 370)
 
-[sub_resource type="AtlasTexture" id="double_leg_takedown_7"]
+[sub_resource type="AtlasTexture" id="double_leg_takedown_8"]
 atlas = ExtResource("1")
 region = Rect2(0, 3330, 440, 370)
 
-[sub_resource type="AtlasTexture" id="double_leg_takedown_8"]
+[sub_resource type="AtlasTexture" id="double_leg_takedown_9"]
 atlas = ExtResource("1")
 region = Rect2(440, 3330, 440, 370)
 
-[sub_resource type="AtlasTexture" id="double_leg_takedown_9"]
+[sub_resource type="AtlasTexture" id="double_leg_takedown_10"]
 atlas = ExtResource("1")
 region = Rect2(880, 3330, 440, 370)
 
-[sub_resource type="AtlasTexture" id="double_leg_takedown_10"]
+[sub_resource type="AtlasTexture" id="double_leg_takedown_11"]
 atlas = ExtResource("1")
 region = Rect2(1320, 3330, 440, 370)
 
-[sub_resource type="AtlasTexture" id="double_leg_takedown_11"]
+[sub_resource type="AtlasTexture" id="double_leg_takedown_12"]
 atlas = ExtResource("1")
 region = Rect2(1760, 3330, 440, 370)
 
-[sub_resource type="AtlasTexture" id="double_leg_takedown_12"]
+[sub_resource type="AtlasTexture" id="ankle_pick_0"]
 atlas = ExtResource("1")
 region = Rect2(2200, 3330, 440, 370)
 
-[sub_resource type="AtlasTexture" id="ankle_pick_0"]
+[sub_resource type="AtlasTexture" id="ankle_pick_1"]
 atlas = ExtResource("1")
 region = Rect2(2640, 3330, 440, 370)
 
-[sub_resource type="AtlasTexture" id="ankle_pick_1"]
+[sub_resource type="AtlasTexture" id="ankle_pick_2"]
 atlas = ExtResource("1")
 region = Rect2(3080, 3330, 440, 370)
 
-[sub_resource type="AtlasTexture" id="ankle_pick_2"]
+[sub_resource type="AtlasTexture" id="ankle_pick_3"]
 atlas = ExtResource("1")
 region = Rect2(3520, 3330, 440, 370)
 
-[sub_resource type="AtlasTexture" id="ankle_pick_3"]
+[sub_resource type="AtlasTexture" id="ankle_pick_4"]
 atlas = ExtResource("1")
 region = Rect2(0, 3700, 440, 370)
 
-[sub_resource type="AtlasTexture" id="ankle_pick_4"]
+[sub_resource type="AtlasTexture" id="ankle_pick_5"]
 atlas = ExtResource("1")
 region = Rect2(440, 3700, 440, 370)
 
-[sub_resource type="AtlasTexture" id="ankle_pick_5"]
+[sub_resource type="AtlasTexture" id="ankle_pick_6"]
 atlas = ExtResource("1")
 region = Rect2(880, 3700, 440, 370)
 
-[sub_resource type="AtlasTexture" id="ankle_pick_6"]
+[sub_resource type="AtlasTexture" id="ankle_pick_7"]
 atlas = ExtResource("1")
 region = Rect2(1320, 3700, 440, 370)
 
-[sub_resource type="AtlasTexture" id="ankle_pick_7"]
+[sub_resource type="AtlasTexture" id="ankle_pick_8"]
 atlas = ExtResource("1")
 region = Rect2(1760, 3700, 440, 370)
 
-[sub_resource type="AtlasTexture" id="ankle_pick_8"]
+[sub_resource type="AtlasTexture" id="cage_blitz_0"]
 atlas = ExtResource("1")
 region = Rect2(2200, 3700, 440, 370)
 
-[sub_resource type="AtlasTexture" id="cage_blitz_0"]
+[sub_resource type="AtlasTexture" id="cage_blitz_1"]
 atlas = ExtResource("1")
 region = Rect2(2640, 3700, 440, 370)
 
-[sub_resource type="AtlasTexture" id="cage_blitz_1"]
+[sub_resource type="AtlasTexture" id="cage_blitz_2"]
 atlas = ExtResource("1")
 region = Rect2(3080, 3700, 440, 370)
 
-[sub_resource type="AtlasTexture" id="cage_blitz_2"]
+[sub_resource type="AtlasTexture" id="cage_blitz_3"]
 atlas = ExtResource("1")
 region = Rect2(3520, 3700, 440, 370)
 
-[sub_resource type="AtlasTexture" id="cage_blitz_3"]
+[sub_resource type="AtlasTexture" id="cage_blitz_4"]
 atlas = ExtResource("1")
 region = Rect2(0, 4070, 440, 370)
 
-[sub_resource type="AtlasTexture" id="cage_blitz_4"]
+[sub_resource type="AtlasTexture" id="cage_blitz_5"]
 atlas = ExtResource("1")
 region = Rect2(440, 4070, 440, 370)
 
-[sub_resource type="AtlasTexture" id="cage_blitz_5"]
+[sub_resource type="AtlasTexture" id="cage_blitz_6"]
 atlas = ExtResource("1")
 region = Rect2(880, 4070, 440, 370)
 
-[sub_resource type="AtlasTexture" id="cage_blitz_6"]
+[sub_resource type="AtlasTexture" id="cage_blitz_7"]
 atlas = ExtResource("1")
 region = Rect2(1320, 4070, 440, 370)
 
-[sub_resource type="AtlasTexture" id="cage_blitz_7"]
+[sub_resource type="AtlasTexture" id="cage_blitz_8"]
 atlas = ExtResource("1")
 region = Rect2(1760, 4070, 440, 370)
 
-[sub_resource type="AtlasTexture" id="cage_blitz_8"]
+[sub_resource type="AtlasTexture" id="cage_blitz_9"]
 atlas = ExtResource("1")
 region = Rect2(2200, 4070, 440, 370)
 
-[sub_resource type="AtlasTexture" id="cage_blitz_9"]
+[sub_resource type="AtlasTexture" id="cage_blitz_10"]
 atlas = ExtResource("1")
 region = Rect2(2640, 4070, 440, 370)
 
-[sub_resource type="AtlasTexture" id="cage_blitz_10"]
+[sub_resource type="AtlasTexture" id="cage_blitz_11"]
 atlas = ExtResource("1")
 region = Rect2(3080, 4070, 440, 370)
 
-[sub_resource type="AtlasTexture" id="cage_blitz_11"]
+[sub_resource type="AtlasTexture" id="cage_blitz_12"]
 atlas = ExtResource("1")
 region = Rect2(3520, 4070, 440, 370)
 
-[sub_resource type="AtlasTexture" id="cage_blitz_12"]
-atlas = ExtResource("1")
-region = Rect2(0, 4440, 440, 370)
-
 [sub_resource type="AtlasTexture" id="cage_blitz_13"]
 atlas = ExtResource("1")
-region = Rect2(440, 4440, 440, 370)
+region = Rect2(0, 4440, 440, 370)
 
 [resource]
 animations = [{
@@ -700,34 +696,31 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("flying_elbow_0")
+"texture": SubResource("elbow_strike_0")
 }, {
 "duration": 1.0,
-"texture": SubResource("flying_elbow_1")
+"texture": SubResource("elbow_strike_1")
 }, {
 "duration": 1.0,
-"texture": SubResource("flying_elbow_2")
+"texture": SubResource("elbow_strike_2")
 }, {
 "duration": 1.0,
-"texture": SubResource("flying_elbow_3")
+"texture": SubResource("elbow_strike_3")
 }, {
 "duration": 1.0,
-"texture": SubResource("flying_elbow_4")
+"texture": SubResource("elbow_strike_4")
 }, {
 "duration": 1.0,
-"texture": SubResource("flying_elbow_5")
+"texture": SubResource("elbow_strike_5")
 }, {
 "duration": 1.0,
-"texture": SubResource("flying_elbow_6")
+"texture": SubResource("elbow_strike_6")
 }, {
 "duration": 1.0,
-"texture": SubResource("flying_elbow_7")
-}, {
-"duration": 1.0,
-"texture": SubResource("flying_elbow_8")
+"texture": SubResource("elbow_strike_7")
 }],
 "loop": false,
-"name": &"flying_elbow",
+"name": &"elbow_strike",
 "speed": 10.0
 }, {
 "frames": [{

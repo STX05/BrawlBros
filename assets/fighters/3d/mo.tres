@@ -149,7 +149,7 @@ strike_bone = Dictionary[StringName, StringName]({
 &"blitz_hook": &"LeftGrip",
 &"calf_kick": &"RightFoot",
 &"double_leg_takedown": &"LeftGrip",
-&"flying_elbow": &"RightLowerArm",
+&"elbow_strike": &"RightLowerArm",
 &"liver_hook": &"LeftGrip",
 &"power_jab": &"LeftGrip",
 &"stiff_arm": &"LeftGrip",

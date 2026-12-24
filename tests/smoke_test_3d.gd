@@ -996,6 +996,24 @@ func _test_sets() -> void:
 	await _frames(2)
 	_check("a heavy shot alone does not stun", _b.health < Fighter3D.MAX_HEALTH and _b.state == Fighter3D.State.IDLE)
 	await _end()
+	# Mo's Elbow Strike stays on the floor and stuns long enough to go on hitting.
+	await _begin(4, 0, false)
+	await _place(200)
+	var highest: Array[float] = [0.0]
+	await _tap("p1_skill1")
+	await _until(func() -> bool:
+		highest[0] = maxf(highest[0], _a.position.y)
+		return _b.health < Fighter3D.MAX_HEALTH, 60)
+	await _frames(2)
+	_check("the elbow strike stays on the floor (%.2f m)" % highest[0], highest[0] < 0.05)
+	_check("and stuns", _b.state == STUNNED)
+	var after_elbow: float = _b.health
+	await _until(func() -> bool: return _a.state == Fighter3D.State.IDLE and _a._attack_delay <= 0.0, 90)
+	_check("and Mo can attack again first (%.2f s left)" % _b._stun, _b.state == STUNNED)
+	await _tap("p1_light")
+	await _until(func() -> bool: return _b.health < after_elbow or _b.state != STUNNED, 60)
+	_check("in time for a jab", _b.health < after_elbow)
+	await _end()
 
 
 func _mash_until_hit(action: String) -> void:

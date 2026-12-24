@@ -438,7 +438,7 @@ def aimed(clip, info, upper):
 
 
 # Moves with a single height are drawn the way they look.
-ONE_HEIGHT = ("flying_elbow", "calf_kick", "double_leg_takedown", "takedown_slam", "ankle_pick")
+ONE_HEIGHT = ("elbow_strike", "calf_kick", "double_leg_takedown", "takedown_slam", "ankle_pick")
 
 
 def all_clips(name, info):

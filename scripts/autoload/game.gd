@@ -35,6 +35,10 @@ var training: bool = false
 func _ready() -> void:
 	# Only fighters, projectiles and the fight camera ask to be drawn between ticks.
 	get_tree().root.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	# Player 1's direction keys (WASD) move through the menus, like the arrow keys.
+	for way: String in ["up", "down", "left", "right"]:
+		for event: InputEvent in InputMap.action_get_events("p1_" + way):
+			InputMap.action_add_event("ui_" + way, event)
 	for path: String in ROSTER_PATHS:
 		if ResourceLoader.exists(path):
 			roster.append(load(path))

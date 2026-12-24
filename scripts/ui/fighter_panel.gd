@@ -36,7 +36,7 @@ func show_player(tag: String, player: String, choosing: bool) -> void:
 	if choosing != _choosing:
 		_clock = 0.0
 	_choosing = choosing
-	pick_button.text = "CHOOSING" if choosing else "READY"
+	pick_button.text = "CHOOSING" if choosing else "CHANGE"
 
 
 func show_fighter(data: FighterData) -> void:

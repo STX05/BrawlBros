@@ -289,4 +289,4 @@ offset_top = 662.5
 offset_right = 243.0
 offset_bottom = 700.0
 theme_type_variation = &"PlateButton"
-text = "READY"
+text = "CHANGE"

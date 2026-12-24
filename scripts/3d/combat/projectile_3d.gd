@@ -28,6 +28,8 @@ var height: HitHeight.Kind = HitHeight.Kind.MIDDLE
 var is_ultimate: bool = false
 ## Still follows a close opponent who sidesteps.
 var is_homing: bool = false
+## Fired at someone who was stunned: they stay so until it has struck.
+var _catches: bool = false
 ## Number of the light or heavy attack that fired it, otherwise 0.
 var basic: int = 0
 
@@ -49,8 +51,9 @@ func setup(new_data: ProjectileData, new_shooter: Fighter3D) -> void:
 	height = shooter.hit_height
 	is_ultimate = shooter.is_ultimate
 	basic = shooter.basic_attack()
+	_catches = shooter.is_catching()
 	is_homing = not is_ultimate and shooter.move == shooter.homing
-	_velocity = (line * data.speed + Vector3(0, data.lift, 0)) * WorldScale.M
+	_velocity = (line * (data.speed + _throw_further()) + Vector3(0, data.lift, 0)) * WorldScale.M
 	_hits_left = data.hits
 	_toughness = WALL_TOUGHNESS if data.is_tough() else data.hits
 	(shape.shape as BoxShape3D).size = WorldScale.size(data.box, DEPTH)
@@ -66,6 +69,19 @@ func setup(new_data: ProjectileData, new_shooter: Fighter3D) -> void:
 		_visual.scale.y = 0.1
 	_lane = _find_lane()
 	_fit_height()
+
+
+## Falling shots at someone who is caught beyond their reach: the middle of the
+## volley comes down on them.
+func _throw_further() -> float:
+	if not _catches or data.gravity <= 0.0:
+		return 0.0
+	var height_left: float = maxf(position.y / WorldScale.M - Fighter3D.STAND_HEIGHT / 2.0, 0.0)
+	var fall_time: float = (data.lift + sqrt(data.lift * data.lift + 2.0 * data.gravity * height_left)) / data.gravity
+	var nearest: float = data.spawn_offset.x + data.speed * fall_time
+	var spread_out: float = data.scatter * (shooter.move.spawn_steps.size() - 1)
+	var gap: float = shooter.distance_to_opponent()
+	return (gap - nearest - spread_out / 2.0) / fall_time if gap > nearest + spread_out else 0.0
 
 
 func kind() -> String:
@@ -98,6 +114,10 @@ func _physics_process(delta: float) -> void:
 				_roll_out()
 			return
 	_check_contacts()
+
+
+func is_catch_of(fighter: Fighter3D) -> bool:
+	return _catches and shooter == fighter and _hits_left > 0 and not is_queued_for_deletion()
 
 
 func is_threat_to(target: Fighter3D) -> bool:

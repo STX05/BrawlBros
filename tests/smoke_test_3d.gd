@@ -429,11 +429,52 @@ func _test_moves() -> void:
 				await _tap("p1_" + action)
 				_check(label + " stays a middle hit", _a.move == move and _a.hit_height == HitHeight.Kind.MIDDLE)
 				_key("p1_up", false)
+		await _test_catch()
 		await _end()
 
 
 ## A grab that carries its victim: the slam only follows a catch, a block does
 ## not help, a jump does, and both come out of it on their feet.
+
+## A special or ultimate that starts while the opponent is stunned always hits,
+## however they try to get away, from close by and from afar.
+func _test_catch() -> void:
+	for ultimate: bool in [false, true]:
+		var key: String = "ultimate" if ultimate else "special"
+		var failed: PackedStringArray = []
+		for gap: float in [110.0, 300.0, 560.0]:
+			for answer: String in ["p2_right", "p2_up", "p2_down"]:
+				await _place(gap)
+				_b.receive_hit(_a.data.lights[0], _a.heading, _a)
+				_a.meter = 100.0
+				_key(answer, true)
+				await _frames(10 if gap == 110.0 else 2)
+				if not await _strikes("p1_" + key, answer):
+					failed.append("%d %s" % [gap, answer])
+		_check("%s: the %s hits whoever is stunned %s" % [_a.data.display_name, key, failed], failed.is_empty())
+	# Pressed together with the hit that stuns, which is still landing.
+	await _place(110)
+	for button: String in ["light", "light", "light"]:
+		await _mash_until_hit("p1_" + button)
+	_a.meter = 100.0
+	_check(_a.data.display_name + ": a special pressed with the third hit comes out and hits", await _strikes("p1_special", ""))
+
+
+## Whether the attack takes health away without being blocked.
+func _strikes(attack: String, held: String) -> bool:
+	var before: float = _b.health
+	_key(attack, true)
+	await _frames(2)
+	_key(attack, false)
+	for i: int in 240:
+		await _frames(1)
+		if _b.health < before:
+			break
+	if held != "":
+		_key(held, false)
+	return _b.health < before and _b.state != Fighter3D.State.BLOCK
+
+
 func _test_throw(button: String, grab: MoveData) -> void:
 	var slam: MoveData = grab.follow_up
 	var label: String = "%s %s" % [_a.data.display_name, grab.display_name]
@@ -1399,6 +1440,7 @@ func _test_menus() -> void:
 	await _click("Buttons/Fight")
 	await _until(func() -> bool: return _scene_is("CharacterSelect"), 60)
 	_check("fight opens character select", _scene_is("CharacterSelect"))
+	await _test_menu_keys()
 	await _click("Modes/TwoPlayer")
 	_check("2 player mode", not Game.vs_ai)
 	await _click_node(tree.current_scene.get_node(^"Cards").get_child(3) as Control)
@@ -1422,6 +1464,7 @@ func _test_menus() -> void:
 	await _snap("menu_pause")
 	await _click("PauseMenu/Dim/Center/Panel/Box/Buttons/resume")
 	await _frames(3)
+	_check("no button keeps the focus in a fight", get_viewport().gui_get_focus_owner() == null)
 	_check("resume click does not attack", not tree.paused and _current_match().fighters[0].state == Fighter3D.State.IDLE)
 	_current_match().wins = [1, 0] as Array[int]
 	_current_match().fighters[1].health = 0.0
@@ -1490,6 +1533,48 @@ func _test_menus() -> void:
 	await _click("PauseMenu/Dim/Center/Panel/Box/Buttons/menu")
 	await _until(func() -> bool: return _scene_is("MainMenu"), 60)
 	Game.training = false
+
+
+## WASD on the select screen, and what a chosen button does.
+func _test_menu_keys() -> void:
+	var cards: Node = get_tree().current_scene.get_node(^"Cards")
+	var last: int = cards.get_child_count() - 1
+	(cards.get_child(0) as Control).grab_focus()
+	await _tap("p1_right")
+	_check("D goes to the next fighter", _focus_owner() == cards.get_child(1))
+	await _tap("p1_left")
+	await _tap("p1_left")
+	_check("A goes back, and around to the last one", _focus_owner() == cards.get_child(last))
+	await _tap("p1_up")
+	_check("W goes to the row above", _focus_owner().get_parent() == cards and _focus_owner().get_index() < 5)
+	await _tap("p1_down")
+	await _tap("p1_down")
+	_check("S goes down to the buttons", _focused() in ["Back", "Fight"])
+	await _tap("p1_up")
+	_check("and W back up to the fighters", _focus_owner().get_parent() == cards)
+	var plate: Button = get_tree().current_scene.get_node(^"Panel1/Pick")
+	await _click_node(plate)
+	_check("a panel's button says CHANGE and leads to its fighter", plate.text == "CHOOSING"
+		and (get_tree().current_scene.get_node(^"Panel2/Pick") as Button).text == "CHANGE" and _focus_owner() == cards.get_child(Game.picks[0]))
+	var back: Button = get_tree().current_scene.get_node(^"Back")
+	var mouse: InputEventMouseMotion = InputEventMouseMotion.new()
+	mouse.position = get_viewport().get_final_transform() * back.get_global_rect().get_center()
+	mouse.global_position = mouse.position
+	mouse.relative = Vector2(5, 0)
+	Input.parse_input_event(mouse)
+	await _frames(30)
+	_check("the button under the mouse is chosen and grows", _focus_owner() == back and back.offset_transform_scale.x > 1.03)
+	(cards.get_child(0) as Control).grab_focus()
+	mouse = mouse.duplicate()
+	mouse.position = Vector2(2, 2)
+	mouse.global_position = mouse.position
+	Input.parse_input_event(mouse)
+	await _frames(60)
+	_check("and shrinks back when left", back.offset_transform_scale == Vector2.ONE and not back.offset_transform_enabled)
+
+
+func _focus_owner() -> Control:
+	return get_viewport().gui_get_focus_owner()
 
 
 ## Buttons of this screen that the arrow keys never get to from where the focus is.

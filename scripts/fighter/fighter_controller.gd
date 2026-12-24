@@ -42,6 +42,11 @@ func press(action: StringName, low: bool = false) -> void:
 		_action_age = 0.0
 
 
+## The last press does not run out yet.
+func keep_action() -> void:
+	_action_age = 0.0
+
+
 func wanted_action() -> StringName:
 	return _action
 

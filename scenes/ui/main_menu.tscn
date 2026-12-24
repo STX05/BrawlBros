@@ -4,8 +4,12 @@
 [ext_resource type="Theme" path="res://assets/theme/game_theme.tres" id="2"]
 [ext_resource type="Texture2D" path="res://assets/Sources/Main menu/Main_menu.jpeg" id="3"]
 [ext_resource type="Texture2D" path="res://assets/3d/soft_dot.tres" id="7"]
+[ext_resource type="Shader" path="res://assets/ui/logo_shine.gdshader" id="8"]
 [ext_resource type="Script" path="res://scripts/ui/template_box.gd" id="box"]
 [ext_resource type="Texture2D" path="res://assets/ui/tile.png" id="tile"]
+
+[sub_resource type="ShaderMaterial" id="shine"]
+shader = ExtResource("8")
 
 [sub_resource type="Gradient" id="ember_fade"]
 offsets = PackedFloat32Array(0, 0.2, 0.7, 1)
@@ -54,6 +58,7 @@ version_label = NodePath("Version")
 volume_slider = NodePath("ControlsPanel/Center/Panel/Box/Settings/Slider")
 
 [node name="Picture" type="TextureRect" parent="."]
+material = SubResource("shine")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -175,7 +180,7 @@ theme_override_constants/separation = 9
 layout_mode = 2
 theme_override_font_sizes/font_size = 14
 theme_override_styles/normal = SubResource("key")
-text = "W / S"
+text = "W A S D"
 
 [node name="What0" type="Label" parent="Hints/Row"]
 layout_mode = 2
@@ -576,7 +581,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.36, 0.46, 1)
 theme_override_font_sizes/font_size = 17
 text = "Jumping avoids lower hits. High in a jump, middle hits and ultimates miss too. A sidestep avoids any attack except each fighter's homing skill.
-Light and heavy attacks stun on the third hit in a row. Only lower hits reach someone on the floor."
+Light and heavy attacks stun on the third hit in a row. A special or ultimate never misses someone who is stunned. Only lower hits reach the floor."
 horizontal_alignment = 1
 
 [node name="Close" type="Button" parent="ControlsPanel/Center/Panel/Box"]

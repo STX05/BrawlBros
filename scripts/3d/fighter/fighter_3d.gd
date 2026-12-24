@@ -91,6 +91,9 @@ const HOMING_MEMORY: float = 0.3
 const HOMING_GAP: float = 90.0
 ## Homing skills and shots only follow someone at most this far away (2D pixels).
 const HOMING_SIGHT: float = 320.0
+## A special or ultimate that begins while the opponent is stunned catches them:
+## the stun lasts until it has struck, but no longer than this without a hit.
+const CATCH_TIME: float = 1.6
 ## Direction moves step in no closer than this (2D pixels), so bodies do not overlap.
 const LUNGE_GAP: float = 105.0
 ## Two steps this close together count as made at the same time.
@@ -149,6 +152,10 @@ var _stun: float = 0.0
 var _grace: float = 0.0
 var _lie: float = 0.0
 var _combo: int = 0
+## This fighter's special or ultimate began while the opponent was stunned.
+var _catching: bool = false
+## How long the current stun has been drawn out by such an attack.
+var _caught_for: float = 0.0
 ## Clean light and heavy attacks taken in a row, the number of the last one,
 ## and the time left until the row is forgotten.
 var _set_hits: int = 0
@@ -207,6 +214,7 @@ func reset(start_x: float, new_facing: int) -> void:
 	health = MAX_HEALTH
 	_hitstop = 0.0
 	_stun = 0.0
+	_catching = false
 	_grace = 0.0
 	_combo = 0
 	_set_hits = 0
@@ -238,6 +246,8 @@ func _physics_process(delta: float) -> void:
 	if _pose_left > 0.0:
 		_tick_pose(delta)
 		return
+	if _can_catch():
+		controller.keep_action()          # pressed in time, even if the hit is still landing
 	controller.tick(self, delta)
 	if _hitstop > 0.0:
 		_hitstop -= delta
@@ -309,6 +319,34 @@ func lying_time() -> float:
 ## The number of the running light or heavy attack, 0 during anything else.
 func basic_attack() -> int:
 	return _attack_number if state == State.LIGHT or state == State.HEAVY else 0
+
+
+func is_stunned() -> bool:
+	return state == State.HITSTUN and holder == null
+
+
+## The special or ultimate that caught a stunned opponent has not finished striking.
+func is_catching() -> bool:
+	if not _catching:
+		return false
+	if is_posing() or (state == State.SPECIAL and model.step <= _final_live_step()):
+		return true
+	for node: Node in get_tree().get_nodes_in_group(&"projectiles_3d"):
+		if (node as Projectile3D).is_catch_of(self):
+			return true
+	return false
+
+
+## A special or ultimate was pressed, can be paid for, and the opponent is stunned.
+func _can_catch() -> bool:
+	if opponent == null or not opponent.is_stunned():
+		return false
+	match controller.wanted_action():
+		&"special":
+			return can_use(data.special) and state != State.SPECIAL
+		ULTIMATE:
+			return can_ultimate()
+	return false
 
 
 func is_resting() -> bool:
@@ -533,7 +571,7 @@ func _tick_attack(delta: float) -> void:
 		_apply_late_aim()
 	var step: int = model.step
 	# Follows an opponent who moves during the windup, unless they stepped away.
-	var follows: bool = step < _first_live_step() or is_tracking()
+	var follows: bool = step < _first_live_step() or is_tracking() or _catching
 	if not _off_line and (is_on_floor() or is_tracking()) and opponent.is_on_floor() and follows:
 		face_opponent()
 	hitbox.aim(heading)
@@ -543,7 +581,7 @@ func _tick_attack(delta: float) -> void:
 	if move.lunge != Vector2.ZERO and step >= move.lunge_steps.x and step <= move.lunge_steps.y:
 		_move_along(_lunge_speed() * M)
 	elif _is_chasing():
-		_move_along(HOMING_PACE * M)
+		_move_along(_chase_speed() * M)
 	elif is_on_floor():
 		_slow_down(delta)
 	if opponent.holder == self:
@@ -553,7 +591,7 @@ func _tick_attack(delta: float) -> void:
 		if opponent.holder == self:
 			_start_throw()
 			return
-	if _connected and not move.is_active(step) and _try_attack():
+	if ((_connected and not move.is_active(step)) or _can_catch()) and _try_attack():
 		return
 	var whiffed: bool = move.whiff_step >= 0 and step >= move.whiff_step and not _connected
 	if model.finished or whiffed:
@@ -578,9 +616,14 @@ func _last_live_step() -> int:
 	return move.active_steps.y if move.active_steps.x >= 0 else _first_live_step()
 
 
+## The last step at which the move strikes or fires.
+func _final_live_step() -> int:
+	return move.active_steps.y if move.active_steps.x >= 0 or move.spawn_steps.is_empty() else move.spawn_steps[-1]
+
+
 func _lunge_speed() -> float:
 	if _is_chasing():
-		return maxf(move.lunge.x, HOMING_PACE)
+		return maxf(move.lunge.x, _chase_speed())
 	if move.lunge.x > 0.0 and distance_to_opponent() <= LUNGE_GAP and move in look.direction_moves():
 		return 0.0
 	return move.lunge.x
@@ -588,9 +631,20 @@ func _lunge_speed() -> float:
 
 ## A homing strike makes up for the distance a sidestep has opened.
 func _is_chasing() -> bool:
+	if _catching and move.active_steps.x >= 0:
+		return model.step <= move.active_steps.y and distance_to_opponent() > HOMING_GAP
 	if move.active_steps.x < 0 or not is_tracking() or distance_to_opponent() <= HOMING_GAP or distance_to_opponent() > HOMING_SIGHT:
 		return false
 	return opponent.is_stepping() or opponent._since_step < HOMING_MEMORY
+
+
+## To someone who is caught it goes as fast as it has to, to strike in time.
+func _chase_speed() -> float:
+	if not _catching:
+		return HOMING_PACE
+	var middle: float = (move.active_steps.x + move.active_steps.y + 1) / 2.0
+	var time_left: float = maxf((middle - model.progress()) / move.clip.fps, 0.1)
+	return maxf((distance_to_opponent() - HOMING_GAP) / time_left, HOMING_PACE)
 
 
 # --- Throws ------------------------------------------------------------------
@@ -650,6 +704,9 @@ func _tick_backdash(delta: float) -> void:
 
 func _tick_hitstun(delta: float) -> void:
 	_slow_down(delta * 0.5)
+	if _caught_for < CATCH_TIME and opponent.is_catching():
+		_caught_for += delta
+		return
 	_stun -= delta
 	if _stun <= 0.0:
 		_end_combo()
@@ -730,7 +787,7 @@ func _tick_roll(delta: float) -> void:
 
 func _try_attack() -> bool:
 	var action: StringName = controller.wanted_action()
-	if action == &"" or (_attack_delay > 0.0 and not is_attacking()):
+	if action == &"" or (_attack_delay > 0.0 and not is_attacking() and not _can_catch()):
 		return false
 	if action == ULTIMATE:
 		return _start_ultimate()
@@ -778,6 +835,7 @@ func _start_ultimate() -> bool:
 		return false
 	controller.consume_action()
 	_add_meter(-MAX_METER)
+	_begin_catch()
 	face_opponent()
 	hitbox.disarm()
 	velocity = Vector3.ZERO
@@ -833,9 +891,19 @@ func _apply_late_aim() -> void:
 	_start_move(wanted)
 
 
+## Someone who is stunned cannot have stepped aside, so it goes straight for them.
+func _begin_catch() -> void:
+	_catching = opponent.is_stunned()
+	if _catching:
+		_turn_delay = 0.0
+
+
 func _start_move(new_move: MoveData) -> void:
 	move = new_move
 	_attack_number += 1
+	_catching = false
+	if move == data.special:
+		_begin_catch()
 	if move == homing:
 		_turn_delay = 0.0          # finds someone who has just stepped, too
 		_off_line = false
@@ -872,6 +940,8 @@ func _on_attack_step(step: int) -> void:
 		var offset: Vector2 = move.projectile.spawn_offset
 		offset.y += move.projectile.spread * (shot % 3 - 1)
 		offset.x += move.projectile.scatter * shot
+		if _catching:            # not past someone who stands very close
+			offset.x -= maxf(offset.x - move.projectile.box.x / 2.0 - distance_to_opponent(), 0.0)
 		projectile_fired.emit(move.projectile, position + heading * offset.x * M + Vector3(0, -offset.y * M, 0), self)
 
 
@@ -997,6 +1067,7 @@ func _take_clean_hit(hit: HitData, line: Vector3, attacker: Fighter3D, last_hit:
 	else:
 		velocity = line * push.x * M * (1.0 if last_hit else 0.3) + Vector3(0, velocity.y, 0)
 		_stun = hit.hitstun
+		_caught_for = 0.0
 		_enter(State.HITSTUN, data.hitstun, &"hitstun")
 
 

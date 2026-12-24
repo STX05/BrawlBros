@@ -50,6 +50,8 @@ $godot = "$env:USERPROFILE\Downloads\Godot_v4.8-stable_win64.exe\Godot_v4.8-stab
 
 **Fighting off the line.** Fighters can sidestep, so "left/right" is not the x axis. Each has a `heading`; one `FightAxis` is shared by both fighters and the camera, which orbits to keep them side by side. `facing` (1/-1) only means the side of the screen.
 
+**Stuns.** Light and heavy attacks stun on the third clean hit in a row, everything else at once. A special or ultimate that begins while the opponent is stunned catches them (`Fighter3D._catching`): the stun lasts until it has struck, melee closes the distance, and shots start or land where they stand. A press of either is kept while the opponent is stunned and cancels any attack.
+
 **Heights.** Attacks are upper, middle or lower (`HitHeight`), chosen by the direction held. Its header lists what blocks or avoids each.
 
 **Stages.** `Game.STAGES` lists them and character select picks one (`Game.stage`); `Match3D` adds the scene. A stage's root is an `Arena3D`: everything that can stand between the camera and the fighters goes under its `yard`, and `lights` turns with the view. It needs a floor with collision, and no walls: fighters stay within 7.3 m of the middle by themselves. `Cage3D` builds the Brawl Arena in code with `ShapeBuilder`; its shaders are in `assets/3d/cage`.
@@ -58,7 +60,7 @@ $godot = "$env:USERPROFILE\Downloads\Godot_v4.8-stable_win64.exe\Godot_v4.8-stab
 
 **Main menu.** The picture is `assets/Sources/Main menu/Main_menu.jpeg` itself, logo included. 
 
-**Buttons and panels.** Everything comes from the user's templates in `assets/Sources` (`Main menu/Buttons.png`, `General`, `Selection`). `tools/menu_art.gd` cuts them up, takes out their sample texts and writes the pictures in `assets/ui`; change it, not the pictures. `game_theme.tres` puts them on the controls: plain `Button` and `PanelContainer`, and the variations `MainButton`, `MainButtonRed`, `MainButtonQuit`, `ToggleButton`, `CardButton`, `StageButton`, `ArrowButton`, `PlateButton`, `HeadingLabel` and `SmallText`. Its style boxes are `TemplateBox`es, which stretch a picture only between the given cuts. New pictures need mipmaps, and a screen's root `texture_filter = 4`.
+**Buttons and panels.** Everything comes from the user's templates in `assets/Sources` (`Main menu/Buttons.png`, `General`, `Selection`). `tools/menu_art.gd` cuts them up, takes out their sample texts and writes the pictures in `assets/ui`; change it, not the pictures. `game_theme.tres` puts them on the controls: plain `Button` and `PanelContainer`, and the variations `MainButton`, `MainButtonRed`, `MainButtonQuit`, `ToggleButton`, `CardButton`, `StageButton`, `ArrowButton`, `PlateButton`, `HeadingLabel` and `SmallText`. Its style boxes are `TemplateBox`es, which stretch a picture only between the given cuts. New pictures need mipmaps, and a screen's root `texture_filter = 4`. The autoload `ButtonMotion` animates every button that is hovered or has the focus and lets the mouse take the focus; `Game` adds player 1's direction keys to the `ui_*` actions. On a new screen, check that the keys reach every button (`_unreachable()` in the smoke test).
 
 ## Changing animations or move timing
 

@@ -36,6 +36,10 @@ func _ready() -> void:
 	stage_button.pressed.connect(_change_stage.bind(1))
 	stage_arrows[0].pressed.connect(_change_stage.bind(-1))
 	stage_arrows[1].pressed.connect(_change_stage.bind(1))
+	for i: int in _cards.size():
+		# Left and right run through all the cards, over the ends of the rows.
+		_cards[i].focus_neighbor_left = _cards[i].get_path_to(_cards[i - 1])
+		_cards[i].focus_neighbor_right = _cards[i].get_path_to(_cards[(i + 1) % _cards.size()])
 	_refresh()
 	_cards[Game.picks[0]].grab_focus()
 
@@ -57,6 +61,7 @@ func _on_card_pressed(index: int) -> void:
 
 func _set_side(side: int) -> void:
 	_side = side
+	_cards[Game.picks[side]].grab_focus()
 	_refresh()
 
 

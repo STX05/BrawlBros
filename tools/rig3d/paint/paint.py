@@ -1,8 +1,8 @@
 """Colours the models that came without a texture:
 python tools/rig3d/paint/paint.py [names]        writes painted/<name>.glb, which rig.py reads
 The front comes from the character's drawing in assets/people, which the models
-were made from. Sides and back come from the old, coloured model, with its
-colours shifted to those of the drawing. Needs numpy, scipy and Blender.
+were made from. At the sides and back each part gets the colour that its
+material has in the drawing (materials.py). Needs numpy, scipy and Blender.
 """
 import json
 import os
@@ -15,12 +15,14 @@ from pathlib import Path
 import numpy as np
 from scipy import ndimage
 from scipy.interpolate import RBFInterpolator
+from scipy.sparse import csr_matrix
 from scipy.spatial import cKDTree
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
 import faces
+import materials
 import rig
 import view
 
@@ -28,20 +30,15 @@ ROOT = HERE.parents[2]
 OUT = HERE / "painted"
 BLENDER = os.environ.get("BLENDER", r"C:\Program Files\Blender Foundation\Blender 5.3\blender.exe")
 SIZE = 2048
-# new model, drawing, old model, and a backpack the old one does not have: colour, and the box it is in
+SHINY = ("steel", "middle")
+# model, drawing, and the box around a backpack that the drawing does not show
 MODELS = {
-    "mo": ("Mo/Mo2.glb", "Mo", "Mo/Mo.glb", None),
-    "belal": ("Belal/Belal2.glb", "Belal", "Belal/Belal.glb", None),
-    "sami": ("Sami/Sami2.glb", "Sami", "Sami/Samil.glb", None),
-    "rabaa": ("Rabaa/Rabaa2.glb", "Rabaa", "Rabaa/Rabaa.glb", ((104, 88, 62), ((-.082, .635, -.2), (.082, .82, -.062)))),
-    "abumeshal": ("AbuMeshal/AbuMeshal2.glb", "Meshal", "AbuMeshal/AbuMeshal.glb", ((84, 68, 54), ((-.07, .67, -.2), (.07, .876, -.078)))),
+    "mo": ("Mo/Mo2.glb", "Mo", None),
+    "belal": ("Belal/Belal2.glb", "Belal", None),
+    "sami": ("Sami/Sami2.glb", "Sami", None),
+    "rabaa": ("Rabaa/Rabaa2.glb", "Rabaa", ((-.066, .655, -.2), (.066, .812, -.062))),
+    "abumeshal": ("AbuMeshal/AbuMeshal2.glb", "Meshal", ((-.055, .665, -.2), (.055, .85, -.078))),
 }
-# Where the back of the old model is not worth copying: boxes that get what is beside them.
-PLAIN = {"sami": [((-.062, .6, -.2), (.062, .835, -.02))], "belal": [((-.075, .5, -.2), (.075, .84, -.03))]}
-# Hair, and a collar, that were taken for skin.
-FIXED = {"sami": [((44, 35, 30), ((-.07, .9, -.2), (.07, 1.1, -.012)))],
-         "abumeshal": [((40, 31, 29), ((-.07, .905, -.2), (.07, 1.1, .022))), ((40, 31, 29), ((-.07, .962, -.2), (.07, 1.1, .075))),
-                       ((112, 36, 46), ((-.08, .85, -.2), (.08, .888, -.004)))]}
 # Came with a hole in the back of the head.
 OPEN_HEADS = ("abumeshal",)
 
@@ -95,58 +92,48 @@ def scatter(data, count, rng):
     return t, w, (at[t] * w).sum(1), normal / np.maximum(np.linalg.norm(normal, axis=1, keepdims=True), 1e-9)
 
 
-def fit_onto(place, turn, goal, goal_turn, rng):
-    """Bends the old model onto the new one, in ever smaller patches."""
-    place = place.copy()
-    some = rng.choice(len(place), 16000, replace=False)
-    goals = cKDTree(np.hstack([goal, goal_turn * .06]))
-    for patch in (.12, .09, .06, .045, .035, .03):
-        at = place[some]
-        gap, to = goals.query(np.hstack([at, turn[some] * .06]), workers=-1)
-        good = gap < np.quantile(gap, .9)
-        near, who = cKDTree(at[good]).query(at, k=48, distance_upper_bound=patch * 2, workers=-1)
-        move = np.vstack([(goal[to] - at)[good], np.zeros(3)])[who]
-        pull = np.where(np.isfinite(near), np.exp(-(near / patch) ** 2), 0)[..., None]
-        move = (move * pull).sum(1) / np.maximum(pull.sum(1), 1e-6)
-        near, who = cKDTree(at).query(place, k=6, workers=-1)
-        pull = (1 / (near + 1e-3))[..., None]
-        place += (move[who] * pull).sum(1) / pull.sum(1)
-    return place
+def along_arm(points, joints):
+    """0 at the shoulder, 1 elbow, 2 wrist, 3 knuckles, 4 finger tips."""
+    line = np.array([joints[k] for k in ("shoulder", "elbow", "wrist", "knuckle", "tip")]) + [0, .5]
+    at = np.stack([np.abs(points[:, 0]), points[:, 1]], -1)
+    best, along = np.full(len(at), np.inf), np.zeros(len(at))
+    for i, (a, b) in enumerate(zip(line[:-1], line[1:])):
+        t = ((at - a) @ (b - a)) / ((b - a) @ (b - a))
+        t = np.clip(t, 0 if i else -2, 1 if i < 3 else 2)
+        away = np.linalg.norm(at - a - t[:, None] * (b - a), axis=1)
+        along = np.where(away < best, i + t, along)
+        best = np.minimum(best, away)
+    return along
 
 
-def part_of(names):
-    """Which limb a bone belongs to, so that an arm is not taken for the ribs next to it."""
-    def limb(bone):
-        side = 0 if bone.startswith("L_") else 1
-        if any(k in bone for k in ("arm", "Hand", "Clavicle")):
-            return 1 + side if "Clavicle" not in bone else 0
-        if any(k in bone for k in ("Thigh", "Calf", "Foot", "Toe")):
-            return 3 + side
-        return 5 if bone.startswith(("Head", "Neck")) else 0
-    table = np.zeros((len(names), 6))
-    table[np.arange(len(names)), [limb(str(n)) for n in names]] = 1
-    return table
-
-
-def material(color):
+def tone(color):
     """What tells materials apart: their hue more than how light they are."""
-    r, g, b = np.moveaxis(color, -1, 0)
-    return np.stack([(r + g + b) / 3 * .3, r - g, b - g], -1) / 22
+    r, g, b = np.moveaxis(np.asarray(color, float), -1, 0)
+    light = (r + g + b) / 3 + 12
+    return np.stack([np.log(light) * 1.1, (r - g) / light * 4, (g - b) / light * 4], -1)
 
 
 def paint(name, work):
     rng = np.random.default_rng(3)
-    new, old, art = np.load(work / "new.npz"), np.load(work / "old.npz"), np.load(work / "art.npy")
-    pack = MODELS[name][3]
+    new, art = np.load(work / "new.npz"), np.load(work / "art.npy")
+    kinds = materials.MATERIALS[name]
+    keys, table = list(kinds), list(kinds.values())
+    pack = MODELS[name][2]
     tris = new["at"][new["vertex"]]
     height, width = art.shape[:2]
     cam, _ = view.fit_camera(tris, art[..., 3] > 128)
     _, _, near = view.z_buffer(cam, tris, (width, height))
+    jump = ndimage.maximum_filter(np.where(np.isfinite(near), near, 9), 3) - ndimage.minimum_filter(near, 3) > .012
+    contour = ndimage.distance_transform_edt(~jump)                       # pixels to the next edge of something in front
     near = ndimage.minimum_filter(near, 5)
     shift = face_shift(name, art)
     inside = ndimage.distance_transform_edt(art[..., 3] > 200)
+    ys, xs = np.where(art[..., 3] > 128)
+    corner = np.array([xs.min() - 10, ys.min() - 10])
+    arm = new["weights"][:, [i for i, n in enumerate(new["bones"]) if "arm" in str(n) or "Hand" in str(n)]].sum(1)
+    head = new["weights"][:, [i for i, n in enumerate(new["bones"]) if "Head" in str(n)]].sum(1)
 
-    def from_drawing(at, normal):
+    def from_drawing(at, normal, is_head):
         """The drawn colour of points, and how well the artist saw them."""
         uv, depth = view.project(cam, at)
         i = np.clip(uv.astype(int), 0, [width - 1, height - 1])
@@ -155,84 +142,186 @@ def paint(name, work):
         slope = (normal * eye).sum(1) / np.linalg.norm(eye, axis=1)
         look = uv + shift(uv)
         rim = sample(inside[..., None], look)[:, 0]
-        return sample(art[..., :3], look), smooth(.12, .42, slope) * seen * smooth(7, 13, rim)      # not the black outline
+        ink = np.where(is_head > .3, smooth(9, 21, sample(contour[..., None], uv)[:, 0]), 1)      # nor the lines around a jaw
+        return sample(art[..., :3], look), smooth(.16, .46, slope) * seen * smooth(7, 13, rim) * ink, look
 
-    # The old model, bent onto the new one.
-    t, w, place, turn = scatter(old, 700_000, rng)
-    place = (place - [0, old["at"][:, 1].min(), 0]) / np.ptp(old["at"][:, 1])
-    texel = (old["uv"][t] * w).sum(1)
-    texel = np.stack([texel[:, 0], 1 - texel[:, 1]], -1)
-    pictures = np.concatenate([np.load(work / "old_color.npy"), np.load(work / "old_rough.npy")], -1)
-    looks = sample(pictures, texel * [pictures.shape[1], pictures.shape[0]])
-    t, w, p_at, p_normal = scatter(new, 260_000, rng)
-    place = fit_onto(place, turn, p_at, p_normal, rng)
-    old_tree = cKDTree(np.hstack([place, turn * .04]))
+    # Loose points all over the model; each one gets a material.
+    t, w, at, normal = scatter(new, 300_000, rng)
+    mix = lambda values: (values[new["vertex"][t]] * w[..., 0]).sum(1)
+    p_arm, p_along, p_head = mix(arm) > .5, along_arm(at, rig.JOINTS[name]), mix(head)
+    drawn, share, look = from_drawing(at, normal, p_head)
+    allowed = np.stack([materials.fits(m, at, p_arm, p_along) for m in table], -1)
+    spots = [(k, corner + s) for k, m in enumerate(table) for s in m.spots]
+    swatch = np.array([np.median(art[int(y) - 4:int(y) + 5, int(x) - 4:int(x) + 5, :3].reshape(-1, 3), 0) for _, (x, y) in spots])
+    swatch = np.array([color if table[k].color is None else table[k].color for (k, _), color in zip(spots, swatch)])
+    far = np.full((len(at), len(table)), 99.)
+    here = tone(drawn)
+    for (k, _), color in zip(spots, tone(swatch)):
+        far[:, k] = np.minimum(far[:, k], np.linalg.norm(here - color, axis=1))
+    far[~allowed] = 99
+    first = far.argmin(1)
+    known = (share > .6) & (far.min(1) < .8) & (drawn.mean(1) > 24)
+    vote = np.exp(-(far - far.min(1, keepdims=True)) * 5) * allowed
+    vote /= np.maximum(vote.sum(1, keepdims=True), 1e-9)
 
-    # Sides and back are worked out on loose points first. Each takes the colour
-    # that the artist gave the same material at the same height.
-    p_part = (new["weights"][new["vertex"][t]] * w).sum(1) @ part_of(new["bones"])
-    p_drawn, p_share = from_drawing(p_at, p_normal)
-    around = lambda at, normal, k: old_tree.query(np.hstack([at, normal * .04]), k=k, workers=-1)[1]
-    p_was = looks[around(p_at, p_normal, 24), :3].mean(1)
-    looked = material(p_was)
-    looked[:, 0] *= 1 + 4 * p_part[:, 5]                                    # hair is darker than skin, not another hue
-    kind = np.hstack([looked, p_at[:, 1:2] * 11, np.abs(p_at[:, :1]) * 3, p_part * 1.5])
-    sure = np.where(p_share > .97)[0]
-    beside = cKDTree(p_at[sure]).query(p_at[sure], k=40, workers=-1)[1]
-    light = p_drawn[sure].mean(1)
-    sure = sure[light > .72 * np.median(light[beside], 1)]                 # not the ink lines
-    same = cKDTree(kind[sure]).query(kind, k=60, workers=-1)[1]
-    base = np.median(p_drawn[sure][same], 1)
-    within = lambda box: np.minimum(p_at - box[0], np.array(box[1]) - p_at).min(1)[:, None]
-    for box in PLAIN.get(name, ()):                                        # as beside it at the same height
-        low, high = np.array(box[0]), np.array(box[1])
-        beside = np.where((within((low - [.04, 0, 0], high + [.04, 0, 0])) > 0)[:, 0] & (within(box) < 0)[:, 0])[0]
-        inner = np.where(within(box) > 0)[0]
-        level = cKDTree(p_at[beside, 1:2]).query(p_at[inner, 1:2], k=200, workers=-1)[1]
-        base[inner] = np.median(base[beside][level], 1)
-    for paint_, box in FIXED.get(name, ()):
-        base = np.where(within(box) > 0, np.array(paint_, float), base)
-    if pack:                                                               # bags that are new
-        bag = smooth(-.002, .002, within(pack[1]))
-        base = base * (1 - bag) + np.array(pack[0]) * (.86 + .22 * p_normal[:, 1:2]) * bag
-    space = cKDTree(np.hstack([p_at, p_normal * .02]))
-    base = np.median(base[space.query(np.hstack([p_at, p_normal * .02]), k=90, workers=-1)[1]], 1)
+    # Out of sight: the same as the artist's side at the same place, except what
+    # only that side has.
+    guess = np.zeros_like(vote)
+    only = np.array([m.front for m in table])
+    group = p_arm * (1 + (at[:, 0] > 0))
+    for g in range(3):
+        model_side = known & (group == g) & ~only[first]
+        mine = np.where(group == g)[0]
+        place = lambda i: np.stack([at[i, 0], at[i, 1] * 1.6, at[i, 2] * .3], -1)
+        who = cKDTree(place(model_side)).query(place(mine), k=25, workers=-1)[1]
+        guess[mine] = vote[model_side][who].mean(1)
+    guess *= allowed & np.stack([p_arm | ((at[:, 1] >= m.behind[0]) & (at[:, 1] <= m.behind[1])) for m in table], -1)
+    guess /= np.maximum(guess.sum(1, keepdims=True), 1e-9)
+    trust = np.where(known, 1.2, .05)[:, None]
+    vote = np.where(known[:, None], vote, guess)
 
-    # No seam: next to the drawing they lean towards what is drawn there.
-    edge = np.where(p_share > .75)[0]
-    away, who = cKDTree(np.hstack([p_at[edge], p_part[edge] * .1])).query(np.hstack([p_at, p_part * .1]), k=80, workers=-1)
-    lean = np.median((p_drawn[edge] - base[edge])[who], 1)
-    base = np.clip(base + lean * np.exp(-away[:, :1] / .025), 0, 255)
+    def ruled(points, normals, on_arm, heads):
+        """The material that materials.py asks for, or -1."""
+        what = np.full(len(points), -1, np.int8)
+        for k, mask in materials.rules(name, points, normals, on_arm, along_arm(points, rig.JOINTS[name]), heads):
+            what[mask] = keys.index(k)
+        if pack:                                                           # bags that the artist did not draw
+            what[((points > pack[0]) & (points < pack[1])).all(1)] = keys.index("gear")
+        return what
+    told = np.where(share < .5, ruled(at, normal, p_arm, p_head), -1)
+    vote[told >= 0], trust[told >= 0] = np.eye(len(table))[told[told >= 0]], 4
+    side = np.sign(at[:, :1]) * p_arm[:, None]
+    links, who = cKDTree(np.hstack([at, normal * .012, side])).query(np.hstack([at, normal * .012, side]), k=11, workers=-1)
+    pull = np.exp(-(links[:, 1:] / .004) ** 2) + 1e-4
+    rows = np.repeat(np.arange(len(at)), 10)
+    net = csr_matrix((pull.ravel(), (rows, who[:, 1:].ravel())), (len(at),) * 2)
+    net = (net + net.T).astype(np.float32)
+    total = np.asarray(net.sum(1), np.float32)
+    trust = (trust * np.median(total)).astype(np.float32)
+    x = vote = vote.astype(np.float32)
+    for _ in range(60):
+        x = (net @ x + trust * vote) / (total + trust)
+    # One material per point, with smooth borders.
+    for _ in range(3):
+        x = np.eye(len(table), dtype=np.float32)[x.argmax(1)]
+        for _ in range(4):
+            x = (net @ x) / total
+    label = x.argmax(1)
+    x = (net @ np.eye(len(table), dtype=np.float32)[label]) / total
+
+    # The colour of each material, changing slowly over the body.
+    base = np.zeros((len(at), 3))
+    for k, m in enumerate(table):
+        mine = np.where(label == k)[0]
+        sure = np.where((label == k) & (first == k) & known)[0]
+        if len(mine) == 0:
+            continue
+        if len(sure) < 60:
+            base[mine] = np.median(swatch[[i for i, (n, _) in enumerate(spots) if n == k]], 0)
+            continue
+        light = drawn[sure].mean(1)
+        low, high = {"hair": (.1, .7), "beard": (.05, .6)}.get(keys[k], (.25, .9))
+        plain = sure[(light > np.quantile(light, low)) & (light < np.quantile(light, high))]
+        plain = plain[rng.permutation(len(plain))[:6000]]
+        step = np.linspace(at[mine, 1].min(), at[mine, 1].max() + 1e-6, 40)
+        gap = np.exp(-((step[:, None] - at[plain, 1][None]) / .05) ** 2) + 1e-5
+        shades = gap @ drawn[plain] / gap.sum(1, keepdims=True)
+        base[mine] = np.stack([np.interp(at[mine, 1], step, shades[:, c]) for c in range(3)], -1)
+
+    # No seam: next to the drawing each material leans towards what is drawn there.
+    for k in range(len(table)):
+        mine, edge = np.where(label == k)[0], np.where((label == k) & (share > .8) & known)[0]
+        if len(edge) > 200:
+            dark = drawn[edge].mean(1) < .72 * base[edge].mean(1)
+            edge = edge[~dark] if keys[k] in ("skin", "arm") else edge
+            skin = keys[k] == "skin"                                           # shaded more gently
+            away, who = cKDTree(at[edge]).query(at[mine], k=160 if skin else 60, workers=-1)
+            lean = np.median((drawn[edge] - base[edge])[who], 1)
+            base[mine] += lean * np.exp(-away[:, :1] / (.03 if skin else .012))
+    base = np.clip(base, 0, 255)
+
+    # Hollows are darker, and the artist's folds go through to the other side.
+    near_by = cKDTree(at).query(at, k=40, workers=-1)[1]
+    step = at[near_by] - at[:, None]
+    hollow = ((step * normal[:, None]).sum(-1) / np.maximum(np.linalg.norm(step, axis=-1), 1e-5))[:, 1:].mean(1)
+    light = (1 - .5 * smooth(.06, .3, hollow)) * (.93 + .07 * normal[:, 1]) * (1 + .1 * smooth(.05, .25, -hollow))
+    mean = np.array([np.median(drawn[(first == k) & known].mean(1)) if ((first == k) & known).any() else 1 for k in range(len(table))])
+    seen_tree = cKDTree(look[known])
+    seen_label = first[known]
+
+    def folds(points, normals, labels):
+        uv, _ = view.project(cam, points)
+        gap, who = seen_tree.query(uv, workers=-1)
+        same = (seen_label[who] == labels) & (gap < 4)
+        ratio = (sample(art[..., :3], uv).mean(1) + 8) / (mean[labels] + 8)
+        amount = np.array([m.folds for m in table])[labels] * same * smooth(.25, .6, np.abs(normals[:, 2])) * smooth(8, 16, sample(inside[..., None], uv)[:, 0])
+        low = .8 if name == "mo" else .38                                      # backs differ from fronts
+        plain = smooth(low - .03, low + .03, points[:, 1]) * (normals[:, 2] < 0) * (np.abs(points[:, 0]) < .115)
+        return 1 + (np.clip(ratio, .45, 1.35) - 1) * amount * (1 - plain) * .8
+
+    def strands(points):
+        """Hair falls from the crown."""
+        across = np.arctan2(points[:, 0], -points[:, 2] - .005) + .06 * np.sin(points[:, 1] * 90)
+        wave = lambda many, seed: np.interp((across / np.pi + 1) * many, np.arange(many * 2 + 1), np.random.default_rng(seed).normal(0, 1, many * 2 + 1))
+        sheen = np.exp(-((points[:, 1] - .955 - .004 * wave(24, 5)) / .010) ** 2)
+        return np.clip(1 + .10 * wave(40, 1) + .10 * wave(110, 2) + sheen * (.22 + .22 * wave(60, 3)), .6, 1.7)
 
     # Every point of the texture that lies on the model.
     flat = np.stack([new["uv"][..., 0], 1 - new["uv"][..., 1]], -1) * SIZE
-    t, x, y, w = view.cover(flat, (SIZE, SIZE))
-    at = (tris[t] * w[..., None]).sum(1)
-    normal = (new["normal"][t] * w[..., None]).sum(1)
-    normal /= np.linalg.norm(normal, axis=1, keepdims=True)
-    drawn, share = from_drawing(at, normal)
-    gap, who = space.query(np.hstack([at, normal * .02]), k=5, workers=-1)
-    pull = 1 / (gap + 5e-4)[..., None]
+    t, px, py, w = view.cover(flat, (SIZE, SIZE))
+    spot = (tris[t] * w[..., None]).sum(1)
+    turn = (new["normal"][t] * w[..., None]).sum(1)
+    turn /= np.linalg.norm(turn, axis=1, keepdims=True)
+    t_head = (head[new["vertex"][t]] * w).sum(1)
+    seen, share, _ = from_drawing(spot, turn, t_head)
+    t_side = np.sign(spot[:, :1]) * ((arm[new["vertex"][t]] * w).sum(1) > .5)[:, None]
+    gap, who = cKDTree(np.hstack([at, normal * .012, side])).query(np.hstack([spot, turn * .012, t_side]), k=18, workers=-1)
+    pull = np.exp(-(gap / .0034) ** 2) + 1e-6
     pull /= pull.sum(1, keepdims=True)
-    color = (base[who] * pull).sum(1)
-    now = looks[around(at, normal, 3)].mean(1)
-    # Folds and seams of the old model, as light and dark only.
-    fold = (now[:, :3].mean(1) + 12) / ((p_was[who] * pull).sum(1).mean(1) + 12)
-    color *= np.clip(fold, .7, 1.18)[:, None] ** .8
-    surface = now[:, 3:]
-    if pack:
-        surface += (np.array([0, 200, 0]) - surface) * (bag[who] * pull).sum(1)
-    color = np.clip(color + (drawn - color) * share[:, None], 0, 255)
+    odds = np.zeros((len(spot), len(table)), np.float32)
+    for j in range(18):
+        odds += x[who[:, j]] * pull[:, j, None]
+    # What the rules say is looked up right here, so that hems and straps are straight.
+    free = np.where(share < .6)[0]
+    on_arm = (arm[new["vertex"][t[free]]] * w[free]).sum(1) > .5
+    asked = np.stack([ruled(spot[free] + move, turn[free], on_arm, t_head[free])
+                      for move in np.array([(0, 0, 0), (0, 1, 0), (0, -1, 0), (1, 0, 0), (-1, 0, 0)]) * .0012], -1)
+    faint = np.array([m.soft for m in table] + [True])                     # heads keep their soft borders
+    clear = (asked[:, 0] >= 0) & ~faint[asked].all(1)
+    exact = np.zeros((clear.sum(), len(table)), np.float32)
+    for j in range(5):
+        said = np.where(asked[clear, j] >= 0, asked[clear, j], asked[clear, 0])
+        exact[np.arange(len(exact)), said] += (.4, .15, .15, .15, .15)[j]
+    odds[free[clear]] = exact
+    top = odds.argmax(1)
+    order = np.sort(odds, 1)
+    mine = (label[who] == top[:, None]) * pull
+    mine = (mine + 1e-9 * pull) / (mine + 1e-9 * pull).sum(1, keepdims=True)
+    crisp = (base[who] * mine[..., None]).sum(1)
+    faded = (base[who] * pull[..., None]).sum(1)
+    second = np.argsort(odds, 1)[:, -2]
+    gentle = np.array([m.soft for m in table])
+    gentle = gentle[top] & gentle[second]
+    ink = np.where(gentle, 0, 1 - smooth(.12, .5, order[:, -1] - order[:, -2]))
+    color = np.where(gentle[:, None], faded, crisp) * (light[who] * pull).sum(1)[:, None]
+    if "beard" in keys:                                                      # short hairs
+        beard = top == keys.index("beard")
+        down, over = (spot[:, 2] + spot[:, 1] * .6) * 700, spot[:, 1] * 160
+        grain = np.random.default_rng(7).normal(0, 1, (64, 64)).astype(np.float32)
+        color[beard] *= (1 + .09 * ndimage.map_coordinates(grain, [down[beard], over[beard]], order=1, mode="grid-wrap"))[:, None]
+    is_hair = top == keys.index("hair")
+    color *= (np.where(is_hair, strands(spot), folds(spot, turn, top)) * np.where(t_side[:, 0] == 0, materials.sewn(name, spot, turn), 1) * (1 - .72 * ink))[:, None]
+    color = np.clip(color + (seen - color) * share[:, None], 0, 255)
+    shine = np.array([(130 if k in SHINY else 215, 50 if k in SHINY else 0) for k in keys], float)[top]
 
     def spread(values):
         image, known = np.zeros((SIZE, SIZE, 3), np.float32), np.zeros((SIZE, SIZE), bool)
-        image[y, x], known[y, x] = values, True
+        image[py, px], known[py, px] = values, True
         return image[tuple(ndimage.distance_transform_edt(~known, return_distances=False, return_indices=True))]
-    surface = spread(surface)
-    surface = np.stack([np.full((SIZE, SIZE), 255), *(ndimage.uniform_filter(surface[..., k], 5) for k in (1, 2))], -1)
+    surface = spread(np.hstack([np.full((len(top), 1), 255), shine]))
     view.save_png(work / "color.png", spread(color) + .5)
     view.save_png(work / "rough.png", surface[::2, ::2] + .5)
-    print(f"{name}: {len(at) / SIZE ** 2:.0%} of the texture used, {(share > .5).mean():.0%} of it from the drawing", flush=True)
+    print(f"{name}: {len(spot) / SIZE ** 2:.0%} of the texture used, {(share > .5).mean():.0%} of it from the drawing", flush=True)
 
 
 def write(name, work):
@@ -281,11 +370,11 @@ def write(name, work):
 
 
 def run(name):
-    model, person, old, _ = MODELS[name]
+    model, person, _ = MODELS[name]
     with tempfile.TemporaryDirectory() as folder:
         work = Path(os.environ.get("PAINT_WORK", folder)) / name
         work.mkdir(parents=True, exist_ok=True)
-        blender("unwrap.py", rig.MODELS / model, ROOT / "assets/people" / f"{person}.png", rig.MODELS / old, work, *(["close_head"] if name in OPEN_HEADS else []))
+        blender("unwrap.py", rig.MODELS / model, ROOT / "assets/people" / f"{person}.png", work, *(["close_head"] if name in OPEN_HEADS else []))
         paint(name, work)
         blender("to_jpeg.py", work / "color.png", work / "rough.png")
         write(name, work)

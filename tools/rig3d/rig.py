@@ -1,5 +1,6 @@
-"""Turns a static A-pose .glb into skeleton + skin weights (no animation here). A
-skeleton that a model brings along is ignored: with those, bodies stretched more.
+"""Turns a static A-pose .glb into skeleton + skin weights (no animation here). Of a
+skeleton that a model brings along only the head is used: it knows where the jaw
+ends and the neck begins, but with the rest of it bodies stretched more.
 
 Model space: +X = the character's left, +Y = up, +Z = the way they face.
 Everything leaves this file in metres with the feet at y = 0.
@@ -231,7 +232,7 @@ def near_line(p, points, radius):
     return hit
 
 
-def skin(name, cfg, verts, tris, joints, vol):
+def skin(name, cfg, verts, tris, joints, vol, own_head=None):
     weld, back = np.unique(np.round(verts, 5), axis=0, return_inverse=True)
     back = back.ravel()
     cells = vol.cell(weld)
@@ -274,6 +275,10 @@ def skin(name, cfg, verts, tris, joints, vol):
     if cfg["head_radius"]:
         rx, rz = cfg["head_radius"]
         ramp[(weld[:, 0] / rx) ** 2 + ((weld[:, 2] - .01) / rz) ** 2 > 1.12] = 0
+    if own_head is not None:                     # faces reach below the head's joint, collars above it
+        share = np.zeros(len(weld))
+        np.maximum.at(share, back, own_head)
+        ramp = np.clip((share - .55) / .4, 0, 1)
     w *= (1 - ramp)[:, None]
     w[:, INDEX["Head"]] += ramp
 
@@ -284,6 +289,8 @@ def skin(name, cfg, verts, tris, joints, vol):
             part = piece == i
             if np.ptp(weld[part], axis=0).max() < .07:
                 w[part] = w[part].mean(0)
+                if own_head is not None and share[part].mean() > .3:             # eyes, brows and teeth
+                    rigid(w, part, "Head")
 
     # Gear that is fused to the mesh but must not bend.
     if name == "ninja":
@@ -313,7 +320,12 @@ def build(name):
     tris = glb.read(prim["indices"]).astype(np.int64).reshape(-1, 3)
     vol = Volume(verts, tris)
     joints = place_joints(cfg, vol)
-    bone_ids, weights = skin(name, cfg, verts, tris, joints, vol)
+    own_head = None
+    if cfg.get("painted"):
+        names = [glb.json["nodes"][j]["name"] for j in glb.json["skins"][0]["joints"]]
+        is_head = np.array([n == "Head" for n in names])
+        own_head = (glb.read(prim["attributes"]["WEIGHTS_0"]) * is_head[glb.read(prim["attributes"]["JOINTS_0"])]).sum(1)
+    bone_ids, weights = skin(name, cfg, verts, tris, joints, vol, own_head)
 
     floor = verts[:, 1].min()
     to_m = lambda p: (p - np.array([0, floor, 0])) * HEIGHT

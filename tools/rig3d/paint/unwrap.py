@@ -1,7 +1,7 @@
 """Step 1 of colouring a model, run inside Blender:
-blender -b --factory-startup -P unwrap.py -- model.glb art.png old.glb work_folder [close_head]
-Lays out a texture for the uncoloured model, and unpacks all pictures into
-arrays, because the painting itself happens outside Blender (paint.py).
+blender -b --factory-startup -P unwrap.py -- model.glb art.png work_folder [close_head]
+Lays out a texture for the uncoloured model, and unpacks the drawing into an
+array, because the painting itself happens outside Blender (paint.py).
 """
 import sys
 
@@ -10,7 +10,7 @@ import bpy
 import numpy as np
 from mathutils import Vector
 
-model, art, old, work, *extra = sys.argv[sys.argv.index("--") + 1:]
+model, art, work, *extra = sys.argv[sys.argv.index("--") + 1:]
 HEAD = 0.862                     # above this share of the height the texture gets twice the detail
 HANDS = 1.25
 
@@ -39,13 +39,6 @@ def corners(ob):
     uv = np.array([d.uv[:] for d in mesh.uv_layers.active.data])[loops]
     turn = lambda a: np.stack([a[..., 0], a[..., 2], -a[..., 1]], -1)
     return dict(vertex=vertex, at=turn(at), normal=turn(normal), uv=uv)
-
-
-ob = load(old)
-np.savez(work + "/old.npz", **corners(ob))
-nodes = ob.data.materials[0].node_tree.nodes
-images = [i for i in bpy.data.images if i.size[0] > 0]
-shader = next(n for n in nodes if n.type == "BSDF_PRINCIPLED")
 
 
 def drop_specks(ob):
@@ -152,21 +145,6 @@ def close_head(ob, bulge=.02):
     bpy.ops.object.join()
     print("CLOSED the back of the head,", len(loop), "points around the hole")
 
-
-def feeding(socket):
-    """The picture that a shader input is painted with, through any nodes between."""
-    queue = [socket]
-    while queue:
-        for link in queue.pop().links:
-            if link.from_node.type == "TEX_IMAGE":
-                return link.from_node.image
-            queue += list(link.from_node.inputs)
-
-
-for key, name in (("color", "Base Color"), ("rough", "Roughness")):
-    image = feeding(shader.inputs[name])
-    image.colorspace_settings.name = "Non-Color"
-    np.save(f"{work}/old_{key}.npy", pixels(image)[..., :3])
 
 ob = load(model)
 bpy.context.view_layer.objects.active = ob

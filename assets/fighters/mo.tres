@@ -335,3 +335,4 @@ skill1_low = SubResource("Resource_qywec")
 skill2 = SubResource("Resource_pu88v")
 skill2_low = SubResource("Resource_ggwgf")
 special = SubResource("Resource_bc2r8")
+ultimate_name = "World Breaker"

@@ -23,6 +23,7 @@ func _ready() -> void:
 	_label_fullscreen()
 	volume_slider.set_value_no_signal(Sfx.volume * 100.0)
 	volume_slider.value_changed.connect(_on_volume)
+	Game.prepare_scenes()
 
 
 func _unhandled_input(event: InputEvent) -> void:

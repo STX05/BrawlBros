@@ -332,3 +332,4 @@ skill1_low = SubResource("Resource_8xb3p")
 skill2 = SubResource("Resource_g75to")
 skill2_low = SubResource("Resource_t6hbj")
 special = SubResource("Resource_x08cy")
+ultimate_name = "Orbital Cannon"

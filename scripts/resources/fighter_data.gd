@@ -42,6 +42,9 @@ extends Resource
 @export var skill2: MoveData
 @export var skill2_low: MoveData
 @export var special: MoveData
+## The same as in the look, for the select screen: the look brings the whole 3D
+## model along, which would take a third of a second to load for its name.
+@export var ultimate_name: String = ""
 
 
 func get_move(action: StringName, low: bool, chain: int) -> MoveData:

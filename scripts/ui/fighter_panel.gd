@@ -53,7 +53,7 @@ func show_fighter(data: FighterData) -> void:
 		_pair(data.skill1, data.skill1_low),
 		_pair(data.skill2, data.skill2_low),
 		data.special.display_name,
-		FighterLook3D.for_fighter(data).ultimate.display_name,
+		data.ultimate_name,
 	]
 	for i: int in names.size():
 		write_fitting(moves.get_child(i) as Label, names[i], 15, moves.size.x)

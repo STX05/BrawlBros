@@ -110,29 +110,30 @@ func _bake_fighter(id: String) -> void:
 	view.add_child(model)
 	model.setup(FighterLook3D.for_fighter(data), Color.WHITE)
 	model.face(Vector3.RIGHT, 1, 0.0)
+	model.set_process(false)
 
 	var wanted: Array[AnimClip] = [data.idle, data.walk, data.run, data.crouch, data.jump, data.block, data.block_hit,
 		data.hitstun, data.launched, data.lying, data.get_up, data.victory]
 	var moves: Array[MoveData] = data.lights.duplicate()
 	moves.append_array([data.heavy, data.skill1, data.skill1_low, data.skill2, data.skill2_low, data.special])
+	var poses: Dictionary[AnimClip, StringName] = {}
 	for move: MoveData in moves:
 		wanted.append(move.clip)
+		poses[move.clip] = Fighter3D.clip_name_of(move)
 
 	var cells: Array[Image] = []
 	var rows: Dictionary[StringName, Vector2i] = {}      # first cell, count
 	for clip: AnimClip in wanted:
 		rows[clip.row] = Vector2i(cells.size(), clip.frames.size())
 		for step: int in clip.frames.size():
-			var pose: StringName = clip.row
+			var pose: StringName = poses.get(clip, clip.row)
 			var at: float = (step + 0.5) / clip.fps
 			if clip == data.jump:
 				pose = FighterModel3D.JUMP_POSES[step]
 				at = 0.0
 			model.play_clip(clip, pose)
-			model.tree.advance(0.0)
-			model.tree.advance(0.2)                        # past the cross-fade
 			var player: AnimationPlayer = model.player
-			model.tree.active = false
+			model.skeleton.reset_bone_poses()              # without the carried-over pose of the last clip
 			player.play(pose)
 			player.seek(minf(at, player.current_animation_length - 0.001), true)
 			for sparks: Node in model.find_children("*", "GPUParticles3D", true, false):
@@ -145,7 +146,6 @@ func _bake_fighter(id: String) -> void:
 			var image: Image = view.get_texture().get_image()
 			image.convert(Image.FORMAT_RGBA8)
 			cells.append(image)
-			model.tree.active = true
 	var sheet: Image = Image.create_empty(CELL.x * COLUMNS, CELL.y * ceili(cells.size() / float(COLUMNS)), false, Image.FORMAT_RGBA8)
 	for i: int in cells.size():
 		sheet.blit_rect(cells[i], Rect2i(Vector2i.ZERO, CELL), Vector2i(i % COLUMNS, i / COLUMNS) * CELL)

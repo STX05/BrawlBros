@@ -266,105 +266,117 @@ region = Rect2(440, 2590, 440, 370)
 atlas = ExtResource("1")
 region = Rect2(880, 2590, 440, 370)
 
-[sub_resource type="AtlasTexture" id="rune_eruption_0"]
+[sub_resource type="AtlasTexture" id="magic_missiles_6"]
 atlas = ExtResource("1")
 region = Rect2(1320, 2590, 440, 370)
 
-[sub_resource type="AtlasTexture" id="rune_eruption_1"]
+[sub_resource type="AtlasTexture" id="magic_missiles_7"]
 atlas = ExtResource("1")
 region = Rect2(1760, 2590, 440, 370)
 
-[sub_resource type="AtlasTexture" id="rune_eruption_2"]
+[sub_resource type="AtlasTexture" id="magic_missiles_8"]
 atlas = ExtResource("1")
 region = Rect2(2200, 2590, 440, 370)
 
-[sub_resource type="AtlasTexture" id="rune_eruption_3"]
+[sub_resource type="AtlasTexture" id="rune_eruption_0"]
 atlas = ExtResource("1")
 region = Rect2(2640, 2590, 440, 370)
 
-[sub_resource type="AtlasTexture" id="rune_eruption_4"]
+[sub_resource type="AtlasTexture" id="rune_eruption_1"]
 atlas = ExtResource("1")
 region = Rect2(3080, 2590, 440, 370)
 
-[sub_resource type="AtlasTexture" id="rune_eruption_5"]
+[sub_resource type="AtlasTexture" id="rune_eruption_2"]
 atlas = ExtResource("1")
 region = Rect2(3520, 2590, 440, 370)
 
-[sub_resource type="AtlasTexture" id="gravity_well_0"]
+[sub_resource type="AtlasTexture" id="rune_eruption_3"]
 atlas = ExtResource("1")
 region = Rect2(0, 2960, 440, 370)
 
-[sub_resource type="AtlasTexture" id="gravity_well_1"]
+[sub_resource type="AtlasTexture" id="rune_eruption_4"]
 atlas = ExtResource("1")
 region = Rect2(440, 2960, 440, 370)
 
-[sub_resource type="AtlasTexture" id="gravity_well_2"]
+[sub_resource type="AtlasTexture" id="rune_eruption_5"]
 atlas = ExtResource("1")
 region = Rect2(880, 2960, 440, 370)
 
-[sub_resource type="AtlasTexture" id="gravity_well_3"]
+[sub_resource type="AtlasTexture" id="gravity_well_0"]
 atlas = ExtResource("1")
 region = Rect2(1320, 2960, 440, 370)
 
-[sub_resource type="AtlasTexture" id="gravity_well_4"]
+[sub_resource type="AtlasTexture" id="gravity_well_1"]
 atlas = ExtResource("1")
 region = Rect2(1760, 2960, 440, 370)
 
-[sub_resource type="AtlasTexture" id="gravity_well_5"]
+[sub_resource type="AtlasTexture" id="gravity_well_2"]
 atlas = ExtResource("1")
 region = Rect2(2200, 2960, 440, 370)
 
-[sub_resource type="AtlasTexture" id="blink_0"]
+[sub_resource type="AtlasTexture" id="gravity_well_3"]
 atlas = ExtResource("1")
 region = Rect2(2640, 2960, 440, 370)
 
-[sub_resource type="AtlasTexture" id="blink_1"]
+[sub_resource type="AtlasTexture" id="gravity_well_4"]
 atlas = ExtResource("1")
 region = Rect2(3080, 2960, 440, 370)
 
-[sub_resource type="AtlasTexture" id="meteor_storm_0"]
+[sub_resource type="AtlasTexture" id="gravity_well_5"]
 atlas = ExtResource("1")
 region = Rect2(3520, 2960, 440, 370)
 
-[sub_resource type="AtlasTexture" id="meteor_storm_1"]
+[sub_resource type="AtlasTexture" id="blink_0"]
 atlas = ExtResource("1")
 region = Rect2(0, 3330, 440, 370)
 
-[sub_resource type="AtlasTexture" id="meteor_storm_2"]
+[sub_resource type="AtlasTexture" id="blink_1"]
 atlas = ExtResource("1")
 region = Rect2(440, 3330, 440, 370)
 
-[sub_resource type="AtlasTexture" id="meteor_storm_3"]
+[sub_resource type="AtlasTexture" id="meteor_storm_0"]
 atlas = ExtResource("1")
 region = Rect2(880, 3330, 440, 370)
 
-[sub_resource type="AtlasTexture" id="meteor_storm_4"]
+[sub_resource type="AtlasTexture" id="meteor_storm_1"]
 atlas = ExtResource("1")
 region = Rect2(1320, 3330, 440, 370)
 
-[sub_resource type="AtlasTexture" id="meteor_storm_5"]
+[sub_resource type="AtlasTexture" id="meteor_storm_2"]
 atlas = ExtResource("1")
 region = Rect2(1760, 3330, 440, 370)
 
-[sub_resource type="AtlasTexture" id="meteor_storm_6"]
+[sub_resource type="AtlasTexture" id="meteor_storm_3"]
 atlas = ExtResource("1")
 region = Rect2(2200, 3330, 440, 370)
 
-[sub_resource type="AtlasTexture" id="meteor_storm_7"]
+[sub_resource type="AtlasTexture" id="meteor_storm_4"]
 atlas = ExtResource("1")
 region = Rect2(2640, 3330, 440, 370)
 
-[sub_resource type="AtlasTexture" id="meteor_storm_8"]
+[sub_resource type="AtlasTexture" id="meteor_storm_5"]
 atlas = ExtResource("1")
 region = Rect2(3080, 3330, 440, 370)
 
-[sub_resource type="AtlasTexture" id="meteor_storm_9"]
+[sub_resource type="AtlasTexture" id="meteor_storm_6"]
 atlas = ExtResource("1")
 region = Rect2(3520, 3330, 440, 370)
 
-[sub_resource type="AtlasTexture" id="meteor_storm_10"]
+[sub_resource type="AtlasTexture" id="meteor_storm_7"]
 atlas = ExtResource("1")
 region = Rect2(0, 3700, 440, 370)
+
+[sub_resource type="AtlasTexture" id="meteor_storm_8"]
+atlas = ExtResource("1")
+region = Rect2(440, 3700, 440, 370)
+
+[sub_resource type="AtlasTexture" id="meteor_storm_9"]
+atlas = ExtResource("1")
+region = Rect2(880, 3700, 440, 370)
+
+[sub_resource type="AtlasTexture" id="meteor_storm_10"]
+atlas = ExtResource("1")
+region = Rect2(1320, 3700, 440, 370)
 
 [resource]
 animations = [{
@@ -646,6 +658,15 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("magic_missiles_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("magic_missiles_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("magic_missiles_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("magic_missiles_8")
 }],
 "loop": false,
 "name": &"magic_missiles",

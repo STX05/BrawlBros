@@ -322,3 +322,4 @@ skill1_low = SubResource("Resource_fdlcr")
 skill2 = SubResource("Resource_ndl11")
 skill2_low = SubResource("Resource_wy22p")
 special = SubResource("Resource_x874c")
+ultimate_name = "Dragon's Wrath"

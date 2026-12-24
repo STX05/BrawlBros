@@ -330,3 +330,4 @@ skill1_low = SubResource("Resource_txt46")
 skill2 = SubResource("Resource_0obo7")
 skill2_low = SubResource("Resource_bmmbg")
 special = SubResource("Resource_vcn7v")
+ultimate_name = "Total Blackout"

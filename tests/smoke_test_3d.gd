@@ -42,6 +42,7 @@ func _test_models() -> void:
 	for id: int in _wanted_fighters():
 		await _begin(id, id, false)
 		var data: FighterData = _a.data
+		_check("%s: the select screen has the ultimate's name" % data.display_name, data.ultimate_name == _a.ultimate.display_name)
 		var missing: Array[StringName] = []
 		for clip: StringName in clips:
 			if not _a.model.has_clip(clip):
@@ -1627,6 +1628,7 @@ func _click_node(target: Control) -> void:
 func _snap(file: String) -> void:
 	for arg: String in OS.get_cmdline_user_args():
 		if arg.begins_with("snaps="):
+			await get_tree().create_timer(0.4).timeout      # the curtain opens
 			await RenderingServer.frame_post_draw
 			await RenderingServer.frame_post_draw
 			get_viewport().get_texture().get_image().save_png(arg.trim_prefix("snaps=") + "/" + file + ".png")

@@ -339,3 +339,4 @@ skill1_low = SubResource("Resource_ccc4d")
 skill2 = SubResource("Resource_780f5")
 skill2_low = SubResource("Resource_as5sc")
 special = SubResource("Resource_mvv0u")
+ultimate_name = "Cataclysm"

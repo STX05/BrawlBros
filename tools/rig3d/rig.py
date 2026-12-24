@@ -1,4 +1,5 @@
-"""Turns a static A-pose .glb into skeleton + skin weights (no animation here).
+"""Turns a static A-pose .glb into skeleton + skin weights (no animation here). A
+skeleton that a model brings along is ignored: with those, bodies stretched more.
 
 Model space: +X = the character's left, +Y = up, +Z = the way they face.
 Everything leaves this file in metres with the feet at y = 0.
@@ -10,15 +11,17 @@ from pathlib import Path
 import numpy as np
 from scipy import ndimage
 from scipy.sparse import coo_matrix
-from scipy.sparse.csgraph import dijkstra
+from scipy.sparse.csgraph import connected_components, dijkstra
 
 ROOT = Path(__file__).resolve().parents[2]
 MODELS = ROOT / "assets" / "models"
+PAINTED = Path(__file__).resolve().parent / "paint" / "painted"
 HEIGHT = 1.8
 VOXEL = 0.006
 
 # Joints picked on the front view of each source model (its own units, left side;
-# the right side mirrors it). Depth is measured from the mesh.
+# the right side mirrors it). Depth is measured from the mesh. "painted"
+# models came without colours and are read from paint/painted (see paint/paint.py).
 JOINTS = {
     "ninja": dict(file="ninja/ninja.glb", hips=.02, spine=.075, chest=.15, upper=.225, neck=.315, head=.36,
                   hip=(.06, -.02), knee=(.09, -.235), ankle=(.10, -.44), ball=(.113, -.485),
@@ -36,23 +39,23 @@ JOINTS = {
                     hip=(.055, .0), knee=(.085, -.2), ankle=(.1, -.43), ball=(.108, -.485),
                     shoulder=(.122, .272), elbow=(.203, .14), wrist=(.252, .02), knuckle=(.274, -.02), tip=(.258, -.065),
                     thumb=((.235, .0), (.228, -.035)), head_radius=(.072, .1)),
-    "mo": dict(file="Mo/Mo.glb", hips=.02, spine=.08, chest=.15, upper=.225, neck=.325, head=.357,
+    "mo": dict(file="Mo/Mo2.glb", painted=True, hips=.02, spine=.08, chest=.15, upper=.225, neck=.325, head=.357,
                hip=(.055, -.015), knee=(.086, -.21), ankle=(.1, -.44), ball=(.115, -.485),
                shoulder=(.12, .265), elbow=(.15, .125), wrist=(.172, .005), knuckle=(.187, -.045), tip=(.167, -.088),
                thumb=((.158, -.02), (.146, -.055)), head_radius=None),
-    "belal": dict(file="Belal/Belal.glb", hips=.02, spine=.08, chest=.15, upper=.225, neck=.325, head=.36,
+    "belal": dict(file="Belal/Belal2.glb", painted=True, hips=.02, spine=.08, chest=.15, upper=.225, neck=.325, head=.36,
                   hip=(.055, -.01), knee=(.088, -.205), ankle=(.1, -.435), ball=(.118, -.485),
                   shoulder=(.118, .265), elbow=(.155, .14), wrist=(.187, .02), knuckle=(.2, -.03), tip=(.178, -.075),
                   thumb=((.168, -.005), (.155, -.042)), head_radius=None),
-    "sami": dict(file="Sami/Samil.glb", hips=.02, spine=.08, chest=.15, upper=.22, neck=.318, head=.357,
+    "sami": dict(file="Sami/Sami2.glb", painted=True, hips=.02, spine=.08, chest=.15, upper=.22, neck=.318, head=.357,
                  hip=(.06, -.02), knee=(.095, -.21), ankle=(.108, -.428), ball=(.126, -.485),
                  shoulder=(.118, .255), elbow=(.166, .13), wrist=(.206, .01), knuckle=(.222, -.035), tip=(.208, -.085),
                  thumb=((.192, -.012), (.184, -.05)), head_radius=None),
-    "rabaa": dict(file="Rabaa/Rabaa.glb", hips=.02, spine=.08, chest=.15, upper=.225, neck=.325, head=.362,
+    "rabaa": dict(file="Rabaa/Rabaa2.glb", painted=True, hips=.02, spine=.08, chest=.15, upper=.225, neck=.325, head=.362,
                   hip=(.055, -.01), knee=(.086, -.21), ankle=(.1, -.428), ball=(.114, -.485),
                   shoulder=(.115, .262), elbow=(.163, .13), wrist=(.193, .02), knuckle=(.207, -.035), tip=(.193, -.083),
                   thumb=((.176, -.01), (.168, -.05)), head_radius=None),
-    "abumeshal": dict(file="AbuMeshal/AbuMeshal.glb", hips=.02, spine=.08, chest=.15, upper=.225, neck=.325, head=.362,
+    "abumeshal": dict(file="AbuMeshal/AbuMeshal2.glb", painted=True, hips=.02, spine=.08, chest=.15, upper=.225, neck=.325, head=.362,
                       hip=(.06, -.01), knee=(.092, -.21), ankle=(.108, -.428), ball=(.123, -.485),
                       shoulder=(.122, .265), elbow=(.17, .135), wrist=(.212, .02), knuckle=(.227, -.03), tip=(.208, -.08),
                       thumb=((.192, -.005), (.179, -.045)), head_radius=None),
@@ -274,6 +277,14 @@ def skin(name, cfg, verts, tris, joints, vol):
     w *= (1 - ramp)[:, None]
     w[:, INDEX["Head"]] += ramp
 
+    # Small loose pieces, like buckles and chain links, do not bend.
+    if cfg.get("painted"):
+        _, piece = connected_components(adj, directed=False)
+        for i in range(piece.max() + 1):
+            part = piece == i
+            if np.ptp(weld[part], axis=0).max() < .07:
+                w[part] = w[part].mean(0)
+
     # Gear that is fused to the mesh but must not bend.
     if name == "ninja":
         rigid(w, near_line(weld, [(.03, .178, .118), (.088, .075, .066), (.15, -.05, -.02), (.222, -.238, -.112)], .024), "Hips")
@@ -296,7 +307,7 @@ def rigid(w, mask, bone):
 def build(name):
     """Returns (glb with skin, joint positions in metres)."""
     cfg = JOINTS[name]
-    glb = Glb(MODELS / cfg["file"])
+    glb = Glb(PAINTED / f"{name}.glb" if cfg.get("painted") else MODELS / cfg["file"])
     prim = glb.json["meshes"][0]["primitives"][0]
     verts = glb.read(prim["attributes"]["POSITION"]).astype(np.float64)
     tris = glb.read(prim["indices"]).astype(np.int64).reshape(-1, 3)

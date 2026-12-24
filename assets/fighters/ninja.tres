@@ -270,3 +270,4 @@ skill1 = SubResource("Resource_impt4")
 skill2 = SubResource("Resource_ph7gt")
 skill2_low = SubResource("Resource_f3s83")
 special = SubResource("Resource_ykk0y")
+ultimate_name = "Thousand Cuts"

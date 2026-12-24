@@ -314,3 +314,4 @@ skill1_low = SubResource("Resource_ejwax")
 skill2 = SubResource("Resource_ao783")
 skill2_low = SubResource("Resource_sd7hd")
 special = SubResource("Resource_cwk5n")
+ultimate_name = "Full Throttle"

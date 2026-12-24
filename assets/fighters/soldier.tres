@@ -333,3 +333,4 @@ skill1_low = SubResource("Resource_uyutp")
 skill2 = SubResource("Resource_caxre")
 skill2_low = SubResource("Resource_dnqd1")
 special = SubResource("Resource_w22kn")
+ultimate_name = "Siege Rocket"

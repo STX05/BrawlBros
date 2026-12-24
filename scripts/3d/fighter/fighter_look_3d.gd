@@ -3,6 +3,8 @@ extends Resource
 ## The 3D side of a fighter: model, held items and effects. Stats and moves
 ## still come from the shared FighterData.
 
+const FOLDER: String = "res://assets/fighters/3d/"
+
 @export var model: PackedScene
 ## The strike that follows the ultimate's cutscene. Its clips are called
 ## "ultimate_pose" and "ultimate"; display_name is the title on screen.
@@ -58,4 +60,8 @@ func direction_moves() -> Array[MoveData]:
 
 ## The look that belongs to a FighterData file (same file name, 3d folder).
 static func for_fighter(data: FighterData) -> FighterLook3D:
-	return load("res://assets/fighters/3d/" + data.resource_path.get_file())
+	return load(path_for(data))
+
+
+static func path_for(data: FighterData) -> String:
+	return FOLDER + data.resource_path.get_file()

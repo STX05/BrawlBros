@@ -297,3 +297,4 @@ skill1_low = SubResource("Resource_6vhmk")
 skill2 = SubResource("Resource_nx4xi")
 skill2_low = SubResource("Resource_j0b48")
 special = SubResource("Resource_gbsyn")
+ultimate_name = "Titan Crusher"

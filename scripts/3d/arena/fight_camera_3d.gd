@@ -58,6 +58,7 @@ func snap() -> void:
 	_closeness = 0.0
 	_yaw = FightAxis.yaw_of(axis.right)
 	_follow(1.0)
+	reset_physics_interpolation()
 
 
 func _physics_process(delta: float) -> void:

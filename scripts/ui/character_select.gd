@@ -1,5 +1,5 @@
 extends Control
-## Pick both fighters and who controls the second one.
+## Pick both fighters, who controls the second one, and the stage.
 
 @export var card_scene: PackedScene
 @export var cards_box: HBoxContainer
@@ -8,6 +8,8 @@ extends Control
 @export var versus_button: Button
 @export var fight_button: Button
 @export var back_button: Button
+@export var stage_button: Button
+@export var stage_picture: TextureRect
 
 var _cards: Array[FighterCard] = []
 ## Which side the next card click fills.
@@ -28,6 +30,7 @@ func _ready() -> void:
 	fight_button.pressed.connect(Game.go_to.bind(Game.MATCH_3D))
 	(ai_button.get_parent() as Control).visible = not Game.training
 	back_button.pressed.connect(Game.go_to.bind(Game.MAIN_MENU))
+	stage_button.pressed.connect(_next_stage)
 	_refresh()
 	_cards[Game.picks[0]].grab_focus()
 
@@ -52,6 +55,11 @@ func _set_side(side: int) -> void:
 	_refresh()
 
 
+func _next_stage() -> void:
+	Game.stage = (Game.stage + 1) % Game.STAGES.size()
+	_refresh()
+
+
 func _set_mode(vs_ai: bool) -> void:
 	Game.vs_ai = vs_ai
 	_refresh()
@@ -69,5 +77,7 @@ func _refresh() -> void:
 			if Game.picks[side] == i:
 				marks.append(names[side])
 		_cards[i].show_marks(" + ".join(marks))
+	stage_button.text = "Stage:  %s" % Game.STAGES[Game.stage]["name"]
+	stage_picture.texture = load(Game.STAGES[Game.stage]["picture"])
 	ai_button.set_pressed_no_signal(Game.vs_ai)
 	versus_button.set_pressed_no_signal(not Game.vs_ai)

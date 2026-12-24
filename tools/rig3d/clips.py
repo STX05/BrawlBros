@@ -27,28 +27,54 @@ WEAPON = {"ninja": "blade", "wrestler": None, "element": None, "soldier": "gun",
 
 # --- Movement shared by everyone --------------------------------------------
 
-def gait(st, speed, period, grounded, lift, body, arms):
-    """A walk or run whose feet move back exactly as fast as the body moves on."""
+def smooth(t):
+    t = np.clip(t, 0, 1)
+    return t * t * (3 - 2 * t)
+
+
+def gait(st, speed, period, grounded, lift, body, arms, heel=(38, -9), whip=1.0, width=.09):
+    """A walk or run whose feet move back exactly as fast as the body moves on. A foot
+    leaves the floor and meets it again at that same speed, so it never jerks.
+    heel: how far it is up when the toes push off, and the toes when it lands."""
     reach = speed * period * grounded / 2
+    off, land = heel
 
     def foot(phase):
         phase %= 1
         if phase < grounded:
-            return reach - 2 * reach * phase / grounded, 0.0, max(0.0, (phase / grounded - .6) / .4) * 32
+            s = phase / grounded
+            return reach - 2 * reach * s, 0.0, land * (1 - smooth(s / .22)) + off * smooth((s - .52) / .48) ** 1.4
         t = (phase - grounded) / (1 - grounded)
-        s = t * t * (3 - 2 * t)
-        return -reach + 2 * reach * s, np.sin(np.pi * t) * lift, 40 * (1 - t) - 12 * np.sin(np.pi * t)
+        away = -2 * reach / grounded * (1 - grounded) * whip
+        x = (2 * t ** 3 - 3 * t ** 2 + 1) * -reach + (t ** 3 - 2 * t ** 2 + t) * away + (3 * t ** 2 - 2 * t ** 3) * reach + (t ** 3 - t ** 2) * away
+        return x, lift * 12.2 * t ** 2 * (1 - t) ** 2 * (1.6 - .6 * t), off * (1 - smooth(t / .75)) + land * smooth((t - .55) / .45)
 
     def pose(t):
         ph = t / period
         lf, lu, lh = foot(ph)
         rf, ru, rh = foot(ph + .5)
-        swing = np.cos(TAU * ph)
-        bob = np.cos(TAU * ph * 2)
-        p = P(st, LF=(lf, lu, -.09), RF=(rf, ru, .09), LH=lh, RH=rh, LY=0, RY=8, **body(swing, bob))
-        p.update(arms(swing))
+        # The arms trail the hips a little; the body is highest over the standing leg.
+        swing, late = np.cos(TAU * ph), np.cos(TAU * (ph - .045))
+        rise = np.cos(TAU * 2 * (ph - grounded / 2))
+        p = P(st, LF=(lf, lu, -width), RF=(rf, ru, width), LH=lh, RH=rh, LY=0, RY=8, **body(swing, rise, np.sin(TAU * ph)))
+        p.update(arms(late))
         return p
     return pose
+
+
+# How everyone carries themselves: breath and sway while standing (metres), knee bounce
+# of a boxer, and roll of the hips and rise of the body in a walk (degrees, metres).
+MANNER = {
+    "ninja": dict(breath=.009, sway=.012, bounce=0, hips=3.0, rise=.010),
+    "wrestler": dict(breath=.016, sway=.026, bounce=0, hips=5.5, rise=.018),
+    "element": dict(breath=.013, sway=.020, bounce=0, hips=3.5, rise=.012),
+    "soldier": dict(breath=.010, sway=.010, bounce=0, hips=2.5, rise=.011),
+    "mo": dict(breath=.012, sway=.020, bounce=.010, hips=4.5, rise=.016),
+    "belal": dict(breath=.009, sway=.016, bounce=.016, hips=3.0, rise=.015),
+    "sami": dict(breath=.013, sway=.022, bounce=.006, hips=5.0, rise=.017),
+    "rabaa": dict(breath=.013, sway=.018, bounce=0, hips=3.5, rise=.011),
+    "abumeshal": dict(breath=.011, sway=.014, bounce=0, hips=3.5, rise=.014),
+}
 
 
 def common(name, info):
@@ -56,20 +82,33 @@ def common(name, info):
     c = {}
     wave = lambda t, n: np.sin(TAU * t / n)
 
+    own = MANNER[name]
+
     def idle(t):
-        b = wave(t, 2.0)
+        """Weight wanders from foot to foot while the chest, then the hands, follow the breath."""
+        b, chest, hands = wave(t, 2.0), wave(t - .16, 2.0), wave(t - .34, 2.0)
+        lean, turn = wave(t, 4.0), wave(t - .5, 4.0)
+        hop = own["bounce"] * (wave(t, .5) * (.75 + .25 * lean))
         ra, la = np.array(st["RA"]), np.array(st["LA"])
-        return P(st, hip=np.array(st["hip"]) + (0, .012 * b, 0), bend=st["bend"] + 1.5 * b,
-                 RA=ra + (.0, .025 * b, 0), LA=la + (.015 * wave(t + .3, 2.0), .03 * b, 0), wd=np.array(st["wd"]) + (0, .03 * b, 0))
-    c["idle"] = loop_clip(2.0, idle)
+        return P(st, hip=np.array(st["hip"]) + (own["sway"] * .8 * lean, own["breath"] * b + hop - own["bounce"], own["sway"] * .5 * turn),
+                 yaw=st["yaw"] + 2.0 * turn, roll=-1.4 * turn, bend=st["bend"] + 1.8 * chest, tw=-1.6 * wave(t - .75, 4.0),
+                 RA=ra + (.012 * lean, .024 * hands + .5 * hop, .008 * turn), LA=la + (.016 * wave(t + .3, 2.0), .028 * wave(t - .26, 2.0) + .7 * hop, .008 * lean),
+                 wd=np.array(st["wd"]) + (0, .03 * hands, .012 * turn), look=(-1.5 * turn, 1.2 * chest))
+    c["idle"] = loop_clip(4.0, idle)
 
     m = .0075
     ra, la = np.array(st["RA"]), np.array(st["LA"])
-    walk = gait(st, info["walk"] * m, .72, .6, .1,
-                lambda s, b: dict(yaw=st["yaw"] * .55 + 7 * s, tw=-9 * s, hip=(0, -.075 + .014 * b, 0)),
-                lambda s: dict(RA=ra + (.05 * s, 0, 0), LA=la + (-.05 * s, 0, 0)))
+    def stroll(s, up, side):
+        return dict(yaw=st["yaw"] * .55 + 7 * s, tw=-9 * s, roll=own["hips"] * .7 * side, side=-own["hips"] * .6 * side, bend=st["bend"] + 1.2 * up,
+                    hip=(0, -.078 + own["rise"] * up, -.016 * side))
+
+    def swing_arms(s):
+        return dict(RA=ra + (.055 * s, .012 * abs(s), 0), LA=la + (-.055 * s, .012 * abs(s), 0), wd=np.array(st["wd"]) + (0, .03 * s, 0))
+    walk = gait(st, info["walk"] * m, .72, .6, .1, stroll, swing_arms)
     c["walk"] = loop_clip(.72, walk)
-    c["walk_back"] = loop_clip(.72, lambda t: walk(.72 - t))
+    # Walking back is slower (Fighter3D), so the steps are shorter too.
+    back = gait(st, info["walk"] * m * .8, .72, .6, .085, stroll, swing_arms, heel=(26, -4))
+    c["walk_back"] = loop_clip(.72, lambda t: back(.72 - t))
 
     pump = lambda s: dict(RA=(.18 + .42 * s, -.42 + .2 * s, -.12), LA=(.18 - .42 * s, -.42 - .2 * s, .12), lc=1, rc=1, lpalm=0, rpalm=0)
     if name == "ninja":
@@ -78,18 +117,24 @@ def common(name, info):
         pump = lambda s: dict(RA=(.22 + .03 * s, -.42, -.3), wd=(.72, .3, -.62))
     if name in clips_crew.CARRY:                            # weapon carried on the run
         pump = lambda s: dict(LA=(.18 - .42 * s, -.42 - .2 * s, .12), lc=1, **clips_crew.CARRY[name])
-    run = gait(st, info["run"] * m, .46, .34, .24,
-               lambda s, b: dict(yaw=10 * s, tw=-20 * s, pitch=20, bend=6, look=(0, -4), hip=(0, -.09 - .035 * b, 0)), pump)
+    run = gait(st, info["run"] * m, .46, .34, .22,
+               lambda s, up, side: dict(yaw=11 * s, tw=-21 * s, roll=3 * side, side=-3 * side, pitch=20 - 2 * up, bend=6 + 2 * up, look=(0, -4),
+                                        hip=(0, -.09 - .034 * up, -.012 * side)), pump, heel=(48, -4), whip=.55)
     c["run"] = loop_clip(.46, run)
 
     low = P(st, hip=(-.04, -.4, 0), bend=22, pitch=8, LF=(.24, 0, -.14), RF=(-.2, 0, .16), RH=38, LK=(1, 0, -.4), RK=(1, 0, .5))
-    c["crouch"] = loop_clip(1.6, lambda t: P(low, hip=(-.04, -.4 + .01 * wave(t, 1.6), 0)))
+    c["crouch"] = loop_clip(2.0, lambda t: P(low, hip=(-.04, -.4 + .01 * wave(t, 2.0), 0), bend=low["bend"] + 1.4 * wave(t - .16, 2.0),
+                                             RA=ra + (0, .02 * wave(t - .34, 2.0), 0), LA=la + (0, .02 * wave(t - .28, 2.0), 0)))
 
     air = P(st, Lb=1, Rb=1, bend=10, LH=25, RH=30)
     up = {} if name in ("ninja", "soldier") else dict(LA=(.35, .35, -.35), RA=(.25, .3, .4))
     c["jump_rise"] = loop_clip(.4, lambda t: P(air, LL=(.38, -.66, -.08), RL=(-.12, -.95, .08), **up))
     c["jump_apex"] = loop_clip(.4, lambda t: P(air, LL=(.42, -.45, -.12), RL=(.12, -.55, .14), bend=18, **up))
     c["jump_fall"] = loop_clip(.4, lambda t: P(air, LL=(.22, -.86, -.12), RL=(-.12, -.9, .14), bend=14, LH=10, RH=10))
+
+    # Knees take the weight after a jump. FighterModel3D shows it on the way back to idle.
+    give = P(st, hip=np.array(st["hip"]) + (.0, -.17, 0), bend=st["bend"] + 13, RH=st["RH"] + 14, LK=(1, 0, -.3), RK=(1, 0, .35))
+    c["land"] = Clip([(0, P(give, hip=np.array(st["hip"]) + (.0, -.07, 0), bend=st["bend"] + 5), "s"), (.07, give, "o"), (.2, P(st, hip=np.array(st["hip"]) + (0, .012, 0), bend=st["bend"] - 1), "s"), (.32, st, "s")], .32)
 
     coil = P(st, hip=np.array(st["hip"]) + (-.05, -.09, 0), bend=st["bend"] + 9, RH=20)
     hop = P(st, Lb=1, Rb=1, hip=np.array(st["hip"]) + (-.05, .13, 0), pitch=-7, bend=st["bend"] + 10, LL=(.4, -.76, -.1), RL=(.02, -.8, .13), LH=5, RH=15)
@@ -113,7 +158,10 @@ def common(name, info):
         **clips_crew.guards(),
     }[name]
     jolt = P(guard, hip=np.array(guard["hip"]) + (-.1, -.02, 0), pitch=-7, bend=guard["bend"] + 6)
-    c["block"] = loop_clip(1.0, lambda t: guard)
+
+    def braced(p):
+        return lambda t: P(p, hip=np.array(p["hip"]) + (.006 * wave(t, 1.6), .006 * wave(t, .8), 0), bend=p["bend"] + 1.0 * wave(t - .1, .8))
+    c["block"] = loop_clip(1.6, braced(guard))
     c["block_hit"] = steps(info["clips"]["block_hit"], (0, guard), (.35, jolt, "o"), (2, guard))
 
     flail = P(st, g2w=0, LA=(.55, .05, -.45), RA=(.3, -.15, .55), wd=(.5, .5, .7), lc=.2)
@@ -144,7 +192,7 @@ def common(name, info):
     c["rising_kick"] = steps(info["clips"]["rising_kick"], (0, flat), (.75, coiled, "o"), (1.3, kick, "l"), (2.7, P(kick, hip=(.15, -.44, 0))),
                              (4.3, P(low, hip=(.06, -.42, 0), pitch=-6)), (7, st))
     duck = P(low, **{part: guard[part] for part in ("LA", "RA", "LP", "RP", "wd", "g2", "g2w", "lc", "rc", "lpalm", "rpalm", "look")})
-    c["block_low"] = loop_clip(1.0, lambda t: duck)
+    c["block_low"] = loop_clip(1.6, braced(duck))
     c["block_low_hit"] = steps(info["clips"]["block_hit"], (0, duck), (.35, P(duck, hip=(-.13, -.44, 0), bend=30), "o"), (2, duck))
     return c
 

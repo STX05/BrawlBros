@@ -1,11 +1,12 @@
 extends Control
-## Title screen. The picture holds the logo, version and key hints; the buttons
-## are real and lie exactly where the picture shows them.
+## Title screen. The picture holds the logo; the buttons stand below it, in the
+## logo's style ("LogoButton" in the theme, drawn by tools/menu_art.gd).
 
 @export var buttons: Control
 @export var controls_panel: Control
 @export var close_button: Button
 @export var fullscreen_button: Button
+@export var version_label: Label
 
 
 func _ready() -> void:
@@ -20,6 +21,7 @@ func _ready() -> void:
 	for button: Button in buttons.get_children():
 		button.mouse_entered.connect(button.grab_focus)     # the glow follows the mouse too
 	(buttons.get_child(0) as Button).grab_focus()
+	version_label.text = "v%s  •  © 2026 BRAWLBROS TEAM" % ProjectSettings.get_setting("application/config/version")
 	_label_fullscreen()
 
 
@@ -65,4 +67,4 @@ func _toggle_fullscreen() -> void:
 
 
 func _label_fullscreen() -> void:
-	fullscreen_button.text = "Fullscreen:  %s" % ("On" if Game.is_fullscreen() else "Off")
+	fullscreen_button.text = "FULLSCREEN:  %s" % ("ON" if Game.is_fullscreen() else "OFF")

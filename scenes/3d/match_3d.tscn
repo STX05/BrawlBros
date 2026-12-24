@@ -8,7 +8,6 @@
 [ext_resource type="PackedScene" path="res://scenes/3d/effects/blast.tscn" id="6"]
 [ext_resource type="PackedScene" path="res://scenes/3d/effects/ultimate_burst.tscn" id="20"]
 [ext_resource type="PackedScene" path="res://scenes/3d/effects/ultimate_backdrop.tscn" id="21"]
-[ext_resource type="PackedScene" path="res://scenes/3d/arena_3d.tscn" id="8"]
 [ext_resource type="Script" path="res://scripts/3d/arena/fight_camera_3d.gd" id="9"]
 [ext_resource type="PackedScene" path="res://scenes/3d/hud_3d.tscn" id="10"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="11"]
@@ -30,13 +29,12 @@ hud = NodePath("Hud")
 pause_menu = NodePath("PauseMenu")
 result_screen = NodePath("ResultScreen")
 
-[node name="Arena" parent="." instance=ExtResource("8")]
-
 [node name="Fighters" type="Node3D" parent="."]
 
 [node name="Effects" type="Node3D" parent="."]
 
 [node name="Camera" type="Camera3D" parent="."]
+physics_interpolation_mode = 1
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 11)
 current = true
 fov = 30.0

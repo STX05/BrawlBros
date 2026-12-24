@@ -41,7 +41,7 @@ func update(delta: float) -> void:
 		_points.pop_front()
 	if emitting and bone >= 0:
 		# Straight from the pose: attachments only follow on the next frame.
-		var here: Transform3D = rig.global_transform * rig.get_bone_global_pose(bone)
+		var here: Transform3D = rig.get_global_transform_interpolated() * rig.get_bone_global_pose(bone)
 		_points.append([here * Vector3(0, 0, from), here * Vector3(0, 0, to), 0.0])
 	_mesh.clear_surfaces()
 	if _points.size() < 2:

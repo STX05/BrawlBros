@@ -12,26 +12,46 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
 import clips
+import motion
 import pose
 import rig
 
-FPS = 30
+FPS = 60                      # the same as animation/fps in the .glb.import files
+FINE = 2                      # frames worked out for each one that is kept
 DATA_NAME = {"element": "elemental"}
 
 
 def bake(solver, clip, default_weapon):
     weapon = default_weapon if clip.weapon == "default" else clip.weapon
     n = max(int(round(clip.length * FPS)), 2)
-    times = np.linspace(0, clip.length, n + 1)
-    quats, hips = [], []
-    for t in times:
-        p = {k: np.asarray(v, float) for k, v in clip.func(t).items()} if clip.func else pose.sample(clip.keys, t)
-        q, h = solver.local(p, weapon)
-        if quats:
-            q[(q * quats[-1]).sum(1) < 0] *= -1          # shortest way round
+    times = np.linspace(0, clip.length, n * FINE + 1)
+    dt = times[1]
+    if clip.func:
+        wanted = [{k: np.asarray(v, float) for k, v in clip.func(t).items()} for t in times]
+    else:
+        wanted = motion.poses(clip, times)
+    quats, hips, hands = [], [], {side + end: [] for side in ("Left", "Right") for end in ("Hand", "Foot")}
+    for p in wanted:
+        q, h, ends = solver.local(p, weapon)
         quats.append(q)
         hips.append(h)
-    return times.astype(np.float32), np.array(quats, np.float32), np.array(hips, np.float32)
+        for name, at in ends.items():
+            hands[name].append(at)
+    # How fast each hand and foot moves, for all the joints above it.
+    speed = {name: np.linalg.norm(np.gradient(np.array(at), dt, axis=0), axis=1) for name, at in hands.items()}
+    above = {side + bone: speed[side + end] for side in ("Left", "Right") for end, chain in (
+        ("Hand", ("UpperArm", "LowerArm", "Hand", "Grip")), ("Foot", ("UpperLeg", "LowerLeg", "Foot"))) for bone in chain}
+    above["Neck"] = above["Head"] = np.zeros(len(times))
+    quats, hips = np.array(quats), np.array(hips)
+    bones = [bone for bone, _ in rig.BONES]
+    if clip.loop:                                         # the last frame is the first one again
+        q, h = motion.settle_joints(quats[:-1], hips[:-1], {b: s[:-1] for b, s in above.items()}, bones, dt, True)
+        quats, hips = np.vstack([q, q[:1]]), np.vstack([h, h[:1]])
+    else:
+        quats, hips = motion.settle_joints(quats, hips, above, bones, dt, False)
+    for i in range(1, len(quats)):                        # shortest way round
+        quats[i][(quats[i] * quats[i - 1]).sum(1) < 0] *= -1
+    return times[::FINE].astype(np.float32), quats[::FINE].astype(np.float32), hips[::FINE].astype(np.float32)
 
 
 def run(name):

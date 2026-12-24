@@ -1,14 +1,23 @@
 class_name FighterModel3D
 extends Node3D
 ## Shows a rigged .glb. Like FighterSprite, it counts the steps of
-## the shared AnimClips (they drive hit timing), while an AnimationTree plays
-## the matching skeletal clip. Fighter3D advances it, so hitstop freezes it too.
+## the shared AnimClips (they drive hit timing), while the AnimationPlayer shows
+## the matching skeletal clip. Fighter3D advances both once per physics tick, so
+## hitstop freezes them too; what is drawn glides from tick to tick.
 
 const LOOPING: Array[StringName] = [
 	&"idle", &"walk", &"walk_back", &"run", &"crouch", &"block", &"block_low", &"jump_rise", &"jump_apex", &"jump_fall",
 ]
 const JUMP_POSES: Array[StringName] = [&"jump_rise", &"jump_apex", &"jump_fall"]
-const FADE: float = 0.07
+## Seconds until half of the difference to a new clip is gone. Whatever is not
+## listed uses SETTLE; attacks and hits have to read at once.
+const SETTLE: float = 0.02
+const SETTLE_FOR: Dictionary[StringName, float] = {
+	&"idle": 0.055, &"walk": 0.05, &"walk_back": 0.05, &"run": 0.045, &"crouch": 0.04, &"land": 0.03, &"victory": 0.08,
+	&"jump_rise": 0.03, &"jump_apex": 0.06, &"jump_fall": 0.06, &"block": 0.028, &"block_low": 0.028, &"get_up": 0.05, &"lying": 0.03,
+}
+## A joint keeps at most this much of its speed into a new clip (radians a second).
+const MOMENTUM: float = 14.0
 ## Turned slightly toward the camera instead of a pure side view (degrees),
 ## when looking to the right and to the left of the screen.
 const LEAN_RIGHT: float = -20.0
@@ -26,13 +35,27 @@ var step: int = 0
 var finished: bool = false
 var skeleton: Skeleton3D
 var player: AnimationPlayer
-var tree: AnimationTree
 
 var _look: FighterLook3D
 var _body: MeshInstance3D
 var _time: float = 0.0
 var _yaw: float = 0.0
 var _flinch: float = 0.0
+## The clip on screen: clip_name, or "land" on the way from a jump to idle.
+var _shown: StringName
+## Clip time after the last tick, the one before, and what is drawn right now.
+var _clock: float = 0.0
+var _clock_before: float = 0.0
+var _drawn: float = 0.0
+## For every bone: how it is drawn, how far that is from the clip (a rotation
+## vector) and how fast that distance changes. The last entry of the vectors is the hips' place.
+var _pose: Array[Quaternion] = []
+var _off: PackedVector3Array = []
+var _off_speed: PackedVector3Array = []
+var _spin: PackedVector3Array = []
+var _hips: Vector3 = Vector3.ZERO
+var _settle: float = SETTLE
+var _settling: bool = false
 var _hand: BoneAttachment3D
 var _left_hand: BoneAttachment3D
 var _chest: BoneAttachment3D
@@ -52,6 +75,7 @@ func setup(look: FighterLook3D, tint: Color) -> void:
 	add_child(model)
 	skeleton = model.find_children("*", "Skeleton3D", true, false)[0]
 	player = model.find_children("*", "AnimationPlayer", true, false)[0]
+	model.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF       # drawn in _process
 	_body = model.find_children("*", "MeshInstance3D", true, false)[0]
 	if tint != Color.WHITE:
 		var material: BaseMaterial3D = _body.get_active_material(0).duplicate()
@@ -65,40 +89,28 @@ func setup(look: FighterLook3D, tint: Color) -> void:
 	_trail.to = look.trail_to
 	_trail.color = look.trail_color
 	_trail.rig = skeleton
+	_trail.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	add_child(_trail)
 	if look.guard:
 		_guard = look.guard.instantiate()
 		_guard.visible = false
 		add_child(_guard)
-	_build_tree(model)
+	_prepare_player()
 
 
-## One AnimationTree transition node holding every clip, with a short cross-fade.
-func _build_tree(model: Node3D) -> void:
-	var names: PackedStringArray = player.get_animation_list()
-	var graph: AnimationNodeBlendTree = AnimationNodeBlendTree.new()
-	var switch: AnimationNodeTransition = AnimationNodeTransition.new()
-	switch.xfade_time = FADE
-	switch.allow_transition_to_self = true
-	switch.input_count = names.size()
-	graph.add_node(&"switch", switch)
-	for i: int in names.size():
-		var animation: Animation = player.get_animation(names[i])
-		animation.loop_mode = Animation.LOOP_LINEAR if StringName(names[i]) in LOOPING else Animation.LOOP_NONE
-		switch.set_input_name(i, names[i])
-		switch.set_input_reset(i, true)
-		var node: AnimationNodeAnimation = AnimationNodeAnimation.new()
-		node.animation = names[i]
-		graph.add_node(StringName("clip_" + names[i]), node)
-		graph.connect_node(&"switch", i, StringName("clip_" + names[i]))
-	graph.connect_node(&"output", 0, &"switch")
-	tree = AnimationTree.new()
-	tree.tree_root = graph
-	tree.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
-	model.add_child(tree)
-	tree.root_node = tree.get_path_to(player.get_node(player.root_node))
-	tree.anim_player = tree.get_path_to(player)
-	tree.active = true
+func _prepare_player() -> void:
+	player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+	player.playback_default_blend_time = 0.0
+	for name_key: String in player.get_animation_list():
+		player.get_animation(name_key).loop_mode = Animation.LOOP_LINEAR if StringName(name_key) in LOOPING else Animation.LOOP_NONE
+	var count: int = skeleton.get_bone_count()
+	_pose.resize(count)
+	for bone: int in count:
+		_pose[bone] = skeleton.get_bone_pose_rotation(bone)
+	_hips = skeleton.get_bone_pose_position(0)
+	_off.resize(count + 1)
+	_off_speed.resize(count + 1)
+	_spin.resize(count + 1)
 
 
 # --- Clips and steps ----------------------------------------------------------
@@ -128,7 +140,9 @@ func progress() -> float:
 
 
 func advance(delta: float) -> void:
-	tree.advance(delta)
+	_draw_until(_clock)
+	_clock_before = _clock
+	_clock += delta
 	if finished:
 		return
 	_time += delta
@@ -141,6 +155,90 @@ func advance(delta: float) -> void:
 		step = 0
 	else:
 		finished = true
+
+
+# --- Drawing -------------------------------------------------------------------
+
+## Ticks come 60 times a second, the screen may be faster: draws the part of the
+## last tick that has passed.
+func _process(_delta: float) -> void:
+	_draw_until(lerpf(_clock_before, _clock, Engine.get_physics_interpolation_fraction()))
+
+
+func _draw_until(time: float) -> void:
+	var delta: float = time - _drawn
+	if delta <= 0.00001:
+		return
+	_drawn = time
+	player.advance(delta)
+	if _shown == &"land" and not player.is_playing():
+		_switch(clip_name)
+	else:
+		_blend(delta)
+	_trail.update(delta)
+
+
+## Swaps the clip without a jump: the body goes on from the pose and speed it is
+## drawn with, and the difference to the new clip dies away.
+func _switch(new_shown: StringName) -> void:
+	var first: bool = _shown == &""
+	_shown = new_shown
+	_settle = SETTLE_FOR.get(new_shown, SETTLE)
+	skeleton.reset_bone_poses()          # clips leave out bones that never move
+	player.stop(true)
+	player.play(new_shown)
+	player.advance(0.0)
+	if first:
+		for bone: int in _pose.size():
+			_pose[bone] = skeleton.get_bone_pose_rotation(bone)
+		_hips = skeleton.get_bone_pose_position(0)
+		return
+	for bone: int in _pose.size():
+		_off[bone] = _turn_between(skeleton.get_bone_pose_rotation(bone), _pose[bone])
+		_off_speed[bone] = _spin[bone].limit_length(MOMENTUM)
+		skeleton.set_bone_pose_rotation(bone, _pose[bone])
+	var last: int = _pose.size()
+	_off[last] = _hips - skeleton.get_bone_pose_position(0)
+	_off_speed[last] = _spin[last].limit_length(1.5)
+	skeleton.set_bone_pose_position(0, _hips)
+	_settling = true
+
+
+## Adds what is left of the difference (a critically damped spring) to the clip's pose.
+func _blend(delta: float) -> void:
+	var last: int = _pose.size()
+	if _settling:
+		var pull: float = 1.678 / _settle
+		var fade: float = exp(-pull * delta)
+		var left: float = 0.0
+		for i: int in last + 1:
+			var push: Vector3 = (_off_speed[i] + _off[i] * pull) * delta
+			_off_speed[i] = (_off_speed[i] - push * pull) * fade
+			_off[i] = (_off[i] + push) * fade
+			left = maxf(left, _off[i].length_squared())
+		_settling = left > 0.000001
+	for bone: int in last:
+		var now: Quaternion = skeleton.get_bone_pose_rotation(bone)
+		if _settling and _off[bone].length_squared() > 0.0000001:
+			now = Quaternion(_off[bone].normalized(), _off[bone].length()) * now
+			skeleton.set_bone_pose_rotation(bone, now)
+		_spin[bone] = _turn_between(_pose[bone], now) / delta
+		_pose[bone] = now
+	var hips: Vector3 = skeleton.get_bone_pose_position(0)
+	if _settling:
+		hips += _off[last]
+		skeleton.set_bone_pose_position(0, hips)
+	_spin[last] = (hips - _hips) / delta
+	_hips = hips
+
+
+## The shortest turn from one rotation to another, as axis times angle.
+func _turn_between(from: Quaternion, to: Quaternion) -> Vector3:
+	var turn: Quaternion = (to * from.inverse()).normalized()
+	if turn.w < 0.0:
+		turn = -turn
+	var angle: float = turn.get_angle()
+	return turn.get_axis() * angle if angle > 0.0001 else Vector3.ZERO
 
 
 # --- Looks --------------------------------------------------------------------
@@ -161,10 +259,9 @@ func set_guard(on: bool) -> void:
 		_guard.visible = on
 
 
-func set_striking(on: bool, height: HitHeight.Kind, delta: float) -> void:
+func set_striking(on: bool, height: HitHeight.Kind) -> void:
 	_trail.color = HitHeight.TRAIL.get(height, _look.trail_color)
 	_trail.emitting = on
-	_trail.update(delta)
 
 
 ## World position of a bone, for effects such as muzzle flashes.
@@ -196,9 +293,12 @@ func has_clip(wanted: StringName) -> bool:
 
 
 func _show(new_name: StringName) -> void:
+	var landing: bool = clip_name == &"jump_fall" and new_name == &"idle"
 	clip_name = new_name
 	assert(player.has_animation(new_name), "Missing 3D clip: " + new_name)
-	tree.set(&"parameters/switch/transition_request", String(new_name))
+	_switch(&"land" if landing else new_name)
+	_drawn = _clock
+	_clock_before = _clock
 	# Upper and lower versions share the look of the plain clip.
 	var key: StringName = HitHeight.base_name(new_name)
 	_show_item(_hand, _look.held_for.get(key, _look.held))
@@ -246,6 +346,7 @@ func _set_summon(scene: PackedScene) -> void:
 	_summon_scene = scene
 	if scene:
 		_summon = scene.instantiate()
+		_summon.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 		add_child(_summon)
 
 

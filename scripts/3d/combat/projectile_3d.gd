@@ -54,6 +54,7 @@ func setup(new_data: ProjectileData, new_shooter: Fighter3D) -> void:
 	(shape.shape as BoxShape3D).size = WorldScale.size(data.box, DEPTH)
 	# The 3D effect shares its name with the picture: fireball.png -> fireball.tscn
 	_visual = (load(EFFECTS % kind()) as PackedScene).instantiate()
+	_visual.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF     # moves with this node
 	add_child(_visual)
 	if is_ultimate:
 		_visual.scale = Vector3.ONE * data.scale

@@ -1,0 +1,234 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/3d/arena/cage_3d.gd" id="1"]
+[ext_resource type="Shader" path="res://assets/3d/cage/floor.gdshader" id="2"]
+[ext_resource type="Shader" path="res://assets/3d/cage/crowd.gdshader" id="3"]
+[ext_resource type="Shader" path="res://assets/3d/cage/ribbon.gdshader" id="4"]
+[ext_resource type="Shader" path="res://assets/3d/cage/screen.gdshader" id="5"]
+[ext_resource type="Shader" path="res://assets/3d/cage/beam.gdshader" id="6"]
+[ext_resource type="Shader" path="res://assets/3d/cage/chain_link.gdshader" id="7"]
+[ext_resource type="Shader" path="res://assets/3d/cage/night_sky.gdshader" id="8"]
+[ext_resource type="Shader" path="res://assets/3d/cage/tower.gdshader" id="9"]
+[ext_resource type="Texture2D" path="res://assets/3d/soft_dot.tres" id="10"]
+[ext_resource type="Shader" path="res://assets/3d/cage/banner.gdshader" id="11"]
+
+[sub_resource type="ShaderMaterial" id="sky_look"]
+shader = ExtResource("8")
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_look")
+process_mode = 1
+radiance_size = 1
+
+[sub_resource type="Environment" id="night"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.68, 0.6, 0.72, 1)
+ambient_light_energy = 0.62
+reflected_light_source = 1
+tonemap_mode = 2
+tonemap_white = 2.5
+glow_enabled = true
+glow_bloom = 0.04
+glow_hdr_threshold = 1.0
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.25, 0.1, 0.15, 1)
+fog_density = 0.8
+fog_sky_affect = 0.0
+fog_depth_begin = 16.0
+fog_depth_end = 55.0
+
+[sub_resource type="StandardMaterial3D" id="metal"]
+vertex_color_use_as_albedo = true
+metallic = 0.25
+roughness = 0.55
+
+[sub_resource type="StandardMaterial3D" id="glow"]
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(1.7, 1.7, 1.7, 1)
+disable_fog = true
+
+[sub_resource type="ShaderMaterial" id="chain_link"]
+shader = ExtResource("7")
+
+[sub_resource type="ShaderMaterial" id="ribbon"]
+shader = ExtResource("4")
+shader_parameter/height = 1.08
+
+[sub_resource type="ShaderMaterial" id="screen"]
+shader = ExtResource("5")
+
+[sub_resource type="ShaderMaterial" id="red_beam"]
+shader = ExtResource("6")
+shader_parameter/color = Color(1, 0.2, 0.22, 1)
+shader_parameter/strength = 0.42
+
+[sub_resource type="ShaderMaterial" id="white_beam"]
+shader = ExtResource("6")
+shader_parameter/color = Color(0.72, 0.78, 1, 1)
+shader_parameter/strength = 0.4
+
+[sub_resource type="ShaderMaterial" id="crowd"]
+shader = ExtResource("3")
+
+[sub_resource type="ShaderMaterial" id="tower"]
+shader = ExtResource("9")
+
+[sub_resource type="ShaderMaterial" id="banner"]
+shader = ExtResource("11")
+
+[sub_resource type="ShaderMaterial" id="floor"]
+shader = ExtResource("2")
+
+[sub_resource type="PlaneMesh" id="ground"]
+size = Vector2(44, 44)
+
+[sub_resource type="WorldBoundaryShape3D" id="bounds"]
+
+[sub_resource type="Gradient" id="ember_fade"]
+offsets = PackedFloat32Array(0, 0.15, 0.7, 1)
+colors = PackedColorArray(1, 0.7, 0.3, 0, 1, 0.62, 0.25, 1, 1, 0.32, 0.1, 0.9, 0.8, 0.1, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="ember_ramp"]
+gradient = SubResource("ember_fade")
+
+[sub_resource type="ParticleProcessMaterial" id="ember_drift"]
+emission_shape = 3
+emission_box_extents = Vector3(9, 1.6, 9)
+direction = Vector3(0.4, 1, 0)
+spread = 25.0
+initial_velocity_min = 0.25
+initial_velocity_max = 0.8
+gravity = Vector3(0.05, 0.08, 0)
+scale_min = 0.5
+scale_max = 1.3
+color_ramp = SubResource("ember_ramp")
+turbulence_enabled = true
+turbulence_noise_strength = 0.6
+turbulence_noise_scale = 3.0
+
+[sub_resource type="StandardMaterial3D" id="ember_look"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(1.6, 1.4, 1.2, 1)
+albedo_texture = ExtResource("10")
+billboard_mode = 3
+disable_fog = true
+
+[sub_resource type="QuadMesh" id="ember"]
+size = Vector2(0.06, 0.06)
+
+[sub_resource type="Gradient" id="haze_fade"]
+offsets = PackedFloat32Array(0, 0.3, 0.7, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="haze_ramp"]
+gradient = SubResource("haze_fade")
+
+[sub_resource type="ParticleProcessMaterial" id="haze_drift"]
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.4
+emission_ring_radius = 10.4
+emission_ring_inner_radius = 8.8
+emission_ring_cone_angle = 90.0
+direction = Vector3(1, 0.1, 0)
+spread = 180.0
+initial_velocity_min = 0.05
+initial_velocity_max = 0.2
+gravity = Vector3(0, 0.02, 0)
+angle_max = 360.0
+scale_min = 0.6
+scale_max = 1.4
+color_ramp = SubResource("haze_ramp")
+
+[sub_resource type="StandardMaterial3D" id="haze_look"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.62, 0.5, 0.55, 0.1)
+albedo_texture = ExtResource("10")
+billboard_mode = 3
+disable_fog = true
+
+[sub_resource type="QuadMesh" id="haze"]
+size = Vector2(3.2, 1.7)
+
+[node name="ArenaCage" type="Node3D" node_paths=PackedStringArray("city", "lights", "yard")]
+script = ExtResource("1")
+metal = SubResource("metal")
+glow = SubResource("glow")
+chain_link = SubResource("chain_link")
+ribbon = SubResource("ribbon")
+screen = SubResource("screen")
+red_beam = SubResource("red_beam")
+white_beam = SubResource("white_beam")
+crowd = SubResource("crowd")
+tower_glass = SubResource("tower")
+banner = SubResource("banner")
+city = NodePath("City")
+lights = NodePath("Lights")
+yard = NodePath("Yard")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("night")
+
+[node name="Lights" type="Node3D" parent="."]
+
+[node name="Lamps" type="DirectionalLight3D" parent="Lights"]
+transform = Transform3D(0.88294756, 0.31413782, -0.34888536, 0, 0.7431448, 0.6691306, 0.46947157, -0.59080726, 0.6561579, 0, 0, 0)
+light_color = Color(0.95, 0.93, 1, 1)
+light_energy = 1.05
+shadow_enabled = true
+shadow_blur = 1.6
+directional_shadow_mode = 1
+directional_shadow_max_distance = 28.0
+
+[node name="RedRim" type="DirectionalLight3D" parent="Lights"]
+transform = Transform3D(-0.90630776, -0.13059625, 0.40193394, 0, 0.95105654, 0.309017, -0.42261833, 0.2800645, -0.8619499, 0, 0, 0)
+light_color = Color(1, 0.2, 0.28, 1)
+light_energy = 0.95
+light_cull_mask = 1048573
+
+[node name="Bounds" type="StaticBody3D" parent="."]
+collision_mask = 0
+
+[node name="Floor" type="CollisionShape3D" parent="Bounds"]
+shape = SubResource("bounds")
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+layers = 2
+material_override = SubResource("floor")
+cast_shadow = 0
+mesh = SubResource("ground")
+
+[node name="Yard" type="Node3D" parent="."]
+
+[node name="City" type="Node3D" parent="."]
+
+[node name="Embers" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+material_override = SubResource("ember_look")
+cast_shadow = 0
+amount = 90
+lifetime = 6.0
+preprocess = 6.0
+visibility_aabb = AABB(-14, -4, -14, 28, 12, 28)
+process_material = SubResource("ember_drift")
+draw_pass_1 = SubResource("ember")
+
+[node name="Haze" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+material_override = SubResource("haze_look")
+cast_shadow = 0
+amount = 44
+lifetime = 12.0
+preprocess = 12.0
+visibility_aabb = AABB(-14, -2, -14, 28, 6, 28)
+process_material = SubResource("haze_drift")
+draw_pass_1 = SubResource("haze")

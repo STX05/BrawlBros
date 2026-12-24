@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/fighter_card.tscn" id="4"]
 [ext_resource type="PackedScene" path="res://scenes/ui/fighter_panel.tscn" id="5"]
 
-[node name="CharacterSelect" type="Control" node_paths=PackedStringArray("cards_box", "panels", "ai_button", "versus_button", "fight_button", "back_button")]
+[node name="CharacterSelect" type="Control" node_paths=PackedStringArray("cards_box", "panels", "ai_button", "versus_button", "fight_button", "back_button", "stage_button", "stage_picture")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -20,6 +20,8 @@ ai_button = NodePath("Modes/VsAI")
 versus_button = NodePath("Modes/TwoPlayer")
 fight_button = NodePath("Fight")
 back_button = NodePath("Back")
+stage_button = NodePath("Stage")
+stage_picture = NodePath("StageFrame/Picture")
 
 [node name="Backdrop" parent="." instance=ExtResource("3")]
 position = Vector2(640, 440)
@@ -82,13 +84,35 @@ mirrored = true
 [node name="Versus" type="Label" parent="."]
 layout_mode = 0
 offset_left = 540.0
-offset_top = 230.0
+offset_top = 192.0
 offset_right = 740.0
-offset_bottom = 340.0
+offset_bottom = 302.0
 theme_override_constants/outline_size = 20
 theme_override_font_sizes/font_size = 88
 text = "VS"
 horizontal_alignment = 1
+
+[node name="StageFrame" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 526.0
+offset_top = 322.0
+offset_right = 754.0
+offset_bottom = 452.0
+mouse_filter = 2
+color = Color(0.88, 0.47, 0.35, 1)
+
+[node name="Picture" type="TextureRect" parent="StageFrame"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = -2.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
 
 [node name="Cards" type="HBoxContainer" parent="."]
 layout_mode = 0
@@ -106,6 +130,14 @@ offset_top = 654.0
 offset_right = 200.0
 offset_bottom = 702.0
 text = "Back"
+
+[node name="Stage" type="Button" parent="."]
+layout_mode = 0
+offset_left = 430.0
+offset_top = 654.0
+offset_right = 850.0
+offset_bottom = 702.0
+text = "Stage"
 
 [node name="Fight" type="Button" parent="."]
 layout_mode = 0

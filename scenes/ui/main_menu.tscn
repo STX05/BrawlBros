@@ -2,50 +2,51 @@
 
 [ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1"]
 [ext_resource type="Theme" path="res://assets/theme/game_theme.tres" id="2"]
-[ext_resource type="Texture2D" path="res://assets/ui/menu_background.png" id="3"]
-[ext_resource type="Texture2D" path="res://assets/ui/button_blue.png" id="4"]
-[ext_resource type="Texture2D" path="res://assets/ui/button_red.png" id="5"]
-[ext_resource type="Texture2D" path="res://assets/ui/button_gold.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/Sources/Main menu/Main_menu.jpeg" id="3"]
 [ext_resource type="Texture2D" path="res://assets/3d/soft_dot.tres" id="7"]
-
-[sub_resource type="StyleBoxTexture" id="blue"]
-texture = ExtResource("4")
-content_margin_top = 5.0
-expand_margin_left = 13.81
-expand_margin_top = 14.762
-expand_margin_right = 19.286
-expand_margin_bottom = 13.095
-
-[sub_resource type="StyleBoxTexture" id="red"]
-texture = ExtResource("5")
-content_margin_top = 5.0
-expand_margin_left = 13.81
-expand_margin_top = 14.762
-expand_margin_right = 19.286
-expand_margin_bottom = 13.095
-
-[sub_resource type="StyleBoxTexture" id="gold"]
-texture = ExtResource("6")
-content_margin_top = 5.0
-expand_margin_left = 13.81
-expand_margin_top = 14.762
-expand_margin_right = 19.286
-expand_margin_bottom = 13.095
-
-[sub_resource type="StyleBoxTexture" id="pressed"]
-texture = ExtResource("6")
-content_margin_top = 5.0
-expand_margin_left = 13.81
-expand_margin_top = 14.762
-expand_margin_right = 19.286
-expand_margin_bottom = 13.095
-modulate_color = Color(1, 0.8, 0.6, 1)
 
 [sub_resource type="Gradient" id="ember_fade"]
 offsets = PackedFloat32Array(0, 0.2, 0.7, 1)
 colors = PackedColorArray(1, 0.75, 0.35, 0, 1, 0.65, 0.25, 0.9, 1, 0.35, 0.1, 0.7, 0.8, 0.1, 0, 0)
 
-[node name="MainMenu" type="Control" node_paths=PackedStringArray("buttons", "controls_panel", "close_button", "fullscreen_button")]
+[sub_resource type="StyleBoxFlat" id="hints"]
+content_margin_left = 30.0
+content_margin_top = 7.0
+content_margin_right = 26.0
+content_margin_bottom = 7.0
+bg_color = Color(0.035, 0.03, 0.045, 0.88)
+border_width_top = 2
+border_color = Color(0.89, 0.12, 0.25, 1)
+skew = Vector2(0.4, 0)
+expand_margin_right = 30.0
+
+[sub_resource type="StyleBoxFlat" id="key"]
+content_margin_left = 8.0
+content_margin_top = 1.0
+content_margin_right = 8.0
+content_margin_bottom = 1.0
+bg_color = Color(0.16, 0.16, 0.18, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 2
+border_color = Color(0.6, 0.6, 0.65, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="options"]
+content_margin_left = 34.0
+content_margin_top = 18.0
+content_margin_right = 34.0
+content_margin_bottom = 20.0
+bg_color = Color(0.05, 0.045, 0.06, 0.97)
+border_width_top = 4
+border_width_bottom = 1
+border_color = Color(0.89, 0.12, 0.25, 1)
+
+[node name="MainMenu" type="Control" node_paths=PackedStringArray("buttons", "controls_panel", "close_button", "fullscreen_button", "version_label")]
 texture_filter = 4
 layout_mode = 3
 anchors_preset = 15
@@ -57,6 +58,7 @@ buttons = NodePath("Buttons")
 controls_panel = NodePath("ControlsPanel")
 close_button = NodePath("ControlsPanel/Center/Panel/Box/Close")
 fullscreen_button = NodePath("ControlsPanel/Center/Panel/Box/Fullscreen")
+version_label = NodePath("Version")
 
 [node name="Picture" type="TextureRect" parent="."]
 layout_mode = 1
@@ -69,13 +71,13 @@ expand_mode = 1
 stretch_mode = 6
 
 [node name="Embers" type="CPUParticles2D" parent="."]
-position = Vector2(760, 740)
+position = Vector2(640, 740)
 amount = 34
 lifetime = 6.0
 preprocess = 6.0
 texture = ExtResource("7")
 emission_shape = 3
-emission_rect_extents = Vector2(560, 10)
+emission_rect_extents = Vector2(640, 10)
 direction = Vector2(0.35, -1)
 spread = 18.0
 gravity = Vector2(6, -14)
@@ -85,128 +87,129 @@ scale_amount_min = 0.05
 scale_amount_max = 0.13
 color_ramp = SubResource("ember_fade")
 
-[node name="Buttons" type="Control" parent="."]
-layout_mode = 0
+[node name="Buttons" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -165.0
+offset_top = 252.0
+offset_right = 165.0
+offset_bottom = 632.0
+grow_horizontal = 2
+theme_override_constants/separation = 18
 
 [node name="Fight" type="Button" parent="Buttons"]
-layout_mode = 0
-offset_left = 68.571
-offset_top = 319.286
-offset_right = 368.81
-offset_bottom = 362.857
+custom_minimum_size = Vector2(330, 48)
+layout_mode = 2
 focus_neighbor_top = NodePath("../Quit")
 focus_neighbor_bottom = NodePath("../VersusAI")
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 0.87, 0.56, 1)
-theme_override_colors/font_focus_color = Color(1, 0.87, 0.56, 1)
-theme_override_colors/font_pressed_color = Color(1, 0.87, 0.56, 1)
-theme_override_colors/font_hover_pressed_color = Color(1, 0.87, 0.56, 1)
-theme_override_font_sizes/font_size = 25
-theme_override_styles/normal = SubResource("blue")
-theme_override_styles/hover = SubResource("gold")
-theme_override_styles/pressed = SubResource("pressed")
-theme_override_styles/focus = SubResource("gold")
+theme_type_variation = &"LogoButton"
 text = "LOCAL 2-PLAYER"
 
 [node name="VersusAI" type="Button" parent="Buttons"]
-layout_mode = 0
-offset_left = 68.571
-offset_top = 374.048
-offset_right = 368.81
-offset_bottom = 417.619
+custom_minimum_size = Vector2(330, 48)
+layout_mode = 2
 focus_neighbor_top = NodePath("../Fight")
 focus_neighbor_bottom = NodePath("../Training")
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 0.87, 0.56, 1)
-theme_override_colors/font_focus_color = Color(1, 0.87, 0.56, 1)
-theme_override_colors/font_pressed_color = Color(1, 0.87, 0.56, 1)
-theme_override_colors/font_hover_pressed_color = Color(1, 0.87, 0.56, 1)
-theme_override_font_sizes/font_size = 25
-theme_override_styles/normal = SubResource("blue")
-theme_override_styles/hover = SubResource("gold")
-theme_override_styles/pressed = SubResource("pressed")
-theme_override_styles/focus = SubResource("gold")
+theme_type_variation = &"LogoButton"
 text = "VERSUS AI"
 
 [node name="Training" type="Button" parent="Buttons"]
-layout_mode = 0
-offset_left = 68.571
-offset_top = 428.81
-offset_right = 368.81
-offset_bottom = 472.381
+custom_minimum_size = Vector2(330, 48)
+layout_mode = 2
 focus_neighbor_top = NodePath("../VersusAI")
 focus_neighbor_bottom = NodePath("../CharacterSelect")
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 0.87, 0.56, 1)
-theme_override_colors/font_focus_color = Color(1, 0.87, 0.56, 1)
-theme_override_colors/font_pressed_color = Color(1, 0.87, 0.56, 1)
-theme_override_colors/font_hover_pressed_color = Color(1, 0.87, 0.56, 1)
-theme_override_font_sizes/font_size = 25
-theme_override_styles/normal = SubResource("blue")
-theme_override_styles/hover = SubResource("gold")
-theme_override_styles/pressed = SubResource("pressed")
-theme_override_styles/focus = SubResource("gold")
+theme_type_variation = &"LogoButton"
 text = "TRAINING MODE"
 
 [node name="CharacterSelect" type="Button" parent="Buttons"]
-layout_mode = 0
-offset_left = 68.571
-offset_top = 483.571
-offset_right = 368.81
-offset_bottom = 527.143
+custom_minimum_size = Vector2(330, 48)
+layout_mode = 2
 focus_neighbor_top = NodePath("../Training")
 focus_neighbor_bottom = NodePath("../Controls")
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 0.87, 0.56, 1)
-theme_override_colors/font_focus_color = Color(1, 0.87, 0.56, 1)
-theme_override_colors/font_pressed_color = Color(1, 0.87, 0.56, 1)
-theme_override_colors/font_hover_pressed_color = Color(1, 0.87, 0.56, 1)
-theme_override_font_sizes/font_size = 25
-theme_override_styles/normal = SubResource("blue")
-theme_override_styles/hover = SubResource("gold")
-theme_override_styles/pressed = SubResource("pressed")
-theme_override_styles/focus = SubResource("gold")
+theme_type_variation = &"LogoButton"
 text = "CHARACTER SELECT"
 
 [node name="Controls" type="Button" parent="Buttons"]
-layout_mode = 0
-offset_left = 68.571
-offset_top = 538.333
-offset_right = 368.81
-offset_bottom = 581.905
+custom_minimum_size = Vector2(330, 48)
+layout_mode = 2
 focus_neighbor_top = NodePath("../CharacterSelect")
 focus_neighbor_bottom = NodePath("../Quit")
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 0.87, 0.56, 1)
-theme_override_colors/font_focus_color = Color(1, 0.87, 0.56, 1)
-theme_override_colors/font_pressed_color = Color(1, 0.87, 0.56, 1)
-theme_override_colors/font_hover_pressed_color = Color(1, 0.87, 0.56, 1)
-theme_override_font_sizes/font_size = 25
-theme_override_styles/normal = SubResource("blue")
-theme_override_styles/hover = SubResource("gold")
-theme_override_styles/pressed = SubResource("pressed")
-theme_override_styles/focus = SubResource("gold")
+theme_type_variation = &"LogoButton"
 text = "OPTIONS"
 
 [node name="Quit" type="Button" parent="Buttons"]
-layout_mode = 0
-offset_left = 68.571
-offset_top = 593.095
-offset_right = 368.81
-offset_bottom = 636.667
+custom_minimum_size = Vector2(330, 48)
+layout_mode = 2
 focus_neighbor_top = NodePath("../Controls")
 focus_neighbor_bottom = NodePath("../Fight")
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 0.87, 0.56, 1)
-theme_override_colors/font_focus_color = Color(1, 0.87, 0.56, 1)
-theme_override_colors/font_pressed_color = Color(1, 0.87, 0.56, 1)
-theme_override_colors/font_hover_pressed_color = Color(1, 0.87, 0.56, 1)
-theme_override_font_sizes/font_size = 25
-theme_override_styles/normal = SubResource("red")
-theme_override_styles/hover = SubResource("gold")
-theme_override_styles/pressed = SubResource("pressed")
-theme_override_styles/focus = SubResource("gold")
+theme_type_variation = &"LogoButton"
 text = "QUIT GAME"
+
+[node name="Version" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = -32.0
+offset_right = 360.0
+offset_bottom = -8.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.75, 0.73, 0.77, 0.8)
+theme_override_font_sizes/font_size = 14
+text = "© 2026 BRAWLBROS TEAM"
+
+[node name="Hints" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("hints")
+
+[node name="Row" type="HBoxContainer" parent="Hints"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 9
+
+[node name="Key0" type="Label" parent="Hints/Row"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("key")
+text = "W / S"
+
+[node name="What0" type="Label" parent="Hints/Row"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Navigate   "
+
+[node name="Key1" type="Label" parent="Hints/Row"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("key")
+text = "ENTER"
+
+[node name="What1" type="Label" parent="Hints/Row"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Select   "
+
+[node name="Key2" type="Label" parent="Hints/Row"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("key")
+text = "ESC"
+
+[node name="What2" type="Label" parent="Hints/Row"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Back"
 
 [node name="ControlsPanel" type="ColorRect" parent="."]
 visible = false
@@ -214,7 +217,7 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-color = Color(0.04, 0.03, 0.08, 0.6)
+color = Color(0.02, 0.015, 0.03, 0.72)
 
 [node name="Center" type="CenterContainer" parent="ControlsPanel"]
 layout_mode = 1
@@ -224,35 +227,38 @@ anchor_bottom = 1.0
 
 [node name="Panel" type="PanelContainer" parent="ControlsPanel/Center"]
 layout_mode = 2
+theme_override_styles/panel = SubResource("options")
 
 [node name="Box" type="VBoxContainer" parent="ControlsPanel/Center/Panel"]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 17
 
 [node name="Fullscreen" type="Button" parent="ControlsPanel/Center/Panel/Box"]
 layout_mode = 2
 size_flags_horizontal = 4
+custom_minimum_size = Vector2(290, 40)
+theme_type_variation = &"LogoButton"
 theme_override_font_sizes/font_size = 19
-text = "Fullscreen:  Off"
+text = "FULLSCREEN:  OFF"
 
 [node name="Table" type="GridContainer" parent="ControlsPanel/Center/Panel/Box"]
 layout_mode = 2
 theme_override_constants/h_separation = 48
-theme_override_constants/v_separation = 2
+theme_override_constants/v_separation = 1
 columns = 3
 [node name="R0C0" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.8, 0.48, 1)
+theme_override_colors/font_color = Color(1, 0.36, 0.46, 1)
 text = ""
 
 [node name="R0C1" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.8, 0.48, 1)
+theme_override_colors/font_color = Color(1, 0.36, 0.46, 1)
 text = "Player 1"
 
 [node name="R0C2" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.8, 0.48, 1)
+theme_override_colors/font_color = Color(1, 0.36, 0.46, 1)
 text = "Player 2"
 
 [node name="R1C0" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
@@ -557,7 +563,7 @@ text = "Esc"
 
 [node name="Hint" type="Label" parent="ControlsPanel/Center/Panel/Box"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.8, 0.48, 1)
+theme_override_colors/font_color = Color(1, 0.36, 0.46, 1)
 theme_override_font_sizes/font_size = 17
 text = "Jumping avoids lower hits. High in a jump, middle hits and ultimates miss too. A sidestep avoids any attack except each fighter's homing skill.
 Light and heavy attacks stun on the third hit in a row. Only lower hits reach someone on the floor."
@@ -566,4 +572,7 @@ horizontal_alignment = 1
 [node name="Close" type="Button" parent="ControlsPanel/Center/Panel/Box"]
 layout_mode = 2
 size_flags_horizontal = 4
-text = "Back"
+custom_minimum_size = Vector2(230, 40)
+theme_type_variation = &"LogoButton"
+theme_override_font_sizes/font_size = 21
+text = "BACK"

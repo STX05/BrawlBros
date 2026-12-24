@@ -61,6 +61,13 @@ def mix(a, b, t):
     return Slerp([0, 1], R.concatenate([a, b]))(t)
 
 
+def above_floor(y, least, room=.03):
+    """y, but never below `least`, easing in over the last centimetres."""
+    if y > least + room:
+        return y
+    return least + room * np.exp((y - least - room) / room)
+
+
 def deg(x):
     return np.radians(x)
 
@@ -80,11 +87,16 @@ class Solver:
         self.arm = {s: [np.linalg.norm(joints[s + "LowerArm"] - joints[s + "UpperArm"]), np.linalg.norm(joints[s + "Hand"] - joints[s + "LowerArm"])] for s in ("Left", "Right")}
         self.leg = {s: [np.linalg.norm(joints[s + "LowerLeg"] - joints[s + "UpperLeg"]), np.linalg.norm(joints[s + "Foot"] - joints[s + "LowerLeg"])] for s in ("Left", "Right")}
 
-    def limb(self, a, b, root, target, pole, lengths):
+    def limb(self, a, b, root, target, pole, lengths, soft=.05):
         """Two-bone IK. Returns the two world rotations and the end point."""
         l1, l2 = lengths
         to = target - root
-        dist = np.clip(np.linalg.norm(to), abs(l1 - l2) + .02, (l1 + l2) * .998)
+        dist = np.linalg.norm(to)
+        # Slows down just before the limb is straight, or the elbow and knee would snap.
+        whole, room = l1 + l2, (l1 + l2) * soft
+        if dist > whole - room:
+            dist = whole - room * np.exp(-(dist - whole + room) / room)
+        dist = np.clip(dist, abs(l1 - l2) + .02, whole * .998)
         t = unit(to)
         p = pole - t * (pole @ t)
         p = unit(p) if np.linalg.norm(p) > 1e-4 else unit(np.cross(t, [1, 0, 0]))
@@ -118,7 +130,7 @@ class Solver:
         return base
 
     def solve(self, p, weapon=None):
-        """Returns {bone: world rotation}, hips position."""
+        """Returns {bone: world rotation}, hips position, hands and feet seen from their shoulder and hip."""
         j, rot, pos = self.j, {}, {}
         hips = R.from_euler("YXZ", [-p["yaw"], p["pitch"], -p["roll"]], degrees=True)
         rot["Hips"] = hips
@@ -204,6 +216,7 @@ class Solver:
                 elif weapon in ("dual", "laptop"):
                     rot["LeftGrip"] = frame(arm_face.apply(vec(p["lwd"])), arm_face.apply(vec(p["lwu"])))
 
+        feet = {}
         for s, k, yk, hk in (("Left", "L", "LY", "LH"), ("Right", "R", "RY", "RH")):
             hip = place(s + "UpperLeg")
             ankle, toe = j[s + "Foot"], j[s + "Toes"]
@@ -212,49 +225,33 @@ class Solver:
             spot = vec(p[k + "F"])
             flat = np.array([0, ankle[1], 0]) + spot
             ball = flat + turn.apply(toe - ankle)
-            ground = ball - tilt.apply(toe - ankle)
+            ground = ball - tilt.apply(toe - ankle) if p[hk] > 0 else flat          # toes up: stays on the heel
             free = hip + face.apply(vec(p[k + "L"])) * sum(self.leg[s])
             b = p[k + "b"]
             target = ground * (1 - b) + free * b
+            if b > 0:
+                target[1] += (above_floor(target[1], ankle[1]) - target[1]) * min(b * 3, 1)
             pole = mix(turn, turn * face, b).apply(vec(p[k + "K"]))
-            ra, rb, end = self.limb(s + "UpperLeg", s + "LowerLeg", hip, target, pole, self.leg[s])
+            ra, rb, end = self.limb(s + "UpperLeg", s + "LowerLeg", hip, target, pole, self.leg[s], .02)
             rot[s + "UpperLeg"], rot[s + "LowerLeg"] = ra, rb
+            feet[s + "Foot"] = end - hip
             loose = rb * R.from_euler("X", p[hk] + 12, degrees=True)
-            rot[s + "Foot"] = mix(tilt, loose, b)
+            foot = mix(tilt, loose, b)
+            low = end[1] + foot.apply(toe - ankle)[1] - toe[1]
+            if b > 0 and low < 0:                                 # toes through the floor: flatten the foot
+                flat_low = end[1] + turn.apply(toe - ankle)[1] - toe[1]
+                foot = mix(foot, turn, np.clip(low / min(low - flat_low, -1e-6), 0, 1))
+            rot[s + "Foot"] = foot
             lift = np.clip(p[hk], 0, 55) * (1 - b)
             rot[s + "Toes"] = rot[s + "Foot"] * R.from_euler("X", -lift, degrees=True)
-        return rot, pos["Hips"]
+        ends = {s + "Hand": pos[s + "Hand"] - pos[s + "UpperArm"] for s in ("Left", "Right")}
+        return rot, pos["Hips"], {**ends, **feet}
 
     def local(self, p, weapon=None):
-        """Local quaternions (bones x 4) and the hips translation."""
-        rot, hips = self.solve(p, weapon)
+        """Local quaternions (bones x 4), the hips translation, and the ends from solve()."""
+        rot, hips, ends = self.solve(p, weapon)
         out = np.zeros((len(BONES), 4))
         for i, (bone, parent) in enumerate(BONES):
             out[i] = (rot[parent].inv() * rot[bone] if parent else rot[bone]).as_quat()
-        return out, hips
+        return out, hips, ends
 
-
-def blend(a, b, t):
-    out = {}
-    for k in DEFAULT:
-        x, y = np.asarray(a[k], float), np.asarray(b[k], float)
-        out[k] = x + (y - x) * t
-    return out
-
-
-EASE = {
-    "s": lambda t: t * t * (3 - 2 * t),
-    "o": lambda t: 1 - (1 - t) ** 3,
-    "i": lambda t: t * t,
-    "l": lambda t: t,
-}
-
-
-def sample(keys, t):
-    """keys: [(time, pose, ease used to arrive)]."""
-    if t <= keys[0][0]:
-        return blend(keys[0][1], keys[0][1], 0)
-    for (t0, a, _), (t1, b, e) in zip(keys[:-1], keys[1:]):
-        if t <= t1:
-            return blend(a, b, EASE[e]((t - t0) / max(t1 - t0, 1e-6)))
-    return blend(keys[-1][1], keys[-1][1], 0)

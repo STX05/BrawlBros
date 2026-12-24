@@ -2,7 +2,7 @@ extends Node
 ## Visual check of the 3D version: plays a scripted match and saves chosen frames as one picture.
 ## godot --path . --fixed-fps 60 --disable-vsync res://tests/strip_3d.tscn -- \
 ##   out=C:/tmp/a.png p1=0 p2=1 gap=200 keys=100:p1_light:3,130:p1_heavy:3 shots=104,108,112
-## keys = frame:action:held_frames, counted from the moment "FIGHT!" shows.
+## stage=1 fights in the second stage. keys = frame:action:held_frames, counted from the moment "FIGHT!" shows.
 
 var _args: Dictionary[String, String] = {}
 var _shots: Array[Image] = []
@@ -17,6 +17,7 @@ func _ready() -> void:
 	get_tree().debug_collisions_hint = _args.has("boxes")
 	Game.picks = [int(_args.get("p1", "0")), int(_args.get("p2", "0"))]
 	Game.vs_ai = _args.has("ai")
+	Game.stage = int(_args.get("stage", "0"))
 	_match = load("res://scenes/3d/match_3d.tscn").instantiate()
 	add_child(_match)
 

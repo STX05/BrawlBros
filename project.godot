@@ -487,6 +487,10 @@ p1_heavy={
 2d_physics/layer_5="projectile"
 3d_physics/layer_5="projectile_3d"
 
+[physics]
+
+common/physics_interpolation=true
+
 [rendering]
 
 renderer/rendering_method="gl_compatibility"

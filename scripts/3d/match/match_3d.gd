@@ -43,6 +43,7 @@ var _backdrop: Node3D
 func _ready() -> void:
 	pause_menu.chosen.connect(_on_menu_choice)
 	result_screen.chosen.connect(_on_menu_choice)
+	add_child((load(Game.STAGES[Game.stage]["scene"]) as PackedScene).instantiate())
 	for player: int in 2:
 		_spawn_fighter(player)
 	fighters[0].opponent = fighters[1]

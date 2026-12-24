@@ -36,7 +36,7 @@ func _ready() -> void:
 func _test_models() -> void:
 	var clips: Array[StringName] = [&"idle", &"walk", &"walk_back", &"run", &"crouch", &"jump_rise", &"jump_apex",
 		&"jump_fall", &"block", &"block_hit", &"hitstun", &"launched", &"lying", &"get_up", &"victory", &"backdash", &"block_low", &"block_low_hit",
-		&"ultimate_pose", &"ultimate", &"step_left", &"step_right", &"roll_back", &"roll_forward", &"rising_kick"]
+		&"ultimate_pose", &"ultimate", &"step_left", &"step_right", &"roll_back", &"roll_forward", &"rising_kick", &"land"]
 	for id: int in _wanted_fighters():
 		await _begin(id, id, false)
 		var data: FighterData = _a.data
@@ -71,7 +71,33 @@ func _test_models() -> void:
 		_check("%s stays on the fight plane" % data.display_name, _a.position.z == 0.0)
 		var ahead: Vector3 = _a.model.global_basis.z
 		_check("%s faces the opponent" % data.display_name, ahead.x > 0.8 and _b.model.global_basis.z.x < -0.8)
+		var jump: float = await _worst_jump([&"run", &"lying", &"crouch", clips_of(moves)[0], &"jump_apex", clips_of(moves)[1], &"idle"])
+		_check("%s never jumps from one clip to the next (%.3f m)" % [data.display_name, jump], jump < 0.02)
 		await _end()
+
+func clips_of(moves: Array[MoveData]) -> Array[StringName]:
+	var names: Array[StringName] = []
+	for move: MoveData in moves:
+		if move:
+			names.append(Fighter3D.clip_name_of(move))
+	return names
+
+
+## Swaps clips every few frames, also in the middle of a blend. How far a hand,
+## foot or the head moves at the worst swap.
+func _worst_jump(names: Array[StringName]) -> float:
+	var worst: float = 0.0
+	var bones: Array[StringName] = [&"LeftHand", &"RightHand", &"LeftFoot", &"RightFoot", &"Head"]
+	for wanted: StringName in names:
+		var before: Array[Vector3] = []
+		for bone: StringName in bones:
+			before.append(_a.model.bone_position(bone))
+		_a.model._show(wanted)
+		for i: int in bones.size():
+			worst = maxf(worst, before[i].distance_to(_a.model.bone_position(bones[i])))
+		await _frames(3)
+	return worst
+
 
 func _test_controls() -> void:
 	await _begin(0, 0, false)
@@ -1156,9 +1182,13 @@ func _test_menus() -> void:
 	await _click_node(tree.current_scene.get_node(^"Cards").get_child(3) as Control)
 	await _click_node(tree.current_scene.get_node(^"Cards").get_child(1) as Control)
 	_check("both fighters picked", Game.picks[0] == 3 and Game.picks[1] == 1)
+	var stage: Button = tree.current_scene.get_node(^"Stage")
+	await _click("Stage")
+	_check("the stage button picks the next stage", Game.stage == 1 and stage.text.contains(Game.STAGES[1]["name"]))
 	await _snap("menu_select")
 	await _click("Fight")
 	await _until(func() -> bool: return _scene_is("Match3D"), 60)
+	_check("the fight is on the picked stage", not _current_match().find_children("*", "Cage3D", false, false).is_empty())
 	_check("match starts in 2P", _scene_is("Match3D") and _current_match().fighters[1].controller is PlayerController)
 	await _until(func() -> bool: return _current_match().fighting, 300)
 	await _tap("pause")

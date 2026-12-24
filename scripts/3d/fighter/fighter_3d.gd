@@ -222,6 +222,7 @@ func reset(start_x: float, new_facing: int) -> void:
 	controller.clear()
 	_enter(State.IDLE, data.idle, &"idle")
 	_update_look(0.0)
+	reset_physics_interpolation()
 	health_changed.emit(health, MAX_HEALTH)
 	meter_changed.emit(meter)
 
@@ -837,6 +838,7 @@ func _start_move(new_move: MoveData) -> void:
 		effect_requested.emit(move.effect, position + Vector3(0, 110.0 * M, 0))
 	if move.escape_distance > 0.0:
 		move_and_collide(-heading * move.escape_distance * M)
+		reset_physics_interpolation()          # gone at once, not a blur across the ring
 	var clip: StringName = clip_name_of(move) + HitHeight.SUFFIX[hit_height]
 	_enter(ATTACK_STATES[_action], move.clip, clip if model.has_clip(clip) else clip_name_of(move))
 	hitbox.arm(move, hit_height)
@@ -1130,7 +1132,7 @@ static func clip_name_of(wanted: MoveData) -> StringName:
 
 func _update_look(delta: float) -> void:
 	model.face(heading, facing, delta)
-	model.set_striking(is_attacking() and move.is_active(model.step), hit_height, delta)
+	model.set_striking(is_attacking() and move.is_active(model.step), hit_height)
 	# Blink while protected after getting up; vanish in the smoke.
 	var hidden: bool = is_attacking() and move.escape_distance > 0.0 and model.step == 0
 	model.visible = not hidden and (_grace <= 0.0 or fmod(_grace, 0.12) < 0.07)

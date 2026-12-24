@@ -18,14 +18,23 @@ const ROSTER_PATHS: Array[String] = [
 	"res://assets/fighters/abumeshal.tres",
 ]
 
+## Where to fight. The picture is what character select shows.
+const STAGES: Array[Dictionary] = [
+	{"name": "Temple Courtyard", "scene": "res://scenes/3d/arena_3d.tscn", "picture": "res://assets/ui/stage_courtyard.png"},
+	{"name": "Brawl Arena", "scene": "res://scenes/3d/arena_cage.tscn", "picture": "res://assets/ui/stage_cage.png"},
+]
+
 var roster: Array[FighterData] = []
 var picks: Array[int] = [0, 1]
+var stage: int = 0
 var vs_ai: bool = true
 ## Practice against a fighter who stands still.
 var training: bool = false
 
 
 func _ready() -> void:
+	# Only fighters, projectiles and the fight camera ask to be drawn between ticks.
+	get_tree().root.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	for path: String in ROSTER_PATHS:
 		if ResourceLoader.exists(path):
 			roster.append(load(path))

@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/3d/minecraft/arrow.glb" id="1"]
+[ext_resource type="Material" path="res://assets/3d/minecraft/item.tres" id="2"]
+[ext_resource type="Texture2D" path="res://assets/3d/soft_dot.tres" id="3"]
+
+[sub_resource type="StandardMaterial3D" id="streak"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("3")
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="Gradient" id="fade"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(0.85, 0.95, 1, 0.55, 0.5, 0.8, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="ramp"]
+gradient = SubResource("fade")
+
+[sub_resource type="ParticleProcessMaterial" id="trail"]
+direction = Vector3(-1, 0, 0)
+spread = 4.0
+initial_velocity_max = 0.2
+gravity = Vector3(0, 0, 0)
+scale_min = 0.5
+color_ramp = SubResource("ramp")
+
+[sub_resource type="QuadMesh" id="dot"]
+size = Vector2(0.1, 0.1)
+
+[node name="Arrow" type="Node3D"]
+
+[node name="Arrow" parent="." instance=ExtResource("1")]
+transform = Transform3D(1.00000, -0.00000, 0.00000, 0.00000, 1.00000, 0.00000, -0.00000, 0.00000, 1.00000, 0, 0, 0)
+
+[node name="arrow" parent="Arrow" index="0"]
+material_override = ExtResource("2")
+
+[node name="Streak" type="GPUParticles3D" parent="Arrow"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 0, 0)
+material_override = SubResource("streak")
+cast_shadow = 0
+amount = 14
+lifetime = 0.14
+visibility_aabb = AABB(-3, -3, -3, 6, 6, 6)
+process_material = SubResource("trail")
+draw_pass_1 = SubResource("dot")
+
+[editable path="Arrow"]

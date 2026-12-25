@@ -1,0 +1,499 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/3d/ultimates/rabaa_scene.gd" id="main"]
+[ext_resource type="PackedScene" path="res://scenes/3d/summons/elder_dragon.tscn" id="elder_dragon"]
+
+[sub_resource type="Environment" id="air"]
+background_mode = 1
+background_color = Color(0.008, 0.004, 0.014, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.62, 0.45, 0.85, 1)
+ambient_light_energy = 0.05
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.02, 0.008, 0.035, 1)
+fog_depth_begin = 9.0
+fog_depth_end = 20.0
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(0.055, 0.045, 0.07, 1)
+metallic = 0.2
+roughness = 0.55
+
+[sub_resource type="PlaneMesh" id="mesh2"]
+size = Vector2(50, 50)
+
+[sub_resource type="StandardMaterial3D" id="mat3"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.75, 0.2, 1, 0.55)
+metallic = 0
+roughness = 0.6
+
+[sub_resource type="TorusMesh" id="mesh4"]
+inner_radius = 3.5500000000000003
+outer_radius = 3.65
+rings = 72
+ring_segments = 4
+
+[sub_resource type="TorusMesh" id="mesh5"]
+inner_radius = 3.325
+outer_radius = 3.375
+rings = 72
+ring_segments = 4
+
+[sub_resource type="TorusMesh" id="mesh6"]
+inner_radius = 4.97
+outer_radius = 5.03
+rings = 72
+ring_segments = 4
+
+[sub_resource type="StandardMaterial3D" id="mat7"]
+albedo_color = Color(0.07, 0.055, 0.09, 1)
+metallic = 0
+roughness = 0.95
+
+[sub_resource type="CylinderMesh" id="mesh8"]
+top_radius = 0.0
+bottom_radius = 0.81
+height = 2.86
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh9"]
+top_radius = 0.0
+bottom_radius = 1.05
+height = 2.4
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh10"]
+top_radius = 0.0
+bottom_radius = 0.97
+height = 3.76
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh11"]
+top_radius = 0.0
+bottom_radius = 0.63
+height = 3.61
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh12"]
+top_radius = 0.0
+bottom_radius = 1.0
+height = 4.03
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh13"]
+top_radius = 0.0
+bottom_radius = 0.53
+height = 1.93
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh14"]
+top_radius = 0.0
+bottom_radius = 0.68
+height = 3.32
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh15"]
+top_radius = 0.0
+bottom_radius = 0.96
+height = 4.76
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh16"]
+top_radius = 0.0
+bottom_radius = 0.79
+height = 4.68
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh17"]
+top_radius = 0.0
+bottom_radius = 0.96
+height = 1.82
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh18"]
+top_radius = 0.0
+bottom_radius = 0.91
+height = 2.6
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh19"]
+top_radius = 0.0
+bottom_radius = 0.98
+height = 2.73
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh20"]
+top_radius = 0.0
+bottom_radius = 0.47
+height = 3.64
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh21"]
+top_radius = 0.0
+bottom_radius = 0.64
+height = 4.55
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh22"]
+top_radius = 0.0
+bottom_radius = 0.81
+height = 3.79
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh23"]
+top_radius = 0.0
+bottom_radius = 0.59
+height = 4.05
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh24"]
+top_radius = 0.0
+bottom_radius = 0.8
+height = 3.01
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh25"]
+top_radius = 0.0
+bottom_radius = 0.86
+height = 3.19
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh26"]
+top_radius = 0.0
+bottom_radius = 1.03
+height = 3.9
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh27"]
+top_radius = 0.0
+bottom_radius = 0.67
+height = 2.66
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh28"]
+top_radius = 0.0
+bottom_radius = 0.89
+height = 3.54
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh29"]
+top_radius = 0.0
+bottom_radius = 0.87
+height = 3.08
+radial_segments = 6
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="sqA"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="Gradient" id="p30g"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(1, 0.6, 0.9, 0.8, 0.7, 0.2, 1, 0.6, 0.2, 0, 0.4, 0)
+
+[sub_resource type="GradientTexture1D" id="p30t"]
+gradient = SubResource("p30g")
+
+[sub_resource type="ParticleProcessMaterial" id="p30m"]
+emission_shape = 3
+emission_box_extents = Vector3(7, 2.5, 6)
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.1
+initial_velocity_max = 0.5
+gravity = Vector3(0, 0.1, 0)
+scale_min = 0.6
+scale_max = 1.2
+color_ramp = SubResource("p30t")
+
+[sub_resource type="QuadMesh" id="p30q"]
+size = Vector2(0.05, 0.05)
+
+[node name="RabaaScene" type="Node3D" node_paths=PackedStringArray("dragons", "lights", "world", "spot", "glow")]
+script = ExtResource("main")
+world = NodePath("World")
+spot = NodePath("World/Spot")
+glow = NodePath("World/Glow")
+environment = SubResource("air")
+sounds = PackedStringArray("dark_wind", "dragon_growl", "dragon_roar", "dragon_breath", "dragon_breath_long", "dragon_blast")
+dragons = [NodePath("World/Dragon0"), NodePath("World/Dragon1"), NodePath("World/Dragon2"), NodePath("World/Dragon3"), NodePath("World/Dragon4")]
+lights = [NodePath("World/Key"), NodePath("World/Rim")]
+
+[node name="World" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0, 0)
+
+[node name="Floor" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("mat1")
+cast_shadow = 0
+mesh = SubResource("mesh2")
+
+[node name="Ring0" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 0.25, -0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("mat3")
+cast_shadow = 0
+mesh = SubResource("mesh4")
+
+[node name="Ring1" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 0.25, -0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("mat3")
+cast_shadow = 0
+mesh = SubResource("mesh5")
+
+[node name="Ring2" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 0.25, -0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("mat3")
+cast_shadow = 0
+mesh = SubResource("mesh6")
+
+[node name="Spire0" type="MeshInstance3D" parent="World"]
+transform = Transform3D(0.9652, 0.24056, 0.10256, -0.23523, 0.97, -0.0614, -0.11425, 0.035139, 0.99283, 10.336, 1.3289, 0.35135)
+material_override = SubResource("mat7")
+cast_shadow = 0
+mesh = SubResource("mesh8")
+
+[node name="Spire1" type="MeshInstance3D" parent="World"]
+transform = Transform3D(0.25422, -0.011118, 0.96708, -0.011555, 0.99983, 0.014531, -0.96708, -0.014868, 0.25404, 8.6664, 1.0984, 3.7172)
+material_override = SubResource("mat7")
+cast_shadow = 0
+mesh = SubResource("mesh9")
+
+[node name="Spire2" type="MeshInstance3D" parent="World"]
+transform = Transform3D(0.39483, -0.022709, 0.91847, 0.083664, 0.99643, -0.011328, -0.91494, 0.081316, 0.39532, 7.161, 1.7793, 5.5859)
+material_override = SubResource("mat7")
+cast_shadow = 0
+mesh = SubResource("mesh10")
+
+[node name="Spire3" type="MeshInstance3D" parent="World"]
+transform = Transform3D(0.2126, -0.21933, 0.95221, -0.012969, 0.97376, 0.22719, -0.97705, -0.06065, 0.20418, 7.1442, 1.7049, 8.3988)
+material_override = SubResource("mat7")
+cast_shadow = 0
+mesh = SubResource("mesh11")
+
+[node name="Spire4" type="MeshInstance3D" parent="World"]
+transform = Transform3D(0.30887, -0.040476, 0.95024, -0.027024, 0.99832, 0.051308, -0.95072, -0.041527, 0.30725, 3.6521, 1.914, 10.812)
+material_override = SubResource("mat7")
+cast_shadow = 0
+mesh = SubResource("mesh12")
+
+[node name="Spire5" type="MeshInstance3D" parent="World"]
+transform = Transform3D(0.058465, -0.13591, 0.989, -0.030894, 0.98997, 0.13787, -0.99781, -0.038615, 0.05368, 0.10497, 0.86567, 11.412)
+material_override = SubResource("mat7")
+cast_shadow = 0
+mesh = SubResource("mesh13")
+
+[node name="Spire6" type="MeshInstance3D" parent="World"]
+transform = Transform3D(0.60369, -0.082792, 0.79291, 0.041052, 0.9965, 0.072794, -0.79616, -0.011395, 0.60498, -2.2015, 1.5623, 9.3064)
+material_override = SubResource("mat7")
+cast_shadow = 0
+mesh = SubResource("mesh14")
+
+[node name="Spire7" type="MeshInstance3D" parent="World"]
+transform = Transform3D(0.45317, 0.28479, 0.84471, -0.1592, 0.95822, -0.23765, -0.87709, -0.026784, 0.47958, -5.7047, 2.2792, 9.1496)
+material_override = SubResource("mat7")
+cast_shadow = 0
+mesh = SubResource("mesh15")
+
+[node name="Spire8" type="MeshInstance3D" parent="World"]
+transform = Transform3D(0.9386, -0.11904, 0.32381, 0.16047, 0.98152, -0.1043, -0.30541, 0.14986, 0.94035, -8.6783, 2.238, 7.8275)
+material_override = SubResource("mat7")
+cast_shadow = 0
+mesh = SubResource("mesh16")
+
+[node name="Spire9" type="MeshInstance3D" parent="World"]
+transform = Transform3D(0.98449, -0.11245, 0.13464, 0.1422, 0.96103, -0.23709, -0.10274, 0.25255, 0.96211, -8.3958, 0.80788, 4.4706)
+material_override = SubResource("mat7")
+cast_shadow = 0
+mesh = SubResource("mesh17")
+
+[node name="Spire10" type="MeshInstance3D" parent="World"]
+transform = Transform3D(0.99673, -0.043262, 0.06821, 0.055016, 0.98191, -0.18116, -0.059139, 0.18432, 0.98108, -8.8495, 1.1996, 2.0439)
+material_override = SubResource("mat7")
+cast_shadow = 0
+mesh = SubResource("mesh18")
+
+[node name="Spire11" type="MeshInstance3D" parent="World"]
+transform = Transform3D(0.72039, -0.0080472, 0.69352, 0.23459, 0.94382, -0.23273, -0.65269, 0.33035, 0.68181, -10.899, 1.2626, -0.069943)
+material_override = SubResource("mat7")
+cast_shadow = 0
+mesh = SubResource("mesh19")
+
+[node name="Spire12" type="MeshInstance3D" parent="World"]
+transform = Transform3D(0.79571, -0.13121, 0.5913, 0.053369, 0.98764, 0.14735, -0.60333, -0.085688, 0.79288, -8.3695, 1.7196, -2.8651)
+material_override = SubResource("mat7")
+cast_shadow = 0
+mesh = SubResource("mesh20")
+
+[node name="Spire13" type="MeshInstance3D" parent="World"]
+transform = Transform3D(0.14823, 0.2286, 0.96217, -0.058195, 0.97325, -0.22227, -0.98724, -0.023045, 0.15757, -7.2419, 2.1752, -4.8857)
+material_override = SubResource("mat7")
+cast_shadow = 0
+mesh = SubResource("mesh21")
+
+[node name="Spire14" type="MeshInstance3D" parent="World"]
+transform = Transform3D(0.55406, -0.096665, 0.82685, 0.21358, 0.9765, -0.028956, -0.80461, 0.19264, 0.56168, -6.1975, 1.7946, -8.182)
+material_override = SubResource("mat7")
+cast_shadow = 0
+mesh = SubResource("mesh22")
+
+[node name="Spire15" type="MeshInstance3D" parent="World"]
+transform = Transform3D(0.033866, -0.09735, 0.99467, 0.010276, 0.99523, 0.097054, -0.99937, 0.0069343, 0.034704, -3.4782, 1.9245, -9.3541)
+material_override = SubResource("mat7")
+cast_shadow = 0
+mesh = SubResource("mesh23")
+
+[node name="Spire16" type="MeshInstance3D" parent="World"]
+transform = Transform3D(0.55399, -0.22758, 0.80081, 0.062783, 0.97059, 0.2324, -0.83015, -0.078472, 0.55199, -0.55654, 1.4059, -8.6187)
+material_override = SubResource("mat7")
+cast_shadow = 0
+mesh = SubResource("mesh24")
+
+[node name="Spire17" type="MeshInstance3D" parent="World"]
+transform = Transform3D(0.43375, -0.11561, 0.89359, 0.11576, 0.99067, 0.071982, -0.89357, 0.072221, 0.44308, 1.5996, 1.4926, -10.486)
+material_override = SubResource("mat7")
+cast_shadow = 0
+mesh = SubResource("mesh25")
+
+[node name="Spire18" type="MeshInstance3D" parent="World"]
+transform = Transform3D(0.74955, -0.11376, 0.6521, 0.044938, 0.9916, 0.12132, -0.66042, -0.061635, 0.74836, 3.6784, 1.8492, -7.9876)
+material_override = SubResource("mat7")
+cast_shadow = 0
+mesh = SubResource("mesh26")
+
+[node name="Spire19" type="MeshInstance3D" parent="World"]
+transform = Transform3D(0.88784, 0.074634, 0.45406, -0.059929, 0.99711, -0.046712, -0.45623, 0.014262, 0.88975, 6.7249, 1.2315, -7.0798)
+material_override = SubResource("mat7")
+cast_shadow = 0
+mesh = SubResource("mesh27")
+
+[node name="Spire20" type="MeshInstance3D" parent="World"]
+transform = Transform3D(0.92449, -0.17038, 0.34101, 0.14729, 0.98474, 0.09271, -0.3516, -0.035483, 0.93548, 7.7797, 1.6677, -3.8633)
+material_override = SubResource("mat7")
+cast_shadow = 0
+mesh = SubResource("mesh28")
+
+[node name="Spire21" type="MeshInstance3D" parent="World"]
+transform = Transform3D(0.87953, -0.022367, 0.47532, -0.079623, 0.97789, 0.19335, -0.46913, -0.2079, 0.85831, 8.9102, 1.4399, -2.2895)
+material_override = SubResource("mat7")
+cast_shadow = 0
+mesh = SubResource("mesh29")
+
+[node name="Dragon0" type="Node3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0, 0)
+
+[node name="Body" parent="World/Dragon0" instance=ExtResource("elder_dragon")]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0, 0)
+low = Vector3(0, 0, 0)
+high = Vector3(0, 0, 0)
+breath_time = 1.0
+breath_pitch = 16.0
+flap_speed = 0.8
+
+[node name="Dragon1" type="Node3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0, 0)
+
+[node name="Body" parent="World/Dragon1" instance=ExtResource("elder_dragon")]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0, 0)
+low = Vector3(0, 0, 0)
+high = Vector3(0, 0, 0)
+breath_time = 1.0
+breath_pitch = 16.0
+flap_speed = 0.8
+
+[node name="Dragon2" type="Node3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0, 0)
+
+[node name="Body" parent="World/Dragon2" instance=ExtResource("elder_dragon")]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0, 0)
+low = Vector3(0, 0, 0)
+high = Vector3(0, 0, 0)
+breath_time = 1.0
+breath_pitch = 16.0
+flap_speed = 0.8
+
+[node name="Dragon3" type="Node3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0, 0)
+
+[node name="Body" parent="World/Dragon3" instance=ExtResource("elder_dragon")]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0, 0)
+low = Vector3(0, 0, 0)
+high = Vector3(0, 0, 0)
+breath_time = 1.0
+breath_pitch = 16.0
+flap_speed = 0.8
+
+[node name="Dragon4" type="Node3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0, 0)
+
+[node name="Body" parent="World/Dragon4" instance=ExtResource("elder_dragon")]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0, 0)
+low = Vector3(0, 0, 0)
+high = Vector3(0, 0, 0)
+breath_time = 1.0
+breath_pitch = 16.0
+flap_speed = 0.8
+
+[node name="Ash" type="GPUParticles3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 2, 0)
+material_override = SubResource("sqA")
+cast_shadow = 0
+amount = 60
+lifetime = 4.0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+process_material = SubResource("p30m")
+draw_pass_1 = SubResource("p30q")
+
+[node name="Key" type="DirectionalLight3D" parent="World"]
+transform = Transform3D(0.93969, -0.262, 0.21985, 0, 0.64279, 0.76604, -0.34202, -0.71985, 0.60402, 0, 6, 0)
+light_color = Color(0.85, 0.7, 1, 1)
+light_energy = 0.1
+shadow_enabled = true
+directional_shadow_max_distance = 24.0
+
+[node name="Rim" type="DirectionalLight3D" parent="World"]
+transform = Transform3D(-0.98481, -0.05366, 0.16515, 0, 0.95106, 0.30902, -0.17365, 0.30432, -0.93661, 0, 6, 0)
+light_color = Color(1, 0.42, 0.2, 1)
+light_energy = 0
+
+[node name="Spot" type="SpotLight3D" parent="World"]
+transform = Transform3D(1, -0, 0, 0, 6.1232e-17, 1, -0, -1, 6.1232e-17, 0, 6, 0)
+light_color = Color(0.85, 0.78, 1, 1)
+light_energy = 9.0
+spot_range = 8.0
+spot_angle = 17.0
+
+[node name="Glow" type="OmniLight3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 1.6, 0)
+light_color = Color(1, 0.5, 0.16, 1)
+light_energy = 0.0
+omni_range = 10.0

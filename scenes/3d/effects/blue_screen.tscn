@@ -1,0 +1,90 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="bits"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="StandardMaterial3D" id="glass"]
+shading_mode = 0
+albedo_color = Color(0.02, 0.29, 0.86, 1)
+
+[sub_resource type="StandardMaterial3D" id="case"]
+albedo_color = Color(0.05, 0.055, 0.07, 1)
+metallic = 0.4
+roughness = 0.4
+
+[sub_resource type="BoxMesh" id="frame"]
+material = SubResource("case")
+size = Vector3(1.66, 1.1, 0.14)
+
+[sub_resource type="BoxMesh" id="panel"]
+material = SubResource("glass")
+size = Vector3(1.54, 0.98, 0.16)
+
+[sub_resource type="Gradient" id="bits_g"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(0.8, 0.9, 1, 1, 0.2, 0.5, 1, 0.8, 0, 0.2, 0.8, 0)
+
+[sub_resource type="GradientTexture1D" id="bits_t"]
+gradient = SubResource("bits_g")
+
+[sub_resource type="ParticleProcessMaterial" id="bits_p"]
+emission_shape = 3
+emission_box_extents = Vector3(0.75, 0.5, 0.05)
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.2
+initial_velocity_max = 0.8
+gravity = Vector3(0, 0, 0)
+scale_min = 0.6
+scale_max = 1.2
+color_ramp = SubResource("bits_t")
+
+[sub_resource type="QuadMesh" id="bits_q"]
+size = Vector2(0.06, 0.06)
+
+[node name="BlueScreen" type="Node3D"]
+
+[node name="Frame" type="MeshInstance3D" parent="."]
+mesh = SubResource("frame")
+
+[node name="Panel" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("panel")
+
+[node name="Front" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0.02, 0.085)
+pixel_size = 0.00125
+text = ":(
+Your fighter ran into a problem
+and needs to lie down.   0%"
+font_size = 72
+outline_size = 0
+horizontal_alignment = 0
+
+[node name="Back" type="Label3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.7, 0.02, -0.085)
+pixel_size = 0.00125
+text = ":(
+Your fighter ran into a problem
+and needs to lie down.   0%"
+font_size = 72
+outline_size = 0
+horizontal_alignment = 0
+
+[node name="Bits" type="GPUParticles3D" parent="."]
+material_override = SubResource("bits")
+cast_shadow = 0
+amount = 30
+lifetime = 0.35
+visibility_aabb = AABB(-3, -3, -3, 6, 6, 6)
+process_material = SubResource("bits_p")
+draw_pass_1 = SubResource("bits_q")
+
+[node name="Light" type="OmniLight3D" parent="."]
+light_color = Color(0.25, 0.5, 1, 1)
+light_energy = 1.8
+omni_range = 3.0

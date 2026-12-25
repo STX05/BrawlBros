@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/3d/terminal/cable.gdshader" id="1"]
+
+[sub_resource type="ShaderMaterial" id="look"]
+shader = ExtResource("1")
+
+[sub_resource type="CylinderMesh" id="tube"]
+top_radius = 1.0
+bottom_radius = 1.0
+height = 1.0
+radial_segments = 8
+rings = 48
+
+[node name="Cable" type="Node3D"]
+
+[node name="Cord" type="MeshInstance3D" parent="."]
+material_override = SubResource("look")
+custom_aabb = AABB(-0.4, -0.4, -0.2, 0.8, 0.8, 2.2)
+mesh = SubResource("tube")
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.6)
+light_color = Color(0.25, 1, 0.6, 1)
+light_energy = 1.2
+omni_range = 1.8

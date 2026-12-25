@@ -8,8 +8,13 @@
 [ext_resource type="Script" path="res://scripts/3d/fighter/fighter_look_3d.gd" id="4_alxh8"]
 [ext_resource type="Script" path="res://scripts/resources/anim_clip.gd" id="6_a7s5c"]
 [ext_resource type="Script" path="res://scripts/resources/projectile_data.gd" id="7_gya64"]
-[ext_resource type="Texture2D" path="res://assets/processed/fx/chevy_bolt.png" id="8_ykyre"]
+[ext_resource type="Texture2D" path="res://assets/processed/fx/tow_chain.png" id="8_ykyre"]
 [ext_resource type="Script" path="res://scripts/resources/move_data.gd" id="9_8cqci"]
+[ext_resource type="PackedScene" path="res://scenes/3d/weapons/crowbar.tscn" id="crowbar_scene"]
+[ext_resource type="PackedScene" path="res://scenes/3d/effects/car_hood.tscn" id="car_hood_scene"]
+[ext_resource type="PackedScene" path="res://scenes/3d/effects/fire_aura.tscn" id="fire_aura_scene"]
+[ext_resource type="PackedScene" path="res://scenes/3d/effects/smoke_aura.tscn" id="smoke_aura_scene"]
+[ext_resource type="PackedScene" path="res://scenes/3d/ultimates/sami_scene.tscn" id="scene"]
 
 [sub_resource type="Resource" id="Resource_ykyre"]
 script = ExtResource("6_a7s5c")
@@ -30,7 +35,6 @@ ai_range = Vector2(0, 130)
 damage = 7.0
 knockback = Vector2(540, 0)
 hitstun = 0.34
-hitstop = 0.09
 
 [sub_resource type="Resource" id="Resource_xt3sl"]
 script = ExtResource("6_a7s5c")
@@ -47,8 +51,8 @@ speed = 1250.0
 lifetime = 1.0
 damage = 8.5
 knockback = Vector2(300, 0)
-hitstun = 0.4
-hitstop = 0.08
+hitstun = 0.48
+blockstun = 0.28
 
 [sub_resource type="Resource" id="Resource_l2t6a"]
 script = ExtResource("9_8cqci")
@@ -59,7 +63,6 @@ spawn_steps = PackedInt32Array(2)
 ai_range = Vector2(60, 650)
 knockback = Vector2(300, 0)
 hitstun = 0.4
-hitstop = 0.09
 
 [sub_resource type="Resource" id="Resource_2h6nw"]
 script = ExtResource("6_a7s5c")
@@ -80,7 +83,6 @@ ai_range = Vector2(120, 330)
 damage = 12.5
 knockback = Vector2(480, -500)
 hitstun = 0.4
-hitstop = 0.12
 launches = true
 
 [sub_resource type="Resource" id="Resource_45xsm"]
@@ -102,7 +104,6 @@ ai_range = Vector2(70, 185)
 damage = 8.0
 knockback = Vector2(280, 0)
 hitstun = 0.4
-hitstop = 0.09
 
 [sub_resource type="Resource" id="Resource_mg5ge"]
 script = ExtResource("6_a7s5c")
@@ -113,16 +114,14 @@ fps = 12.0
 [sub_resource type="Resource" id="Resource_a7s5c"]
 script = ExtResource("7_gya64")
 texture = ExtResource("8_ykyre")
-scale = 1.12
-box = Vector2(470, 180)
-spawn_offset = Vector2(-700, -98)
-speed = 2300.0
-lifetime = 0.95
-pierces = true
+box = Vector2(160, 60)
+spawn_offset = Vector2(150, -150)
+speed = 1450.0
+lifetime = 0.8
 damage = 1.0
 knockback = Vector2(1000, -900)
-hitstun = 0.6
-hitstop = 0.24
+hitstun = 0.84
+blockstun = 0.39
 launches = true
 
 [sub_resource type="Resource" id="Resource_gya64"]
@@ -132,37 +131,44 @@ clip = SubResource("Resource_mg5ge")
 meter_cost = 100.0
 invulnerable = true
 projectile = SubResource("Resource_a7s5c")
-spawn_steps = PackedInt32Array(2)
+spawn_steps = PackedInt32Array(4)
 ai_range = Vector2(0, 1100)
 hitstun = 0.6
-hitstop = 0.24
 launches = true
 
 [resource]
 script = ExtResource("4_alxh8")
 model = ExtResource("3_11uf3")
 ultimate = SubResource("Resource_gya64")
+ultimate_scene = ExtResource("scene")
 forward = SubResource("Resource_xnva1")
 back = SubResource("Resource_8cqci")
 dash_forward = SubResource("Resource_qkxtk")
 dash_back = SubResource("Resource_l2t6a")
-homing = &"skill2"
 held = ExtResource("1_e8p8b")
 held_for = Dictionary[StringName, PackedScene]({
+&"crowbar": ExtResource("crowbar_scene"),
 &"dagger_rush": ExtResource("2_4swnm"),
 &"dagger_throw": ExtResource("2_4swnm"),
 &"twin_fang": ExtResource("2_4swnm")
 })
 held_left = ExtResource("1_e8p8b")
 held_left_for = Dictionary[StringName, PackedScene]({
+&"crowbar": null,
 &"dagger_rush": ExtResource("2_4swnm"),
 &"twin_fang": ExtResource("2_4swnm")
 })
 effect_for = Dictionary[StringName, PackedScene]({
+&"burnout": ExtResource("smoke_aura_scene"),
+&"exhaust_kick": ExtResource("fire_aura_scene"),
+&"hood_slide": ExtResource("car_hood_scene"),
 &"ultimate": ExtResource("1_mg5ge"),
 &"ultimate_pose": ExtResource("1_mg5ge")
 })
 effect_bone = Dictionary[StringName, StringName]({
+&"burnout": &"RightFoot",
+&"exhaust_kick": &"RightFoot",
+&"hood_slide": &"Hips",
 &"ultimate": &"RightHand",
 &"ultimate_pose": &"RightHand"
 })
@@ -170,11 +176,18 @@ thrown = Array[StringName]([&"dagger_throw"])
 trail_color = Color(1, 0.8, 0.4, 0.45)
 trail_from = -0.04
 trail_to_for = Dictionary[StringName, float]({
+&"crowbar": 0.75,
 &"dagger_rush": 0.38,
 &"twin_fang": 0.38
 })
 strike_bone = Dictionary[StringName, StringName]({
 &"backhand": &"LeftGrip",
+&"burnout": &"RightFoot",
+&"collar_crusher": &"LeftGrip",
+&"collar_headbutt": &"Head",
+&"exhaust_kick": &"RightFoot",
+&"hood_slide": &"RightFoot",
 &"knuckle_hook": &"LeftGrip",
-&"knuckle_jab": &"LeftGrip"
+&"knuckle_jab": &"LeftGrip",
+&"street_kicks": &"RightFoot"
 })

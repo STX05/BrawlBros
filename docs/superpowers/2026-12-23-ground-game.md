@@ -13,7 +13,8 @@ pause. Agreed on 2026-12-23.
   up = stand, left / right = roll that way and stand, light / heavy = Rising Kick (pushes away) and stand.
 - **Hitting someone on the floor:** only lower attacks, and moves that travel along the floor (`hits_floor`: Sliding
   Tackle, Frost Sweep). Half damage, no stun, no bounce. Middle and upper attacks, grabs and ultimates miss.
-- Rolls are safe, the Rising Kick is safe until it has struck, and standing up keeps its short protection.
+- Rolls are safe, the Rising Kick is safe until it has struck, and nobody is protected
+  once they stand (since 2026-12-24): they can be hit at once, and block at once.
 - The computer uses all of it. The training dummy gets up by itself after a second, and so does anyone once the round is over.
 
 ## Approach

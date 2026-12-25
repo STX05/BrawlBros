@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/3d/terminal/penguin_3d.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/3d/terminal/penguin.glb" id="2"]
+[ext_resource type="Shader" path="res://assets/3d/terminal/penguin.gdshader" id="3"]
+
+[sub_resource type="ShaderMaterial" id="look"]
+shader = ExtResource("3")
+
+[node name="Penguin" type="Node3D" node_paths=PackedStringArray("body", "flippers", "feet")]
+script = ExtResource("1")
+size = 1.0
+thrown = false
+body = NodePath("Penguin")
+flippers = [NodePath("Penguin/FlipperL"), NodePath("Penguin/FlipperR")]
+feet = [NodePath("Penguin/FootL"), NodePath("Penguin/FootR")]
+
+[node name="Penguin" parent="." instance=ExtResource("2")]
+
+[node name="Body" parent="Penguin" index="0"]
+material_override = SubResource("look")
+
+[node name="FlipperL" parent="Penguin" index="1"]
+material_override = SubResource("look")
+
+[node name="FlipperR" parent="Penguin" index="2"]
+material_override = SubResource("look")
+
+[node name="FootL" parent="Penguin" index="3"]
+material_override = SubResource("look")
+
+[node name="FootR" parent="Penguin" index="4"]
+material_override = SubResource("look")
+
+[editable path="Penguin"]

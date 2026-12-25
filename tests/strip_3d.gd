@@ -2,7 +2,7 @@ extends Node
 ## Visual check of the 3D version: plays a scripted match and saves chosen frames as one picture.
 ## godot --path . --fixed-fps 60 --disable-vsync res://tests/strip_3d.tscn -- \
 ##   out=C:/tmp/a.png p1=0 p2=1 gap=200 keys=100:p1_light:3,130:p1_heavy:3 shots=104,108,112
-## stage=1 fights in the second stage. keys = frame:action:held_frames, counted from the moment "FIGHT!" shows.
+## stage=1 fights in the second stage, ultimate=1 lets player 1 use theirs. keys = frame:action:held_frames, counted from the moment "FIGHT!" shows.
 
 var _args: Dictionary[String, String] = {}
 var _shots: Array[Image] = []
@@ -31,6 +31,8 @@ func _physics_process(_delta: float) -> void:
 		_match.fighters[0].position.x = -gap / 2.0 * WorldScale.M
 		_match.fighters[1].position.x = gap / 2.0 * WorldScale.M
 		_match.fighters[0].meter = float(_args.get("meter", "0"))
+		if _args.has("ultimate"):
+			_match.fighters[0].grant_ultimate()
 	for entry: String in _args.get("keys", "").split(",", false):
 		var parts: PackedStringArray = entry.split(":")
 		var start: int = int(parts[0])
@@ -53,7 +55,12 @@ func _process(_delta: float) -> void:
 			_save()
 
 
+## "p1_uj" presses both keys of the pair.
 func _send(action: String, pressed: bool) -> void:
+	if not InputMap.has_action(action):
+		for key: String in action.get_slice("_", 1):
+			_send(action.get_slice("_", 0) + "_" + key, pressed)
+		return
 	var event: InputEvent = InputMap.action_get_events(action)[0].duplicate()
 	event.set(&"pressed", pressed)
 	event.device = 0

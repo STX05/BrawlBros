@@ -1,0 +1,496 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/3d/ultimates/elemental_scene.gd" id="main"]
+
+[sub_resource type="Environment" id="air"]
+background_mode = 1
+background_color = Color(0.2, 0.11, 0.06, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 0.8, 0.6, 1)
+ambient_light_energy = 0.6
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.2, 0.11, 0.06, 1)
+fog_depth_begin = 14.0
+fog_depth_end = 40.0
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(0.15, 0.13, 0.15, 1)
+metallic = 0
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="mat2"]
+albedo_color = Color(0.2, 0.18, 0.19, 1)
+metallic = 0
+roughness = 0.95
+
+[sub_resource type="CylinderMesh" id="mesh3"]
+top_radius = 7.4
+bottom_radius = 6.4
+height = 0.5
+radial_segments = 22
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh4"]
+top_radius = 6.2
+bottom_radius = 1.0
+height = 4.5
+radial_segments = 12
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat5"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(1, 0.6, 0.25, 0.7)
+metallic = 0
+roughness = 0.6
+
+[sub_resource type="TorusMesh" id="mesh6"]
+inner_radius = 0.62
+outer_radius = 0.7
+rings = 40
+ring_segments = 4
+
+[sub_resource type="CylinderMesh" id="mesh7"]
+top_radius = 0.3
+bottom_radius = 0.3
+height = 0.01
+radial_segments = 6
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat8"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.3, 0.7, 1, 0.7)
+metallic = 0
+roughness = 0.6
+
+[sub_resource type="TorusMesh" id="mesh9"]
+inner_radius = 0.62
+outer_radius = 0.7
+rings = 40
+ring_segments = 4
+
+[sub_resource type="CylinderMesh" id="mesh10"]
+top_radius = 0.3
+bottom_radius = 0.3
+height = 0.01
+radial_segments = 24
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat11"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.6, 1, 0.85, 0.7)
+metallic = 0
+roughness = 0.6
+
+[sub_resource type="TorusMesh" id="mesh12"]
+inner_radius = 0.62
+outer_radius = 0.7
+rings = 40
+ring_segments = 4
+
+[sub_resource type="CylinderMesh" id="mesh13"]
+top_radius = 0.3
+bottom_radius = 0.3
+height = 0.01
+radial_segments = 3
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat14"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(1, 0.3, 0.12, 0.7)
+metallic = 0
+roughness = 0.6
+
+[sub_resource type="TorusMesh" id="mesh15"]
+inner_radius = 0.62
+outer_radius = 0.7
+rings = 40
+ring_segments = 4
+
+[sub_resource type="CylinderMesh" id="mesh16"]
+top_radius = 0.3
+bottom_radius = 0.3
+height = 0.01
+radial_segments = 4
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat17"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.9, 0.85, 1, 0.4)
+metallic = 0
+roughness = 0.6
+
+[sub_resource type="TorusMesh" id="mesh18"]
+inner_radius = 2.55
+outer_radius = 2.62
+rings = 72
+ring_segments = 4
+
+[sub_resource type="SphereMesh" id="mesh19"]
+radius = 0.41
+height = 0.7
+radial_segments = 7
+rings = 4
+
+[sub_resource type="SphereMesh" id="mesh20"]
+radius = 0.8
+height = 1.36
+radial_segments = 7
+rings = 4
+
+[sub_resource type="SphereMesh" id="mesh21"]
+radius = 1.47
+height = 2.5
+radial_segments = 7
+rings = 4
+
+[sub_resource type="SphereMesh" id="mesh22"]
+radius = 0.5
+height = 0.85
+radial_segments = 7
+rings = 4
+
+[sub_resource type="SphereMesh" id="mesh23"]
+radius = 1.26
+height = 2.13
+radial_segments = 7
+rings = 4
+
+[sub_resource type="SphereMesh" id="mesh24"]
+radius = 0.58
+height = 0.99
+radial_segments = 7
+rings = 4
+
+[sub_resource type="SphereMesh" id="mesh25"]
+radius = 0.69
+height = 1.17
+radial_segments = 7
+rings = 4
+
+[sub_resource type="SphereMesh" id="mesh26"]
+radius = 0.75
+height = 1.27
+radial_segments = 7
+rings = 4
+
+[sub_resource type="SphereMesh" id="mesh27"]
+radius = 1.38
+height = 2.34
+radial_segments = 7
+rings = 4
+
+[sub_resource type="SphereMesh" id="mesh28"]
+radius = 1.37
+height = 2.32
+radial_segments = 7
+rings = 4
+
+[sub_resource type="SphereMesh" id="mesh29"]
+radius = 1.01
+height = 1.71
+radial_segments = 7
+rings = 4
+
+[sub_resource type="SphereMesh" id="mesh30"]
+radius = 0.47
+height = 0.81
+radial_segments = 7
+rings = 4
+
+[sub_resource type="SphereMesh" id="mesh31"]
+radius = 1.15
+height = 1.96
+radial_segments = 7
+rings = 4
+
+[sub_resource type="SphereMesh" id="mesh32"]
+radius = 0.43
+height = 0.73
+radial_segments = 7
+rings = 4
+
+[sub_resource type="SphereMesh" id="mesh33"]
+radius = 0.57
+height = 0.97
+radial_segments = 7
+rings = 4
+
+[sub_resource type="SphereMesh" id="mesh34"]
+radius = 0.92
+height = 1.57
+radial_segments = 7
+rings = 4
+
+[sub_resource type="SphereMesh" id="mesh35"]
+radius = 1.18
+height = 2.0
+radial_segments = 7
+rings = 4
+
+[sub_resource type="SphereMesh" id="mesh36"]
+radius = 1.32
+height = 2.24
+radial_segments = 7
+rings = 4
+
+[sub_resource type="SphereMesh" id="mesh37"]
+radius = 0.74
+height = 1.25
+radial_segments = 7
+rings = 4
+
+[sub_resource type="SphereMesh" id="mesh38"]
+radius = 1.1
+height = 1.86
+radial_segments = 7
+rings = 4
+
+[node name="ElementalScene" type="Node3D" node_paths=PackedStringArray("world", "ground")]
+script = ExtResource("main")
+world = NodePath("World")
+ground = NodePath("World/Rocks")
+environment = SubResource("air")
+sounds = PackedStringArray("cataclysm")
+
+[node name="World" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0, 0)
+
+[node name="Disc" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, -0.25, 0)
+material_override = SubResource("mat1")
+mesh = SubResource("mesh3")
+
+[node name="Under" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, -2.7, 0)
+material_override = SubResource("mat2")
+cast_shadow = 0
+mesh = SubResource("mesh4")
+
+[node name="Sign0" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 0.2, -0, 0, 0, 1, 2.7577, 0.01, 2.7577)
+material_override = SubResource("mat5")
+cast_shadow = 0
+mesh = SubResource("mesh6")
+
+[node name="Core0" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 2.7577, 0.01, 2.7577)
+material_override = SubResource("mat5")
+cast_shadow = 0
+mesh = SubResource("mesh7")
+
+[node name="SignLight0" type="OmniLight3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 2.7577, 0.6, 2.7577)
+light_color = Color(1, 0.6, 0.25, 1)
+light_energy = 1.2
+omni_range = 3.2
+
+[node name="Sign1" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 0.2, -0, 0, 0, 1, -2.7577, 0.01, 2.7577)
+material_override = SubResource("mat8")
+cast_shadow = 0
+mesh = SubResource("mesh9")
+
+[node name="Core1" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -2.7577, 0.01, 2.7577)
+material_override = SubResource("mat8")
+cast_shadow = 0
+mesh = SubResource("mesh10")
+
+[node name="SignLight1" type="OmniLight3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -2.7577, 0.6, 2.7577)
+light_color = Color(0.3, 0.7, 1, 1)
+light_energy = 1.2
+omni_range = 3.2
+
+[node name="Sign2" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 0.2, -0, 0, 0, 1, -2.7577, 0.01, -2.7577)
+material_override = SubResource("mat11")
+cast_shadow = 0
+mesh = SubResource("mesh12")
+
+[node name="Core2" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -2.7577, 0.01, -2.7577)
+material_override = SubResource("mat11")
+cast_shadow = 0
+mesh = SubResource("mesh13")
+
+[node name="SignLight2" type="OmniLight3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -2.7577, 0.6, -2.7577)
+light_color = Color(0.6, 1, 0.85, 1)
+light_energy = 1.2
+omni_range = 3.2
+
+[node name="Sign3" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 0.2, -0, 0, 0, 1, 2.7577, 0.01, -2.7577)
+material_override = SubResource("mat14")
+cast_shadow = 0
+mesh = SubResource("mesh15")
+
+[node name="Core3" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 2.7577, 0.01, -2.7577)
+material_override = SubResource("mat14")
+cast_shadow = 0
+mesh = SubResource("mesh16")
+
+[node name="SignLight3" type="OmniLight3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 2.7577, 0.6, -2.7577)
+light_color = Color(1, 0.3, 0.12, 1)
+light_energy = 1.2
+omni_range = 3.2
+
+[node name="Circle" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 0.2, -0, 0, 0, 1, 0, 0.01, 0)
+material_override = SubResource("mat17")
+cast_shadow = 0
+mesh = SubResource("mesh18")
+
+[node name="Rocks" type="Node3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0, 0)
+
+[node name="Rock0" type="MeshInstance3D" parent="World/Rocks"]
+transform = Transform3D(0.46336, 0.66491, 0.58583, 0, 0.66108, -0.75032, -0.88617, 0.34766, 0.30632, 11.558, 0.063085, 0)
+material_override = SubResource("mat1")
+cast_shadow = 0
+mesh = SubResource("mesh19")
+
+[node name="Rock1" type="MeshInstance3D" parent="World/Rocks"]
+transform = Transform3D(0.97011, 0.2014, 0.13539, 0, 0.55788, -0.82992, -0.24268, 0.80511, 0.5412, 11.958, 6.5841, 3.8855)
+material_override = SubResource("mat2")
+cast_shadow = 0
+mesh = SubResource("mesh20")
+
+[node name="Rock2" type="MeshInstance3D" parent="World/Rocks"]
+transform = Transform3D(0.58294, 0.8061, 0.10188, 0, 0.12539, -0.99211, -0.81251, 0.57834, 0.073094, 7.9596, 6.8965, 5.783)
+material_override = SubResource("mat1")
+cast_shadow = 0
+mesh = SubResource("mesh21")
+
+[node name="Rock3" type="MeshInstance3D" parent="World/Rocks"]
+transform = Transform3D(0.11248, 0.33976, 0.93376, 0, 0.93973, -0.34193, -0.99365, 0.038459, 0.1057, 6.5016, 0.69217, 8.9487)
+material_override = SubResource("mat2")
+cast_shadow = 0
+mesh = SubResource("mesh22")
+
+[node name="Rock4" type="MeshInstance3D" parent="World/Rocks"]
+transform = Transform3D(0.89157, 0.16563, 0.42152, 0, 0.93073, -0.36571, -0.45289, 0.32606, 0.82981, 4.3147, -0.23582, 13.279)
+material_override = SubResource("mat1")
+cast_shadow = 0
+mesh = SubResource("mesh23")
+
+[node name="Rock5" type="MeshInstance3D" parent="World/Rocks"]
+transform = Transform3D(0.65286, 0.66418, 0.36419, 0, 0.48079, -0.87683, -0.75748, 0.57245, 0.31389, 8.7193e-16, 5.2188, 14.24)
+material_override = SubResource("mat2")
+cast_shadow = 0
+mesh = SubResource("mesh24")
+
+[node name="Rock6" type="MeshInstance3D" parent="World/Rocks"]
+transform = Transform3D(0.98847, 0.037082, 0.1468, 0, 0.96954, -0.24491, -0.15141, 0.24209, 0.95837, -4.4179, 2.9571, 13.597)
+material_override = SubResource("mat1")
+cast_shadow = 0
+mesh = SubResource("mesh25")
+
+[node name="Rock7" type="MeshInstance3D" parent="World/Rocks"]
+transform = Transform3D(0.011709, 0.096067, 0.99531, 0, 0.99537, -0.096073, -0.99993, 0.0011249, 0.011655, -5.6773, -0.46494, 7.8141)
+material_override = SubResource("mat2")
+cast_shadow = 0
+mesh = SubResource("mesh26")
+
+[node name="Rock8" type="MeshInstance3D" parent="World/Rocks"]
+transform = Transform3D(0.51554, 0.78168, 0.35098, 0, 0.40961, -0.91226, -0.85686, 0.47031, 0.21117, -8.8549, 4.4669, 6.4335)
+material_override = SubResource("mat1")
+cast_shadow = 0
+mesh = SubResource("mesh27")
+
+[node name="Rock9" type="MeshInstance3D" parent="World/Rocks"]
+transform = Transform3D(0.4627, 0.68303, 0.56513, 0, 0.63747, -0.77047, -0.88652, 0.3565, 0.29496, -13.565, 4.6152, 4.4075)
+material_override = SubResource("mat2")
+cast_shadow = 0
+mesh = SubResource("mesh28")
+
+[node name="Rock10" type="MeshInstance3D" parent="World/Rocks"]
+transform = Transform3D(0.24209, 0.23272, 0.94193, 0, 0.97081, -0.23986, -0.97025, 0.058067, 0.23502, -13.119, 2.7717, 1.6066e-15)
+material_override = SubResource("mat1")
+cast_shadow = 0
+mesh = SubResource("mesh29")
+
+[node name="Rock11" type="MeshInstance3D" parent="World/Rocks"]
+transform = Transform3D(0.92019, 0.38393, 0.076504, 0, 0.19542, -0.98072, -0.39148, 0.90245, 0.17983, -11.338, -0.071705, -3.6838)
+material_override = SubResource("mat2")
+cast_shadow = 0
+mesh = SubResource("mesh30")
+
+[node name="Rock12" type="MeshInstance3D" parent="World/Rocks"]
+transform = Transform3D(0.82102, 0.28162, 0.49659, 0, 0.86986, -0.4933, -0.57089, 0.40501, 0.71417, -9.2686, 5.8236, -6.734)
+material_override = SubResource("mat1")
+cast_shadow = 0
+mesh = SubResource("mesh31")
+
+[node name="Rock13" type="MeshInstance3D" parent="World/Rocks"]
+transform = Transform3D(0.062642, 0.029781, 0.99759, 0, 0.99955, -0.02984, -0.99804, 0.0018693, 0.062615, -6.8274, 5.9515, -9.3971)
+material_override = SubResource("mat2")
+cast_shadow = 0
+mesh = SubResource("mesh32")
+
+[node name="Rock14" type="MeshInstance3D" parent="World/Rocks"]
+transform = Transform3D(0.93432, 0.34281, 0.097615, 0, 0.27386, -0.96177, -0.35644, 0.8986, 0.25587, -3.1713, 5.713, -9.7603)
+material_override = SubResource("mat1")
+cast_shadow = 0
+mesh = SubResource("mesh33")
+
+[node name="Rock15" type="MeshInstance3D" parent="World/Rocks"]
+transform = Transform3D(0.2707, 0.27596, 0.92226, 0, 0.95803, -0.28667, -0.96266, 0.077601, 0.25934, -2.2535e-15, 4.6076, -12.268)
+material_override = SubResource("mat2")
+cast_shadow = 0
+mesh = SubResource("mesh34")
+
+[node name="Rock16" type="MeshInstance3D" parent="World/Rocks"]
+transform = Transform3D(0.82756, 0.55864, 0.055355, 0, 0.098606, -0.99513, -0.56138, 0.82353, 0.081602, 4.4752, 6.3305, -13.773)
+material_override = SubResource("mat1")
+cast_shadow = 0
+mesh = SubResource("mesh35")
+
+[node name="Rock17" type="MeshInstance3D" parent="World/Rocks"]
+transform = Transform3D(0.56306, 0.13845, 0.81473, 0, 0.98587, -0.16754, -0.82642, 0.094333, 0.5551, 8.0747, 3.4914, -11.114)
+material_override = SubResource("mat2")
+cast_shadow = 0
+mesh = SubResource("mesh36")
+
+[node name="Rock18" type="MeshInstance3D" parent="World/Rocks"]
+transform = Transform3D(0.58766, 0.79858, 0.13013, 0, 0.16084, -0.98698, -0.80911, 0.58001, 0.094516, 11.374, 3.9982, -8.2635)
+material_override = SubResource("mat1")
+cast_shadow = 0
+mesh = SubResource("mesh37")
+
+[node name="Rock19" type="MeshInstance3D" parent="World/Rocks"]
+transform = Transform3D(0.5064, 0.84092, 0.19079, 0, 0.22126, -0.97521, -0.8623, 0.49385, 0.11205, 9.2121, 0.67319, -2.9932)
+material_override = SubResource("mat2")
+cast_shadow = 0
+mesh = SubResource("mesh38")
+
+[node name="Key" type="DirectionalLight3D" parent="World"]
+transform = Transform3D(0.88295, -0.31414, 0.34889, 0, 0.74314, 0.66913, -0.46947, -0.59081, 0.65616, 0, 6, 0)
+light_color = Color(1, 0.96, 0.92, 1)
+light_energy = 0.95
+shadow_enabled = true
+directional_shadow_max_distance = 24.0
+
+[node name="Rim" type="DirectionalLight3D" parent="World"]
+transform = Transform3D(-0.96593, -0.079979, 0.24615, 0, 0.95106, 0.30902, -0.25882, 0.29849, -0.91865, 0, 6, 0)
+light_color = Color(0.8, 0.85, 1, 1)
+light_energy = 0.8

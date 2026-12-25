@@ -61,6 +61,12 @@ custom_minimum_size = Vector2(330, 46)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "RESUME"
+
+[node name="moves" type="Button" parent="Dim/Center/Panel/Box/Buttons"]
+custom_minimum_size = Vector2(330, 46)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "MOVE LIST"
 [node name="rematch" type="Button" parent="Dim/Center/Panel/Box/Buttons"]
 custom_minimum_size = Vector2(330, 46)
 layout_mode = 2

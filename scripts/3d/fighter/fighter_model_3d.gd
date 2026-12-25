@@ -2,8 +2,8 @@ class_name FighterModel3D
 extends Node3D
 ## Shows a rigged .glb. Like FighterSprite, it counts the steps of
 ## the shared AnimClips (they drive hit timing), while the AnimationPlayer shows
-## the matching skeletal clip. Fighter3D advances both once per physics tick, so
-## hitstop freezes them too; what is drawn glides from tick to tick.
+## the matching skeletal clip. Fighter3D advances both once per physics tick;
+## what is drawn glides from tick to tick.
 
 const LOOPING: Array[StringName] = [
 	&"idle", &"walk", &"walk_back", &"run", &"crouch", &"block", &"block_low", &"jump_rise", &"jump_apex", &"jump_fall",
@@ -26,8 +26,10 @@ const TURN_SPEED: float = 16.0
 ## A hit that does not stun only rocks the body back for a moment (degrees, seconds).
 const FLINCH_LEAN: float = 13.0
 const FLINCH_TIME: float = 0.2
+const GLOW: Shader = preload("res://assets/3d/ultimate_glow.gdshader")
+const OUTLINE: Shader = preload("res://assets/3d/ultimate_outline.gdshader")
 ## Clips that every fighter has and strikes with the foot.
-const KICKS: Array[StringName] = [&"rising_kick"]
+const KICKS: Array[StringName] = [&"rising_kick", &"snap_kick", &"side_kick", &"roundhouse"]
 
 var clip: AnimClip
 var clip_name: StringName
@@ -63,6 +65,11 @@ var _chest: BoneAttachment3D
 var _items: Dictionary[BoneAttachment3D, Dictionary] = {}
 var _guard: Node3D
 var _effect: Node3D
+## Shows that this fighter is slowed.
+var _mark: Node3D
+## The orange gleam of whoever can use the ultimate.
+var _glow: ShaderMaterial
+var _glows: bool = false
 var _summon: Dragon3D
 var _summon_scene: PackedScene
 var _trail: StrikeTrail
@@ -102,7 +109,7 @@ func _prepare_player() -> void:
 	player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 	player.playback_default_blend_time = 0.0
 	for name_key: String in player.get_animation_list():
-		player.get_animation(name_key).loop_mode = Animation.LOOP_LINEAR if StringName(name_key) in LOOPING else Animation.LOOP_NONE
+		player.get_animation(name_key).loop_mode = Animation.LOOP_LINEAR if _loops(name_key) else Animation.LOOP_NONE
 	var count: int = skeleton.get_bone_count()
 	_pose.resize(count)
 	for bone: int in count:
@@ -111,6 +118,12 @@ func _prepare_player() -> void:
 	_off.resize(count + 1)
 	_off_speed.resize(count + 1)
 	_spin.resize(count + 1)
+
+
+## In the scenes of ultimates everything the victim does goes round, too. (Godot
+## takes "loop" off the names it imports.)
+func _loops(wanted: String) -> bool:
+	return StringName(wanted) in LOOPING or wanted.begins_with("v_") or wanted.ends_with("_round")
 
 
 # --- Clips and steps ----------------------------------------------------------
@@ -259,6 +272,35 @@ func set_guard(on: bool) -> void:
 		_guard.visible = on
 
 
+## An effect that stays on the chest whatever happens; null takes it off.
+func set_mark(scene: PackedScene) -> void:
+	if _mark:
+		_mark.queue_free()
+		_mark = null
+	if scene:
+		_mark = scene.instantiate()
+		_attach(&"UpperChest").add_child(_mark)
+
+
+func set_glow(on: bool) -> void:
+	if on == _glows:
+		return
+	_glows = on
+	if _glow == null:
+		_glow = ShaderMaterial.new()
+		_glow.shader = GLOW
+		_glow.next_pass = ShaderMaterial.new()
+		(_glow.next_pass as ShaderMaterial).shader = OUTLINE
+	_body.material_overlay = _glow if on else null
+	if on:
+		create_tween().tween_method(_set_glow_strength, 0.0, 1.0, 0.4)
+
+
+func _set_glow_strength(strength: float) -> void:
+	_glow.set_shader_parameter(&"strength", strength)
+	(_glow.next_pass as ShaderMaterial).set_shader_parameter(&"strength", strength)
+
+
 func set_striking(on: bool, height: HitHeight.Kind) -> void:
 	_trail.color = HitHeight.TRAIL.get(height, _look.trail_color)
 	_trail.emitting = on
@@ -277,6 +319,9 @@ func release_shot() -> Node3D:
 	var name_key: StringName = HitHeight.base_name(clip_name)
 	if name_key in _look.thrown:
 		_show_item(_hand, null)
+	for item: Node3D in _items.get(_left_hand, {}).values():
+		if item.visible and item is Bow3D:
+			(item as Bow3D).loose()
 	if not _look.muzzle_for.has(name_key):
 		return null
 	var flash: Node3D = _look.muzzle_for[name_key].instantiate()
@@ -334,7 +379,7 @@ func _set_effect(new_name: StringName) -> void:
 		_attach(_look.effect_bone.get(new_name, &"RightHand")).add_child(_effect)
 
 
-## The same dragon stays from the ultimate's cutscene to its strike.
+## The same dragon stays from one clip to the next.
 func _set_summon(scene: PackedScene) -> void:
 	if scene == _summon_scene:
 		if _summon:

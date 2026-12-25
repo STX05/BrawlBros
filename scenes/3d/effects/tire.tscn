@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(0.05, 0.05, 0.055, 1)
+metallic = 0
+roughness = 0.9
+
+[sub_resource type="TorusMesh" id="mesh2"]
+inner_radius = 0.23
+outer_radius = 0.45
+
+[sub_resource type="StandardMaterial3D" id="mat3"]
+albedo_color = Color(0.7, 0.72, 0.76, 1)
+metallic = 0.85
+roughness = 0.25
+
+[sub_resource type="CylinderMesh" id="mesh4"]
+top_radius = 0.24
+bottom_radius = 0.24
+height = 0.16
+
+[sub_resource type="StandardMaterial3D" id="mat5"]
+albedo_color = Color(0.3, 0.31, 0.34, 1)
+metallic = 0.8
+roughness = 0.4
+
+[sub_resource type="CylinderMesh" id="mesh6"]
+top_radius = 0.07
+bottom_radius = 0.07
+height = 0.2
+
+[node name="Tire" type="Node3D"]
+
+[node name="Wheel" type="Node3D" parent="."]
+transform = Transform3D(0.98481, -0.17365, 0, 0.15864, 0.89967, -0.40674, 0.070629, 0.40056, 0.91355, 0, 0, 0)
+
+[node name="Rubber" type="MeshInstance3D" parent="Wheel"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("mat1")
+mesh = SubResource("mesh2")
+
+[node name="Rim" type="MeshInstance3D" parent="Wheel"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("mat3")
+mesh = SubResource("mesh4")
+
+[node name="Hub" type="MeshInstance3D" parent="Wheel"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("mat5")
+mesh = SubResource("mesh6")

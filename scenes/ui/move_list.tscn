@@ -1,0 +1,83 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/move_list.gd" id="1"]
+[ext_resource type="Theme" path="res://assets/theme/game_theme.tres" id="2"]
+[ext_resource type="Shader" path="res://assets/ui/metal_text.gdshader" id="metal"]
+
+[sub_resource type="ShaderMaterial" id="metal"]
+shader = ExtResource("metal")
+shader_parameter/top = 8.0
+shader_parameter/bottom = 34.0
+
+[node name="MoveList" type="CanvasLayer" node_paths=PackedStringArray("titles", "tables", "close_button")]
+process_mode = 3
+layer = 5
+script = ExtResource("1")
+titles = [NodePath("Dim/Center/Panel/Box/Sides/Left/Title"), NodePath("Dim/Center/Panel/Box/Sides/Right/Title")]
+tables = [NodePath("Dim/Center/Panel/Box/Sides/Left/Table"), NodePath("Dim/Center/Panel/Box/Sides/Right/Table")]
+close_button = NodePath("Dim/Center/Panel/Box/Close")
+
+[node name="Dim" type="ColorRect" parent="."]
+texture_filter = 4
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("2")
+color = Color(0.04, 0.03, 0.08, 0.6)
+
+[node name="Center" type="CenterContainer" parent="Dim"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="Dim/Center"]
+layout_mode = 2
+
+[node name="Box" type="VBoxContainer" parent="Dim/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Sides" type="HBoxContainer" parent="Dim/Center/Panel/Box"]
+layout_mode = 2
+theme_override_constants/separation = 70
+
+[node name="Left" type="VBoxContainer" parent="Dim/Center/Panel/Box/Sides"]
+custom_minimum_size = Vector2(330, 0)
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="Dim/Center/Panel/Box/Sides/Left"]
+material = SubResource("metal")
+layout_mode = 2
+theme_type_variation = &"HeadingLabel"
+theme_override_font_sizes/font_size = 28
+
+[node name="Table" type="GridContainer" parent="Dim/Center/Panel/Box/Sides/Left"]
+layout_mode = 2
+theme_override_constants/h_separation = 26
+theme_override_constants/v_separation = 0
+columns = 2
+
+[node name="Right" type="VBoxContainer" parent="Dim/Center/Panel/Box/Sides"]
+custom_minimum_size = Vector2(330, 0)
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="Dim/Center/Panel/Box/Sides/Right"]
+material = SubResource("metal")
+layout_mode = 2
+theme_type_variation = &"HeadingLabel"
+theme_override_font_sizes/font_size = 28
+
+[node name="Table" type="GridContainer" parent="Dim/Center/Panel/Box/Sides/Right"]
+layout_mode = 2
+theme_override_constants/h_separation = 26
+theme_override_constants/v_separation = 0
+columns = 2
+
+[node name="Close" type="Button" parent="Dim/Center/Panel/Box"]
+custom_minimum_size = Vector2(250, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "BACK"

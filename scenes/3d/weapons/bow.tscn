@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/3d/minecraft/bow_3d.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/3d/minecraft/bow.glb" id="2"]
+[ext_resource type="PackedScene" path="res://assets/3d/minecraft/arrow.glb" id="3"]
+[ext_resource type="Material" path="res://assets/3d/minecraft/item.tres" id="4"]
+
+[sub_resource type="StandardMaterial3D" id="cord"]
+albedo_color = Color(0.267, 0.267, 0.267, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="cube"]
+material = SubResource("cord")
+size = Vector3(0.052, 0.052, 0.052)
+
+[sub_resource type="MultiMesh" id="cubes"]
+transform_format = 1
+mesh = SubResource("cube")
+
+[node name="Bow" type="Node3D" node_paths=PackedStringArray("string", "arrow")]
+script = ExtResource("1")
+string = NodePath("String")
+arrow = NodePath("Arrow")
+
+[node name="Item" parent="." instance=ExtResource("2")]
+
+[node name="bow" parent="Item" index="0"]
+material_override = ExtResource("4")
+
+[node name="String" type="MultiMeshInstance3D" parent="."]
+custom_aabb = AABB(-0.3, -0.5, -1, 0.6, 1, 1.2)
+multimesh = SubResource("cubes")
+
+[node name="Arrow" type="Node3D" parent="."]
+
+[node name="Item" parent="Arrow" instance=ExtResource("3")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 0, 0.405)
+
+[node name="arrow" parent="Arrow/Item" index="0"]
+material_override = ExtResource("4")
+
+[editable path="Item"]
+[editable path="Arrow/Item"]

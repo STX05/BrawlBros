@@ -21,7 +21,6 @@ var dash: float = 0.0
 var rise: Rise = Rise.NONE
 
 var _action: StringName = &""
-var _action_low: bool = false
 var _action_age: float = 0.0
 
 
@@ -35,10 +34,9 @@ func tick(fighter: Fighter3D, delta: float) -> void:
 		clear()
 
 
-func press(action: StringName, low: bool = false) -> void:
+func press(action: StringName) -> void:
 	if enabled:
 		_action = action
-		_action_low = low
 		_action_age = 0.0
 
 
@@ -49,10 +47,6 @@ func keep_action() -> void:
 
 func wanted_action() -> StringName:
 	return _action
-
-
-func wants_low() -> bool:
-	return _action_low
 
 
 func consume_action() -> void:

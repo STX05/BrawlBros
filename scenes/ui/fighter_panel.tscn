@@ -164,7 +164,7 @@ mouse_filter = 2
 theme_type_variation = &"SmallText"
 theme_override_colors/font_color = Color(0.6, 0.65, 0.7, 1)
 theme_override_font_sizes/font_size = 13
-text = "SKILL 1:"
+text = "U + O:"
 horizontal_alignment = 0
 vertical_alignment = 1
 
@@ -178,7 +178,7 @@ mouse_filter = 2
 theme_type_variation = &"SmallText"
 theme_override_colors/font_color = Color(0.6, 0.65, 0.7, 1)
 theme_override_font_sizes/font_size = 13
-text = "SKILL 2:"
+text = "U + K:"
 horizontal_alignment = 0
 vertical_alignment = 1
 

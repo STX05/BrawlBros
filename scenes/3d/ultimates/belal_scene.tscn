@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/3d/ultimates/belal_scene.gd" id="main"]
+[ext_resource type="PackedScene" path="res://scenes/3d/terminal/terminal_world.tscn" id="terminal_world"]
+
+
+[node name="BelalScene" type="Node3D" node_paths=PackedStringArray("world", "terminal")]
+script = ExtResource("main")
+world = NodePath("World")
+terminal = NodePath("World")
+sounds = PackedStringArray("panic_glitch", "panic_type", "panic_enter", "panic_slide", "panic_bump", "panic_fall", "panic_crash")
+
+[node name="World" parent="." instance=ExtResource("terminal_world")]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0, 0)

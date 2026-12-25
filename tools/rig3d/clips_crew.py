@@ -52,10 +52,6 @@ def mo(k):
         (.6, P(st, yaw=54, tw=14, hip=(-.02, -.19, 0), RA=(.16, .04, .0)), "o"),
         (1.15, P(st, yaw=-18, tw=-20, hip=(.18, -.19, 0), RA=(.99, .07, -.1), LA=(.34, .16, .2), LF=(.42, 0, -.16), RH=40), "l"),
         (1.9, P(st, yaw=-18, tw=-20, hip=(.18, -.19, 0), RA=(.98, .07, -.1), LA=(.34, .16, .2), LF=(.42, 0, -.16), RH=40)), (3, st))
-    c["liver_hook"] = steps(k["liver_hook"], (0, P(st, yaw=4, tw=-10)),
-        (.65, P(st, yaw=-6, tw=-22, side=-12, hip=(.05, -.34, 0), bend=26, LA=(.08, -.5, -.5), LP=(-.3, -.3, -1), **deep), "o"),
-        (1.25, P(st, yaw=60, tw=20, side=-6, hip=(.17, -.3, 0), bend=20, LA=(.8, -.24, .22), LP=(.2, -.3, -1), RA=(.36, .22, -.18), LF=(.44, 0, -.16), LH=18, RH=20), "l"),
-        (2.6, P(st, yaw=70, tw=24, hip=(.17, -.26, 0), bend=16, LA=(.62, -.1, .55), LP=(.4, -.2, -1), RA=(.36, .22, -.18), LF=(.44, 0, -.16), LH=22, RH=20), "o"), (4, st))
     c["overhand_right"] = steps(k["overhand_right"], (0, st),
         (1.4, P(st, yaw=66, tw=22, hip=(-.05, -.26, 0), bend=12, RA=(-.35, .3, .5), RP=(-.4, -.1, 1), LA=(.66, .06, .1), RH=14), "o"),
         (1.8, P(st, yaw=40, tw=8, hip=(.08, -.18, 0), bend=10, RA=(.2, .72, .4), RP=(-.1, .5, 1), LA=(.5, .0, .1), LF=(.46, .04, -.17), RH=26), "l"),
@@ -129,10 +125,6 @@ def belal(k):
         (.7, P(st, yaw=50, tw=10, RA=(.18, .04, -.05), hip=(-.03, -.12, 0)), "o"),
         (1.15, P(st, yaw=-14, tw=-18, hip=(.15, -.14, 0), RA=(.99, .06, -.1), LA=(.36, .14, .2), LF=(.36, 0, -.12), RH=36), "l"),
         (1.9, P(st, yaw=-14, tw=-18, hip=(.15, -.14, 0), RA=(.98, .06, -.1), LA=(.36, .14, .2), LF=(.36, 0, -.12), RH=36)), (3, st))
-    c["hook"] = steps(k["hook"], (0, st),
-        (.8, P(st, yaw=4, tw=-14, hip=(.02, -.18, 0), LA=(.2, -.08, -.55), LP=(.1, -.2, -1)), "o"),
-        (1.4, P(st, yaw=62, tw=16, hip=(.14, -.15, 0), LA=(.78, .14, .3), LP=(.3, .1, -1), LF=(.38, 0, -.12), LH=16, LY=30), "l"),
-        (2.6, P(st, yaw=70, tw=22, hip=(.14, -.15, 0), LA=(.6, .14, .6), LP=(.5, .1, -1), LF=(.38, 0, -.12), LH=20, LY=36), "o"), (4, st))
     c["uppercut"] = steps(k["uppercut"], (0, st),
         (1.4, P(st, yaw=58, tw=16, hip=(-.02, -.32, 0), bend=26, RA=(.0, -.72, .1), LK=(1, 0, -.3), RK=(1, 0, .4)), "o"),
         (2.1, P(st, yaw=0, tw=-12, hip=(.16, -.14, 0), bend=4, RA=(.74, .12, -.16), RP=(.1, -1, .2), LF=(.4, 0, -.12), RH=34), "l"),
@@ -159,9 +151,6 @@ def belal(k):
     stab = P(aim, hip=(.24, -.2, 0), RA=(.97, -.04, -.06), LF=(.54, 0, -.12), RH=38, pitch=6)
     c["overcharge"] = steps(k["overcharge"], (0, P(st, wd=(.4, .9, 0))), (1.3, P(st, yaw=56, tw=16, hip=(-.05, -.2, 0), RA=(-.12, -.1, .1), wd=(.9, .4, 0)), "o"),
         (2, stab, "l"), (2.5, P(stab, RA=(.94, .02, -.02))), (3, P(stab, RA=(.97, -.06, -.1))), (3.5, P(stab, RA=(.94, .02, -.02))), (4.4, stab), (6, st), weapon="gun")
-    blast = P(desk, yaw=8, hip=(.12, -.2, 0), bend=14, LA=(.86, .06, .2), RA=(.84, .1, -.16), lwd=(1, .2, .05), rc=.1, rpalm=.5, LF=(.44, 0, -.16), RF=(-.36, 0, .18), RH=20, look=(0, 0))
-    shake = [(4.6 + i * .5, P(blast, hip=(.12 - .025 * (i % 2), -.2, 0), LA=(.86, .06 + .03 * (i % 2), .2)), "s") for i in range(9)]
-    c["system_crash"] = steps(k["system_crash"], (0, st), *typing(3.4, .3), (4.05, blast, "o"), *shake, (11, st), weapon="laptop")
     tidy = P(st, yaw=16, hip=(0, -.01, 0), bend=-2, LF=(.05, 0, -.13), RF=(-.04, 0, .13), RY=14, RH=0, LA=(.02, -.93, -.22), RA=(.36, -.1, -.3), RP=(.1, -.8, .9), lc=.4, rc=.7, look=(0, 6))
     c["victory"] = Clip([(0, st, "s"), (.55, P(tidy, LA=(.36, -.42, .2), RA=(.36, -.42, -.2), look=(0, -8)), "s"), (1.0, tidy, "s"),
         (1.3, P(tidy, RA=(.38, -.06, -.34), look=(6, 8)), "s"), (1.9, P(tidy, look=(-6, 8)), "s")], 2.0)
@@ -179,10 +168,6 @@ def sami(k):
         (.7, P(st, yaw=54, tw=14, hip=(-.02, -.28, 0), bend=24, RA=(.02, -.5, .2)), "o"),
         (1.15, P(st, yaw=-16, tw=-18, hip=(.18, -.32, 0), bend=26, RA=(.94, -.12, -.1), LA=(.36, .1, .2), LF=(.44, 0, -.15), RH=38), "l"),
         (2, P(st, yaw=-16, tw=-18, hip=(.18, -.32, 0), bend=26, RA=(.94, -.13, -.1), LA=(.36, .1, .2), LF=(.44, 0, -.15), RH=38)), (3, st))
-    c["knuckle_hook"] = steps(k["knuckle_hook"], (0, st),
-        (.8, P(st, yaw=8, tw=-16, hip=(.0, -.2, 0), LA=(.12, -.05, -.65), LP=(.1, -.2, -1)), "o"),
-        (1.4, P(st, yaw=62, tw=18, hip=(.16, -.17, 0), LA=(.82, .12, .25), LP=(.3, .1, -1), LF=(.42, 0, -.15), LH=18, LY=30), "l"),
-        (2.7, P(st, yaw=72, tw=24, hip=(.16, -.17, 0), LA=(.6, .1, .62), LP=(.5, .1, -1), LF=(.42, 0, -.15), LH=22, LY=36), "o"), (4, st))
     c["iron_haymaker"] = steps(k["iron_haymaker"], (0, st),
         (1.5, P(st, yaw=76, tw=28, hip=(-.1, -.18, 0), RA=(-.5, .3, .62), RP=(-.3, -.2, 1), LA=(.7, .1, .1), RF=(-.32, 0, .18)), "o"),
         (2.2, P(st, yaw=-14, tw=-18, hip=(.22, -.2, 0), bend=20, RA=(.95, .12, .1), RP=(0, .2, 1), LA=(.1, -.3, .0), LF=(.52, 0, -.15), RH=40), "l"),
@@ -241,9 +226,6 @@ def rabaa(k):
         (1.4, P(st, yaw=40, tw=4, hip=(.13, -.13, 0), LA=(.95, .14, .0), RA=(.0, -.2, .35), lpalm=.2, LF=(.38, 0, -.12), RH=20), "l"),
         (2.7, P(st, yaw=58, tw=18, hip=(.13, -.13, 0), LA=(.6, .5, -.55), RA=(.0, -.2, .35), lpalm=.1, LF=(.38, 0, -.12), RH=20), "o"), (4, st))
     both = P(st, yaw=4, hip=(.18, -.18, 0), pitch=6, LA=(.95, .06, .14), RA=(.95, .06, -.14), lpalm=1, rpalm=1, LF=(.46, 0, -.13), RH=32, **open_)
-    c["arcane_burst"] = steps(k["arcane_burst"], (0, st),
-        (.85, P(st, yaw=30, hip=(-.06, -.16, 0), LA=(.3, -.12, .3), RA=(.3, -.12, -.3), lpalm=.4, rpalm=.4, **open_), "o"),
-        (1.2, both, "l"), (2.8, P(both, hip=(.19, -.19, 0))), (4, st))
     c["arcane_lance"] = steps(k["arcane_lance"], (0, P(st, wd=(1, .3, 0))),
         (1.6, P(st, yaw=66, tw=18, hip=(-.07, -.14, 0), RA=(-.35, .22, .35), wd=(1, .05, -.05), LA=(.8, .1, .1), rpalm=0, rc=1), "o"),
         (2.15, P(st, yaw=-10, tw=-16, hip=(.22, -.2, 0), RA=(.97, .02, -.1), wd=(1, -.02, 0), LA=(.0, -.2, -.2), lpalm=0, rpalm=0, rc=1, LF=(.5, 0, -.12), RH=38), "l"),
@@ -280,7 +262,7 @@ def abumeshal(k):
     free = dict(g2w=0)
     c = {}
     step = dict(LF=(.4, 0, -.12), RH=26)
-    c["machete_slash"] = steps(k["machete_slash"], (0, st),
+    c["diamond_slash"] = steps(k["diamond_slash"], (0, st),
         (.7, P(st, yaw=54, tw=20, RA=(.0, .35, .3), wd=(-.4, .85, .35)), "o"),
         (1.2, P(st, yaw=4, tw=-18, hip=(.12, -.15, 0), RA=(.9, .08, -.1), wd=(.95, .15, -.2), LA=(.1, -.2, .0), **step), "l"),
         (2, P(st, yaw=-8, tw=-30, hip=(.12, -.15, 0), RA=(.55, -.4, -.6), wd=(.35, -.5, -.8), LA=(.0, -.3, -.1), **step), "o"), (3, st))
@@ -288,23 +270,21 @@ def abumeshal(k):
         (.65, P(st, yaw=2, tw=-26, RA=(.3, -.2, -.66), wd=(-.4, .1, -.9), LA=(.2, -.3, .0)), "o"),
         (1.2, P(st, yaw=30, tw=4, hip=(.14, -.15, 0), RA=(.92, .1, .05), wd=(.95, .15, .15), LA=(.2, -.35, -.1), **step), "l"),
         (2, P(st, yaw=50, tw=16, hip=(.14, -.15, 0), RA=(.5, .3, .7), wd=(.1, .5, .86), LA=(.4, -.3, .0), **step), "o"), (3, st))
-    side = P(st, yaw=2, tw=-6, hip=(.03, -.1, 0), bend=4, RA=(.96, .1, -.08), wd=(1, 0, 0), LA=(.05, -.5, -.25), look=(0, 0), **free)
-    c["pistol_shot"] = steps(k["pistol_shot"], (0, P(st, RA=(.4, -.3, .0), wd=(.9, -.3, 0))), (.85, side, "o"), (1.05, side),
-        (1.5, P(side, RA=(.86, .24, -.08), wd=(.95, .32, 0), hip=(.0, -.1, 0)), "o"), (2.4, side), (4, P(st, RA=(.4, -.3, .0), wd=(.9, -.3, 0))), weapon="gun")
-    aim = P(st, yaw=46, hip=(0, -.13, 0), bend=7, RA=(.32, -.08, -.14), wd=(1, 0, 0), RP=(-.2, -.7, .8), g2=.32, g2w=1, lc=.8, look=(0, 0))
-    c["shotgun_blast"] = steps(k["shotgun_blast"], (0, P(aim, wd=(.8, -.5, 0), RA=(.3, -.3, -.1))), (1.3, aim, "o"), (2, aim),
-        (2.4, P(aim, hip=(-.13, -.14, 0), pitch=-8, RA=(.18, .02, -.14), wd=(1, .3, 0), RF=(-.34, 0, .16)), "o"), (3.6, P(aim, g2=.2)), (4.2, P(aim, g2=.32)), (6, P(aim, wd=(.9, -.3, 0))), weapon="gun")
-    kick = P(aim, hip=(-.03, -.13, 0), RA=(.26, -.06, -.14), wd=(1, .05, 0))
-    burst = [(0, P(aim, wd=(1, -.3, 0)))]
+    # The bow: the left hand stands at the distance g2 in front of the right one, which pulls the string to the chin.
+    nock = P(st, yaw=62, hip=(.0, -.12, 0), bend=2, RA=(.5, .1, -.3), RP=(-.8, .1, .8), LP=(-.1, -.6, -1), wd=(1, 0, 0), g2=.27, g2w=1, lc=1, rc=.7, look=(0, 0), LF=(.32, 0, -.1), RF=(-.32, 0, .15), RY=62)
+    draw = P(nock, yaw=76, hip=(-.05, -.13, 0), bend=-2, RA=(.12, .16, -.34), RP=(-1, .2, .5), g2=.74)
+    gone = P(draw, RA=(-.24, .12, -.02), RP=(-1, .0, .4), LA=(.99, .1, .06), g2w=0, rc=.1)
+    c["multishot"] = steps(k["multishot"], (0, nock), (1.55, draw, "o"), (2, P(draw, hip=(-.06, -.13, 0))), (2.35, gone, "o"), (4.0, P(gone, hip=(-.04, -.14, 0))), (6, st), weapon="bow")
+    burst = [(0, nock)]
     for s in (1, 2, 3):
-        burst += [(s, aim, "s"), (s + .3, kick, "o")]
-    c["plasma_rifle"] = steps(k["plasma_rifle"], *burst, (4.4, aim), (6, P(aim, wd=(1, -.3, 0))), weapon="gun")
+        burst += [(s - .12, draw, "s"), (s, draw, "s"), (s + .22, gone, "o")] + ([(s + .5, nock, "s")] if s < 3 else [])
+    c["arrow_volley"] = steps(k["arrow_volley"], *burst, (4.4, gone), (6, st), weapon="bow")
     c["strike_drone"] = steps(k["strike_drone"], (0, P(st, RA=(.4, -.4, .0), wd=(1, 0, 0), **free)),
         (1.2, P(st, yaw=50, tw=14, hip=(-.04, -.2, 0), RA=(-.1, -.3, .3), wd=(1, 0, 0), LA=(.6, .1, .1), **free), "o"),
         (2, P(st, yaw=0, tw=-8, hip=(.12, -.09, 0), RA=(.62, .72, .0), wd=(1, .2, 0), LA=(.1, -.3, -.1), rc=.1, LF=(.38, 0, -.12), RH=28, look=(0, 10), **free), "l"),
         (3.6, P(st, yaw=6, tw=-6, hip=(.08, -.09, 0), RA=(.8, .3, .0), LA=(.55, -.02, .3), rc=.2, LF=(.38, 0, -.12), RH=20, look=(0, 6), **free)), (6, st), weapon=None)
     lunge = dict(LF=(.54, 0, -.12), RH=38)
-    c["energy_blade"] = steps(k["energy_blade"], (0, P(st, wd=(.3, 1, .1))),
+    c["sweeping_edge"] = steps(k["sweeping_edge"], (0, P(st, wd=(.3, 1, .1))),
         (1.4, P(st, yaw=70, tw=24, hip=(-.06, -.2, 0), RA=(-.3, .1, .5), wd=(-.75, .4, .5)), "o"),
         (2.4, P(st, yaw=0, tw=-18, hip=(.22, -.24, 0), RA=(.92, .0, -.1), wd=(.97, -.05, -.2), LA=(.0, -.3, -.2), **lunge), "l"),
         (3.1, P(st, yaw=-22, tw=-34, hip=(.23, -.24, 0), RA=(.45, -.2, -.75), wd=(-.1, -.1, -1), LA=(-.1, -.4, -.4), **lunge), "o"),

@@ -5,6 +5,10 @@
 [ext_resource type="Texture2D" path="res://assets/processed/portraits/mo.png" id="3_jprap"]
 [ext_resource type="Script" path="res://scripts/resources/fighter_data.gd" id="4_kof0l"]
 [ext_resource type="SpriteFrames" path="res://assets/processed/mo/mo_frames.tres" id="8_d0yee"]
+[ext_resource type="Resource" path="res://assets/fighters/shared/snap_kick.tres" id="snap_kick"]
+[ext_resource type="Resource" path="res://assets/fighters/shared/side_kick.tres" id="side_kick"]
+[ext_resource type="Resource" path="res://assets/fighters/shared/roundhouse.tres" id="roundhouse"]
+[ext_resource type="Script" path="res://scripts/resources/projectile_data.gd" id="projectile_data"]
 
 [sub_resource type="Resource" id="Resource_fj36b"]
 script = ExtResource("1_28km2")
@@ -48,7 +52,6 @@ spawn_steps = PackedInt32Array()
 damage = 14.0
 knockback = Vector2(580, 0)
 hitstun = 0.5
-hitstop = 0.13
 
 [sub_resource type="Resource" id="Resource_dsm10"]
 script = ExtResource("1_28km2")
@@ -111,27 +114,6 @@ ai_range = Vector2(0, 150)
 damage = 5.5
 knockback = Vector2(170, 0)
 
-[sub_resource type="Resource" id="Resource_kof0l"]
-script = ExtResource("1_28km2")
-row = &"liver_hook"
-frames = PackedInt32Array(0, 1, 2, 3)
-fps = 13.0
-
-[sub_resource type="Resource" id="Resource_frvp5"]
-script = ExtResource("2_atdmm")
-display_name = "Liver Hook"
-clip = SubResource("Resource_kof0l")
-active_steps = Vector2i(1, 2)
-hit_rect = Rect2(0, -200, 140, 110)
-lunge = Vector2(240, 0)
-lunge_steps = Vector2i(0, 1)
-spawn_steps = PackedInt32Array()
-ai_range = Vector2(0, 150)
-damage = 7.0
-knockback = Vector2(480, 0)
-hitstun = 0.42
-hitstop = 0.1
-
 [sub_resource type="Resource" id="Resource_7kcbj"]
 script = ExtResource("1_28km2")
 row = &"lying"
@@ -166,7 +148,6 @@ ai_range = Vector2(40, 230)
 damage = 12.0
 knockback = Vector2(320, -520)
 hitstun = 0.8
-hitstop = 0.15
 
 [sub_resource type="Resource" id="Resource_d0yee"]
 script = ExtResource("1_28km2")
@@ -188,8 +169,8 @@ ai_range = Vector2(0, 190)
 damage = 11.0
 knockback = Vector2(200, -440)
 hitstun = 0.4
-hitstop = 0.11
 launches = true
+lower_only = true
 
 [sub_resource type="Resource" id="Resource_dbaug"]
 script = ExtResource("1_28km2")
@@ -218,7 +199,6 @@ ai_range = Vector2(0, 0)
 damage = 17.0
 knockback = Vector2(60, -420)
 hitstun = 0.5
-hitstop = 0.2
 launches = true
 is_grab = true
 
@@ -238,7 +218,6 @@ ai_range = Vector2(80, 440)
 damage = 0.0
 knockback = Vector2(0, 0)
 hitstun = 0.4
-hitstop = 0.06
 is_grab = true
 
 [sub_resource type="Resource" id="Resource_gdv5y"]
@@ -261,8 +240,9 @@ ai_range = Vector2(80, 330)
 damage = 12.0
 knockback = Vector2(120, -430)
 hitstun = 0.4
-hitstop = 0.12
 launches = true
+lower_only = true
+is_grab = true
 
 [sub_resource type="Resource" id="Resource_nyt4i"]
 script = ExtResource("1_28km2")
@@ -285,7 +265,6 @@ ai_range = Vector2(0, 260)
 damage = 8.0
 knockback = Vector2(420, -620)
 hitstun = 0.5
-hitstop = 0.06
 hits = 5
 launches = true
 
@@ -301,6 +280,349 @@ row = &"walk"
 frames = PackedInt32Array(0, 1, 2, 3, 4, 5)
 fps = 8.333
 loop = true
+
+[sub_resource type="Resource" id="Clip_dirty_boxing"]
+script = ExtResource("1_28km2")
+row = &"dirty_boxing"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6)
+fps = 14.0
+
+[sub_resource type="Resource" id="Move_dirty_boxing"]
+script = ExtResource("2_atdmm")
+display_name = "Dirty Boxing"
+clip = SubResource("Clip_dirty_boxing")
+active_steps = Vector2i(1, 4)
+hit_rect = Rect2(0, -215, 150, 100)
+cooldown = 1.6
+ai_range = Vector2(0, 145)
+damage = 5.0
+knockback = Vector2(120, 0)
+hitstun = 0.62
+hits = 2
+spawn_steps = PackedInt32Array()
+
+[sub_resource type="Resource" id="Clip_teep_kick"]
+script = ExtResource("1_28km2")
+row = &"teep_kick"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6)
+fps = 14.0
+
+[sub_resource type="Resource" id="Move_teep_kick"]
+script = ExtResource("2_atdmm")
+display_name = "Teep Kick"
+clip = SubResource("Clip_teep_kick")
+active_steps = Vector2i(2, 3)
+hit_rect = Rect2(10, -200, 235, 110)
+lunge = Vector2(420, 0)
+lunge_steps = Vector2i(0, 2)
+cooldown = 1.1
+ai_range = Vector2(80, 270)
+damage = 9.0
+knockback = Vector2(700, 0)
+hitstun = 0.46
+spawn_steps = PackedInt32Array()
+
+[sub_resource type="Resource" id="Clip_spinning_hammerfist"]
+script = ExtResource("1_28km2")
+row = &"spinning_hammerfist"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7)
+fps = 13.0
+
+[sub_resource type="Resource" id="Move_spinning_hammerfist"]
+script = ExtResource("2_atdmm")
+display_name = "Spinning Hammerfist"
+clip = SubResource("Clip_spinning_hammerfist")
+active_steps = Vector2i(3, 4)
+hit_rect = Rect2(0, -245, 165, 200)
+lunge = Vector2(280, 0)
+lunge_steps = Vector2i(1, 3)
+cooldown = 1.8
+ai_range = Vector2(0, 170)
+damage = 15.0
+knockback = Vector2(380, -540)
+hitstun = 0.5
+launches = true
+spawn_steps = PackedInt32Array()
+
+[sub_resource type="Resource" id="Clip_low_jab"]
+script = ExtResource("1_28km2")
+row = &"low_jab"
+frames = PackedInt32Array(0, 1, 2, 3)
+fps = 15.0
+
+[sub_resource type="Resource" id="Move_low_jab"]
+script = ExtResource("2_atdmm")
+display_name = "Low Jab"
+clip = SubResource("Clip_low_jab")
+active_steps = Vector2i(1, 1)
+hit_rect = Rect2(0, -115, 145, 85)
+lower_only = true
+lunge = Vector2(200, 0)
+lunge_steps = Vector2i(0, 1)
+spawn_steps = PackedInt32Array()
+damage = 5.0
+knockback = Vector2(120, 0)
+hitstun = 0.36
+
+[sub_resource type="Resource" id="Clip_low_cross"]
+script = ExtResource("1_28km2")
+row = &"low_cross"
+frames = PackedInt32Array(0, 1, 2, 3, 4)
+fps = 14.0
+
+[sub_resource type="Resource" id="Move_low_cross"]
+script = ExtResource("2_atdmm")
+display_name = "Low Cross"
+clip = SubResource("Clip_low_cross")
+active_steps = Vector2i(1, 2)
+hit_rect = Rect2(0, -120, 165, 90)
+lower_only = true
+lunge = Vector2(340, 0)
+lunge_steps = Vector2i(0, 1)
+spawn_steps = PackedInt32Array()
+damage = 7.5
+knockback = Vector2(200, 0)
+hitstun = 0.4
+
+[sub_resource type="Resource" id="Clip_low_hammerfist"]
+script = ExtResource("1_28km2")
+row = &"low_hammerfist"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6)
+fps = 13.0
+
+[sub_resource type="Resource" id="Move_low_hammerfist"]
+script = ExtResource("2_atdmm")
+display_name = "Low Hammerfist"
+clip = SubResource("Clip_low_hammerfist")
+active_steps = Vector2i(3, 3)
+hit_rect = Rect2(0, -125, 165, 125)
+lower_only = true
+lunge = Vector2(260, 0)
+lunge_steps = Vector2i(1, 3)
+spawn_steps = PackedInt32Array()
+damage = 12.0
+knockback = Vector2(160, -400)
+hitstun = 0.45
+launches = true
+
+[sub_resource type="Resource" id="Clip_ankle_kick"]
+script = ExtResource("1_28km2")
+row = &"ankle_kick"
+frames = PackedInt32Array(0, 1, 2, 3, 4)
+fps = 14.0
+
+[sub_resource type="Resource" id="Move_ankle_kick"]
+script = ExtResource("2_atdmm")
+display_name = "Ankle Kick"
+clip = SubResource("Clip_ankle_kick")
+active_steps = Vector2i(1, 2)
+hit_rect = Rect2(0, -75, 165, 75)
+lower_only = true
+lunge = Vector2(180, 0)
+lunge_steps = Vector2i(0, 1)
+spawn_steps = PackedInt32Array()
+damage = 6.5
+knockback = Vector2(140, 0)
+hitstun = 0.4
+
+[sub_resource type="Resource" id="Clip_low_sweep"]
+script = ExtResource("1_28km2")
+row = &"low_sweep"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6)
+fps = 14.0
+
+[sub_resource type="Resource" id="Move_low_sweep"]
+script = ExtResource("2_atdmm")
+display_name = "Low Sweep"
+clip = SubResource("Clip_low_sweep")
+active_steps = Vector2i(2, 3)
+hit_rect = Rect2(0, -75, 190, 75)
+lower_only = true
+lunge = Vector2(260, 0)
+lunge_steps = Vector2i(0, 2)
+spawn_steps = PackedInt32Array()
+damage = 9.0
+knockback = Vector2(80, -380)
+hitstun = 0.4
+launches = true
+
+[sub_resource type="Resource" id="Clip_rising_high_kick"]
+script = ExtResource("1_28km2")
+row = &"rising_high_kick"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7)
+fps = 14.0
+
+[sub_resource type="Resource" id="Move_rising_high_kick"]
+script = ExtResource("2_atdmm")
+display_name = "Rising High Kick"
+clip = SubResource("Clip_rising_high_kick")
+active_steps = Vector2i(3, 4)
+hit_rect = Rect2(0, -235, 165, 150)
+middle_only = true
+lunge = Vector2(240, 0)
+lunge_steps = Vector2i(1, 3)
+spawn_steps = PackedInt32Array()
+damage = 14.0
+knockback = Vector2(420, -560)
+hitstun = 0.45
+launches = true
+
+[sub_resource type="Resource" id="Clip_sprawl_stance"]
+script = ExtResource("1_28km2")
+row = &"sprawl_stance"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16)
+fps = 13.0
+
+[sub_resource type="Resource" id="Move_sprawl_stance"]
+script = ExtResource("2_atdmm")
+display_name = "Sprawl Stance"
+clip = SubResource("Clip_sprawl_stance")
+cooldown = 0.6
+middle_only = true
+stance = Dictionary[StringName, ExtResource("2_atdmm")]({
+&"u": SubResource("Move_low_jab"),
+&"i": SubResource("Move_low_cross"),
+&"o": SubResource("Move_low_hammerfist"),
+&"j": SubResource("Move_ankle_kick"),
+&"k": SubResource("Move_low_sweep"),
+&"l": SubResource("Move_rising_high_kick")
+})
+stance_steps = Vector2i(1, 15)
+ai_range = Vector2(0, 200)
+spawn_steps = PackedInt32Array()
+
+[sub_resource type="Resource" id="Clip_guard_splitter"]
+script = ExtResource("1_28km2")
+row = &"guard_splitter"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7)
+fps = 13.0
+
+[sub_resource type="Resource" id="Move_guard_splitter"]
+script = ExtResource("2_atdmm")
+display_name = "Guard Splitter"
+clip = SubResource("Clip_guard_splitter")
+active_steps = Vector2i(3, 4)
+hit_rect = Rect2(0, -225, 155, 150)
+lunge = Vector2(240, 0)
+lunge_steps = Vector2i(1, 3)
+cooldown = 2.0
+ai_range = Vector2(0, 155)
+damage = 10.0
+knockback = Vector2(140, 0)
+hitstun = 0.72
+breaks_guard = true
+spawn_steps = PackedInt32Array()
+
+[sub_resource type="Resource" id="Clip_fake_shot"]
+script = ExtResource("1_28km2")
+row = &"fake_shot"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8, 9)
+fps = 15.0
+
+[sub_resource type="Resource" id="Move_fake_shot"]
+script = ExtResource("2_atdmm")
+display_name = "Fake Shot"
+clip = SubResource("Clip_fake_shot")
+active_steps = Vector2i(5, 6)
+hit_rect = Rect2(0, -235, 155, 150)
+lunge = Vector2(420, 0)
+lunge_steps = Vector2i(3, 5)
+cooldown = 2.4
+ai_range = Vector2(60, 280)
+damage = 14.0
+knockback = Vector2(300, -520)
+hitstun = 0.5
+launches = true
+spawn_steps = PackedInt32Array()
+
+[sub_resource type="Resource" id="Clip_ground_and_pound"]
+script = ExtResource("1_28km2")
+row = &"ground_and_pound"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8)
+fps = 14.0
+
+[sub_resource type="Resource" id="Move_ground_and_pound"]
+script = ExtResource("2_atdmm")
+display_name = "Ground and Pound"
+clip = SubResource("Clip_ground_and_pound")
+active_steps = Vector2i(3, 6)
+hit_rect = Rect2(-10, -150, 165, 150)
+lunge = Vector2(260, -330)
+lunge_steps = Vector2i(1, 2)
+cooldown = 1.8
+ai_range = Vector2(0, 190)
+damage = 8.0
+knockback = Vector2(180, -440)
+hitstun = 0.45
+launches = true
+hits_floor = true
+hits = 2
+spawn_steps = PackedInt32Array()
+
+[sub_resource type="Resource" id="Clip_switch_kicks"]
+script = ExtResource("1_28km2")
+row = &"switch_kicks"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8)
+fps = 16.0
+
+[sub_resource type="Resource" id="Move_switch_kicks"]
+script = ExtResource("2_atdmm")
+display_name = "Switch Kicks"
+clip = SubResource("Clip_switch_kicks")
+active_steps = Vector2i(1, 6)
+hit_rect = Rect2(0, -200, 155, 160)
+lunge = Vector2(200, 0)
+lunge_steps = Vector2i(0, 6)
+cooldown = 1.2
+ai_range = Vector2(0, 145)
+damage = 4.2
+knockback = Vector2(120, 0)
+hitstun = 0.44
+hits = 3
+spawn_steps = PackedInt32Array()
+
+[sub_resource type="Resource" id="Clip_spinning_back_kick"]
+script = ExtResource("1_28km2")
+row = &"spinning_back_kick"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6)
+fps = 14.0
+
+[sub_resource type="Resource" id="Move_spinning_back_kick"]
+script = ExtResource("2_atdmm")
+display_name = "Spinning Back Kick"
+clip = SubResource("Clip_spinning_back_kick")
+active_steps = Vector2i(2, 3)
+hit_rect = Rect2(0, -215, 170, 130)
+lunge = Vector2(240, 0)
+lunge_steps = Vector2i(0, 2)
+cooldown = 1.4
+ai_range = Vector2(0, 165)
+damage = 10.0
+knockback = Vector2(1250, 0)
+hitstun = 0.55
+spawn_steps = PackedInt32Array()
+
+[sub_resource type="Resource" id="Clip_flying_switch_knee"]
+script = ExtResource("1_28km2")
+row = &"flying_switch_knee"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10)
+fps = 14.0
+
+[sub_resource type="Resource" id="Move_flying_switch_knee"]
+script = ExtResource("2_atdmm")
+display_name = "Flying Switch Knee"
+clip = SubResource("Clip_flying_switch_knee")
+active_steps = Vector2i(3, 6)
+hit_rect = Rect2(-10, -190, 160, 210)
+lunge = Vector2(430, -500)
+lunge_steps = Vector2i(2, 7)
+cooldown = 2.0
+ai_range = Vector2(70, 320)
+damage = 14.0
+knockback = Vector2(420, -540)
+hitstun = 0.45
+launches = true
+spawn_steps = PackedInt32Array()
 
 [resource]
 script = ExtResource("4_kof0l")
@@ -327,11 +649,27 @@ launched = SubResource("Resource_fhwry")
 lying = SubResource("Resource_7kcbj")
 get_up = SubResource("Resource_c4ywt")
 victory = SubResource("Resource_n3r04")
-lights = Array[ExtResource("2_atdmm")]([SubResource("Resource_28km2"), SubResource("Resource_jprap"), SubResource("Resource_frvp5")])
-heavy = SubResource("Resource_mc1so")
-skill1 = SubResource("Resource_bm2vk")
-skill1_low = SubResource("Resource_qywec")
-skill2 = SubResource("Resource_pu88v")
-skill2_low = SubResource("Resource_ggwgf")
-special = SubResource("Resource_bc2r8")
+moves = Dictionary[StringName, ExtResource("2_atdmm")]({
+&"u": SubResource("Resource_28km2"),
+&"i": SubResource("Resource_jprap"),
+&"o": SubResource("Resource_mc1so"),
+&"j": ExtResource("snap_kick"),
+&"k": ExtResource("side_kick"),
+&"l": ExtResource("roundhouse"),
+&"ui": SubResource("Move_dirty_boxing"),
+&"uo": SubResource("Move_teep_kick"),
+&"io": SubResource("Move_spinning_hammerfist"),
+&"uj": SubResource("Resource_qywec"),
+&"uk": SubResource("Resource_bm2vk"),
+&"ul": SubResource("Resource_pu88v"),
+&"oj": SubResource("Resource_ggwgf"),
+&"ok": SubResource("Move_sprawl_stance"),
+&"ol": SubResource("Resource_bc2r8"),
+&"ij": SubResource("Move_guard_splitter"),
+&"ik": SubResource("Move_fake_shot"),
+&"il": SubResource("Move_ground_and_pound"),
+&"jk": SubResource("Move_switch_kicks"),
+&"jl": SubResource("Move_spinning_back_kick"),
+&"kl": SubResource("Move_flying_switch_knee")
+})
 ultimate_name = "World Breaker"

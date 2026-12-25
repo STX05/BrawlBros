@@ -1,0 +1,197 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/3d/ultimates/ninja_scene.gd" id="main"]
+[ext_resource type="Script" path="res://scripts/3d/ultimates/grass_3d.gd" id="grass_script"]
+
+[sub_resource type="Environment" id="air"]
+background_mode = 1
+background_color = Color(0.09, 0.012, 0.03, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.75, 0.5, 0.62, 1)
+ambient_light_energy = 0.5
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.16, 0.02, 0.04, 1)
+fog_depth_begin = 10.0
+fog_depth_end = 34.0
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(0.05, 0.03, 0.05, 1)
+metallic = 0
+roughness = 0.9
+
+[sub_resource type="PlaneMesh" id="mesh2"]
+size = Vector2(70, 60)
+
+[sub_resource type="StandardMaterial3D" id="mat3"]
+shading_mode = 0
+albedo_color = Color(1, 0.24, 0.2, 1)
+metallic = 0
+roughness = 0.6
+
+[sub_resource type="SphereMesh" id="mesh4"]
+radius = 4.6
+height = 9.2
+radial_segments = 48
+rings = 24
+
+[sub_resource type="StandardMaterial3D" id="mat5"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(1, 0.12, 0.1, 0.22)
+metallic = 0
+roughness = 0.6
+
+[sub_resource type="SphereMesh" id="mesh6"]
+radius = 5.6
+height = 11.2
+radial_segments = 48
+rings = 24
+
+[sub_resource type="StandardMaterial3D" id="mat7"]
+shading_mode = 0
+albedo_color = Color(0.02, 0.008, 0.018, 1)
+metallic = 0
+roughness = 1.0
+
+[sub_resource type="SphereMesh" id="mesh8"]
+radius = 1.0
+height = 2.0
+radial_segments = 24
+rings = 12
+
+[sub_resource type="SphereMesh" id="mesh9"]
+radius = 1.0
+height = 2.0
+radial_segments = 24
+rings = 12
+
+[sub_resource type="SphereMesh" id="mesh10"]
+radius = 1.0
+height = 2.0
+radial_segments = 24
+rings = 12
+
+[sub_resource type="SphereMesh" id="mesh11"]
+radius = 1.0
+height = 2.0
+radial_segments = 24
+rings = 12
+
+[sub_resource type="PrismMesh" id="blade"]
+material = SubResource("mat7")
+size = Vector3(0.05, 1, 0.02)
+
+[sub_resource type="MultiMesh" id="blades"]
+transform_format = 1
+mesh = SubResource("blade")
+
+[sub_resource type="StandardMaterial3D" id="sqM"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="Gradient" id="p12g"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(1, 0.3, 0.38, 1, 0.95, 0.12, 0.2, 1, 0.6, 0.02, 0.08, 0)
+
+[sub_resource type="GradientTexture1D" id="p12t"]
+gradient = SubResource("p12g")
+
+[sub_resource type="ParticleProcessMaterial" id="p12m"]
+emission_shape = 3
+emission_box_extents = Vector3(8, 2, 4)
+direction = Vector3(1, -0.3, 0)
+spread = 20.0
+initial_velocity_min = 0.3
+initial_velocity_max = 0.9
+gravity = Vector3(0, -0.15, 0)
+scale_min = 0.6
+scale_max = 1.2
+color_ramp = SubResource("p12t")
+
+[sub_resource type="QuadMesh" id="p12q"]
+size = Vector2(0.06, 0.06)
+
+[node name="NinjaScene" type="Node3D" node_paths=PackedStringArray("world")]
+script = ExtResource("main")
+world = NodePath("World")
+environment = SubResource("air")
+sounds = PackedStringArray("night_wind", "cut_1", "cut_2", "cut_3", "sheathe", "sheathe_click", "thousand_cuts")
+
+[node name="World" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0, 0)
+
+[node name="Ground" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("mat1")
+cast_shadow = 0
+mesh = SubResource("mesh2")
+
+[node name="Moon" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 0.05, -1.2, 4.6, -17)
+material_override = SubResource("mat3")
+cast_shadow = 0
+mesh = SubResource("mesh4")
+
+[node name="Halo" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 0.05, -1.2, 4.6, -17.6)
+material_override = SubResource("mat5")
+cast_shadow = 0
+mesh = SubResource("mesh6")
+
+[node name="Hill0" type="MeshInstance3D" parent="World"]
+transform = Transform3D(8, 0, 0, 0, 2.6, -0, 0, 0, 2, -13, 0, -15)
+material_override = SubResource("mat7")
+cast_shadow = 0
+mesh = SubResource("mesh8")
+
+[node name="Hill1" type="MeshInstance3D" parent="World"]
+transform = Transform3D(9, 0, 0, 0, 1.7, -0, 0, 0, 2, -4, 0, -16)
+material_override = SubResource("mat7")
+cast_shadow = 0
+mesh = SubResource("mesh9")
+
+[node name="Hill2" type="MeshInstance3D" parent="World"]
+transform = Transform3D(9, 0, 0, 0, 2.9, -0, 0, 0, 2, 8, 0, -15)
+material_override = SubResource("mat7")
+cast_shadow = 0
+mesh = SubResource("mesh10")
+
+[node name="Hill3" type="MeshInstance3D" parent="World"]
+transform = Transform3D(7, 0, 0, 0, 2.2, -0, 0, 0, 2, 17, 0, -14)
+material_override = SubResource("mat7")
+cast_shadow = 0
+mesh = SubResource("mesh11")
+
+[node name="Grass" type="MultiMeshInstance3D" parent="World"]
+cast_shadow = 0
+custom_aabb = AABB(-15, 0, -15, 30, 2, 30)
+multimesh = SubResource("blades")
+script = ExtResource("grass_script")
+
+[node name="Petals" type="GPUParticles3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -3, 2.6, -1)
+material_override = SubResource("sqM")
+cast_shadow = 0
+amount = 70
+lifetime = 5.0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+process_material = SubResource("p12m")
+draw_pass_1 = SubResource("p12q")
+
+[node name="Key" type="DirectionalLight3D" parent="World"]
+transform = Transform3D(0.91355, -0.25041, 0.32051, 0, 0.78801, 0.61566, -0.40674, -0.56243, 0.71988, 0, 6, 0)
+light_color = Color(1, 0.85, 0.85, 1)
+light_energy = 0.9
+shadow_enabled = true
+directional_shadow_max_distance = 24.0
+
+[node name="Rim" type="DirectionalLight3D" parent="World"]
+transform = Transform3D(-0.99027, -0.038361, 0.13378, 0, 0.96126, 0.27564, -0.13917, 0.27295, -0.95191, 0, 6, 0)
+light_color = Color(1, 0.2, 0.18, 1)
+light_energy = 1.3

@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://scripts/3d/fighter/fighter_look_3d.gd" id="3_6oju7"]
 [ext_resource type="Script" path="res://scripts/resources/anim_clip.gd" id="5_iivmf"]
 [ext_resource type="Script" path="res://scripts/resources/move_data.gd" id="6_nvj6w"]
+[ext_resource type="PackedScene" path="res://scenes/3d/ultimates/ninja_scene.tscn" id="scene"]
 
 [sub_resource type="Resource" id="Resource_nvj6w"]
 script = ExtResource("5_iivmf")
@@ -26,7 +27,6 @@ ai_range = Vector2(0, 140)
 damage = 6.5
 knockback = Vector2(480, 0)
 hitstun = 0.34
-hitstop = 0.09
 
 [sub_resource type="Resource" id="Resource_2plgm"]
 script = ExtResource("5_iivmf")
@@ -47,7 +47,6 @@ ai_range = Vector2(0, 260)
 damage = 9.0
 knockback = Vector2(420, 0)
 hitstun = 0.42
-hitstop = 0.09
 
 [sub_resource type="Resource" id="Resource_4rlp2"]
 script = ExtResource("5_iivmf")
@@ -68,7 +67,6 @@ ai_range = Vector2(120, 330)
 damage = 11.0
 knockback = Vector2(420, -560)
 hitstun = 0.4
-hitstop = 0.12
 launches = true
 
 [sub_resource type="Resource" id="Resource_y7mfy"]
@@ -90,7 +88,6 @@ ai_range = Vector2(90, 210)
 damage = 8.0
 knockback = Vector2(320, 0)
 hitstun = 0.38
-hitstop = 0.09
 
 [sub_resource type="Resource" id="Resource_nx1ju"]
 script = ExtResource("5_iivmf")
@@ -112,18 +109,17 @@ spawn_steps = PackedInt32Array()
 ai_range = Vector2(0, 760)
 knockback = Vector2(360, -880)
 hitstun = 0.6
-hitstop = 0.24
 launches = true
 
 [resource]
 script = ExtResource("3_6oju7")
 model = ExtResource("2_ofu7b")
 ultimate = SubResource("Resource_iivmf")
+ultimate_scene = ExtResource("scene")
 forward = SubResource("Resource_kuh84")
 back = SubResource("Resource_mmpi6")
 dash_forward = SubResource("Resource_dkrgu")
 dash_back = SubResource("Resource_cs180")
-homing = &"skill2"
 held = ExtResource("1_rjcgs")
 effect_for = Dictionary[StringName, PackedScene]({
 &"ultimate": ExtResource("1_nx1ju"),
@@ -137,8 +133,14 @@ trail_color = Color(0.75, 0.88, 1, 0.5)
 trail_from = 0.2
 trail_to = 0.86
 trail_to_for = Dictionary[StringName, float]({
-&"flying_knee": 0.34
+&"crescent_kick": 0.34,
+&"flying_knee": 0.34,
+&"swallow_kicks": 0.3,
+&"wall_kick": 0.3
 })
 strike_bone = Dictionary[StringName, StringName]({
-&"flying_knee": &"RightLowerLeg"
+&"crescent_kick": &"RightFoot",
+&"flying_knee": &"RightLowerLeg",
+&"swallow_kicks": &"RightFoot",
+&"wall_kick": &"RightFoot"
 })

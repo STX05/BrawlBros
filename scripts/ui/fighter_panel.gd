@@ -50,13 +50,17 @@ func show_fighter(data: FighterData) -> void:
 	# Everyone has the same health in 3D, whatever the data says.
 	ratings[3].show_value(RatingBar.SEGMENTS, "%d" % roundi(Fighter3D.MAX_HEALTH))
 	var names: Array[String] = [
-		_pair(data.skill1, data.skill1_low),
-		_pair(data.skill2, data.skill2_low),
+		_name_of(data.get_move(&"uo")),
+		_name_of(data.get_move(&"uk")),
 		data.special.display_name,
 		data.ultimate_name,
 	]
 	for i: int in names.size():
 		write_fitting(moves.get_child(i) as Label, names[i], 15, moves.size.x)
+
+
+func _name_of(move: MoveData) -> String:
+	return move.display_name if move else "-"
 
 
 ## In the biggest letters that fit into `width`, up to `biggest`.
@@ -67,7 +71,3 @@ static func write_fitting(label: Label, text: String, biggest: int, width: float
 	while size_now > 9 and font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size_now).x > width - 2.0:
 		size_now -= 1
 	label.add_theme_font_size_override(&"font_size", size_now)
-
-
-func _pair(standing: MoveData, low: MoveData) -> String:
-	return standing.display_name + (" / " + low.display_name if low else "")

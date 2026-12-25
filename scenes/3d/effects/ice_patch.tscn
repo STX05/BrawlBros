@@ -1,0 +1,200 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/3d/soft_dot.tres" id="dot"]
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+transparency = 1
+albedo_color = Color(0.72, 0.92, 1, 0.72)
+metallic = 0.1
+roughness = 0.06
+emission_enabled = true
+emission = Color(0.2, 0.55, 0.9, 1)
+emission_energy_multiplier = 0.35
+
+[sub_resource type="CylinderMesh" id="mesh2"]
+top_radius = 1.05
+bottom_radius = 1.12
+height = 0.025
+radial_segments = 11
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat3"]
+transparency = 1
+albedo_color = Color(0.8, 0.95, 1, 0.85)
+metallic = 0
+roughness = 0.08
+emission_enabled = true
+emission = Color(0.3, 0.65, 1, 1)
+emission_energy_multiplier = 0.5
+
+[sub_resource type="CylinderMesh" id="mesh4"]
+top_radius = 0.0
+bottom_radius = 0.055
+height = 0.16
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh5"]
+top_radius = 0.0
+bottom_radius = 0.055
+height = 0.25
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh6"]
+top_radius = 0.0
+bottom_radius = 0.055
+height = 0.33999999999999997
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh7"]
+top_radius = 0.0
+bottom_radius = 0.055
+height = 0.16
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh8"]
+top_radius = 0.0
+bottom_radius = 0.055
+height = 0.25
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh9"]
+top_radius = 0.0
+bottom_radius = 0.055
+height = 0.33999999999999997
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh10"]
+top_radius = 0.0
+bottom_radius = 0.055
+height = 0.16
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh11"]
+top_radius = 0.0
+bottom_radius = 0.055
+height = 0.25
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh12"]
+top_radius = 0.0
+bottom_radius = 0.055
+height = 0.33999999999999997
+radial_segments = 5
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="softA"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("dot")
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="Gradient" id="p13g"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.6, 0.9, 1, 0.8, 0.3, 0.6, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="p13t"]
+gradient = SubResource("p13g")
+
+[sub_resource type="ParticleProcessMaterial" id="p13m"]
+emission_shape = 3
+emission_box_extents = Vector3(0.9, 0.02, 0.9)
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.05
+initial_velocity_max = 0.3
+gravity = Vector3(0, 0.25, 0)
+scale_min = 0.6
+scale_max = 1.2
+color_ramp = SubResource("p13t")
+
+[sub_resource type="QuadMesh" id="p13q"]
+size = Vector2(0.05, 0.05)
+
+[node name="IcePatch" type="Node3D"]
+
+[node name="Sheet" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, -0.13, 0)
+material_override = SubResource("mat1")
+cast_shadow = 0
+mesh = SubResource("mesh2")
+
+[node name="Spike0" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.95106, 0.30902, 0, -0.30902, 0.95106, -0, -0, 0, 1, 0.75, -0.06, 0)
+material_override = SubResource("mat3")
+cast_shadow = 0
+mesh = SubResource("mesh4")
+
+[node name="Spike1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.97118, 0.23834, 0, -0.2335, 0.95145, -0.20057, -0.047804, 0.19479, 0.97968, 0.67029, -0.06, 0.56244)
+material_override = SubResource("mat3")
+cast_shadow = 0
+mesh = SubResource("mesh5")
+
+[node name="Spike2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.99851, 0.054526, 0, -0.051937, 0.9511, -0.30447, -0.016602, 0.30402, 0.95252, 0.17365, -0.06, 0.98481)
+material_override = SubResource("mat3")
+cast_shadow = 0
+mesh = SubResource("mesh6")
+
+[node name="Spike3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.98769, -0.15643, 0, 0.15068, 0.95136, -0.26873, 0.042038, 0.26542, 0.96322, -0.375, -0.06, 0.64952)
+material_override = SubResource("mat3")
+cast_shadow = 0
+mesh = SubResource("mesh7")
+
+[node name="Spike4" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.95674, -0.29094, 0, 0.28927, 0.95122, -0.10724, 0.031201, 0.1026, 0.99423, -0.82223, -0.06, 0.29927)
+material_override = SubResource("mat3")
+cast_shadow = 0
+mesh = SubResource("mesh8")
+
+[node name="Spike5" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.95674, -0.29094, 0, 0.28927, 0.95122, 0.10724, -0.031201, -0.1026, 0.99423, -0.93969, -0.06, -0.34202)
+material_override = SubResource("mat3")
+cast_shadow = 0
+mesh = SubResource("mesh9")
+
+[node name="Spike6" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.98769, -0.15643, 0, 0.15068, 0.95136, 0.26873, -0.042038, -0.26542, 0.96322, -0.375, -0.06, -0.64952)
+material_override = SubResource("mat3")
+cast_shadow = 0
+mesh = SubResource("mesh10")
+
+[node name="Spike7" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.99851, 0.054526, 0, -0.051937, 0.9511, 0.30447, 0.016602, -0.30402, 0.95252, 0.15194, -0.06, -0.86171)
+material_override = SubResource("mat3")
+cast_shadow = 0
+mesh = SubResource("mesh11")
+
+[node name="Spike8" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.97118, 0.23834, 0, -0.2335, 0.95145, 0.20057, 0.047804, -0.19479, 0.97968, 0.76604, -0.06, -0.64279)
+material_override = SubResource("mat3")
+cast_shadow = 0
+mesh = SubResource("mesh12")
+
+[node name="Frost" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, -0.08, 0)
+material_override = SubResource("softA")
+cast_shadow = 0
+amount = 20
+lifetime = 0.9
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+process_material = SubResource("p13m")
+draw_pass_1 = SubResource("p13q")
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0, 0)
+light_color = Color(0.5, 0.8, 1, 1)
+light_energy = 1.0
+omni_range = 2.4

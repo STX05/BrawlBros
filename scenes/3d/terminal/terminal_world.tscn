@@ -1,0 +1,82 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/3d/terminal/terminal_world.gd" id="1"]
+[ext_resource type="Shader" path="res://assets/3d/terminal/screen.gdshader" id="2"]
+[ext_resource type="Shader" path="res://assets/3d/terminal/floor.gdshader" id="3"]
+[ext_resource type="Shader" path="res://assets/3d/terminal/glitch.gdshader" id="4"]
+[ext_resource type="Texture2D" path="res://assets/3d/terminal/screen_text.png" id="5"]
+
+[sub_resource type="Environment" id="air"]
+background_mode = 1
+background_color = Color(0.004, 0.018, 0.011, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.62, 0.95, 0.78, 1)
+ambient_light_energy = 0.55
+
+[sub_resource type="ShaderMaterial" id="screen"]
+shader = ExtResource("2")
+shader_parameter/text = ExtResource("5")
+shader_parameter/rows = 16.0
+shader_parameter/progress = 0.0
+shader_parameter/copies = 4.0
+
+[sub_resource type="CylinderMesh" id="wall"]
+top_radius = 13.0
+bottom_radius = 13.0
+height = 7.6
+radial_segments = 72
+rings = 1
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="ShaderMaterial" id="floor"]
+shader = ExtResource("3")
+
+[sub_resource type="PlaneMesh" id="plane"]
+size = Vector2(60, 60)
+
+[sub_resource type="ShaderMaterial" id="glitch"]
+shader = ExtResource("4")
+shader_parameter/amount = 0.0
+
+[node name="TerminalWorld" type="Node3D" node_paths=PackedStringArray("screen", "glitch", "lights")]
+script = ExtResource("1")
+environment = SubResource("air")
+screen = NodePath("Screen")
+glitch = NodePath("Glitch/Bars")
+lights = NodePath("Lights")
+
+[node name="Screen" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.8, 0)
+material_override = SubResource("screen")
+cast_shadow = 0
+mesh = SubResource("wall")
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+material_override = SubResource("floor")
+cast_shadow = 0
+mesh = SubResource("plane")
+
+[node name="Lights" type="Node3D" parent="."]
+
+[node name="Key" type="DirectionalLight3D" parent="Lights"]
+transform = Transform3D(0.819152, -0.32899, 0.469846, 0, 0.819152, 0.573576, -0.573576, -0.469846, 0.67101, 0, 6, 0)
+light_color = Color(0.92, 1, 0.95, 1)
+light_energy = 1.05
+shadow_enabled = true
+directional_shadow_max_distance = 30.0
+
+[node name="Rim" type="DirectionalLight3D" parent="Lights"]
+transform = Transform3D(-0.939693, 0.116978, -0.321394, 0, 0.939693, 0.34202, 0.34202, 0.321394, -0.883022, 0, 6, 0)
+light_color = Color(0.2, 1, 0.55, 1)
+light_energy = 0.8
+
+[node name="Glitch" type="CanvasLayer" parent="."]
+layer = 3
+
+[node name="Bars" type="ColorRect" parent="Glitch"]
+material = SubResource("glitch")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2

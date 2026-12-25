@@ -13,7 +13,6 @@ func _ready() -> void:
 	_on_press(^"Fight", _choose_fighters.bind(false, false))
 	_on_press(^"VersusAI", _choose_fighters.bind(true, false))
 	_on_press(^"Training", _choose_fighters.bind(true, true))
-	_on_press(^"CharacterSelect", _choose_fighters.bind(Game.vs_ai, false))
 	_on_press(^"Controls", _show_options.bind(true))
 	_on_press(^"Quit", get_tree().quit)
 	close_button.pressed.connect(_show_options.bind(false))

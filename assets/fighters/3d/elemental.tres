@@ -10,6 +10,10 @@
 [ext_resource type="Script" path="res://scripts/resources/projectile_data.gd" id="8_cyxlt"]
 [ext_resource type="Texture2D" path="res://assets/processed/fx/elemental_orb.png" id="9_tell0"]
 [ext_resource type="Script" path="res://scripts/resources/move_data.gd" id="10_chsp3"]
+[ext_resource type="PackedScene" path="res://scenes/3d/effects/steam_aura.tscn" id="steam_aura_scene"]
+[ext_resource type="PackedScene" path="res://scenes/3d/effects/magma_aura.tscn" id="magma_aura_scene"]
+[ext_resource type="PackedScene" path="res://scenes/3d/effects/body_fire.tscn" id="body_fire_scene"]
+[ext_resource type="PackedScene" path="res://scenes/3d/ultimates/elemental_scene.tscn" id="scene"]
 
 [sub_resource type="Resource" id="Resource_chsp3"]
 script = ExtResource("7_hgu0d")
@@ -30,7 +34,6 @@ ai_range = Vector2(0, 140)
 damage = 6.5
 knockback = Vector2(500, 0)
 hitstun = 0.34
-hitstop = 0.09
 hits_floor = true
 
 [sub_resource type="Resource" id="Resource_wnf42"]
@@ -52,7 +55,6 @@ ai_range = Vector2(0, 250)
 damage = 9.0
 knockback = Vector2(520, 0)
 hitstun = 0.42
-hitstop = 0.09
 
 [sub_resource type="Resource" id="Resource_5gft2"]
 script = ExtResource("7_hgu0d")
@@ -73,7 +75,6 @@ ai_range = Vector2(120, 330)
 damage = 11.5
 knockback = Vector2(420, -560)
 hitstun = 0.4
-hitstop = 0.12
 launches = true
 
 [sub_resource type="Resource" id="Resource_olkge"]
@@ -95,7 +96,6 @@ ai_range = Vector2(80, 200)
 damage = 8.5
 knockback = Vector2(320, 0)
 hitstun = 0.4
-hitstop = 0.09
 
 [sub_resource type="Resource" id="Resource_hgu0d"]
 script = ExtResource("7_hgu0d")
@@ -106,16 +106,15 @@ fps = 12.0
 [sub_resource type="Resource" id="Resource_cyxlt"]
 script = ExtResource("8_cyxlt")
 texture = ExtResource("9_tell0")
-scale = 1.7
-box = Vector2(210, 210)
-spawn_offset = Vector2(230, -150)
-speed = 1050.0
-lifetime = 1.5
-explodes = true
+scale = 1.1
+box = Vector2(130, 130)
+spawn_offset = Vector2(150, -150)
+speed = 1350.0
+lifetime = 0.9
 damage = 1.0
 knockback = Vector2(760, -820)
-hitstun = 0.6
-hitstop = 0.24
+hitstun = 0.84
+blockstun = 0.39
 launches = true
 
 [sub_resource type="Resource" id="Resource_tell0"]
@@ -128,39 +127,53 @@ projectile = SubResource("Resource_cyxlt")
 spawn_steps = PackedInt32Array(4)
 ai_range = Vector2(0, 1100)
 hitstun = 0.6
-hitstop = 0.24
 launches = true
 
 [resource]
 script = ExtResource("6_cyxlt")
 model = ExtResource("5_hgu0d")
 ultimate = SubResource("Resource_tell0")
+ultimate_scene = ExtResource("scene")
 forward = SubResource("Resource_7wcdg")
 back = SubResource("Resource_0bc6b")
 dash_forward = SubResource("Resource_s2e4f")
 dash_back = SubResource("Resource_gxvbg")
-homing = &"skill2"
 guard = ExtResource("4_r7y8i")
 effect_for = Dictionary[StringName, PackedScene]({
+&"air_cannon": ExtResource("1_rfd3c"),
 &"blazing_knee": ExtResource("3_rb25k"),
 &"cyclone": ExtResource("1_rfd3c"),
+&"ember_steps": ExtResource("3_rb25k"),
 &"fireball": ExtResource("3_rb25k"),
+&"flame_dash": ExtResource("3_rb25k"),
 &"flame_fist": ExtResource("3_rb25k"),
 &"four_element_orb": ExtResource("3_rb25k"),
 &"frost_sweep": ExtResource("2_1e6pk"),
 &"gale_kick": ExtResource("1_rfd3c"),
+&"geyser": ExtResource("2_1e6pk"),
 &"gust_palm": ExtResource("1_rfd3c"),
+&"ice_patch": ExtResource("2_1e6pk"),
+&"magma_fist": ExtResource("magma_aura_scene"),
+&"phoenix_kick": ExtResource("body_fire_scene"),
+&"steam_burst": ExtResource("steam_aura_scene"),
 &"tidal_wave": ExtResource("2_1e6pk"),
 &"tide_ember_kick": ExtResource("3_rb25k"),
 &"ultimate": ExtResource("3_rb25k"),
 &"ultimate_pose": ExtResource("3_rb25k"),
+&"undertow": ExtResource("2_1e6pk"),
+&"undertow_flip": ExtResource("2_1e6pk"),
 &"water_whip": ExtResource("2_1e6pk")
 })
 effect_bone = Dictionary[StringName, StringName]({
+&"air_cannon": &"RightFoot",
 &"blazing_knee": &"RightLowerLeg",
+&"ember_steps": &"RightFoot",
+&"flame_dash": &"RightShoulder",
 &"frost_sweep": &"RightFoot",
 &"gale_kick": &"RightFoot",
 &"gust_palm": &"LeftHand",
+&"phoenix_kick": &"RightFoot",
+&"steam_burst": &"RightHand",
 &"tide_ember_kick": &"RightFoot"
 })
 trail_color = Color(0.7, 0.9, 1, 0.4)
@@ -168,10 +181,15 @@ trail_from = -0.07
 trail_to = 0.09
 strike_bone = Dictionary[StringName, StringName]({
 &"blazing_knee": &"RightLowerLeg",
+&"ember_steps": &"RightFoot",
+&"flame_dash": &"RightShoulder",
 &"flame_fist": &"RightHand",
 &"frost_sweep": &"RightFoot",
 &"gale_kick": &"RightFoot",
 &"gust_palm": &"LeftHand",
+&"magma_fist": &"RightHand",
+&"phoenix_kick": &"RightFoot",
+&"steam_burst": &"RightHand",
 &"stone_fist": &"RightHand",
 &"tide_ember_kick": &"RightFoot",
 &"water_whip": &"RightHand"

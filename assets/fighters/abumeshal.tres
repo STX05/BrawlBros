@@ -2,15 +2,19 @@
 
 [ext_resource type="Script" path="res://scripts/resources/anim_clip.gd" id="1_glfw5"]
 [ext_resource type="Script" path="res://scripts/resources/projectile_data.gd" id="2_6gfl1"]
-[ext_resource type="Texture2D" path="res://assets/processed/fx/buckshot.png" id="3_d4u5f"]
+[ext_resource type="Texture2D" path="res://assets/processed/fx/multishot.png" id="3_d4u5f"]
 [ext_resource type="Script" path="res://scripts/resources/move_data.gd" id="4_uakxe"]
-[ext_resource type="Texture2D" path="res://assets/processed/fx/bullet.png" id="5_iaacp"]
 [ext_resource type="Texture2D" path="res://assets/processed/portraits/abumeshal.png" id="6_3y3ra"]
 [ext_resource type="Script" path="res://scripts/resources/fighter_data.gd" id="7_g6mw5"]
-[ext_resource type="Texture2D" path="res://assets/processed/fx/plasma_bolt.png" id="8_atxif"]
+[ext_resource type="Texture2D" path="res://assets/processed/fx/arrow.png" id="8_atxif"]
 [ext_resource type="Texture2D" path="res://assets/processed/fx/strike_drone.png" id="9_aw5ws"]
 [ext_resource type="Texture2D" path="res://assets/processed/fx/hyper_beam.png" id="10_t6rhk"]
 [ext_resource type="SpriteFrames" path="res://assets/processed/abumeshal/abumeshal_frames.tres" id="11_7kkcp"]
+[ext_resource type="Resource" path="res://assets/fighters/shared/snap_kick.tres" id="snap_kick"]
+[ext_resource type="Resource" path="res://assets/fighters/shared/side_kick.tres" id="side_kick"]
+[ext_resource type="Resource" path="res://assets/fighters/shared/roundhouse.tres" id="roundhouse"]
+[ext_resource type="Texture2D" path="res://assets/processed/fx/plasma_bolt.png" id="fx_plasma_bolt"]
+[ext_resource type="Texture2D" path="res://assets/processed/fx/sentry_turret.png" id="fx_sentry_turret"]
 
 [sub_resource type="Resource" id="Resource_okxh7"]
 script = ExtResource("1_glfw5")
@@ -38,7 +42,7 @@ fps = 9.0
 
 [sub_resource type="Resource" id="Resource_j1w2h"]
 script = ExtResource("1_glfw5")
-row = &"shotgun_blast"
+row = &"multishot"
 frames = PackedInt32Array(0, 1, 2, 3, 4, 5)
 fps = 13.0
 
@@ -51,12 +55,12 @@ speed = 1300.0
 lifetime = 0.15
 damage = 12.0
 knockback = Vector2(760, 0)
-hitstun = 0.5
-hitstop = 0.1
+hitstun = 0.6
+blockstun = 0.29
 
 [sub_resource type="Resource" id="Resource_c14vw"]
 script = ExtResource("4_uakxe")
-display_name = "Shotgun Blast"
+display_name = "Multishot"
 clip = SubResource("Resource_j1w2h")
 projectile = SubResource("Resource_2osda")
 spawn_steps = PackedInt32Array(2)
@@ -88,13 +92,13 @@ fps = 8.0
 
 [sub_resource type="Resource" id="Resource_8he0q"]
 script = ExtResource("1_glfw5")
-row = &"machete_slash"
+row = &"diamond_slash"
 frames = PackedInt32Array(0, 1, 2)
 fps = 14.0
 
 [sub_resource type="Resource" id="Resource_y8vxv"]
 script = ExtResource("4_uakxe")
-display_name = "Machete Slash"
+display_name = "Diamond Slash"
 clip = SubResource("Resource_8he0q")
 active_steps = Vector2i(1, 1)
 hit_rect = Rect2(10, -215, 155, 100)
@@ -118,32 +122,6 @@ lunge_steps = Vector2i(0, 1)
 spawn_steps = PackedInt32Array()
 knockback = Vector2(170, 0)
 
-[sub_resource type="Resource" id="Resource_i1qra"]
-script = ExtResource("1_glfw5")
-row = &"pistol_shot"
-frames = PackedInt32Array(0, 1, 2, 3)
-fps = 14.0
-
-[sub_resource type="Resource" id="Resource_2v32u"]
-script = ExtResource("2_6gfl1")
-texture = ExtResource("5_iaacp")
-scale = 1.2
-box = Vector2(60, 18)
-spawn_offset = Vector2(110, -188)
-speed = 1500.0
-lifetime = 0.7
-damage = 6.0
-knockback = Vector2(460, 0)
-hitstun = 0.4
-hitstop = 0.05
-
-[sub_resource type="Resource" id="Resource_vjfyp"]
-script = ExtResource("4_uakxe")
-display_name = "Pistol Shot"
-clip = SubResource("Resource_i1qra")
-projectile = SubResource("Resource_2v32u")
-spawn_steps = PackedInt32Array(1)
-
 [sub_resource type="Resource" id="Resource_b0opv"]
 script = ExtResource("1_glfw5")
 row = &"lying"
@@ -159,7 +137,7 @@ loop = true
 
 [sub_resource type="Resource" id="Resource_bcopw"]
 script = ExtResource("1_glfw5")
-row = &"plasma_rifle"
+row = &"arrow_volley"
 frames = PackedInt32Array(0, 1, 2, 3, 4, 5)
 fps = 13.0
 
@@ -172,12 +150,12 @@ speed = 1250.0
 spread = 9.0
 damage = 4.0
 knockback = Vector2(260, 0)
-hitstun = 0.34
-hitstop = 0.03
+hitstun = 0.37
+blockstun = 0.24
 
 [sub_resource type="Resource" id="Resource_bjvqe"]
 script = ExtResource("4_uakxe")
-display_name = "Plasma Rifle"
+display_name = "Arrow Volley"
 clip = SubResource("Resource_bcopw")
 cooldown = 1.1
 projectile = SubResource("Resource_gsla7")
@@ -200,7 +178,8 @@ lifetime = 2.6
 explodes = true
 damage = 12.0
 knockback = Vector2(560, -580)
-hitstop = 0.1
+hitstun = 0.42
+blockstun = 0.29
 launches = true
 
 [sub_resource type="Resource" id="Resource_8xb3p"]
@@ -214,13 +193,13 @@ ai_range = Vector2(260, 720)
 
 [sub_resource type="Resource" id="Resource_0iiho"]
 script = ExtResource("1_glfw5")
-row = &"energy_blade"
+row = &"sweeping_edge"
 frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6)
 fps = 13.0
 
 [sub_resource type="Resource" id="Resource_g75to"]
 script = ExtResource("4_uakxe")
-display_name = "Energy Blade"
+display_name = "Sweeping Edge"
 clip = SubResource("Resource_0iiho")
 active_steps = Vector2i(2, 5)
 hit_rect = Rect2(10, -240, 200, 170)
@@ -232,7 +211,6 @@ ai_range = Vector2(0, 260)
 damage = 6.8
 knockback = Vector2(640, -480)
 hitstun = 0.45
-hitstop = 0.08
 hits = 2
 launches = true
 
@@ -254,7 +232,6 @@ lunge_steps = Vector2i(1, 2)
 spawn_steps = PackedInt32Array()
 damage = 14.0
 knockback = Vector2(240, -900)
-hitstop = 0.14
 launches = true
 
 [sub_resource type="Resource" id="Resource_l8ial"]
@@ -274,8 +251,8 @@ hit_interval = 0.08
 pierces = true
 damage = 7.5
 knockback = Vector2(620, -520)
-hitstun = 0.55
-hitstop = 0.03
+hitstun = 0.58
+blockstun = 0.24
 hits = 6
 launches = true
 
@@ -302,6 +279,272 @@ frames = PackedInt32Array(0, 1, 2, 3, 4, 5)
 fps = 8.333
 loop = true
 
+[sub_resource type="Resource" id="Clip_stun_baton"]
+script = ExtResource("1_glfw5")
+row = &"stun_baton"
+frames = PackedInt32Array(0, 1, 2, 3, 4)
+fps = 14.0
+
+[sub_resource type="Resource" id="Move_stun_baton"]
+script = ExtResource("4_uakxe")
+display_name = "Stun Baton"
+clip = SubResource("Clip_stun_baton")
+active_steps = Vector2i(1, 2)
+hit_rect = Rect2(0, -215, 165, 100)
+cooldown = 1.6
+ai_range = Vector2(0, 145)
+damage = 8.5
+knockback = Vector2(120, 0)
+hitstun = 0.62
+spawn_steps = PackedInt32Array()
+
+[sub_resource type="Resource" id="Clip_laser_sweep"]
+script = ExtResource("1_glfw5")
+row = &"laser_sweep"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5)
+fps = 14.0
+
+[sub_resource type="Resource" id="Move_laser_sweep"]
+script = ExtResource("4_uakxe")
+display_name = "Laser Sweep"
+clip = SubResource("Clip_laser_sweep")
+active_steps = Vector2i(2, 3)
+hit_rect = Rect2(0, -95, 270, 95)
+lower_only = true
+lunge = Vector2(240, 0)
+lunge_steps = Vector2i(0, 2)
+cooldown = 1.3
+ai_range = Vector2(40, 260)
+damage = 10.0
+knockback = Vector2(160, -400)
+hitstun = 0.4
+launches = true
+spawn_steps = PackedInt32Array()
+
+[sub_resource type="Resource" id="Clip_magnet_slam"]
+script = ExtResource("1_glfw5")
+row = &"magnet_slam"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8)
+fps = 13.0
+
+[sub_resource type="Resource" id="Move_magnet_slam"]
+script = ExtResource("4_uakxe")
+display_name = "Magnet Slam"
+clip = SubResource("Clip_magnet_slam")
+active_steps = Vector2i(7, 7)
+hit_rect = Rect2(0, -190, 130, 170)
+middle_only = true
+damage = 15.0
+knockback = Vector2(260, -420)
+hitstun = 0.5
+launches = true
+is_grab = true
+carry = PackedVector2Array(90, 0, 78, 20, 74, 85, 74, 140, 78, 150, 92, 100, 112, 10, 120, 0)
+spawn_steps = PackedInt32Array()
+
+[sub_resource type="Resource" id="Clip_magnet_grab"]
+script = ExtResource("1_glfw5")
+row = &"magnet_grab"
+frames = PackedInt32Array(0, 1, 2, 3, 4)
+fps = 14.0
+
+[sub_resource type="Resource" id="Move_magnet_grab"]
+script = ExtResource("4_uakxe")
+display_name = "Magnet Grab"
+clip = SubResource("Clip_magnet_grab")
+active_steps = Vector2i(1, 2)
+hit_rect = Rect2(10, -190, 210, 110)
+middle_only = true
+cooldown = 1.6
+lunge = Vector2(460, 0)
+lunge_steps = Vector2i(0, 2)
+ai_range = Vector2(0, 220)
+damage = 0.0
+knockback = Vector2(0, 0)
+hitstun = 0.4
+is_grab = true
+follow_up = SubResource("Move_magnet_slam")
+spawn_steps = PackedInt32Array()
+
+[sub_resource type="Resource" id="Clip_shield_burst"]
+script = ExtResource("1_glfw5")
+row = &"shield_burst"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6)
+fps = 14.0
+
+[sub_resource type="Resource" id="Move_shield_burst"]
+script = ExtResource("4_uakxe")
+display_name = "Shield Burst"
+clip = SubResource("Clip_shield_burst")
+active_steps = Vector2i(1, 3)
+hit_rect = Rect2(-80, -240, 300, 240)
+damage = 10.0
+knockback = Vector2(1100, 0)
+hitstun = 0.55
+spawn_steps = PackedInt32Array()
+
+[sub_resource type="Resource" id="Clip_energy_shield"]
+script = ExtResource("1_glfw5")
+row = &"energy_shield"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8)
+fps = 13.0
+
+[sub_resource type="Resource" id="Move_energy_shield"]
+script = ExtResource("4_uakxe")
+display_name = "Energy Shield"
+clip = SubResource("Clip_energy_shield")
+cooldown = 2.6
+middle_only = true
+counter = SubResource("Move_shield_burst")
+counter_steps = Vector2i(1, 6)
+ai_range = Vector2(0, 320)
+spawn_steps = PackedInt32Array()
+
+[sub_resource type="Resource" id="Clip_piston_punch"]
+script = ExtResource("1_glfw5")
+row = &"piston_punch"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7)
+fps = 13.0
+
+[sub_resource type="Resource" id="Move_piston_punch"]
+script = ExtResource("4_uakxe")
+display_name = "Piston Punch"
+clip = SubResource("Clip_piston_punch")
+active_steps = Vector2i(3, 4)
+hit_rect = Rect2(0, -225, 155, 150)
+lunge = Vector2(240, 0)
+lunge_steps = Vector2i(1, 3)
+cooldown = 2.0
+ai_range = Vector2(0, 155)
+damage = 10.0
+knockback = Vector2(140, 0)
+hitstun = 0.72
+breaks_guard = true
+spawn_steps = PackedInt32Array()
+
+[sub_resource type="Resource" id="Shot_sentry_bolt"]
+script = ExtResource("2_6gfl1")
+texture = ExtResource("fx_plasma_bolt")
+box = Vector2(46, 24)
+speed = 1150.0
+lifetime = 1.2
+damage = 2.6
+knockback = Vector2(60, 0)
+soft = true
+
+[sub_resource type="Resource" id="Shot_sentry_turret"]
+script = ExtResource("2_6gfl1")
+texture = ExtResource("fx_sentry_turret")
+box = Vector2(60, 110)
+spawn_offset = Vector2(80, -55)
+speed = 0.0
+lifetime = 3.4
+fires = SubResource("Shot_sentry_bolt")
+fire_every = 0.5
+
+[sub_resource type="Resource" id="Clip_sentry_turret"]
+script = ExtResource("1_glfw5")
+row = &"sentry_turret"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7)
+fps = 13.0
+
+[sub_resource type="Resource" id="Move_sentry_turret"]
+script = ExtResource("4_uakxe")
+display_name = "Sentry Turret"
+clip = SubResource("Clip_sentry_turret")
+cooldown = 7.0
+spawn_steps = PackedInt32Array(2)
+projectile = SubResource("Shot_sentry_turret")
+ai_range = Vector2(150, 800)
+
+[sub_resource type="Resource" id="Clip_gravity_boots"]
+script = ExtResource("1_glfw5")
+row = &"gravity_boots"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7)
+fps = 14.0
+
+[sub_resource type="Resource" id="Move_gravity_boots"]
+script = ExtResource("4_uakxe")
+display_name = "Gravity Boots"
+clip = SubResource("Clip_gravity_boots")
+active_steps = Vector2i(3, 4)
+hit_rect = Rect2(-10, -150, 165, 150)
+lunge = Vector2(260, -330)
+lunge_steps = Vector2i(1, 2)
+cooldown = 1.8
+ai_range = Vector2(0, 190)
+damage = 12.0
+knockback = Vector2(180, -440)
+hitstun = 0.45
+launches = true
+hits_floor = true
+spawn_steps = PackedInt32Array()
+
+[sub_resource type="Resource" id="Clip_servo_kicks"]
+script = ExtResource("1_glfw5")
+row = &"servo_kicks"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8)
+fps = 16.0
+
+[sub_resource type="Resource" id="Move_servo_kicks"]
+script = ExtResource("4_uakxe")
+display_name = "Servo Kicks"
+clip = SubResource("Clip_servo_kicks")
+active_steps = Vector2i(1, 6)
+hit_rect = Rect2(0, -200, 155, 160)
+lunge = Vector2(200, 0)
+lunge_steps = Vector2i(0, 6)
+cooldown = 1.2
+ai_range = Vector2(0, 145)
+damage = 4.2
+knockback = Vector2(120, 0)
+hitstun = 0.44
+hits = 3
+spawn_steps = PackedInt32Array()
+
+[sub_resource type="Resource" id="Clip_jet_kick"]
+script = ExtResource("1_glfw5")
+row = &"jet_kick"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6)
+fps = 14.0
+
+[sub_resource type="Resource" id="Move_jet_kick"]
+script = ExtResource("4_uakxe")
+display_name = "Jet Kick"
+clip = SubResource("Clip_jet_kick")
+active_steps = Vector2i(2, 3)
+hit_rect = Rect2(0, -215, 170, 130)
+lunge = Vector2(240, 0)
+lunge_steps = Vector2i(0, 2)
+cooldown = 1.4
+ai_range = Vector2(0, 165)
+damage = 10.0
+knockback = Vector2(1250, 0)
+hitstun = 0.55
+spawn_steps = PackedInt32Array()
+
+[sub_resource type="Resource" id="Clip_rocket_axe_kick"]
+script = ExtResource("1_glfw5")
+row = &"rocket_axe_kick"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10)
+fps = 14.0
+
+[sub_resource type="Resource" id="Move_rocket_axe_kick"]
+script = ExtResource("4_uakxe")
+display_name = "Rocket Axe Kick"
+clip = SubResource("Clip_rocket_axe_kick")
+active_steps = Vector2i(3, 6)
+hit_rect = Rect2(-10, -190, 160, 210)
+lunge = Vector2(430, -500)
+lunge_steps = Vector2i(2, 7)
+cooldown = 2.0
+ai_range = Vector2(70, 320)
+damage = 14.0
+knockback = Vector2(420, -540)
+hitstun = 0.45
+launches = true
+spawn_steps = PackedInt32Array()
+
 [resource]
 script = ExtResource("7_g6mw5")
 display_name = "AbuMeshal"
@@ -325,11 +568,27 @@ launched = SubResource("Resource_yqsbb")
 lying = SubResource("Resource_b0opv")
 get_up = SubResource("Resource_xjl5p")
 victory = SubResource("Resource_i45de")
-lights = Array[ExtResource("4_uakxe")]([SubResource("Resource_y8vxv"), SubResource("Resource_p7qxx"), SubResource("Resource_vjfyp")])
-heavy = SubResource("Resource_c14vw")
-skill1 = SubResource("Resource_bjvqe")
-skill1_low = SubResource("Resource_8xb3p")
-skill2 = SubResource("Resource_g75to")
-skill2_low = SubResource("Resource_t6hbj")
-special = SubResource("Resource_x08cy")
-ultimate_name = "Orbital Cannon"
+moves = Dictionary[StringName, ExtResource("4_uakxe")]({
+&"u": SubResource("Resource_y8vxv"),
+&"i": SubResource("Resource_p7qxx"),
+&"o": SubResource("Resource_c14vw"),
+&"j": ExtResource("snap_kick"),
+&"k": ExtResource("side_kick"),
+&"l": ExtResource("roundhouse"),
+&"ui": SubResource("Move_stun_baton"),
+&"uo": SubResource("Resource_bjvqe"),
+&"io": SubResource("Resource_t6hbj"),
+&"uj": SubResource("Move_laser_sweep"),
+&"uk": SubResource("Resource_8xb3p"),
+&"ul": SubResource("Resource_g75to"),
+&"oj": SubResource("Move_magnet_grab"),
+&"ok": SubResource("Move_energy_shield"),
+&"ol": SubResource("Resource_x08cy"),
+&"ij": SubResource("Move_piston_punch"),
+&"ik": SubResource("Move_sentry_turret"),
+&"il": SubResource("Move_gravity_boots"),
+&"jk": SubResource("Move_servo_kicks"),
+&"jl": SubResource("Move_jet_kick"),
+&"kl": SubResource("Move_rocket_axe_kick")
+})
+ultimate_name = "Nether Portal"

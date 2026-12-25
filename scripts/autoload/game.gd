@@ -106,6 +106,9 @@ func go_to(scene: String) -> void:
 	get_tree().change_scene_to_packed(load(scene))
 	await get_tree().scene_changed
 	_leaving = false
+	var screen: Node = get_tree().current_scene
+	while is_instance_valid(screen) and screen.get(&"is_prepared") == false:
+		await get_tree().process_frame
 	for i: int in FIRST_FRAMES:
 		await get_tree().process_frame
 	if not _leaving:

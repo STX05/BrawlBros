@@ -10,12 +10,10 @@ extends FighterController
 ## How often it guards at the right height, and corrects itself during a string.
 @export var read_chance: float = 0.75
 @export var switch_chance: float = 0.45
-## How often it jumps an ultimate in time, and how often it saves the first half
-## of the meter for an ultimate instead of spending it on a special.
+## How often it jumps an ultimate in time.
 @export var ultimate_dodge: float = 0.4
 ## How often it answers an attack with a sidestep.
 @export var step_chance: float = 0.13
-@export var saving_chance: float = 0.55
 ## How often a run ends in its attack.
 @export var rush_chance: float = 0.6
 ## How often it goes after someone who lies on the floor, and the longest it
@@ -37,7 +35,6 @@ var _guard_low: bool = false
 var _guarded: HitHeight.Kind = HitHeight.Kind.MIDDLE
 var _saw_ultimate: bool = false
 var _hop_in: float = INF
-var _saving: bool = false
 ## This run ends in an attack, this backdash turns into one.
 var _rushing: bool = false
 var _countering: bool = false
@@ -57,7 +54,6 @@ func clear() -> void:
 	_stomping = false
 	_opponent_was_lying = false
 	_rest_left = INF
-	_saving = randf() < saving_chance
 
 
 func _think(_fighter: Fighter3D, delta: float) -> void:
@@ -73,7 +69,11 @@ func _think(_fighter: Fighter3D, delta: float) -> void:
 		return
 	if _countering and fighter.state == Fighter3D.State.BACKDASH:
 		_countering = false
-		_attack(&"light")
+		_attack(_any_punch())
+		return
+	if fighter.in_stance():
+		if wanted_action() == &"" and fighter.distance_to_opponent() < close_range:
+			_attack(FighterData.KEYS.pick_random())
 		return
 	_react_to_threat(fighter)
 	if _guard_time > 0.0:
@@ -85,7 +85,7 @@ func _think(_fighter: Fighter3D, delta: float) -> void:
 	_follow_up(fighter)
 	if _rushing and fighter.state == Fighter3D.State.RUN and fighter.distance_to_opponent() <= fighter.look.dash_forward.ai_range.y:
 		_rushing = false
-		_attack(&"light")
+		_attack(_any_punch())
 		_next_choice = 0.3
 		return
 	_watch_floor(fighter)
@@ -112,7 +112,7 @@ func _get_up(fighter: Fighter3D, delta: float) -> void:
 		return
 	var roll: float = randf()
 	if near and roll < 0.35:
-		press(&"light")
+		press(&"u")
 	elif roll < 0.7:
 		rise = [Rise.LEFT, Rise.RIGHT].pick_random()
 	else:
@@ -181,24 +181,33 @@ func _choose_guard(height: HitHeight.Kind, chance: float) -> void:
 	_guard_low = right if randf() < chance else height != HitHeight.Kind.LOWER
 
 
-## Down + skill is its second version, which is always a lower hit.
-func _attack(action: StringName, low: bool = false) -> void:
-	var heights: Array[HitHeight.Kind] = [HitHeight.Kind.MIDDLE, HitHeight.Kind.MIDDLE, HitHeight.Kind.UPPER]
-	if low or action not in [&"skill1", &"skill2"]:
-		heights.append(HitHeight.Kind.LOWER)
+func _attack(keys: StringName, low: bool = false) -> void:
+	var heights: Array[HitHeight.Kind] = [HitHeight.Kind.MIDDLE, HitHeight.Kind.MIDDLE, HitHeight.Kind.UPPER, HitHeight.Kind.LOWER]
 	aim = HitHeight.Kind.LOWER if low else heights.pick_random()
-	if action == &"special":
-		_saving = randf() < saving_chance       # decide anew for the next half
-	press(action, low)
+	press(keys)
+
+
+func _any_punch() -> StringName:
+	return FighterData.PUNCH_KEYS.pick_random()
+
+
+func _any_light() -> StringName:
+	return [&"u", &"i", &"j", &"k"].pick_random()
+
+
+func _any_heavy() -> StringName:
+	return FighterData.HEAVY_KEYS.pick_random()
 
 
 ## Extends an attack that just connected.
 func _follow_up(fighter: Fighter3D) -> void:
 	var connected: bool = fighter.is_attacking() and fighter.has_connected()
 	if connected and not _was_connected and randf() < chain_chance:
-		var options: Array[StringName] = [&"light", &"light", &"heavy", &"skill1"]
-		if not _saving:
-			options.append(&"special")
+		var options: Array[StringName] = [_any_light(), _any_light(), _any_heavy()]
+		var pairs: Array[StringName] = _pairs_for(fighter, fighter.distance_to_opponent())
+		if not pairs.is_empty():
+			options.append(pairs.pick_random())
+		options.append(FighterData.SPECIAL)
 		_attack(options.pick_random())
 	_was_connected = connected
 
@@ -216,7 +225,7 @@ func _choose(fighter: Fighter3D) -> void:
 		if distance > 115.0:
 			move = fighter.facing
 		else:
-			_attack([&"light", &"heavy"].pick_random(), true)
+			_attack(&"il" if fighter.can_use(fighter.data.get_move(&"il")) else _any_heavy(), true)
 			_next_choice = 0.3
 		return
 	if fighter.opponent.is_down():
@@ -233,21 +242,21 @@ func _choose(fighter: Fighter3D) -> void:
 		run = distance > 420.0 and randf() < 0.55
 		_rushing = run and randf() < rush_chance
 		if not run and _in_reach(fighter.look.forward, distance) and randf() < 0.35:
-			_attack(&"light")           # walking in, so this is the forward move
+			_attack(_any_punch())           # walking in, so this is the forward move
 			return
 		jump = distance < 420.0 and randf() < 0.08
 		return
 	var roll: float = randf()
 	if roll < 0.34:
-		_attack(&"light")
+		_attack(_any_light())
 	elif roll < 0.54:
-		_attack(&"heavy")
+		_attack(_any_heavy())
 	elif roll < 0.64:
 		move = fighter.facing
-		_attack(&"light")
+		_attack(_any_punch())
 	elif roll < 0.74:
 		move = -fighter.facing
-		_attack(&"light")
+		_attack(_any_punch())
 	elif roll < 0.80:
 		dash = -fighter.facing
 		_countering = true
@@ -257,24 +266,23 @@ func _choose(fighter: Fighter3D) -> void:
 		down = true
 
 
-## Special first, then any skill whose range fits the current gap.
+## Special first, then any pair whose range fits the current gap.
 func _press_ranged(fighter: Fighter3D, distance: float) -> bool:
 	var data: FighterData = fighter.data
-	if _fits(fighter, data.special, distance) and not _saving and randf() < 0.6:
-		_attack(&"special")
+	if _fits(fighter, data.special, distance) and randf() < 0.6:
+		_attack(FighterData.SPECIAL)
 		return true
-	var choices: Array[Array] = []
-	for option: Array in [
-		[data.skill1, &"skill1", false], [data.skill1_low, &"skill1", true],
-		[data.skill2, &"skill2", false], [data.skill2_low, &"skill2", true],
-	]:
-		if _fits(fighter, option[0], distance):
-			choices.append(option)
+	var choices: Array[StringName] = _pairs_for(fighter, distance)
 	if choices.is_empty() or randf() < 0.45:
 		return false
-	var pick: Array = choices.pick_random()
-	_attack(pick[1], pick[2])
+	_attack(choices.pick_random())
 	return true
+
+
+## Every pair but the special that is ready and reaches this far.
+func _pairs_for(fighter: Fighter3D, distance: float) -> Array[StringName]:
+	return FighterData.PAIRS.filter(func(keys: StringName) -> bool:
+		return keys != FighterData.SPECIAL and _fits(fighter, fighter.data.get_move(keys), distance))
 
 
 func _in_reach(candidate: MoveData, distance: float) -> bool:

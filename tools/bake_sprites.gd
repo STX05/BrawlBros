@@ -14,6 +14,14 @@ const FX: Dictionary[String, Array] = {
 	"gravity_well": [180, 180, true], "blink": [200, 260, true], "meteor": [120, 130, true],
 	"buckshot": [110, 110, true], "plasma_bolt": [90, 50, true], "strike_drone": [110, 70, false],
 	"hyper_beam": [1000, 150, true], "dragon_fire": [90, 80, true], "dragon_breath": [220, 180, true], "iron_ball": [64, 64, false], "rolling_ball": [110, 110, false],
+	"data_spike": [180, 60, true], "virus": [110, 110, true], "blue_screen": [240, 170, false], "glitch": [160, 220, true],
+	"shadow_clone": [180, 240, false], "rock_ram": [200, 80, false], "ice_patch": [310, 70, false], "geyser": [120, 300, true], "air_ball": [110, 110, true],
+	"flash_pop": [160, 160, true], "claymore": [150, 60, false], "airstrike": [120, 240, false], "breach_charge": [40, 40, false],
+	"hubcap": [80, 80, false], "tire": [130, 120, false], "binding_rune": [180, 220, true], "serpent_rune": [230, 60, true], "repel_ring": [200, 200, true],
+	"sentry_turret": [110, 100, false],
+	"glitch_bolt": [120, 70, true], "tracer_dart": [90, 30, true], "tow_chain": [170, 50, false], "ender_puff": [120, 220, true],
+	"arrow": [100, 30, false], "multishot": [120, 90, false],
+	"penguin": [120, 130, false], "big_penguin": [260, 280, false],
 }
 ## Sprites are drawn at the size of the original sprite sheets.
 const PIXELS_PER_METRE: float = 110.0
@@ -114,8 +122,7 @@ func _bake_fighter(id: String) -> void:
 
 	var wanted: Array[AnimClip] = [data.idle, data.walk, data.run, data.crouch, data.jump, data.block, data.block_hit,
 		data.hitstun, data.launched, data.lying, data.get_up, data.victory]
-	var moves: Array[MoveData] = data.lights.duplicate()
-	moves.append_array([data.heavy, data.skill1, data.skill1_low, data.skill2, data.skill2_low, data.special])
+	var moves: Array[MoveData] = data.all_moves()
 	var poses: Dictionary[AnimClip, StringName] = {}
 	for move: MoveData in moves:
 		wanted.append(move.clip)

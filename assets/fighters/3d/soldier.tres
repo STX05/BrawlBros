@@ -12,8 +12,9 @@
 [ext_resource type="Script" path="res://scripts/resources/anim_clip.gd" id="9_ip3hu"]
 [ext_resource type="PackedScene" path="res://scenes/3d/weapons/missile_pods.tscn" id="9_ywjwt"]
 [ext_resource type="Script" path="res://scripts/resources/projectile_data.gd" id="10_4b0ew"]
-[ext_resource type="Texture2D" path="res://assets/processed/fx/rocket.png" id="11_34gp4"]
+[ext_resource type="Texture2D" path="res://assets/processed/fx/tracer_dart.png" id="11_34gp4"]
 [ext_resource type="Script" path="res://scripts/resources/move_data.gd" id="12_k730x"]
+[ext_resource type="PackedScene" path="res://scenes/3d/ultimates/soldier_scene.tscn" id="scene"]
 
 [sub_resource type="Resource" id="Resource_k730x"]
 script = ExtResource("9_ip3hu")
@@ -34,7 +35,6 @@ ai_range = Vector2(0, 125)
 damage = 6.5
 knockback = Vector2(600, 0)
 hitstun = 0.34
-hitstop = 0.09
 
 [sub_resource type="Resource" id="Resource_tc4dg"]
 script = ExtResource("9_ip3hu")
@@ -53,8 +53,8 @@ lifetime = 1.0
 spread = 9.0
 damage = 9.0
 knockback = Vector2(320, 0)
-hitstun = 0.4
-hitstop = 0.08
+hitstun = 0.48
+blockstun = 0.28
 
 [sub_resource type="Resource" id="Resource_c5tvw"]
 script = ExtResource("12_k730x")
@@ -65,7 +65,6 @@ spawn_steps = PackedInt32Array(2)
 ai_range = Vector2(60, 700)
 knockback = Vector2(320, 0)
 hitstun = 0.4
-hitstop = 0.09
 
 [sub_resource type="Resource" id="Resource_n07wv"]
 script = ExtResource("9_ip3hu")
@@ -86,7 +85,6 @@ ai_range = Vector2(120, 340)
 damage = 11.0
 knockback = Vector2(300, -520)
 hitstun = 0.4
-hitstop = 0.12
 launches = true
 hits_floor = true
 
@@ -109,7 +107,6 @@ ai_range = Vector2(90, 210)
 damage = 8.0
 knockback = Vector2(320, 0)
 hitstun = 0.38
-hitstop = 0.09
 
 [sub_resource type="Resource" id="Resource_ip3hu"]
 script = ExtResource("9_ip3hu")
@@ -120,16 +117,14 @@ fps = 12.0
 [sub_resource type="Resource" id="Resource_4b0ew"]
 script = ExtResource("10_4b0ew")
 texture = ExtResource("11_34gp4")
-scale = 2.1
-box = Vector2(150, 90)
-spawn_offset = Vector2(170, -150)
-speed = 1350.0
-lifetime = 1.2
-explodes = true
+box = Vector2(80, 30)
+spawn_offset = Vector2(170, -172)
+speed = 1700.0
+lifetime = 0.8
 damage = 1.0
 knockback = Vector2(900, -760)
-hitstun = 0.6
-hitstop = 0.24
+hitstun = 0.84
+blockstun = 0.39
 launches = true
 
 [sub_resource type="Resource" id="Resource_34gp4"]
@@ -142,27 +137,32 @@ projectile = SubResource("Resource_4b0ew")
 spawn_steps = PackedInt32Array(4)
 ai_range = Vector2(0, 1100)
 hitstun = 0.6
-hitstop = 0.24
 launches = true
 
 [resource]
 script = ExtResource("8_k730x")
 model = ExtResource("6_4b0ew")
 ultimate = SubResource("Resource_34gp4")
+ultimate_scene = ExtResource("scene")
 forward = SubResource("Resource_cb7wc")
 back = SubResource("Resource_ywjwt")
 dash_forward = SubResource("Resource_w7krg")
 dash_back = SubResource("Resource_c5tvw")
-homing = &"skill2"
 held = ExtResource("1_71nsl")
 held_for = Dictionary[StringName, PackedScene]({
+&"airstrike": ExtResource("3_8kmfd"),
+&"breaching_charge": null,
+&"claymore": null,
+&"combat_slam": null,
+&"combat_throw": null,
 &"elbow": null,
+&"flash_pop": ExtResource("3_8kmfd"),
 &"grenade": ExtResource("3_8kmfd"),
 &"knife_stab": ExtResource("2_la226"),
 &"minigun": ExtResource("5_ip3hu"),
 &"missile_barrage": null,
 &"rocket_launcher": ExtResource("4_s3sfg"),
-&"ultimate": ExtResource("4_s3sfg"),
+&"soldier_fire": ExtResource("4_s3sfg"),
 &"ultimate_pose": ExtResource("4_s3sfg")
 })
 worn_for = Dictionary[StringName, PackedScene]({
@@ -181,10 +181,17 @@ trail_color = Color(1, 1, 1, 0.35)
 trail_from = -0.05
 trail_to = 0.25
 trail_to_for = Dictionary[StringName, float]({
-&"bayonet_thrust": 0.7
+&"bayonet_thrust": 0.7,
+&"rifle_sweep": 0.45
 })
 strike_bone = Dictionary[StringName, StringName]({
+&"boot_stomp": &"RightFoot",
+&"combat_slam": &"RightHand",
+&"combat_throw": &"LeftHand",
+&"door_kick": &"RightFoot",
+&"drill_kicks": &"RightFoot",
 &"elbow": &"RightLowerArm",
 &"front_kick": &"RightFoot",
+&"paratrooper_drop": &"RightFoot",
 &"sliding_tackle": &"RightFoot"
 })

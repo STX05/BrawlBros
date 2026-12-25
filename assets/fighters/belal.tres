@@ -8,8 +8,17 @@
 [ext_resource type="Texture2D" path="res://assets/processed/fx/radio_wave.png" id="6_ei0rr"]
 [ext_resource type="Texture2D" path="res://assets/processed/fx/firewall.png" id="7_bxjai"]
 [ext_resource type="Texture2D" path="res://assets/processed/fx/electric_arc.png" id="8_77s73"]
-[ext_resource type="Texture2D" path="res://assets/processed/fx/mega_wave.png" id="9_qxfih"]
 [ext_resource type="SpriteFrames" path="res://assets/processed/belal/belal_frames.tres" id="10_sdw5k"]
+[ext_resource type="Resource" path="res://assets/fighters/shared/snap_kick.tres" id="snap_kick"]
+[ext_resource type="Resource" path="res://assets/fighters/shared/side_kick.tres" id="side_kick"]
+[ext_resource type="Resource" path="res://assets/fighters/shared/roundhouse.tres" id="roundhouse"]
+[ext_resource type="Texture2D" path="res://assets/processed/fx/glitch.png" id="fx_glitch"]
+[ext_resource type="PackedScene" path="res://scenes/3d/effects/virus_mark.tscn" id="mark"]
+[ext_resource type="PackedScene" path="res://scenes/3d/terminal/blue_screen_shards.tscn" id="shards"]
+[ext_resource type="Texture2D" path="res://assets/processed/fx/data_spike.png" id="fx_data_spike"]
+[ext_resource type="Texture2D" path="res://assets/processed/fx/mega_wave.png" id="fx_mega_wave"]
+[ext_resource type="Texture2D" path="res://assets/processed/fx/virus.png" id="fx_virus"]
+[ext_resource type="Texture2D" path="res://assets/processed/fx/blue_screen.png" id="fx_blue_screen"]
 
 [sub_resource type="Resource" id="Resource_00opi"]
 script = ExtResource("1_g1y5q")
@@ -52,7 +61,6 @@ lunge_steps = Vector2i(1, 2)
 spawn_steps = PackedInt32Array()
 damage = 10.0
 knockback = Vector2(200, -640)
-hitstop = 0.12
 launches = true
 
 [sub_resource type="Resource" id="Resource_checw"]
@@ -112,25 +120,6 @@ lunge_steps = Vector2i(0, 1)
 spawn_steps = PackedInt32Array()
 knockback = Vector2(170, 0)
 
-[sub_resource type="Resource" id="Resource_gu2uo"]
-script = ExtResource("1_g1y5q")
-row = &"hook"
-frames = PackedInt32Array(0, 1, 2, 3)
-fps = 14.0
-
-[sub_resource type="Resource" id="Resource_ypt50"]
-script = ExtResource("2_67hqr")
-display_name = "Hook"
-clip = SubResource("Resource_gu2uo")
-active_steps = Vector2i(1, 2)
-hit_rect = Rect2(10, -215, 140, 80)
-lunge = Vector2(240, 0)
-lunge_steps = Vector2i(0, 1)
-spawn_steps = PackedInt32Array()
-damage = 6.0
-knockback = Vector2(460, 0)
-hitstun = 0.42
-
 [sub_resource type="Resource" id="Resource_t7tvi"]
 script = ExtResource("1_g1y5q")
 row = &"lying"
@@ -159,8 +148,8 @@ speed = 640.0
 hit_interval = 0.1
 damage = 4.5
 knockback = Vector2(90, 0)
-hitstun = 0.8
-hitstop = 0.05
+hitstun = 0.85
+blockstun = 0.26
 hits = 2
 
 [sub_resource type="Resource" id="Resource_pgsvd"]
@@ -188,7 +177,8 @@ lifetime = 2.2
 is_wall = true
 damage = 8.0
 knockback = Vector2(460, -560)
-hitstop = 0.1
+hitstun = 0.42
+blockstun = 0.29
 launches = true
 
 [sub_resource type="Resource" id="Resource_txt46"]
@@ -217,8 +207,8 @@ hit_interval = 0.07
 pierces = true
 damage = 3.4
 knockback = Vector2(320, 0)
-hitstun = 0.6
-hitstop = 0.03
+hitstun = 0.63
+blockstun = 0.24
 hits = 3
 
 [sub_resource type="Resource" id="Resource_0obo7"]
@@ -250,41 +240,8 @@ ai_range = Vector2(0, 200)
 damage = 4.5
 knockback = Vector2(520, -600)
 hitstun = 0.45
-hitstop = 0.06
 hits = 3
 launches = true
-
-[sub_resource type="Resource" id="Resource_jxje1"]
-script = ExtResource("1_g1y5q")
-row = &"system_crash"
-frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10)
-fps = 11.0
-
-[sub_resource type="Resource" id="Resource_l5w74"]
-script = ExtResource("5_812cd")
-texture = ExtResource("9_qxfih")
-box = Vector2(200, 250)
-spawn_offset = Vector2(220, -150)
-speed = 430.0
-lifetime = 2.4
-hit_interval = 0.12
-pierces = true
-damage = 7.5
-knockback = Vector2(760, -620)
-hitstun = 0.55
-hitstop = 0.05
-hits = 6
-launches = true
-
-[sub_resource type="Resource" id="Resource_vcn7v"]
-script = ExtResource("2_67hqr")
-display_name = "System Crash"
-clip = SubResource("Resource_jxje1")
-meter_cost = 100.0
-invulnerable = true
-projectile = SubResource("Resource_l5w74")
-spawn_steps = PackedInt32Array(4)
-ai_range = Vector2(120, 800)
 
 [sub_resource type="Resource" id="Resource_45k72"]
 script = ExtResource("1_g1y5q")
@@ -298,6 +255,299 @@ row = &"walk"
 frames = PackedInt32Array(0, 1, 2, 3, 4, 5)
 fps = 8.333
 loop = true
+
+[sub_resource type="Resource" id="Shot_data_spike"]
+script = ExtResource("5_812cd")
+texture = ExtResource("fx_data_spike")
+box = Vector2(120, 34)
+spawn_offset = Vector2(150, -168)
+speed = 1350.0
+lifetime = 1.2
+damage = 9.0
+knockback = Vector2(260, 0)
+hitstun = 0.44
+blockstun = 0.26
+
+[sub_resource type="Resource" id="Clip_data_spike"]
+script = ExtResource("1_g1y5q")
+row = &"data_spike"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5)
+fps = 14.0
+
+[sub_resource type="Resource" id="Move_data_spike"]
+script = ExtResource("2_67hqr")
+display_name = "Data Spike"
+clip = SubResource("Clip_data_spike")
+cooldown = 0.9
+projectile = SubResource("Shot_data_spike")
+spawn_steps = PackedInt32Array(2)
+ai_range = Vector2(220, 1000)
+
+[sub_resource type="Resource" id="Clip_cable_trip"]
+script = ExtResource("1_g1y5q")
+row = &"cable_trip"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6)
+fps = 14.0
+
+[sub_resource type="Resource" id="Move_cable_trip"]
+script = ExtResource("2_67hqr")
+display_name = "Cable Trip"
+clip = SubResource("Clip_cable_trip")
+active_steps = Vector2i(3, 4)
+hit_rect = Rect2(10, -90, 265, 90)
+lower_only = true
+cooldown = 1.3
+ai_range = Vector2(50, 265)
+damage = 10.0
+knockback = Vector2(-140, -400)
+hitstun = 0.4
+launches = true
+
+[sub_resource type="Resource" id="Clip_lag_step"]
+script = ExtResource("1_g1y5q")
+row = &"lag_step"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7)
+fps = 15.0
+
+[sub_resource type="Resource" id="Move_lag_step"]
+script = ExtResource("2_67hqr")
+display_name = "Lag Step"
+clip = SubResource("Clip_lag_step")
+active_steps = Vector2i(4, 5)
+hit_rect = Rect2(0, -220, 150, 110)
+cooldown = 1.6
+warp_steps = Vector2i(1, 2)
+warp_reach = 390.0
+warp_spot = Vector2(100, 0)
+effect = ExtResource("fx_glitch")
+ai_range = Vector2(150, 470)
+damage = 10.0
+knockback = Vector2(300, 0)
+hitstun = 0.56
+
+[sub_resource type="Resource" id="Clip_clinch_discharge"]
+script = ExtResource("1_g1y5q")
+row = &"clinch_discharge"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8, 9)
+fps = 14.0
+
+[sub_resource type="Resource" id="Move_clinch_discharge"]
+script = ExtResource("2_67hqr")
+display_name = "Clinch Discharge"
+clip = SubResource("Clip_clinch_discharge")
+active_steps = Vector2i(8, 8)
+hit_rect = Rect2(0, -190, 130, 170)
+middle_only = true
+carry = PackedVector2Array(90, 0, 74, 0, 72, 0, 74, 0, 72, 0, 74, 0, 72, 0, 80, 30, 150, 0)
+damage = 14.0
+knockback = Vector2(260, -420)
+hitstun = 0.5
+launches = true
+is_grab = true
+
+[sub_resource type="Resource" id="Clip_clinch_shock"]
+script = ExtResource("1_g1y5q")
+row = &"clinch_shock"
+frames = PackedInt32Array(0, 1, 2, 3, 4)
+fps = 14.0
+
+[sub_resource type="Resource" id="Move_clinch_shock"]
+script = ExtResource("2_67hqr")
+display_name = "Clinch Shock"
+clip = SubResource("Clip_clinch_shock")
+active_steps = Vector2i(1, 2)
+hit_rect = Rect2(10, -190, 108, 110)
+middle_only = true
+cooldown = 1.6
+lunge = Vector2(480, 0)
+lunge_steps = Vector2i(0, 2)
+follow_up = SubResource("Move_clinch_discharge")
+ai_range = Vector2(0, 165)
+damage = 0.0
+knockback = Vector2(0, 0)
+hitstun = 0.4
+is_grab = true
+
+[sub_resource type="Resource" id="Shot_mega_wave"]
+script = ExtResource("5_812cd")
+texture = ExtResource("fx_mega_wave")
+box = Vector2(230, 260)
+spawn_offset = Vector2(210, -150)
+speed = 1000.0
+lifetime = 1.5
+pierces = true
+damage = 30.0
+knockback = Vector2(720, -760)
+hitstun = 0.84
+blockstun = 0.39
+launches = true
+
+[sub_resource type="Resource" id="Clip_total_blackout"]
+script = ExtResource("1_g1y5q")
+row = &"total_blackout"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)
+fps = 12.0
+
+[sub_resource type="Resource" id="Move_total_blackout"]
+script = ExtResource("2_67hqr")
+display_name = "Total Blackout"
+clip = SubResource("Clip_total_blackout")
+meter_cost = 100.0
+invulnerable = true
+projectile = SubResource("Shot_mega_wave")
+spawn_steps = PackedInt32Array(4)
+ai_range = Vector2(0, 900)
+
+[sub_resource type="Resource" id="Clip_password_crack"]
+script = ExtResource("1_g1y5q")
+row = &"password_crack"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8)
+fps = 15.0
+
+[sub_resource type="Resource" id="Move_password_crack"]
+script = ExtResource("2_67hqr")
+display_name = "Password Crack"
+clip = SubResource("Clip_password_crack")
+active_steps = Vector2i(2, 6)
+hit_rect = Rect2(10, -215, 150, 110)
+lunge = Vector2(200, 0)
+lunge_steps = Vector2i(1, 5)
+cooldown = 2.0
+ai_range = Vector2(0, 150)
+damage = 4.0
+knockback = Vector2(120, 0)
+hitstun = 0.7
+blockstun = 0.3
+hits = 3
+breaks_guard = true
+
+[sub_resource type="Resource" id="Shot_virus"]
+script = ExtResource("5_812cd")
+texture = ExtResource("fx_virus")
+box = Vector2(84, 84)
+spawn_offset = Vector2(130, -150)
+speed = 470.0
+lifetime = 2.4
+damage = 5.0
+knockback = Vector2(120, 0)
+hitstun = 0.4
+blockstun = 0.24
+slow_time = 3.0
+slow_effect = ExtResource("mark")
+
+[sub_resource type="Resource" id="Clip_virus"]
+script = ExtResource("1_g1y5q")
+row = &"virus"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7)
+fps = 12.0
+
+[sub_resource type="Resource" id="Move_virus"]
+script = ExtResource("2_67hqr")
+display_name = "Virus"
+clip = SubResource("Clip_virus")
+cooldown = 5.0
+projectile = SubResource("Shot_virus")
+spawn_steps = PackedInt32Array(3)
+ai_range = Vector2(170, 760)
+
+[sub_resource type="Resource" id="Shot_blue_screen"]
+script = ExtResource("5_812cd")
+texture = ExtResource("fx_blue_screen")
+box = Vector2(210, 146)
+spawn_offset = Vector2(230, -470)
+speed = 0.0
+gravity = 3000.0
+lifetime = 2.0
+seeks = 430.0
+explodes = true
+debris = ExtResource("shards")
+damage = 12.0
+knockback = Vector2(180, -460)
+hitstun = 0.5
+blockstun = 0.3
+launches = true
+hits_floor = true
+
+[sub_resource type="Resource" id="Clip_blue_screen"]
+script = ExtResource("1_g1y5q")
+row = &"blue_screen"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7)
+fps = 12.0
+
+[sub_resource type="Resource" id="Move_blue_screen"]
+script = ExtResource("2_67hqr")
+display_name = "Blue Screen"
+clip = SubResource("Clip_blue_screen")
+cooldown = 2.2
+projectile = SubResource("Shot_blue_screen")
+spawn_steps = PackedInt32Array(2)
+ai_range = Vector2(110, 430)
+
+[sub_resource type="Resource" id="Clip_shuffle_kicks"]
+script = ExtResource("1_g1y5q")
+row = &"shuffle_kicks"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6)
+fps = 15.0
+
+[sub_resource type="Resource" id="Move_shuffle_kicks"]
+script = ExtResource("2_67hqr")
+display_name = "Shuffle Kicks"
+clip = SubResource("Clip_shuffle_kicks")
+active_steps = Vector2i(1, 4)
+hit_rect = Rect2(10, -150, 155, 110)
+lunge = Vector2(220, 0)
+lunge_steps = Vector2i(0, 4)
+cooldown = 1.0
+ai_range = Vector2(0, 150)
+damage = 5.5
+knockback = Vector2(140, 0)
+hitstun = 0.42
+hits = 2
+
+[sub_resource type="Resource" id="Clip_disconnect"]
+script = ExtResource("1_g1y5q")
+row = &"disconnect"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6)
+fps = 14.0
+
+[sub_resource type="Resource" id="Move_disconnect"]
+script = ExtResource("2_67hqr")
+display_name = "Disconnect"
+clip = SubResource("Clip_disconnect")
+active_steps = Vector2i(2, 3)
+hit_rect = Rect2(10, -215, 170, 130)
+lunge = Vector2(240, 0)
+lunge_steps = Vector2i(0, 2)
+cooldown = 1.4
+ai_range = Vector2(0, 165)
+damage = 10.0
+knockback = Vector2(1250, 0)
+hitstun = 0.55
+
+[sub_resource type="Resource" id="Clip_reboot_kick"]
+script = ExtResource("1_g1y5q")
+row = &"reboot_kick"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)
+fps = 14.0
+
+[sub_resource type="Resource" id="Move_reboot_kick"]
+script = ExtResource("2_67hqr")
+display_name = "Reboot Kick"
+clip = SubResource("Clip_reboot_kick")
+active_steps = Vector2i(5, 7)
+hit_rect = Rect2(-20, -150, 160, 200)
+cooldown = 2.0
+warp_steps = Vector2i(2, 4)
+warp_reach = 470.0
+warp_spot = Vector2(140, 215)
+effect = ExtResource("fx_glitch")
+lunge = Vector2(300, 1000)
+lunge_steps = Vector2i(5, 6)
+ai_range = Vector2(120, 540)
+damage = 14.0
+knockback = Vector2(420, -520)
+hitstun = 0.45
+launches = true
 
 [resource]
 script = ExtResource("4_26gqj")
@@ -323,11 +573,27 @@ launched = SubResource("Resource_4bb3g")
 lying = SubResource("Resource_t7tvi")
 get_up = SubResource("Resource_ux3e8")
 victory = SubResource("Resource_45k72")
-lights = Array[ExtResource("2_67hqr")]([SubResource("Resource_iremt"), SubResource("Resource_s02y3"), SubResource("Resource_ypt50")])
-heavy = SubResource("Resource_sshrv")
-skill1 = SubResource("Resource_pgsvd")
-skill1_low = SubResource("Resource_txt46")
-skill2 = SubResource("Resource_0obo7")
-skill2_low = SubResource("Resource_bmmbg")
-special = SubResource("Resource_vcn7v")
-ultimate_name = "Total Blackout"
+moves = Dictionary[StringName, ExtResource("2_67hqr")]({
+&"u": SubResource("Resource_iremt"),
+&"i": SubResource("Resource_s02y3"),
+&"o": SubResource("Resource_sshrv"),
+&"j": ExtResource("snap_kick"),
+&"k": ExtResource("side_kick"),
+&"l": ExtResource("roundhouse"),
+&"ui": SubResource("Resource_0obo7"),
+&"uo": SubResource("Move_data_spike"),
+&"io": SubResource("Resource_bmmbg"),
+&"uj": SubResource("Move_cable_trip"),
+&"uk": SubResource("Resource_pgsvd"),
+&"ul": SubResource("Move_lag_step"),
+&"oj": SubResource("Move_clinch_shock"),
+&"ok": SubResource("Resource_txt46"),
+&"ol": SubResource("Move_total_blackout"),
+&"ij": SubResource("Move_password_crack"),
+&"ik": SubResource("Move_virus"),
+&"il": SubResource("Move_blue_screen"),
+&"jk": SubResource("Move_shuffle_kicks"),
+&"jl": SubResource("Move_disconnect"),
+&"kl": SubResource("Move_reboot_kick")
+})
+ultimate_name = "Kernel Panic"

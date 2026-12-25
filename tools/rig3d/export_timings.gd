@@ -11,11 +11,8 @@ func _initialize() -> void:
 		for k in ["idle","walk","run","crouch","jump","block","block_hit","hitstun","launched","lying","get_up","victory"]:
 			var c: AnimClip = d.get(k)
 			f.clips[k] = {"n": c.frames.size(), "fps": c.fps, "loop": c.loop}
-		var moves: Array = d.lights.duplicate()
-		moves.append_array([d.heavy,d.skill1,d.skill1_low,d.skill2,d.skill2_low,d.special])
+		var moves: Array = d.all_moves()
 		moves.append_array(FighterLook3D.for_fighter(d).direction_moves())
-		for m: MoveData in moves.duplicate():
-			if m and m.follow_up: moves.append(m.follow_up)
 		moves.append(Fighter3D.RISING_KICK)
 		for m: MoveData in moves:
 			if m == null: continue

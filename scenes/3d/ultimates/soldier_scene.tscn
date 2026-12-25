@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/3d/ultimates/soldier_scene.gd" id="main"]
+[ext_resource type="Shader" path="res://assets/3d/scope.gdshader" id="sh_sight"]
+
+[sub_resource type="ShaderMaterial" id="sight"]
+shader = ExtResource("sh_sight")
+shader_parameter/lock = 0.0
+
+[node name="SoldierScene" type="Node3D" node_paths=PackedStringArray("scope")]
+script = ExtResource("main")
+scope = NodePath("Scope/View")
+sounds = PackedStringArray("scope_on", "scope_beep", "scope_lock", "rocket_chase", "missile_rain", "siege_blast")
+
+[node name="Scope" type="CanvasLayer" parent="."]
+layer = 3
+
+[node name="View" type="ColorRect" parent="Scope"]
+material = SubResource("sight")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2

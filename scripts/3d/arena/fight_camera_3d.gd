@@ -23,52 +23,41 @@ var _shake: float = 0.0
 var _zoom: float = 1.0
 var _center: Vector3 = Vector3.ZERO
 var _yaw: float = 0.0
-## Close-up of one fighter during an ultimate.
-var _star: Fighter3D
-var _star_time: float = 0.0
-var _star_room: float = 1.0
-var _closeness: float = 0.0
-var _last_closeup: Transform3D
+## An ultimate's scene says where to film from.
+var _filming: bool = false
+var _usual_fov: float
+
+
+func _ready() -> void:
+	_usual_fov = fov
 
 
 func shake(pixels: float) -> void:
 	_shake = maxf(_shake, pixels)
 
 
-func focus(fighter: Fighter3D, room: float = 1.0) -> void:
-	_star = fighter
-	_star_room = room
-	_star_time = 0.0
-
-
-func release() -> void:
-	_star = null
-
-
-## Where the close-up is filmed from: in front, drifting closer.
-func closeup() -> Transform3D:
-	var at: Vector3 = _star.position
-	var drift: float = _star_time / Fighter3D.POSE_TIME
-	var eye: Vector3 = at + _star.heading * lerpf(2.1, 1.3, drift) + axis.depth * lerpf(5.5, 4.9, drift) * _star_room + Vector3(0, lerpf(0.85, 1.35, drift), 0)
-	return Transform3D(Basis.IDENTITY, eye).looking_at(at + Vector3(0, 1.22 * _star_room, 0))
+## Every tick of an ultimate's scene, until snap().
+func film(eye: Vector3, look: Vector3, angle: float, roll: float, cut: bool) -> void:
+	_filming = true
+	fov = angle
+	transform = Transform3D(Basis.IDENTITY, eye).looking_at(look, Vector3.UP if absf((look - eye).normalized().y) < 0.99 else Vector3.RIGHT)
+	rotate_object_local(Vector3.BACK, roll)
+	distance = eye.distance_to(look)
+	if cut:
+		reset_physics_interpolation()
 
 
 func snap() -> void:
-	_star = null
-	_closeness = 0.0
+	_filming = false
+	fov = _usual_fov
 	_yaw = FightAxis.yaw_of(axis.right)
 	_follow(1.0)
 	reset_physics_interpolation()
 
 
 func _physics_process(delta: float) -> void:
-	_follow(1.0 - exp(-SWING * delta))
-	_closeness = move_toward(_closeness, 1.0 if _star else 0.0, delta / (0.2 if _star else 0.28))
-	if _star:
-		_star_time += delta
-		_last_closeup = closeup()
-	if _closeness > 0.0:
-		transform = transform.interpolate_with(_last_closeup, ease(_closeness, -2.0))
+	if not _filming:
+		_follow(1.0 - exp(-SWING * delta))
 	_shake = move_toward(_shake, 0.0, 45.0 * delta)
 	h_offset = randf_range(-_shake, _shake) * WorldScale.M
 	v_offset = randf_range(-_shake, _shake) * WorldScale.M

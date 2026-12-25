@@ -11,6 +11,14 @@
 [ext_resource type="Texture2D" path="res://assets/processed/fx/blink.png" id="9_ftkkm"]
 [ext_resource type="Texture2D" path="res://assets/processed/fx/meteor.png" id="10_nor0x"]
 [ext_resource type="SpriteFrames" path="res://assets/processed/rabaa/rabaa_frames.tres" id="11_rax3h"]
+[ext_resource type="Resource" path="res://assets/fighters/shared/snap_kick.tres" id="snap_kick"]
+[ext_resource type="Resource" path="res://assets/fighters/shared/side_kick.tres" id="side_kick"]
+[ext_resource type="Resource" path="res://assets/fighters/shared/roundhouse.tres" id="roundhouse"]
+[ext_resource type="Texture2D" path="res://assets/processed/fx/binding_rune.png" id="fx_binding_rune"]
+[ext_resource type="Texture2D" path="res://assets/processed/fx/serpent_rune.png" id="fx_serpent_rune"]
+[ext_resource type="Texture2D" path="res://assets/processed/fx/blink.png" id="fx_blink"]
+[ext_resource type="Texture2D" path="res://assets/processed/fx/meteor.png" id="fx_meteor"]
+[ext_resource type="Texture2D" path="res://assets/processed/fx/repel_ring.png" id="fx_repel_ring"]
 
 [sub_resource type="Resource" id="Resource_wqm5k"]
 script = ExtResource("1_dae6o")
@@ -54,7 +62,6 @@ spawn_steps = PackedInt32Array()
 damage = 13.0
 knockback = Vector2(640, 0)
 hitstun = 0.48
-hitstop = 0.11
 
 [sub_resource type="Resource" id="Resource_tdgxp"]
 script = ExtResource("1_dae6o")
@@ -112,25 +119,6 @@ lunge_steps = Vector2i(0, 1)
 spawn_steps = PackedInt32Array()
 knockback = Vector2(170, 0)
 
-[sub_resource type="Resource" id="Resource_2yv78"]
-script = ExtResource("1_dae6o")
-row = &"arcane_burst"
-frames = PackedInt32Array(0, 1, 2, 3)
-fps = 13.0
-
-[sub_resource type="Resource" id="Resource_vxaiy"]
-script = ExtResource("2_agqb6")
-display_name = "Arcane Burst"
-clip = SubResource("Resource_2yv78")
-active_steps = Vector2i(1, 2)
-hit_rect = Rect2(10, -210, 170, 100)
-lunge = Vector2(240, 0)
-lunge_steps = Vector2i(0, 1)
-spawn_steps = PackedInt32Array()
-damage = 6.0
-knockback = Vector2(520, 0)
-hitstun = 0.42
-
 [sub_resource type="Resource" id="Resource_kom2s"]
 script = ExtResource("1_dae6o")
 row = &"lying"
@@ -160,8 +148,8 @@ lifetime = 1.6
 spread = 10.0
 damage = 6.5
 knockback = Vector2(230, 0)
-hitstun = 0.4
-hitstop = 0.04
+hitstun = 0.44
+blockstun = 0.25
 
 [sub_resource type="Resource" id="Resource_nmxxa"]
 script = ExtResource("2_agqb6")
@@ -189,8 +177,8 @@ hit_interval = 0.12
 pierces = true
 damage = 6.7
 knockback = Vector2(120, -880)
-hitstun = 0.45
-hitstop = 0.05
+hitstun = 0.5
+blockstun = 0.26
 hits = 3
 launches = true
 
@@ -219,8 +207,8 @@ lifetime = 1.9
 hit_interval = 0.16
 damage = 5.0
 knockback = Vector2(-620, 0)
-hitstun = 0.5
-hitstop = 0.04
+hitstun = 0.54
+blockstun = 0.25
 hits = 4
 
 [sub_resource type="Resource" id="Resource_ndl11"]
@@ -267,8 +255,8 @@ scatter = 62.0
 explodes = true
 damage = 11.0
 knockback = Vector2(120, 0)
-hitstun = 0.6
-hitstop = 0.05
+hitstun = 0.65
+blockstun = 0.26
 
 [sub_resource type="Resource" id="Resource_x874c"]
 script = ExtResource("2_agqb6")
@@ -293,6 +281,268 @@ frames = PackedInt32Array(0, 1, 2, 3, 4, 5)
 fps = 8.333
 loop = true
 
+[sub_resource type="Resource" id="Shot_binding_rune"]
+script = ExtResource("5_8sxfy")
+texture = ExtResource("fx_binding_rune")
+box = Vector2(140, 200)
+spawn_offset = Vector2(125, -110)
+speed = 0.0
+lifetime = 0.34
+seeks = 240.0
+damage = 8.0
+knockback = Vector2(60, 0)
+hitstun = 0.7
+blockstun = 0.3
+pierces = true
+
+[sub_resource type="Resource" id="Clip_binding_rune"]
+script = ExtResource("1_dae6o")
+row = &"binding_rune"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5)
+fps = 14.0
+
+[sub_resource type="Resource" id="Move_binding_rune"]
+script = ExtResource("2_agqb6")
+display_name = "Binding Rune"
+clip = SubResource("Clip_binding_rune")
+cooldown = 1.7
+spawn_steps = PackedInt32Array(1)
+projectile = SubResource("Shot_binding_rune")
+ai_range = Vector2(0, 200)
+
+[sub_resource type="Resource" id="Shot_serpent_rune"]
+script = ExtResource("5_8sxfy")
+texture = ExtResource("fx_serpent_rune")
+box = Vector2(120, 101)
+spawn_offset = Vector2(130, -20)
+speed = 660.0
+lifetime = 1.3
+damage = 9.5
+knockback = Vector2(140, -400)
+hitstun = 0.42
+blockstun = 0.26
+launches = true
+
+[sub_resource type="Resource" id="Clip_serpent_rune"]
+script = ExtResource("1_dae6o")
+row = &"serpent_rune"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6)
+fps = 13.0
+
+[sub_resource type="Resource" id="Move_serpent_rune"]
+script = ExtResource("2_agqb6")
+display_name = "Serpent Rune"
+clip = SubResource("Clip_serpent_rune")
+cooldown = 1.4
+spawn_steps = PackedInt32Array(2)
+lower_only = true
+projectile = SubResource("Shot_serpent_rune")
+ai_range = Vector2(100, 700)
+
+[sub_resource type="Resource" id="Clip_dragon_ride"]
+script = ExtResource("1_dae6o")
+row = &"dragon_ride"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7)
+fps = 14.0
+
+[sub_resource type="Resource" id="Move_dragon_ride"]
+script = ExtResource("2_agqb6")
+display_name = "Dragon Ride"
+clip = SubResource("Clip_dragon_ride")
+active_steps = Vector2i(2, 4)
+hit_rect = Rect2(0, -215, 145, 170)
+lunge = Vector2(820, 0)
+lunge_steps = Vector2i(1, 4)
+cooldown = 1.6
+ai_range = Vector2(140, 400)
+damage = 11.0
+knockback = Vector2(420, -460)
+hitstun = 0.42
+launches = true
+spawn_steps = PackedInt32Array()
+
+[sub_resource type="Resource" id="Clip_levitate_drop"]
+script = ExtResource("1_dae6o")
+row = &"levitate_drop"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8, 9)
+fps = 13.0
+
+[sub_resource type="Resource" id="Move_levitate_drop"]
+script = ExtResource("2_agqb6")
+display_name = "Levitate Drop"
+clip = SubResource("Clip_levitate_drop")
+active_steps = Vector2i(7, 7)
+hit_rect = Rect2(0, -190, 130, 170)
+middle_only = true
+damage = 15.0
+knockback = Vector2(80, -420)
+hitstun = 0.5
+launches = true
+is_grab = true
+carry = PackedVector2Array(95, 0, 104, 40, 110, 110, 112, 170, 112, 195, 112, 200, 112, 110, 112, 0)
+spawn_steps = PackedInt32Array()
+
+[sub_resource type="Resource" id="Clip_levitate_slam"]
+script = ExtResource("1_dae6o")
+row = &"levitate_slam"
+frames = PackedInt32Array(0, 1, 2, 3, 4)
+fps = 14.0
+
+[sub_resource type="Resource" id="Move_levitate_slam"]
+script = ExtResource("2_agqb6")
+display_name = "Levitate Slam"
+clip = SubResource("Clip_levitate_slam")
+active_steps = Vector2i(1, 2)
+hit_rect = Rect2(10, -190, 108, 110)
+middle_only = true
+cooldown = 1.6
+lunge = Vector2(460, 0)
+lunge_steps = Vector2i(0, 2)
+ai_range = Vector2(0, 160)
+damage = 0.0
+knockback = Vector2(0, 0)
+hitstun = 0.4
+is_grab = true
+follow_up = SubResource("Move_levitate_drop")
+spawn_steps = PackedInt32Array()
+
+[sub_resource type="Resource" id="Clip_seal_breaker"]
+script = ExtResource("1_dae6o")
+row = &"seal_breaker"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7)
+fps = 13.0
+
+[sub_resource type="Resource" id="Move_seal_breaker"]
+script = ExtResource("2_agqb6")
+display_name = "Seal Breaker"
+clip = SubResource("Clip_seal_breaker")
+active_steps = Vector2i(3, 4)
+hit_rect = Rect2(0, -225, 155, 150)
+lunge = Vector2(240, 0)
+lunge_steps = Vector2i(1, 3)
+cooldown = 2.0
+ai_range = Vector2(0, 155)
+damage = 10.0
+knockback = Vector2(140, 0)
+hitstun = 0.72
+breaks_guard = true
+spawn_steps = PackedInt32Array()
+
+[sub_resource type="Resource" id="Clip_soul_swap"]
+script = ExtResource("1_dae6o")
+row = &"soul_swap"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13)
+fps = 14.0
+
+[sub_resource type="Resource" id="Move_soul_swap"]
+script = ExtResource("2_agqb6")
+display_name = "Soul Swap"
+clip = SubResource("Clip_soul_swap")
+cooldown = 3.6
+swap_reach = 900.0
+trick_step = 4
+effect = ExtResource("fx_blink")
+ai_range = Vector2(120, 900)
+spawn_steps = PackedInt32Array()
+
+[sub_resource type="Resource" id="Shot_falling_star"]
+script = ExtResource("5_8sxfy")
+texture = ExtResource("fx_meteor")
+box = Vector2(110, 101)
+spawn_offset = Vector2(230, -480)
+speed = 0.0
+gravity = 3000.0
+lifetime = 2.0
+seeks = 430.0
+explodes = true
+damage = 12.0
+knockback = Vector2(180, -460)
+hitstun = 0.5
+blockstun = 0.3
+launches = true
+hits_floor = true
+
+[sub_resource type="Resource" id="Clip_falling_star"]
+script = ExtResource("1_dae6o")
+row = &"falling_star"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7)
+fps = 13.0
+
+[sub_resource type="Resource" id="Move_falling_star"]
+script = ExtResource("2_agqb6")
+display_name = "Falling Star"
+clip = SubResource("Clip_falling_star")
+cooldown = 2.2
+spawn_steps = PackedInt32Array(2)
+projectile = SubResource("Shot_falling_star")
+ai_range = Vector2(100, 430)
+
+[sub_resource type="Resource" id="Clip_dancing_sparks"]
+script = ExtResource("1_dae6o")
+row = &"dancing_sparks"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8)
+fps = 16.0
+
+[sub_resource type="Resource" id="Move_dancing_sparks"]
+script = ExtResource("2_agqb6")
+display_name = "Dancing Sparks"
+clip = SubResource("Clip_dancing_sparks")
+active_steps = Vector2i(1, 6)
+hit_rect = Rect2(0, -200, 155, 160)
+lunge = Vector2(200, 0)
+lunge_steps = Vector2i(0, 6)
+cooldown = 1.2
+ai_range = Vector2(0, 145)
+damage = 4.2
+knockback = Vector2(120, 0)
+hitstun = 0.44
+hits = 3
+spawn_steps = PackedInt32Array()
+
+[sub_resource type="Resource" id="Clip_repel"]
+script = ExtResource("1_dae6o")
+row = &"repel"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6)
+fps = 14.0
+
+[sub_resource type="Resource" id="Move_repel"]
+script = ExtResource("2_agqb6")
+display_name = "Repel"
+clip = SubResource("Clip_repel")
+active_steps = Vector2i(2, 3)
+hit_rect = Rect2(0, -215, 170, 130)
+lunge = Vector2(240, 0)
+lunge_steps = Vector2i(0, 2)
+cooldown = 1.4
+ai_range = Vector2(0, 165)
+damage = 10.0
+knockback = Vector2(1250, 0)
+hitstun = 0.55
+effect = ExtResource("fx_repel_ring")
+spawn_steps = PackedInt32Array()
+
+[sub_resource type="Resource" id="Clip_dragon_tail"]
+script = ExtResource("1_dae6o")
+row = &"dragon_tail"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10)
+fps = 14.0
+
+[sub_resource type="Resource" id="Move_dragon_tail"]
+script = ExtResource("2_agqb6")
+display_name = "Dragon Tail"
+clip = SubResource("Clip_dragon_tail")
+active_steps = Vector2i(3, 6)
+hit_rect = Rect2(-10, -190, 160, 210)
+lunge = Vector2(430, -500)
+lunge_steps = Vector2i(2, 7)
+cooldown = 2.0
+ai_range = Vector2(70, 320)
+damage = 14.0
+knockback = Vector2(420, -540)
+hitstun = 0.45
+launches = true
+spawn_steps = PackedInt32Array()
+
 [resource]
 script = ExtResource("4_rq0r2")
 display_name = "Rabaa"
@@ -315,11 +565,27 @@ launched = SubResource("Resource_ee1oe")
 lying = SubResource("Resource_kom2s")
 get_up = SubResource("Resource_06ocp")
 victory = SubResource("Resource_gl2hb")
-lights = Array[ExtResource("2_agqb6")]([SubResource("Resource_jtkif"), SubResource("Resource_7nyxx"), SubResource("Resource_vxaiy")])
-heavy = SubResource("Resource_cbkfs")
-skill1 = SubResource("Resource_nmxxa")
-skill1_low = SubResource("Resource_fdlcr")
-skill2 = SubResource("Resource_ndl11")
-skill2_low = SubResource("Resource_wy22p")
-special = SubResource("Resource_x874c")
+moves = Dictionary[StringName, ExtResource("2_agqb6")]({
+&"u": SubResource("Resource_jtkif"),
+&"i": SubResource("Resource_7nyxx"),
+&"o": SubResource("Resource_cbkfs"),
+&"j": ExtResource("snap_kick"),
+&"k": ExtResource("side_kick"),
+&"l": ExtResource("roundhouse"),
+&"ui": SubResource("Move_binding_rune"),
+&"uo": SubResource("Resource_nmxxa"),
+&"io": SubResource("Resource_fdlcr"),
+&"uj": SubResource("Move_serpent_rune"),
+&"uk": SubResource("Resource_ndl11"),
+&"ul": SubResource("Move_dragon_ride"),
+&"oj": SubResource("Move_levitate_slam"),
+&"ok": SubResource("Resource_wy22p"),
+&"ol": SubResource("Resource_x874c"),
+&"ij": SubResource("Move_seal_breaker"),
+&"ik": SubResource("Move_soul_swap"),
+&"il": SubResource("Move_falling_star"),
+&"jk": SubResource("Move_dancing_sparks"),
+&"jl": SubResource("Move_repel"),
+&"kl": SubResource("Move_dragon_tail")
+})
 ultimate_name = "Dragon's Wrath"

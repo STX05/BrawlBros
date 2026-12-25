@@ -6,18 +6,18 @@ extends Resource
 const FOLDER: String = "res://assets/fighters/3d/"
 
 @export var model: PackedScene
-## The strike that follows the ultimate's cutscene. Its clips are called
-## "ultimate_pose" and "ultimate"; display_name is the title on screen.
+## The strike that begins the ultimate, with the clip "ultimate". Once it lands,
+## ultimate_scene shows the rest and deals the damage; the clip "ultimate_pose" is
+## for its first moments. display_name is the title on screen.
 @export var ultimate: MoveData
+@export var ultimate_scene: PackedScene
 @export_group("Direction moves")
-## Light or heavy while holding toward or away from the opponent, out of a run
+## A punch while holding toward or away from the opponent, any key out of a run
 ## and out of a backdash.
 @export var forward: MoveData
 @export var back: MoveData
 @export var dash_forward: MoveData
 @export var dash_back: MoveData
-## The one skill that follows a sidestep, as a FighterData property: &"skill2_low".
-@export var homing: StringName
 @export_group("Items and effects")
 ## Item in the right hand. held_for replaces it during single clips; an empty
 ## entry there means bare hands.
@@ -31,10 +31,6 @@ const FOLDER: String = "res://assets/fighters/3d/"
 ## A dragon that hovers next to the fighter during single clips and breathes
 ## fire whenever a shot leaves.
 @export var summon_for: Dictionary[StringName, PackedScene] = {}
-## Room between the fighter and the dark wall of the ultimate's cutscene.
-@export var backdrop_distance: float = 1.5
-## Above 1 the cutscene's camera stays further away, for bigger scenes.
-@export var closeup_room: float = 1.0
 ## Shown in front of the fighter while blocking.
 @export var guard: PackedScene
 ## Particle effects during single clips, and the bone they follow.

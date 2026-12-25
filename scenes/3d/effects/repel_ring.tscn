@@ -1,0 +1,92 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/3d/effects/one_shot_3d.gd" id="main"]
+[ext_resource type="Texture2D" path="res://assets/3d/soft_dot.tres" id="dot"]
+
+[sub_resource type="StandardMaterial3D" id="softA"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("dot")
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="Gradient" id="p1g"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(1, 0.8, 1, 1, 0.7, 0.25, 1, 0.8, 0.3, 0, 0.8, 0)
+
+[sub_resource type="GradientTexture1D" id="p1t"]
+gradient = SubResource("p1g")
+
+[sub_resource type="ParticleProcessMaterial" id="p1m"]
+emission_shape = 1
+emission_sphere_radius = 0.05
+direction = Vector3(1, 0, 0)
+spread = 180.0
+initial_velocity_min = 4.0
+initial_velocity_max = 6.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.6
+scale_max = 1.2
+color_ramp = SubResource("p1t")
+
+[sub_resource type="QuadMesh" id="p1q"]
+size = Vector2(0.16, 0.16)
+
+[sub_resource type="Gradient" id="p2g"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(1, 0.8, 1, 1, 0.7, 0.25, 1, 0.8, 0.3, 0, 0.8, 0)
+
+[sub_resource type="GradientTexture1D" id="p2t"]
+gradient = SubResource("p2g")
+
+[sub_resource type="ParticleProcessMaterial" id="p2m"]
+emission_shape = 1
+emission_sphere_radius = 0.1
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.0
+initial_velocity_max = 0.1
+gravity = Vector3(0, 0, 0)
+scale_min = 0.6
+scale_max = 1.2
+color_ramp = SubResource("p2t")
+
+[sub_resource type="QuadMesh" id="p2q"]
+size = Vector2(1.6, 1.6)
+
+[node name="RepelRing" type="Node3D"]
+script = ExtResource("main")
+life = 0.6
+flash_time = 0.3
+
+[node name="Ring" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("softA")
+cast_shadow = 0
+amount = 70
+lifetime = 0.35
+one_shot = true
+explosiveness = 0.95
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+process_material = SubResource("p1m")
+draw_pass_1 = SubResource("p1q")
+
+[node name="Halo" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("softA")
+cast_shadow = 0
+amount = 4
+lifetime = 0.25
+one_shot = true
+explosiveness = 0.95
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+process_material = SubResource("p2m")
+draw_pass_1 = SubResource("p2q")
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0, 0)
+light_color = Color(0.75, 0.4, 1, 1)
+light_energy = 4
+omni_range = 4.0

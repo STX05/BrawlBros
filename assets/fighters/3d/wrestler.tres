@@ -5,6 +5,7 @@
 [ext_resource type="Script" path="res://scripts/3d/fighter/fighter_look_3d.gd" id="3_as75i"]
 [ext_resource type="Script" path="res://scripts/resources/anim_clip.gd" id="4_as75i"]
 [ext_resource type="Script" path="res://scripts/resources/move_data.gd" id="5_vxa5i"]
+[ext_resource type="PackedScene" path="res://scenes/3d/ultimates/wrestler_scene.tscn" id="scene"]
 
 [sub_resource type="Resource" id="Resource_sv1ib"]
 script = ExtResource("4_as75i")
@@ -25,7 +26,6 @@ ai_range = Vector2(0, 120)
 damage = 7.0
 knockback = Vector2(560, 0)
 hitstun = 0.34
-hitstop = 0.09
 
 [sub_resource type="Resource" id="Resource_mkyex"]
 script = ExtResource("4_as75i")
@@ -46,7 +46,6 @@ ai_range = Vector2(0, 250)
 damage = 10.0
 knockback = Vector2(620, 0)
 hitstun = 0.42
-hitstop = 0.09
 
 [sub_resource type="Resource" id="Resource_xjxoy"]
 script = ExtResource("4_as75i")
@@ -67,7 +66,6 @@ ai_range = Vector2(120, 320)
 damage = 13.0
 knockback = Vector2(460, -520)
 hitstun = 0.4
-hitstop = 0.12
 launches = true
 
 [sub_resource type="Resource" id="Resource_370an"]
@@ -89,7 +87,6 @@ ai_range = Vector2(60, 180)
 damage = 8.5
 knockback = Vector2(300, 0)
 hitstun = 0.4
-hitstop = 0.09
 
 [sub_resource type="Resource" id="Resource_as75i"]
 script = ExtResource("4_as75i")
@@ -101,28 +98,27 @@ fps = 12.0
 script = ExtResource("5_vxa5i")
 display_name = "Titan Crusher"
 clip = SubResource("Resource_as75i")
-active_steps = Vector2i(4, 8)
-hit_rect = Rect2(-30, -230, 200, 230)
+active_steps = Vector2i(3, 7)
+hit_rect = Rect2(0, -220, 145, 200)
 meter_cost = 100.0
 invulnerable = true
-lunge = Vector2(1250, -640)
-lunge_steps = Vector2i(2, 7)
+lunge = Vector2(1400, 0)
+lunge_steps = Vector2i(2, 6)
 spawn_steps = PackedInt32Array()
-ai_range = Vector2(0, 560)
+ai_range = Vector2(0, 620)
 knockback = Vector2(260, -960)
 hitstun = 0.6
-hitstop = 0.24
 launches = true
 
 [resource]
 script = ExtResource("3_as75i")
 model = ExtResource("2_hmk0l")
 ultimate = SubResource("Resource_vxa5i")
+ultimate_scene = ExtResource("scene")
 forward = SubResource("Resource_he135")
 back = SubResource("Resource_5tpym")
 dash_forward = SubResource("Resource_higjr")
 dash_back = SubResource("Resource_ko14w")
-homing = &"skill2_low"
 effect_for = Dictionary[StringName, PackedScene]({
 &"blazing_tackle": ExtResource("1_tg5q4"),
 &"ultimate": ExtResource("1_tg5q4"),
@@ -140,15 +136,25 @@ strike_bone = Dictionary[StringName, StringName]({
 &"back_fist": &"RightHand",
 &"big_boot": &"RightFoot",
 &"blazing_tackle": &"LeftShoulder",
+&"chop_block": &"RightShoulder",
+&"double_axe_handle": &"RightHand",
 &"elbow_check": &"RightLowerArm",
+&"elbow_drop": &"RightLowerArm",
+&"flying_heel_kick": &"RightFoot",
 &"flying_press": &"RightHand",
+&"forearm_smash": &"RightLowerArm",
 &"headbutt": &"Head",
 &"jab": &"LeftHand",
 &"low_kick": &"RightFoot",
+&"mule_kick": &"RightFoot",
+&"powerbomb": &"RightHand",
+&"powerbomb_slam": &"RightHand",
 &"rebound_dropkick": &"RightFoot",
 &"running_lariat": &"RightHand",
 &"shove_throw": &"RightHand",
 &"spinning_handstand": &"RightFoot",
+&"stomp_combo": &"RightFoot",
 &"suplex": &"RightHand",
+&"thunder_clap": &"RightHand",
 &"ultimate": &"RightHand"
 })

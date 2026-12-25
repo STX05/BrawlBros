@@ -1,0 +1,89 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/3d/effects/spin_3d.gd" id="s_spin_3d"]
+[ext_resource type="Shader" path="res://assets/3d/energy.gdshader" id="energy"]
+[ext_resource type="Texture2D" path="res://assets/3d/soft_dot.tres" id="dot"]
+
+[sub_resource type="ShaderMaterial" id="nrg1"]
+shader = ExtResource("energy")
+shader_parameter/color = Color(0.75, 1, 0.9, 0.75)
+shader_parameter/bands = 4.0
+shader_parameter/twist = 3.0
+shader_parameter/speed = 3.0
+shader_parameter/rim = 1.0
+
+[sub_resource type="SphereMesh" id="mesh2"]
+radius = 0.36
+height = 0.72
+
+[sub_resource type="ShaderMaterial" id="nrg3"]
+shader = ExtResource("energy")
+shader_parameter/color = Color(0.95, 1, 1, 0.8)
+shader_parameter/bands = 3.0
+shader_parameter/twist = -3.0
+shader_parameter/speed = 4.0
+shader_parameter/rim = 0.0
+
+[sub_resource type="SphereMesh" id="mesh4"]
+radius = 0.23
+height = 0.46
+
+[sub_resource type="StandardMaterial3D" id="softA"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("dot")
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="Gradient" id="p5g"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(1, 1, 1, 0.6, 0.7, 1, 0.9, 0.4, 0.6, 1, 0.9, 0)
+
+[sub_resource type="GradientTexture1D" id="p5t"]
+gradient = SubResource("p5g")
+
+[sub_resource type="ParticleProcessMaterial" id="p5m"]
+emission_shape = 1
+emission_sphere_radius = 0.3
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.3
+initial_velocity_max = 1.2
+gravity = Vector3(0, 0, 0)
+scale_min = 0.6
+scale_max = 1.2
+color_ramp = SubResource("p5t")
+
+[sub_resource type="QuadMesh" id="p5q"]
+size = Vector2(0.12, 0.12)
+
+[node name="AirBall" type="Node3D"]
+
+[node name="Ball" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0, 0)
+script = ExtResource("s_spin_3d")
+turns_per_second = Vector3(0, 2.2, 0.6)
+
+[node name="Outer" type="MeshInstance3D" parent="Ball"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("nrg1")
+cast_shadow = 0
+mesh = SubResource("mesh2")
+
+[node name="Inner" type="MeshInstance3D" parent="Ball"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("nrg3")
+cast_shadow = 0
+mesh = SubResource("mesh4")
+
+[node name="Wind" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("softA")
+cast_shadow = 0
+amount = 30
+lifetime = 0.35
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+process_material = SubResource("p5m")
+draw_pass_1 = SubResource("p5q")

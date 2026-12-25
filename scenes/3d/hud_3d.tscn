@@ -2,7 +2,6 @@
 
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="1"]
 [ext_resource type="Script" path="res://scripts/3d/ui/hud_3d.gd" id="2"]
-[ext_resource type="Script" path="res://scripts/3d/ui/split_meter.gd" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/3d/ultimate_banner.tscn" id="4"]
 [ext_resource type="Texture2D" path="res://assets/ui/badge.png" id="5"]
 
@@ -20,17 +19,6 @@ combos = [NodePath("Root/Combo1"), NodePath("Root/Combo2")]
 timer_label = NodePath("Root/Timer")
 message = NodePath("Root/Message")
 sub_message = NodePath("Root/SubMessage")
-
-[node name="Meter1" parent="Root" index="2"]
-script = ExtResource("3")
-fill = Color(0.3, 0.65, 0.95, 1)
-highlight_full = true
-
-[node name="Meter2" parent="Root" index="3"]
-script = ExtResource("3")
-fill = Color(0.3, 0.65, 0.95, 1)
-mirrored = true
-highlight_full = true
 
 [node name="Badge1" type="TextureRect" parent="Root"]
 offset_left = 44.0

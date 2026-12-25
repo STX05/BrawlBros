@@ -7,6 +7,13 @@
 [ext_resource type="Script" path="res://scripts/resources/projectile_data.gd" id="5_jvpge"]
 [ext_resource type="Texture2D" path="res://assets/processed/fx/chevy_bolt.png" id="6_fw4e3"]
 [ext_resource type="SpriteFrames" path="res://assets/processed/sami/sami_frames.tres" id="7_0td66"]
+[ext_resource type="Resource" path="res://assets/fighters/shared/snap_kick.tres" id="snap_kick"]
+[ext_resource type="Resource" path="res://assets/fighters/shared/side_kick.tres" id="side_kick"]
+[ext_resource type="Resource" path="res://assets/fighters/shared/roundhouse.tres" id="roundhouse"]
+[ext_resource type="Texture2D" path="res://assets/processed/fx/hubcap.png" id="fx_hubcap"]
+[ext_resource type="PackedScene" path="res://scenes/3d/effects/nitro_mark.tscn" id="nitro_mark_scene"]
+[ext_resource type="PackedScene" path="res://scenes/3d/effects/smoke.tscn" id="smoke_scene"]
+[ext_resource type="Texture2D" path="res://assets/processed/fx/tire.png" id="fx_tire"]
 
 [sub_resource type="Resource" id="Resource_0i7kg"]
 script = ExtResource("1_1ej22")
@@ -50,7 +57,6 @@ spawn_steps = PackedInt32Array()
 damage = 11.0
 knockback = Vector2(680, 0)
 hitstun = 0.5
-hitstop = 0.13
 
 [sub_resource type="Resource" id="Resource_67olw"]
 script = ExtResource("1_1ej22")
@@ -108,25 +114,6 @@ lunge_steps = Vector2i(0, 1)
 spawn_steps = PackedInt32Array()
 knockback = Vector2(170, 0)
 
-[sub_resource type="Resource" id="Resource_m3sb3"]
-script = ExtResource("1_1ej22")
-row = &"knuckle_hook"
-frames = PackedInt32Array(0, 1, 2, 3)
-fps = 13.0
-
-[sub_resource type="Resource" id="Resource_rlyik"]
-script = ExtResource("2_vioc3")
-display_name = "Knuckle Hook"
-clip = SubResource("Resource_m3sb3")
-active_steps = Vector2i(1, 2)
-hit_rect = Rect2(10, -215, 145, 90)
-lunge = Vector2(240, 0)
-lunge_steps = Vector2i(0, 1)
-spawn_steps = PackedInt32Array()
-damage = 6.0
-knockback = Vector2(480, 0)
-hitstun = 0.42
-
 [sub_resource type="Resource" id="Resource_mcgst"]
 script = ExtResource("1_1ej22")
 row = &"lying"
@@ -155,7 +142,8 @@ lifetime = 1.05
 pierces = true
 damage = 13.0
 knockback = Vector2(760, -680)
-hitstop = 0.12
+hitstun = 0.44
+blockstun = 0.3
 launches = true
 
 [sub_resource type="Resource" id="Resource_xt468"]
@@ -184,7 +172,8 @@ explodes = true
 pierces = true
 damage = 10.5
 knockback = Vector2(420, -720)
-hitstop = 0.12
+hitstun = 0.44
+blockstun = 0.3
 launches = true
 
 [sub_resource type="Resource" id="Resource_ejwax"]
@@ -216,7 +205,6 @@ ai_range = Vector2(0, 230)
 damage = 3.3
 knockback = Vector2(520, -460)
 hitstun = 0.45
-hitstop = 0.05
 hits = 4
 launches = true
 
@@ -239,7 +227,6 @@ spawn_steps = PackedInt32Array()
 damage = 7.0
 knockback = Vector2(200, -860)
 hitstun = 0.45
-hitstop = 0.08
 hits = 2
 launches = true
 
@@ -256,10 +243,10 @@ spawn_offset = Vector2(-640, -90)
 speed = 1700.0
 lifetime = 1.05
 pierces = true
-damage = 14.0
+damage = 10.0
 knockback = Vector2(420, 0)
-hitstun = 0.62
-hitstop = 0.12
+hitstun = 0.74
+blockstun = 0.3
 
 [sub_resource type="Resource" id="Resource_cwk5n"]
 script = ExtResource("2_vioc3")
@@ -284,6 +271,258 @@ frames = PackedInt32Array(0, 1, 2, 3, 4, 5)
 fps = 8.333
 loop = true
 
+[sub_resource type="Resource" id="Clip_brass_flurry"]
+script = ExtResource("1_1ej22")
+row = &"brass_flurry"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7)
+fps = 15.0
+
+[sub_resource type="Resource" id="Move_brass_flurry"]
+script = ExtResource("2_vioc3")
+display_name = "Brass Flurry"
+clip = SubResource("Clip_brass_flurry")
+active_steps = Vector2i(1, 5)
+hit_rect = Rect2(0, -215, 150, 100)
+cooldown = 1.6
+ai_range = Vector2(0, 145)
+damage = 3.6
+knockback = Vector2(120, 0)
+hitstun = 0.62
+hits = 3
+spawn_steps = PackedInt32Array()
+
+[sub_resource type="Resource" id="Shot_hubcap_roll"]
+script = ExtResource("5_jvpge")
+texture = ExtResource("fx_hubcap")
+box = Vector2(62, 101)
+spawn_offset = Vector2(110, -34)
+speed = 800.0
+lifetime = 1.1
+damage = 9.0
+knockback = Vector2(160, -380)
+hitstun = 0.42
+blockstun = 0.26
+launches = true
+
+[sub_resource type="Resource" id="Clip_hubcap_roll"]
+script = ExtResource("1_1ej22")
+row = &"hubcap_roll"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6)
+fps = 13.0
+
+[sub_resource type="Resource" id="Move_hubcap_roll"]
+script = ExtResource("2_vioc3")
+display_name = "Hubcap Roll"
+clip = SubResource("Clip_hubcap_roll")
+cooldown = 1.4
+spawn_steps = PackedInt32Array(2)
+lower_only = true
+projectile = SubResource("Shot_hubcap_roll")
+ai_range = Vector2(90, 700)
+
+[sub_resource type="Resource" id="Clip_hood_slide"]
+script = ExtResource("1_1ej22")
+row = &"hood_slide"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7)
+fps = 14.0
+
+[sub_resource type="Resource" id="Move_hood_slide"]
+script = ExtResource("2_vioc3")
+display_name = "Hood Slide"
+clip = SubResource("Clip_hood_slide")
+active_steps = Vector2i(2, 4)
+hit_rect = Rect2(0, -150, 165, 150)
+lunge = Vector2(820, 0)
+lunge_steps = Vector2i(1, 4)
+cooldown = 1.6
+ai_range = Vector2(140, 400)
+damage = 11.0
+knockback = Vector2(420, -460)
+hitstun = 0.42
+launches = true
+spawn_steps = PackedInt32Array()
+
+[sub_resource type="Resource" id="Clip_collar_headbutt"]
+script = ExtResource("1_1ej22")
+row = &"collar_headbutt"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8)
+fps = 13.0
+
+[sub_resource type="Resource" id="Move_collar_headbutt"]
+script = ExtResource("2_vioc3")
+display_name = "Collar Headbutt"
+clip = SubResource("Clip_collar_headbutt")
+active_steps = Vector2i(7, 7)
+hit_rect = Rect2(0, -190, 130, 170)
+middle_only = true
+damage = 15.0
+knockback = Vector2(320, -420)
+hitstun = 0.5
+launches = true
+is_grab = true
+carry = PackedVector2Array(90, 0, 70, 0, 76, 0, 68, 0, 72, 0, 80, 15, 135, 25, 175, 0)
+spawn_steps = PackedInt32Array()
+
+[sub_resource type="Resource" id="Clip_collar_crusher"]
+script = ExtResource("1_1ej22")
+row = &"collar_crusher"
+frames = PackedInt32Array(0, 1, 2, 3, 4)
+fps = 14.0
+
+[sub_resource type="Resource" id="Move_collar_crusher"]
+script = ExtResource("2_vioc3")
+display_name = "Collar Crusher"
+clip = SubResource("Clip_collar_crusher")
+active_steps = Vector2i(1, 2)
+hit_rect = Rect2(10, -190, 108, 110)
+middle_only = true
+cooldown = 1.6
+lunge = Vector2(460, 0)
+lunge_steps = Vector2i(0, 2)
+ai_range = Vector2(0, 160)
+damage = 0.0
+knockback = Vector2(0, 0)
+hitstun = 0.4
+is_grab = true
+follow_up = SubResource("Move_collar_headbutt")
+spawn_steps = PackedInt32Array()
+
+[sub_resource type="Resource" id="Clip_crowbar"]
+script = ExtResource("1_1ej22")
+row = &"crowbar"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7)
+fps = 13.0
+
+[sub_resource type="Resource" id="Move_crowbar"]
+script = ExtResource("2_vioc3")
+display_name = "Crowbar"
+clip = SubResource("Clip_crowbar")
+active_steps = Vector2i(3, 4)
+hit_rect = Rect2(0, -225, 155, 150)
+lunge = Vector2(240, 0)
+lunge_steps = Vector2i(1, 3)
+cooldown = 2.0
+ai_range = Vector2(0, 155)
+damage = 10.0
+knockback = Vector2(140, 0)
+hitstun = 0.72
+breaks_guard = true
+spawn_steps = PackedInt32Array()
+
+[sub_resource type="Resource" id="Clip_nitro"]
+script = ExtResource("1_1ej22")
+row = &"nitro"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6)
+fps = 13.0
+
+[sub_resource type="Resource" id="Move_nitro"]
+script = ExtResource("2_vioc3")
+display_name = "Nitro"
+clip = SubResource("Clip_nitro")
+cooldown = 8.5
+haste_time = 4.0
+trick_effect = ExtResource("nitro_mark_scene")
+ai_range = Vector2(150, 800)
+spawn_steps = PackedInt32Array()
+
+[sub_resource type="Resource" id="Shot_tire_drop"]
+script = ExtResource("5_jvpge")
+texture = ExtResource("fx_tire")
+box = Vector2(130, 101)
+spawn_offset = Vector2(230, -470)
+speed = 0.0
+gravity = 3000.0
+lifetime = 2.0
+seeks = 430.0
+explodes = true
+debris = ExtResource("smoke_scene")
+damage = 12.0
+knockback = Vector2(180, -460)
+hitstun = 0.5
+blockstun = 0.3
+launches = true
+hits_floor = true
+
+[sub_resource type="Resource" id="Clip_tire_drop"]
+script = ExtResource("1_1ej22")
+row = &"tire_drop"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7)
+fps = 13.0
+
+[sub_resource type="Resource" id="Move_tire_drop"]
+script = ExtResource("2_vioc3")
+display_name = "Tire Drop"
+clip = SubResource("Clip_tire_drop")
+cooldown = 2.2
+spawn_steps = PackedInt32Array(2)
+projectile = SubResource("Shot_tire_drop")
+ai_range = Vector2(100, 430)
+
+[sub_resource type="Resource" id="Clip_street_kicks"]
+script = ExtResource("1_1ej22")
+row = &"street_kicks"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8)
+fps = 16.0
+
+[sub_resource type="Resource" id="Move_street_kicks"]
+script = ExtResource("2_vioc3")
+display_name = "Street Kicks"
+clip = SubResource("Clip_street_kicks")
+active_steps = Vector2i(1, 6)
+hit_rect = Rect2(0, -200, 155, 160)
+lunge = Vector2(200, 0)
+lunge_steps = Vector2i(0, 6)
+cooldown = 1.2
+ai_range = Vector2(0, 145)
+damage = 4.2
+knockback = Vector2(120, 0)
+hitstun = 0.44
+hits = 3
+spawn_steps = PackedInt32Array()
+
+[sub_resource type="Resource" id="Clip_exhaust_kick"]
+script = ExtResource("1_1ej22")
+row = &"exhaust_kick"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6)
+fps = 14.0
+
+[sub_resource type="Resource" id="Move_exhaust_kick"]
+script = ExtResource("2_vioc3")
+display_name = "Exhaust Kick"
+clip = SubResource("Clip_exhaust_kick")
+active_steps = Vector2i(2, 3)
+hit_rect = Rect2(0, -215, 170, 130)
+lunge = Vector2(240, 0)
+lunge_steps = Vector2i(0, 2)
+cooldown = 1.4
+ai_range = Vector2(0, 165)
+damage = 10.0
+knockback = Vector2(1250, 0)
+hitstun = 0.55
+spawn_steps = PackedInt32Array()
+
+[sub_resource type="Resource" id="Clip_burnout"]
+script = ExtResource("1_1ej22")
+row = &"burnout"
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10)
+fps = 14.0
+
+[sub_resource type="Resource" id="Move_burnout"]
+script = ExtResource("2_vioc3")
+display_name = "Burnout"
+clip = SubResource("Clip_burnout")
+active_steps = Vector2i(3, 6)
+hit_rect = Rect2(-10, -190, 160, 210)
+lunge = Vector2(430, -500)
+lunge_steps = Vector2i(2, 7)
+cooldown = 2.0
+ai_range = Vector2(70, 320)
+damage = 14.0
+knockback = Vector2(420, -540)
+hitstun = 0.45
+launches = true
+spawn_steps = PackedInt32Array()
+
 [resource]
 script = ExtResource("4_pyr0n")
 display_name = "Sami"
@@ -307,11 +546,27 @@ launched = SubResource("Resource_kadgy")
 lying = SubResource("Resource_mcgst")
 get_up = SubResource("Resource_hweoo")
 victory = SubResource("Resource_3whti")
-lights = Array[ExtResource("2_vioc3")]([SubResource("Resource_x1aan"), SubResource("Resource_nd2w7"), SubResource("Resource_rlyik")])
-heavy = SubResource("Resource_jkni1")
-skill1 = SubResource("Resource_xt468")
-skill1_low = SubResource("Resource_ejwax")
-skill2 = SubResource("Resource_ao783")
-skill2_low = SubResource("Resource_sd7hd")
-special = SubResource("Resource_cwk5n")
+moves = Dictionary[StringName, ExtResource("2_vioc3")]({
+&"u": SubResource("Resource_x1aan"),
+&"i": SubResource("Resource_nd2w7"),
+&"o": SubResource("Resource_jkni1"),
+&"j": ExtResource("snap_kick"),
+&"k": ExtResource("side_kick"),
+&"l": ExtResource("roundhouse"),
+&"ui": SubResource("Move_brass_flurry"),
+&"uo": SubResource("Resource_xt468"),
+&"io": SubResource("Resource_sd7hd"),
+&"uj": SubResource("Move_hubcap_roll"),
+&"uk": SubResource("Resource_ao783"),
+&"ul": SubResource("Move_hood_slide"),
+&"oj": SubResource("Move_collar_crusher"),
+&"ok": SubResource("Resource_ejwax"),
+&"ol": SubResource("Resource_cwk5n"),
+&"ij": SubResource("Move_crowbar"),
+&"ik": SubResource("Move_nitro"),
+&"il": SubResource("Move_tire_drop"),
+&"jk": SubResource("Move_street_kicks"),
+&"jl": SubResource("Move_exhaust_kick"),
+&"kl": SubResource("Move_burnout")
+})
 ultimate_name = "Full Throttle"

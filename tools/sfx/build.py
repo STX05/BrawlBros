@@ -22,7 +22,7 @@ import numpy as np
 import soundfile as sf
 from scipy import signal
 
-from recipes import COMMON, LEVELS, MOVES
+from recipes import COMMON, LEVELS, MOVES, SCENES
 
 RATE = 44100
 OUT = os.path.join(os.path.dirname(__file__), "..", "..", "assets", "audio")
@@ -153,6 +153,8 @@ def jobs(wanted):
             for part, recipe in parts.items():
                 ending = "" if part == "swing" else "_" + part
                 yield os.path.join(OUT, "moves", fighter, move + ending + ".ogg"), recipe, LEVELS[part][weight]
+        for name, (level, recipe) in SCENES.get(fighter, {}).items():
+            yield os.path.join(OUT, "moves", fighter, name + ".ogg"), recipe, level
     if not wanted or "common" in wanted:
         for name, (level, recipe) in COMMON.items():
             yield os.path.join(OUT, "common", name + ".ogg"), recipe, level

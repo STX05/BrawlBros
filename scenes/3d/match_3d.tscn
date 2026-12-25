@@ -7,14 +7,14 @@
 [ext_resource type="PackedScene" path="res://scenes/3d/effects/block.tscn" id="5"]
 [ext_resource type="PackedScene" path="res://scenes/3d/effects/blast.tscn" id="6"]
 [ext_resource type="PackedScene" path="res://scenes/3d/effects/ultimate_burst.tscn" id="20"]
-[ext_resource type="PackedScene" path="res://scenes/3d/effects/ultimate_backdrop.tscn" id="21"]
 [ext_resource type="Script" path="res://scripts/3d/arena/fight_camera_3d.gd" id="9"]
 [ext_resource type="PackedScene" path="res://scenes/3d/hud_3d.tscn" id="10"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="11"]
 [ext_resource type="PackedScene" path="res://scenes/ui/result_screen.tscn" id="12"]
 [ext_resource type="Script" path="res://scripts/3d/match/fight_sounds.gd" id="13"]
+[ext_resource type="PackedScene" path="res://scenes/ui/move_list.tscn" id="14"]
 
-[node name="Match3D" type="Node3D" node_paths=PackedStringArray("fighter_root", "effect_root", "camera", "hud", "sounds", "pause_menu", "result_screen")]
+[node name="Match3D" type="Node3D" node_paths=PackedStringArray("fighter_root", "effect_root", "camera", "hud", "sounds", "pause_menu", "result_screen", "move_list")]
 script = ExtResource("1")
 fighter_scene = ExtResource("2")
 projectile_scene = ExtResource("3")
@@ -22,7 +22,6 @@ hit_effect = ExtResource("4")
 block_effect = ExtResource("5")
 blast_effect = ExtResource("6")
 burst_effect = ExtResource("20")
-backdrop_scene = ExtResource("21")
 fighter_root = NodePath("Fighters")
 effect_root = NodePath("Effects")
 camera = NodePath("Camera")
@@ -30,6 +29,7 @@ hud = NodePath("Hud")
 sounds = NodePath("Sounds")
 pause_menu = NodePath("PauseMenu")
 result_screen = NodePath("ResultScreen")
+move_list = NodePath("MoveList")
 
 [node name="Fighters" type="Node3D" parent="."]
 
@@ -50,3 +50,5 @@ script = ExtResource("9")
 [node name="PauseMenu" parent="." instance=ExtResource("11")]
 
 [node name="ResultScreen" parent="." instance=ExtResource("12")]
+
+[node name="MoveList" parent="." instance=ExtResource("14")]

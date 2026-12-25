@@ -18,4 +18,3 @@ hit_rect = Rect2(-30, -190, 190, 170)
 invulnerable = true
 damage = 5.0
 knockback = Vector2(1000, 0)
-hitstop = 0.08

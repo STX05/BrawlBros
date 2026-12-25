@@ -8,8 +8,10 @@
 [ext_resource type="Script" path="res://scripts/3d/fighter/fighter_look_3d.gd" id="6_yupjb"]
 [ext_resource type="Script" path="res://scripts/resources/anim_clip.gd" id="7_88hcp"]
 [ext_resource type="Script" path="res://scripts/resources/projectile_data.gd" id="8_yupjb"]
-[ext_resource type="Texture2D" path="res://assets/processed/fx/mega_wave.png" id="9_wn6ii"]
+[ext_resource type="Texture2D" path="res://assets/processed/fx/glitch_bolt.png" id="9_wn6ii"]
 [ext_resource type="Script" path="res://scripts/resources/move_data.gd" id="10_px5te"]
+[ext_resource type="PackedScene" path="res://scenes/3d/weapons/cable.tscn" id="cable"]
+[ext_resource type="PackedScene" path="res://scenes/3d/ultimates/belal_scene.tscn" id="scene"]
 
 [sub_resource type="Resource" id="Resource_px5te"]
 script = ExtResource("7_88hcp")
@@ -30,7 +32,6 @@ ai_range = Vector2(0, 125)
 damage = 6.5
 knockback = Vector2(480, 0)
 hitstun = 0.34
-hitstop = 0.09
 
 [sub_resource type="Resource" id="Resource_hx7kl"]
 script = ExtResource("7_88hcp")
@@ -51,7 +52,6 @@ ai_range = Vector2(0, 250)
 damage = 9.0
 knockback = Vector2(420, 0)
 hitstun = 0.42
-hitstop = 0.09
 
 [sub_resource type="Resource" id="Resource_q7eww"]
 script = ExtResource("7_88hcp")
@@ -72,7 +72,6 @@ ai_range = Vector2(120, 340)
 damage = 12.0
 knockback = Vector2(440, -520)
 hitstun = 0.4
-hitstop = 0.12
 launches = true
 
 [sub_resource type="Resource" id="Resource_re5l4"]
@@ -94,7 +93,6 @@ ai_range = Vector2(70, 185)
 damage = 7.5
 knockback = Vector2(280, 0)
 hitstun = 0.38
-hitstop = 0.09
 
 [sub_resource type="Resource" id="Resource_88hcp"]
 script = ExtResource("7_88hcp")
@@ -105,21 +103,19 @@ fps = 12.0
 [sub_resource type="Resource" id="Resource_yupjb"]
 script = ExtResource("8_yupjb")
 texture = ExtResource("9_wn6ii")
-scale = 1.5
-box = Vector2(230, 260)
-spawn_offset = Vector2(210, -150)
-speed = 1000.0
-lifetime = 1.5
-pierces = true
+box = Vector2(110, 90)
+spawn_offset = Vector2(130, -150)
+speed = 1500.0
+lifetime = 0.8
 damage = 1.0
 knockback = Vector2(720, -760)
-hitstun = 0.6
-hitstop = 0.24
+hitstun = 0.84
+blockstun = 0.39
 launches = true
 
 [sub_resource type="Resource" id="Resource_wn6ii"]
 script = ExtResource("10_px5te")
-display_name = "Total Blackout"
+display_name = "Kernel Panic"
 clip = SubResource("Resource_88hcp")
 meter_cost = 100.0
 invulnerable = true
@@ -127,44 +123,64 @@ projectile = SubResource("Resource_yupjb")
 spawn_steps = PackedInt32Array(4)
 ai_range = Vector2(0, 1100)
 hitstun = 0.6
-hitstop = 0.24
 launches = true
 
 [resource]
 script = ExtResource("6_yupjb")
 model = ExtResource("5_88hcp")
 ultimate = SubResource("Resource_wn6ii")
+ultimate_scene = ExtResource("scene")
 forward = SubResource("Resource_ssitu")
 back = SubResource("Resource_ipruf")
 dash_forward = SubResource("Resource_lg21s")
 dash_back = SubResource("Resource_7n5ws")
-homing = &"skill1"
 held_for = Dictionary[StringName, PackedScene]({
+&"cable_trip": ExtResource("cable"),
+&"clinch_discharge": ExtResource("3_m0ftt"),
+&"clinch_shock": ExtResource("3_m0ftt"),
 &"overcharge": ExtResource("3_m0ftt"),
 &"phone_shock": ExtResource("3_m0ftt")
 })
 held_left_for = Dictionary[StringName, PackedScene]({
+&"blue_screen": ExtResource("4_r32m0"),
 &"brain_hack": ExtResource("4_r32m0"),
 &"firewall": ExtResource("4_r32m0"),
-&"system_crash": ExtResource("4_r32m0"),
+&"belal_enter": ExtResource("4_r32m0"),
+&"belal_type_round": ExtResource("4_r32m0"),
+&"total_blackout": ExtResource("4_r32m0"),
 &"ultimate": ExtResource("4_r32m0"),
-&"ultimate_pose": ExtResource("4_r32m0")
+&"ultimate_pose": ExtResource("4_r32m0"),
+&"virus": ExtResource("4_r32m0")
 })
 effect_for = Dictionary[StringName, PackedScene]({
+&"blue_screen": ExtResource("1_uqr0m"),
 &"brain_hack": ExtResource("1_uqr0m"),
+&"clinch_discharge": ExtResource("2_xjinw"),
+&"data_spike": ExtResource("1_uqr0m"),
+&"disconnect": ExtResource("1_uqr0m"),
 &"firewall": ExtResource("1_uqr0m"),
+&"belal_enter": ExtResource("1_uqr0m"),
+&"belal_type_round": ExtResource("1_uqr0m"),
+&"total_blackout": ExtResource("1_uqr0m"),
 &"overcharge": ExtResource("2_xjinw"),
+&"password_crack": ExtResource("1_uqr0m"),
 &"phone_shock": ExtResource("2_xjinw"),
-&"system_crash": ExtResource("1_uqr0m"),
 &"ultimate": ExtResource("1_uqr0m"),
-&"ultimate_pose": ExtResource("1_uqr0m")
+&"ultimate_pose": ExtResource("1_uqr0m"),
+&"virus": ExtResource("1_uqr0m")
 })
 effect_bone = Dictionary[StringName, StringName]({
+&"blue_screen": &"LeftGrip",
 &"brain_hack": &"LeftGrip",
+&"clinch_discharge": &"RightHand",
+&"disconnect": &"RightFoot",
 &"firewall": &"LeftGrip",
-&"system_crash": &"LeftGrip",
+&"belal_enter": &"LeftGrip",
+&"belal_type_round": &"LeftGrip",
+&"total_blackout": &"LeftGrip",
 &"ultimate": &"LeftGrip",
-&"ultimate_pose": &"LeftGrip"
+&"ultimate_pose": &"LeftGrip",
+&"virus": &"LeftGrip"
 })
 trail_color = Color(1, 0.95, 0.85, 0.4)
 trail_from = -0.07
@@ -173,10 +189,14 @@ strike_bone = Dictionary[StringName, StringName]({
 &"body_hook": &"LeftHand",
 &"check_hook": &"LeftHand",
 &"cross": &"RightHand",
-&"hook": &"LeftHand",
+&"disconnect": &"RightFoot",
 &"jab": &"LeftHand",
+&"lag_step": &"LeftHand",
 &"overcharge": &"RightHand",
+&"password_crack": &"RightHand",
 &"pull_counter": &"RightHand",
+&"reboot_kick": &"RightFoot",
+&"shuffle_kicks": &"RightFoot",
 &"superman_punch": &"RightHand",
 &"uppercut": &"RightHand"
 })

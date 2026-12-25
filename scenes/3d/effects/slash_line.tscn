@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/3d/effects/one_shot_3d.gd" id="main"]
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(1, 1, 1, 0.95)
+metallic = 0
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="mat2"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(1, 0.25, 0.3, 0.6)
+metallic = 0
+roughness = 0.6
+
+[sub_resource type="SphereMesh" id="mesh3"]
+radius = 0.5
+height = 1.0
+radial_segments = 16
+rings = 6
+
+[sub_resource type="SphereMesh" id="mesh4"]
+radius = 0.5
+height = 1.0
+radial_segments = 16
+rings = 6
+
+[node name="SlashLine" type="Node3D"]
+script = ExtResource("main")
+life = 0.35
+flash_time = 0.2
+
+[node name="Core" type="MeshInstance3D" parent="."]
+transform = Transform3D(3.6, 0, 0, 0, 0.028, -0, 0, 0, 0.028, 0, 0, 0)
+material_override = SubResource("mat1")
+cast_shadow = 0
+mesh = SubResource("mesh3")
+
+[node name="Glow" type="MeshInstance3D" parent="."]
+transform = Transform3D(4, 0, 0, 0, 0.085, -0, 0, 0, 0.05, 0, 0, 0)
+material_override = SubResource("mat2")
+cast_shadow = 0
+mesh = SubResource("mesh4")

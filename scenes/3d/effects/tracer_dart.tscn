@@ -1,0 +1,84 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/3d/soft_dot.tres" id="dot"]
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+shading_mode = 0
+albedo_color = Color(1, 0.35, 0.25, 1)
+metallic = 0
+roughness = 0.6
+
+[sub_resource type="CapsuleMesh" id="mesh2"]
+radius = 0.022
+height = 0.5
+
+[sub_resource type="StandardMaterial3D" id="mat3"]
+shading_mode = 0
+albedo_color = Color(1, 0.9, 0.8, 1)
+metallic = 0
+roughness = 0.6
+
+[sub_resource type="SphereMesh" id="mesh4"]
+radius = 0.05
+height = 0.1
+
+[sub_resource type="StandardMaterial3D" id="softA"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("dot")
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="Gradient" id="p5g"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(1, 0.6, 0.4, 0.9, 1, 0.12, 0.05, 0.6, 0.4, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="p5t"]
+gradient = SubResource("p5g")
+
+[sub_resource type="ParticleProcessMaterial" id="p5m"]
+emission_shape = 1
+emission_sphere_radius = 0.02
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.0
+initial_velocity_max = 0.2
+gravity = Vector3(0, 0, 0)
+scale_min = 0.6
+scale_max = 1.2
+color_ramp = SubResource("p5t")
+
+[sub_resource type="QuadMesh" id="p5q"]
+size = Vector2(0.12, 0.12)
+
+[node name="TracerDart" type="Node3D"]
+
+[node name="Core" type="MeshInstance3D" parent="."]
+transform = Transform3D(6.1232e-17, -1, 0, 1, 6.1232e-17, -0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("mat1")
+cast_shadow = 0
+mesh = SubResource("mesh2")
+
+[node name="Lamp" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0.26, 0, 0)
+material_override = SubResource("mat3")
+cast_shadow = 0
+mesh = SubResource("mesh4")
+
+[node name="Trail" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("softA")
+cast_shadow = 0
+amount = 40
+lifetime = 0.22
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+process_material = SubResource("p5m")
+draw_pass_1 = SubResource("p5q")
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0, 0)
+light_color = Color(1, 0.2, 0.1, 1)
+light_energy = 2
+omni_range = 2.5

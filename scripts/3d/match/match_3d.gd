@@ -1,7 +1,7 @@
 class_name Match3D
 extends Node3D
 ## Runs a best-of-3: spawns the fighters, keeps score and time, shows menus and
-## results, and plays the ultimate's cutscene. Distances are in 2D pixels.
+## results, and runs the scenes of ultimates. Distances are in 2D pixels.
 
 const M: float = WorldScale.M
 const START_X: float = 260.0
@@ -11,6 +11,11 @@ const MAX_GAP: float = 1260.0
 const MIRROR_TINT: Color = Color(0.68, 0.82, 1.0)
 ## Seconds without a hit before training restores health and meter.
 const TRAINING_REST: float = 0.8
+## From the moment an ultimate lands to its scene, and the flash that hides the cut.
+const CUT_IN: float = 0.2
+const CUT_FLASH: float = 0.07
+## How far apart both are when the fight goes on.
+const AFTER_GAP: float = 1.7
 
 @export var fighter_scene: PackedScene
 @export var projectile_scene: PackedScene
@@ -18,7 +23,6 @@ const TRAINING_REST: float = 0.8
 @export var block_effect: PackedScene
 @export var blast_effect: PackedScene
 @export var burst_effect: PackedScene
-@export var backdrop_scene: PackedScene
 @export var fighter_root: Node3D
 @export var effect_root: Node3D
 @export var camera: FightCamera3D
@@ -26,6 +30,7 @@ const TRAINING_REST: float = 0.8
 @export var sounds: FightSounds
 @export var pause_menu: OverlayMenu
 @export var result_screen: OverlayMenu
+@export var move_list: MoveList
 
 var fighters: Array[Fighter3D] = []
 var axis: FightAxis = FightAxis.new()
@@ -34,23 +39,39 @@ var round_number: int = 1
 var time_left: float = ROUND_TIME
 var fighting: bool = false
 var finished: bool = false
+## The curtain stays closed until then.
+var is_prepared: bool = false
 
 var _rest: float = 0.0
-## Whoever has their ultimate cutscene right now.
+## Whose ultimate has landed, the time left until its scene, and where they stood.
 var _star: Fighter3D
-var _backdrop: Node3D
+var _star_damage: float = 0.0
+var _cut_in: float = 0.0
+var _spot: Vector3
+## The scenes are only being prepared: nothing is heard or felt.
+var _rehearsal: bool = false
+## The scene that plays right now.
+var _scene: UltimateScene
+var _stage: Node3D
 
 
 func _ready() -> void:
 	pause_menu.chosen.connect(_on_menu_choice)
 	result_screen.chosen.connect(_on_menu_choice)
-	add_child((load(Game.STAGES[Game.stage]["scene"]) as PackedScene).instantiate())
+	move_list.closed.connect(pause_menu.open)
+	_stage = (load(Game.STAGES[Game.stage]["scene"]) as PackedScene).instantiate()
+	add_child(_stage)
 	for player: int in 2:
 		_spawn_fighter(player)
 	fighters[0].opponent = fighters[1]
 	fighters[1].opponent = fighters[0]
 	camera.targets = fighters
 	camera.axis = axis
+	fighters[0].reset(-START_X, 1)
+	fighters[1].reset(START_X, -1)
+	if DisplayServer.get_name() != "headless":
+		await _warm_up()
+	is_prepared = true
 	_start_round()
 
 
@@ -59,18 +80,29 @@ func _exit_tree() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed(&"pause") and not finished:
+	if event.is_action_pressed(&"pause") and is_prepared and not finished:
 		get_viewport().set_input_as_handled()
 		get_tree().paused = true
 		pause_menu.open()
 
 
 func _physics_process(delta: float) -> void:
-	if _star:
+	if not is_prepared:
 		return
+	if _scene:
+		if _scene.tick(delta):
+			_scene.film(camera)
+		else:
+			_end_scene()
+		return
+	if _star:
+		_cut_in -= delta
+		if _cut_in <= 0.0:
+			_begin_scene()
+			return
 	_separate_fighters()
 	axis.follow(fighters[0].position, fighters[1].position)
-	if not fighting:
+	if not fighting or _star:
 		return
 	if Game.training:
 		_tick_training(delta)
@@ -96,7 +128,14 @@ func _spawn_fighter(player: int) -> void:
 	fighter.impact.connect(_on_impact)
 	fighter.knocked_out.connect(_on_knocked_out)
 	fighter.ultimate_started.connect(_on_ultimate_started)
-	fighter.ultimate_released.connect(_on_ultimate_released)
+	fighter.ultimate_landed.connect(_on_ultimate_landed)
+	fighter.scene = fighter.look.ultimate_scene.instantiate()
+	add_child(fighter.scene)
+	fighter.scene.struck.connect(_on_scene_struck.bind(fighter))
+	fighter.scene.shaken.connect(func(pixels: float) -> void: if not _rehearsal: camera.shake(pixels))
+	fighter.scene.flashed.connect(func(colour: Color, seconds: float) -> void: if not _rehearsal: hud.banner.flash(colour, seconds))
+	fighter.scene.heard.connect(func(sound: String, at: Vector3) -> void: if not _rehearsal: sounds.play(sound, at))
+	fighter.scene.moved.connect(_on_scene_moved.bind(fighter))
 	sounds.bind(fighter)
 	fighters.append(fighter)
 	hud.bind_3d(player, fighter, "P1" if player == 0 else ("DUMMY" if Game.training else ("CPU" if Game.vs_ai else "P2")))
@@ -146,7 +185,7 @@ func _start_round() -> void:
 func _tick_training(delta: float) -> void:
 	var busy: bool = false
 	for fighter: Fighter3D in fighters:
-		busy = busy or fighter.is_attacking() or fighter.is_down() or fighter.state == Fighter3D.State.HITSTUN
+		busy = busy or _star or fighter.is_attacking() or fighter.is_down() or fighter.state == Fighter3D.State.HITSTUN
 	_rest = 0.0 if busy else _rest + delta
 	if _rest >= TRAINING_REST:
 		fighters[0].refill(true)
@@ -243,57 +282,136 @@ func _separate_fighters() -> void:
 		b.move_and_collide(line * overlap / 2.0)
 
 
-## The cutscene: everything but the star stops, and the camera moves in.
 func _on_ultimate_started(star: Fighter3D) -> void:
-	_star = star
-	_hold_others(true)
-	var look: FighterLook3D = FighterLook3D.for_fighter(star.data)
-	camera.focus(star, look.closeup_room)
-	_backdrop = backdrop_scene.instantiate()
-	add_child(_backdrop)
-	_backdrop.setup(star.position, camera.closeup().origin, star.data.accent, look.backdrop_distance)
 	var burst: Node3D = burst_effect.instantiate()
 	burst.position = star.position + Vector3(0, 0.05, 0)
-	add_child(burst)
-	hud.show_ultimate(star)
+	effect_root.add_child(burst)
+	hud.banner.flash(Color(star.data.accent.lightened(0.5), 0.3), 0.2)
 
 
-func _on_ultimate_released(_fighter: Fighter3D) -> void:
-	_hold_others(false)
-	_star.opponent.controller.clear()       # nothing pressed during the cutscene counts
+# --- Ultimates that land -----------------------------------------------------------
+
+## The graphics card meets everything in the scenes while the curtain is still
+## closed: they are shown once, a few moments of every shot. Otherwise the first
+## showing would stutter.
+func _warm_up() -> void:
+	hud.visible = false
+	for fighter: Fighter3D in fighters:
+		for other: Fighter3D in fighters:
+			other.enter_scene()
+			other.model.set_glow(true)
+		_rehearsal = true
+		fighter.scene.begin(fighter, 0.0)
+		for moment: float in fighter.scene.moments():
+			fighter.scene.skip_to(moment)
+			fighter.scene.film(camera)
+			await get_tree().process_frame
+		fighter.scene.end()
+		_rehearsal = false
+		for other: Fighter3D in fighters:
+			other.model.set_glow(false)
+	hud.visible = true
+	_on_scene_moved(false, fighters[0])
+
+
+func _on_ultimate_landed(star: Fighter3D, damage: float) -> void:
+	_star = star
+	_cut_in = CUT_IN
+	_star_damage = damage
+	camera.shake(12.0)
+	get_tree().create_timer(CUT_IN - CUT_FLASH, false, true).timeout.connect(hud.banner.flash.bind(Color.WHITE, 0.3))
+
+
+func _begin_scene() -> void:
+	_scene = _star.scene
+	_spot = _star.position
+	for node: Node in effect_root.get_children():
+		if node is Projectile3D and (node as Projectile3D).is_ultimate:
+			node.queue_free()
+	_hold_effects(true)
+	for fighter: Fighter3D in fighters:
+		fighter.enter_scene()
+	_scene.begin(_star, _star_damage)
+	_scene.film(camera)
+	hud.show_ultimate(_star)
+
+
+func _end_scene() -> void:
+	var victim: Fighter3D = _star.opponent
+	_scene.end()
+	_scene = null
+	_hold_effects(false)
+	# Not over the edge of the ring.
+	var place: Vector3 = FightAxis.flat(_spot).limit_length(Fighter3D.RING - AFTER_GAP)
+	victim.position = place + _star.heading * AFTER_GAP
+	_star.leave_scene(place, false)
 	_star = null
-	_backdrop.queue_free()
-	camera.release()
 	hud.hide_ultimate()
+	hud.banner.flash(Color.WHITE, 0.25)
+	victim.leave_scene(victim.position, true)
+	axis.follow(fighters[0].position, fighters[1].position)
+	camera.snap()
 
 
-func _hold_others(on: bool) -> void:
-	_star.opponent.frozen = on
-	_star.opponent.visible = not on
+func _hold_effects(on: bool) -> void:
 	for node: Node in effect_root.get_children():
 		node.process_mode = Node.PROCESS_MODE_DISABLED if on else Node.PROCESS_MODE_INHERIT
 		(node as Node3D).visible = not on
 
 
+## Some scenes leave the stage for a place of their own.
+func _on_scene_moved(away: bool, star: Fighter3D) -> void:
+	_stage.visible = not away
+	camera.environment = star.scene.environment if away else null
+
+
+func _on_scene_struck(at: Vector3, strength: float, star: Fighter3D) -> void:
+	_show_impact(at, strength, false, star.scene.stage())
+
+
 func _on_projectile_fired(data: ProjectileData, origin: Vector3, shooter: Fighter3D) -> void:
-	var projectile: Projectile3D = projectile_scene.instantiate()
-	projectile.position = origin
-	projectile.impact.connect(_on_impact)
-	projectile.exploded.connect(sounds.burst)
-	projectile.setup(data, shooter)
-	effect_root.add_child(projectile)
+	_launch(data, origin, shooter)
 	var flash: Node3D = shooter.model.release_shot()
 	if flash:
 		flash.rotation.y = FightAxis.yaw_of(shooter.heading)
 		effect_root.add_child(flash)
 
 
+func _launch(data: ProjectileData, origin: Vector3, shooter: Fighter3D) -> Projectile3D:
+	var projectile: Projectile3D = projectile_scene.instantiate()
+	projectile.position = origin
+	projectile.impact.connect(_on_impact)
+	projectile.exploded.connect(sounds.burst)
+	projectile.broke.connect(_on_projectile_broke)
+	projectile.fired.connect(_on_turret_fired.bind(shooter))
+	projectile.setup(data, shooter)
+	effect_root.add_child(projectile)
+	return projectile
+
+
+func _on_turret_fired(data: ProjectileData, origin: Vector3, way: Vector3, shooter: Fighter3D) -> void:
+	_launch(data, origin, shooter).turn_to(way)
+	sounds.shoot(data, origin)
+
+
+func _on_projectile_broke(debris: PackedScene, at: Vector3, way: Vector3) -> void:
+	var rest: Node3D = debris.instantiate()
+	rest.position = at
+	rest.rotation.y = FightAxis.yaw_of(way)
+	effect_root.add_child(rest)
+	camera.shake(8.0)
+
+
 func _on_impact(at: Vector3, strength: float, blocked: bool) -> void:
+	_show_impact(at, strength, blocked, effect_root)
+
+
+func _show_impact(at: Vector3, strength: float, blocked: bool, where: Node3D) -> void:
 	var scene: PackedScene = block_effect if blocked else (blast_effect if strength >= 3.0 else hit_effect)
 	var effect: OneShot3D = scene.instantiate()
-	effect.position = at
 	effect.strength = strength / 3.0 if strength >= 3.0 else 0.6 + strength * 0.4
-	effect_root.add_child(effect)
+	effect.position = where.to_local(at)
+	where.add_child(effect)
 	camera.shake(minf(strength, 4.0) * (2.0 if blocked else 5.0))
 
 
@@ -309,6 +427,8 @@ func _on_menu_choice(action: StringName) -> void:
 	match action:
 		&"resume":
 			get_tree().paused = false
+		&"moves":
+			move_list.open(fighters)
 		&"rematch":
 			Game.go_to(Game.MATCH_3D)
 		&"select":

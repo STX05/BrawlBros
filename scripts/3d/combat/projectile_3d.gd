@@ -5,6 +5,8 @@ extends Area3D
 signal impact(at: Vector3, strength: float, blocked: bool)
 ## It went off, on a fighter or anywhere else.
 signal exploded(data: ProjectileData, at: Vector3)
+signal broke(debris: PackedScene, at: Vector3, way: Vector3)
+signal fired(data: ProjectileData, origin: Vector3, way: Vector3)
 
 const DEPTH: float = 1.0
 const WALL_TOUGHNESS: int = 4
@@ -38,6 +40,7 @@ var _lane: float = 0.0
 var _visual: Node3D
 var _velocity: Vector3
 var _age: float = 0.0
+var _until_shot: float = 0.0
 var _wait: float = 0.0
 var _hits_left: int = 1
 var _toughness: int = 1
@@ -55,6 +58,8 @@ func setup(new_data: ProjectileData, new_shooter: Fighter3D) -> void:
 	is_homing = not is_ultimate and shooter.move == shooter.homing
 	_velocity = (line * (data.speed + _throw_further()) + Vector3(0, data.lift, 0)) * WorldScale.M
 	_hits_left = data.hits
+	_until_shot = data.fire_every
+	shape.disabled = data.delay > 0.0
 	_toughness = WALL_TOUGHNESS if data.is_tough() else data.hits
 	(shape.shape as BoxShape3D).size = WorldScale.size(data.box, DEPTH)
 	# The 3D effect shares its name with the picture: fireball.png -> fireball.tscn
@@ -92,8 +97,17 @@ func _physics_process(delta: float) -> void:
 	_age += delta
 	_wait -= delta
 	if _age > data.lifetime:
-		_fade_out()
+		if data.delay > 0.0:
+			_burst(false)
+		else:
+			_fade_out()
 		return
+	if data.fires:
+		_shoot(delta)
+		return
+	if _age < data.delay:
+		return
+	shape.disabled = false
 	if data.is_wall:
 		_visual.scale.y = minf(_visual.scale.y + delta * 8.0, 1.0)
 	if is_homing:
@@ -116,12 +130,38 @@ func _physics_process(delta: float) -> void:
 	_check_contacts()
 
 
+## Always at the opponent, wherever they have gone.
+func _shoot(delta: float) -> void:
+	_until_shot -= delta
+	var way: Vector3 = FightAxis.flat(shooter.opponent.position - position)
+	if way.length() > 0.1:
+		rotation.y = lerp_angle(rotation.y, FightAxis.yaw_of(way.normalized()), 1.0 - exp(-10.0 * delta))
+	if _until_shot <= 0.0 and not shooter.opponent.is_down():
+		_until_shot = data.fire_every
+		line = way.normalized()
+		fired.emit(data.fires, position + line * 0.35 + Vector3(0, 0.12, 0), line)
+
+
+## Flies this way instead of the way its shooter looks.
+func turn_to(way: Vector3) -> void:
+	line = way
+	rotation.y = FightAxis.yaw_of(line)
+	_velocity = line * data.speed * WorldScale.M
+	height = HitHeight.Kind.MIDDLE
+	_lane = position.y
+	_catches = false
+	is_homing = false
+	is_ultimate = false
+	basic = 0
+	_fit_height()
+
+
 func is_catch_of(fighter: Fighter3D) -> bool:
 	return _catches and shooter == fighter and _hits_left > 0 and not is_queued_for_deletion()
 
 
 func is_threat_to(target: Fighter3D) -> bool:
-	if shooter == target or data.is_wall:
+	if shooter == target or data.is_wall or data.soft or data.fires or data.delay > 0.0:
 		return false
 	var offset: Vector3 = target.position - position
 	if absf(offset.dot(line.cross(Vector3.UP))) > Fighter3D.LANE:
@@ -148,7 +188,7 @@ func _follow(target: Fighter3D, delta: float) -> void:
 ## anything big keeps to its place on the floor.
 func _find_lane() -> float:
 	var metres: float = WorldScale.M
-	if height == HitHeight.Kind.MIDDLE or data.is_wall or data.box.y > 100.0:
+	if height == HitHeight.Kind.MIDDLE or data.is_wall or data.soft or data.box.y > 100.0:
 		return position.y
 	if data.speed == 0.0:
 		return position.y + (30.0 if height == HitHeight.Kind.UPPER else -40.0) * metres
@@ -183,8 +223,10 @@ func _check_contacts() -> void:
 			_touch_fighter((area as Hurtbox3D).fighter)
 		elif area is Projectile3D:
 			var other: Projectile3D = area
-			# Only one of the pair resolves the clash.
-			if other.shooter != shooter and get_instance_id() < other.get_instance_id():
+			if data.soft or other.data.soft:
+				continue
+			# Only one of the pair resolves the clash. Turrets leave it to the other one.
+			if other.shooter != shooter and (get_instance_id() < other.get_instance_id() or other.data.fires):
 				var power: int = mini(_toughness, other._toughness)
 				other.absorb(power)
 				absorb(power)
@@ -207,7 +249,10 @@ func _touch_fighter(target: Fighter3D) -> void:
 
 ## The fighter who was hit already shows a spark, so only clashes add their own.
 func _burst(clashed: bool) -> void:
-	if data.explodes:
+	if data.debris:
+		broke.emit(data.debris, position, line)
+		exploded.emit(data, position)
+	elif data.explodes:
 		impact.emit(position, maxf(3.0, data.box.x / 60.0), false)   # a car makes a bigger blast
 		exploded.emit(data, position)
 	elif clashed:

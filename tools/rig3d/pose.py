@@ -33,6 +33,7 @@ ID = R.identity()
 #   "dual"    a blade in each hand
 #   "fist"    worn over the knuckles of both hands
 #   "laptop"  rests on the open left palm, right hand free
+#   "bow"     upright in the left hand, pointing along wd; the right hand pulls
 
 
 def vec(v):
@@ -157,7 +158,7 @@ class Solver:
             place(bone)
         # Right arm first: the left one may have to reach for its weapon.
         arm_face = mix(ID, rot["UpperChest"], p["bf"])
-        hold_right = {"dual": "blade", "fist": None, "laptop": None}.get(weapon, weapon)
+        hold_right = {"dual": "blade", "fist": None, "laptop": None, "bow": None}.get(weapon, weapon)
         for s, k in (("Right", "R"), ("Left", "L")):
             place(s + "Shoulder")
             want = arm_face.apply(vec(p[k + "A"]))
@@ -184,6 +185,8 @@ class Solver:
                 rh = self.hand(s, fore, rb, {**p, "wd": p["lwd"]}, arm_face, "blade")
             elif weapon == "laptop":                        # palm up under the keyboard
                 rh = frame(arm_face.apply(vec(p["lwd"])), arm_face.apply(vec((0, 0, -1)))) * self.rest["LeftHand"]
+            elif weapon == "bow":                           # around the grip, thumb up
+                rh = self.hand(s, fore, rb, {**p, "wd": p["wu"]}, arm_face, "blade")
             elif p["g2w"] > 0 and weapon == "blade":
                 rh = mix(rb, self.hand(s, fore, rb, p, arm_face, weapon), p["g2w"])
             elif p["g2w"] > 0 and weapon == "gun":          # support hand under the barrel
@@ -213,6 +216,8 @@ class Solver:
                 rot["LeftGrip"] = rh
                 if weapon == "fist":
                     rot["LeftGrip"] = rh * self.grip[s]
+                elif weapon == "bow":
+                    rot["LeftGrip"] = weapon_rot
                 elif weapon in ("dual", "laptop"):
                     rot["LeftGrip"] = frame(arm_face.apply(vec(p["lwd"])), arm_face.apply(vec(p["lwu"])))
 

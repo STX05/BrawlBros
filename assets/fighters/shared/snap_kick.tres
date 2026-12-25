@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="MoveData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/anim_clip.gd" id="1_clip"]
+[ext_resource type="Script" path="res://scripts/resources/move_data.gd" id="2_move"]
+
+[sub_resource type="Resource" id="Resource_clip"]
+script = ExtResource("1_clip")
+row = &"snap_kick"
+frames = PackedInt32Array(0, 1, 2, 3)
+fps = 14.0
+
+[resource]
+script = ExtResource("2_move")
+display_name = "Snap Kick"
+clip = SubResource("Resource_clip")
+active_steps = Vector2i(1, 2)
+hit_rect = Rect2(10, -180, 150, 90)
+lunge = Vector2(160, 0)
+lunge_steps = Vector2i(0, 1)
+damage = 5.0
+knockback = Vector2(180, 0)

@@ -4,6 +4,8 @@ import numpy as np
 
 import clips_crew
 import clips_direction
+import clips_pairs
+import clips_scene
 import clips_ultimate
 from clip_tools import TAU, Clip, P, loop_clip, steps
 from pose import DEFAULT
@@ -210,11 +212,6 @@ def ninja(k):
         (.8, P(st, yaw=55, tw=10, RA=(-.05, -.32, .02), wd=(1, .04, -.02), hip=(-.05, -.15, 0)), "o"),
         (1.25, P(st, yaw=2, tw=-20, hip=(.2, -.22, 0), RA=(.96, -.06, -.28), wd=(1, .02, 0), LF=(.52, 0, -.1), RH=30, g2w=.2), "l"),
         (2.8, P(st, yaw=0, tw=-22, hip=(.22, -.23, 0), RA=(.97, -.06, -.28), wd=(1, 0, 0), LF=(.52, 0, -.1), RH=34, g2w=.2)), (4, st))
-    c["rising_cut"] = steps(k["rising_cut"], (0, st),
-        (.8, P(st, yaw=50, tw=18, hip=(.02, -.3, 0), bend=24, RA=(.25, -.9, .05), wd=(-.2, -.75, .6)), "o"),
-        (1.4, P(st, yaw=8, tw=-10, hip=(.14, -.08, 0), bend=-4, RA=(.75, .4, -.3), wd=(.85, .5, -.1), LF=(.4, 0, -.1), RH=30), "l"),
-        (2, P(st, yaw=0, tw=-18, hip=(.15, -.02, 0), bend=-10, RA=(.4, .86, -.25), wd=(.1, 1, -.15), LF=(.4, 0, -.1), RH=40), "o"),
-        (3, P(st, yaw=4, hip=(.13, -.05, 0), RA=(.4, .8, -.25), wd=(.2, 1, -.1), LF=(.4, 0, -.1), RH=30)), (4, st))
     c["heavy_strike"] = steps(k["heavy_strike"], (0, st),
         (1.2, P(st, yaw=30, hip=(-.05, -.03, 0), bend=-12, RA=(.12, .88, -.3), wd=(-.45, .85, .05), LF=(.32, .1, -.1)), "o"),
         (1.65, P(st, yaw=25, hip=(.02, -.02, 0), bend=-14, RA=(.1, .92, -.3), wd=(-.65, .75, .05), LF=(.45, .12, -.1))),
@@ -438,15 +435,22 @@ def aimed(clip, info, upper):
 
 
 # Moves with a single height are drawn the way they look.
-ONE_HEIGHT = ("elbow_strike", "calf_kick", "double_leg_takedown", "takedown_slam", "ankle_pick")
+ONE_HEIGHT = ("elbow_strike", "calf_kick", "double_leg_takedown", "takedown_slam", "ankle_pick",
+              "cable_trip", "clinch_shock", "clinch_discharge", "shadow_sweep", "shadow_throw", "shadow_drop", "chop_block",
+              "ground_stomp", "powerbomb", "powerbomb_slam", "undertow", "undertow_flip", "ice_patch", "rifle_sweep", "combat_throw",
+              "combat_slam", "sprawl_stance", "low_jab", "low_cross", "low_hammerfist", "ankle_kick", "low_sweep", "rising_high_kick", "hubcap_roll", "collar_crusher", "collar_headbutt", "serpent_rune",
+              "levitate_slam", "levitate_drop", "laser_sweep", "magnet_grab", "magnet_slam", "energy_shield", "shield_burst")
 
 
 def all_clips(name, info):
-    moves = {**MOVES[name](info["clips"]), **clips_direction.MAKERS[name](info["clips"], STANCE[name])}
+    known, st = info["clips"], STANCE[name]
+    moves = {**MOVES[name](known), **clips_direction.MAKERS[name](known, st), **clips_pairs.kicks(known, st)}
+    if name in clips_pairs.MAKERS:
+        moves.update(clips_pairs.MAKERS[name](known, st))
     for move in [m for m in moves if m != "victory"]:
         if move in ONE_HEIGHT:
             moves[move + "_upper"] = moves[move + "_lower"] = moves[move]
             continue
         moves[move + "_upper"] = aimed(moves[move], info["clips"][move], True)
         moves[move + "_lower"] = aimed(moves[move], info["clips"][move], False)
-    return {**common(name, info), **moves, **clips_ultimate.MAKERS[name](STANCE[name])}
+    return {**common(name, info), **moves, **clips_ultimate.MAKERS[name](STANCE[name]), **clips_scene.all_clips(name, STANCE[name])}

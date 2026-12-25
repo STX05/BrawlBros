@@ -14,8 +14,10 @@ const MOVES: String = "res://assets/audio/moves/%s.ogg"
 const DEATH: String = "res://assets/audio/death.mp3"
 ## The supplied sound is this much quieter than a heavy hit.
 const DEATH_DB: float = 12.0
-const SHARED: Array[String] = ["block_1", "block_2", "block_3", "block_shield", "fall", "step", "roll", "jump",
-	"land", "rising_kick", "rising_kick_hit", "round", "fight", "time_up", "win"]
+const SHARED: Array[String] = ["block_1", "block_2", "block_3", "block_shield", "guard_break", "fall", "step", "roll", "jump",
+	"land", "rising_kick", "rising_kick_hit", "ultimate_start", "round", "fight", "time_up", "win"]
+## Moves that several fighters have. Their sounds are in the common folder.
+const SHARED_MOVES: String = "res://assets/fighters/shared/"
 const BLOCKS: int = 3
 const VOICES: int = 24
 ## The same sound does not start again within this many physics frames: a bomb
@@ -24,7 +26,7 @@ const REPEAT_AFTER: int = 3
 ## Repeated sounds are never quite the same.
 const PITCH_SPREAD: float = 0.045
 ## Except for Sami's Chevy: at another pitch it would be another car.
-const CAR: Array[String] = ["sami/chevy_bolt", "sami/bolt_drop", "sami/bolt_rampage", "sami/ultimate"]
+const CAR: Array[String] = ["sami/chevy_bolt", "sami/bolt_", "sami/ultimate_pose"]
 ## How far to the side a sound is heard. High, as the camera is far away.
 const PANNING: float = 2.0
 const HURT_STATES: Array[Fighter3D.State] = [Fighter3D.State.HITSTUN, Fighter3D.State.KNOCKDOWN, Fighter3D.State.KO]
@@ -120,40 +122,54 @@ func burst(data: ProjectileData, at: Vector3) -> void:
 		play(_names[data] + "_hit", at)
 
 
+func shoot(data: ProjectileData, at: Vector3) -> void:
+	play(_names.get(data, "") + "_shot", at)
+
+
 # --- Fighters ----------------------------------------------------------------
 
 func _load_moves(fighter: Fighter3D) -> void:
 	var folder: String = fighter.data.resource_path.get_file().get_basename() + "/"
-	var data: FighterData = fighter.data
-	var moves: Array[MoveData] = data.lights.duplicate()
-	moves.append_array([data.heavy, data.skill1, data.skill1_low, data.skill2, data.skill2_low, data.special])
-	moves.append_array(fighter.look.direction_moves())
-	for move: MoveData in moves:
-		while move:
-			_load_move(move, folder + Fighter3D.clip_name_of(move))
-			move = move.follow_up
+	for move: MoveData in fighter.data.all_moves() + fighter.look.direction_moves():
+		_load_move(move, sound_of(move, folder))
 	if fighter.ultimate:
 		_load_move(fighter.ultimate, folder + Fighter3D.ULTIMATE)
 		_load_sound(folder + "ultimate_pose")
+	if fighter.scene:
+		for sound: String in fighter.scene.sounds:
+			_load_sound(folder + sound)
+
+
+static func sound_of(move: MoveData, folder: String) -> String:
+	return ("common/" if move.resource_path.begins_with(SHARED_MOVES) else folder) + Fighter3D.clip_name_of(move)
 
 
 func _load_move(move: MoveData, sound: String) -> void:
 	_names[move] = sound
 	if move.projectile:
 		_names[move.projectile] = sound
+		if move.projectile.fires:
+			_names[move.projectile.fires] = sound
+	if move.last_projectile:
+		_names[move.last_projectile] = sound
 	for ending: String in ["", "_shot", "_hit"]:
 		_load_sound(sound + ending)
 
 
 func _load_sound(sound: String) -> void:
-	if not _streams.has(sound) and ResourceLoader.exists(MOVES % sound):
+	if sound.begins_with("common/"):
+		sound = sound.trim_prefix("common/")
+		if not _streams.has("common/" + sound) and ResourceLoader.exists(COMMON % sound):
+			_streams["common/" + sound] = load(COMMON % sound)
+	elif not _streams.has(sound) and ResourceLoader.exists(MOVES % sound):
 		_streams[sound] = load(MOVES % sound)
 
 
 func _on_move_heard(move: MoveData, fighter: Fighter3D) -> void:
 	var now: int = Engine.get_physics_frames()
-	# Aiming a moment late starts the move again: only the new swing is heard.
-	if _swings.has(fighter) and now - _swing_frames[fighter] <= ceili(Fighter3D.LATE_AIM * Engine.physics_ticks_per_second) + 1:
+	# Aiming a moment late starts the move again, and a second key makes it another
+	# one: only the new swing is heard.
+	if _swings.has(fighter) and now - _swing_frames[fighter] <= ceili(Fighter3D.PAIR_LATE * Engine.physics_ticks_per_second) + 1:
 		_swings[fighter].stop()
 	var voice: AudioStreamPlayer3D = play(_names.get(move, ""), _chest(fighter))
 	if voice:
@@ -179,7 +195,7 @@ func _on_projectile_fired(data: ProjectileData, origin: Vector3, _shooter: Fight
 
 
 func _on_ultimate_started(fighter: Fighter3D) -> void:
-	play(fighter.data.resource_path.get_file().get_basename() + "/ultimate_pose", _chest(fighter), 0.0)
+	play("common/ultimate_start", _chest(fighter), 0.0)
 
 
 func _chest(fighter: Fighter3D) -> Vector3:

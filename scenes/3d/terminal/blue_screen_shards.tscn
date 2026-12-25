@@ -1,0 +1,96 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/3d/effects/one_shot_3d.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/3d/soft_dot.tres" id="dot"]
+
+[sub_resource type="StandardMaterial3D" id="bits"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="StandardMaterial3D" id="halo"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("dot")
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="Gradient" id="shards_g"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.1, 0.4, 1, 1, 0, 0.15, 0.7, 0)
+
+[sub_resource type="GradientTexture1D" id="shards_t"]
+gradient = SubResource("shards_g")
+
+[sub_resource type="ParticleProcessMaterial" id="shards_p"]
+emission_shape = 3
+emission_box_extents = Vector3(0.7, 0.35, 0.05)
+direction = Vector3(0, 1, 0)
+spread = 80.0
+initial_velocity_min = 1.5
+initial_velocity_max = 5.0
+gravity = Vector3(0, -9, 0)
+scale_min = 0.4
+scale_max = 1.6
+color_ramp = SubResource("shards_t")
+
+[sub_resource type="QuadMesh" id="shards_q"]
+size = Vector2(0.13, 0.13)
+
+[sub_resource type="Gradient" id="halo_g"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.1, 0.4, 1, 1, 0, 0.15, 0.7, 0)
+
+[sub_resource type="GradientTexture1D" id="halo_t"]
+gradient = SubResource("halo_g")
+
+[sub_resource type="ParticleProcessMaterial" id="halo_p"]
+emission_shape = 1
+emission_sphere_radius = 0.1
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0
+initial_velocity_max = 0.2
+gravity = Vector3(0, 0, 0)
+scale_min = 0.6
+scale_max = 1.2
+color_ramp = SubResource("halo_t")
+
+[sub_resource type="QuadMesh" id="halo_q"]
+size = Vector2(1.6, 1.6)
+
+[node name="BlueScreenShards" type="Node3D"]
+script = ExtResource("1")
+life = 0.8
+flash_time = 0.16
+
+[node name="Shards" type="GPUParticles3D" parent="."]
+material_override = SubResource("bits")
+cast_shadow = 0
+amount = 46
+lifetime = 0.6
+one_shot = true
+explosiveness = 0.95
+visibility_aabb = AABB(-3, -3, -3, 6, 6, 6)
+process_material = SubResource("shards_p")
+draw_pass_1 = SubResource("shards_q")
+
+[node name="Halo" type="GPUParticles3D" parent="."]
+material_override = SubResource("halo")
+cast_shadow = 0
+amount = 5
+lifetime = 0.22
+one_shot = true
+explosiveness = 0.95
+visibility_aabb = AABB(-3, -3, -3, 6, 6, 6)
+process_material = SubResource("halo_p")
+draw_pass_1 = SubResource("halo_q")
+
+[node name="Light" type="OmniLight3D" parent="."]
+light_color = Color(0.25, 0.5, 1, 1)
+light_energy = 5.0
+omni_range = 3.0

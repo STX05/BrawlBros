@@ -1,0 +1,125 @@
+[gd_scene format=3]
+
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+shading_mode = 0
+albedo_color = Color(0.35, 1, 0.65, 1)
+metallic = 0
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="mesh2"]
+size = Vector3(0.5, 0.1, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="mat3"]
+shading_mode = 0
+albedo_color = Color(0.95, 0.25, 0.6, 1)
+metallic = 0
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="mesh4"]
+size = Vector3(0.3, 0.07, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="mat5"]
+shading_mode = 0
+albedo_color = Color(0.35, 1, 0.65, 1)
+metallic = 0
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="mesh6"]
+size = Vector3(0.34, 0.07, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="mat7"]
+shading_mode = 0
+albedo_color = Color(0.95, 0.25, 0.6, 1)
+metallic = 0
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="mesh8"]
+size = Vector3(0.3, 0.05, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="mat9"]
+shading_mode = 0
+albedo_color = Color(0.35, 1, 0.65, 1)
+metallic = 0
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="mesh10"]
+size = Vector3(0.2, 0.04, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="sqA"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="Gradient" id="p11g"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(0.85, 1, 0.9, 1, 0.2, 1, 0.55, 0.8, 0, 0.6, 0.3, 0)
+
+[sub_resource type="GradientTexture1D" id="p11t"]
+gradient = SubResource("p11g")
+
+[sub_resource type="ParticleProcessMaterial" id="p11m"]
+emission_shape = 3
+emission_box_extents = Vector3(0.35, 0.25, 0.2)
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.2
+initial_velocity_max = 1.4
+gravity = Vector3(0, 0, 0)
+scale_min = 0.6
+scale_max = 1.2
+color_ramp = SubResource("p11t")
+
+[sub_resource type="QuadMesh" id="p11q"]
+size = Vector2(0.09, 0.09)
+
+[node name="GlitchBolt" type="Node3D"]
+
+[node name="Bar0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("mat1")
+cast_shadow = 0
+mesh = SubResource("mesh2")
+
+[node name="Bar1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -0.12, 0.13, 0)
+material_override = SubResource("mat3")
+cast_shadow = 0
+mesh = SubResource("mesh4")
+
+[node name="Bar2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0.1, -0.13, 0)
+material_override = SubResource("mat5")
+cast_shadow = 0
+mesh = SubResource("mesh6")
+
+[node name="Bar3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -0.3, -0.02, 0)
+material_override = SubResource("mat7")
+cast_shadow = 0
+mesh = SubResource("mesh8")
+
+[node name="Bar4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0.28, 0.08, 0)
+material_override = SubResource("mat9")
+cast_shadow = 0
+mesh = SubResource("mesh10")
+
+[node name="Bits" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("sqA")
+cast_shadow = 0
+amount = 50
+lifetime = 0.3
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+process_material = SubResource("p11m")
+draw_pass_1 = SubResource("p11q")
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0, 0)
+light_color = Color(0.25, 1, 0.55, 1)
+light_energy = 2.2
+omni_range = 3.0

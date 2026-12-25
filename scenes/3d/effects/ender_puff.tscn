@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/3d/effects/one_shot_3d.gd" id="main"]
+
+[sub_resource type="StandardMaterial3D" id="sqM"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="Gradient" id="p1g"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(0.95, 0.55, 1, 1, 0.62, 0.15, 0.9, 1, 0.25, 0.02, 0.5, 0)
+
+[sub_resource type="GradientTexture1D" id="p1t"]
+gradient = SubResource("p1g")
+
+[sub_resource type="ParticleProcessMaterial" id="p1m"]
+emission_shape = 3
+emission_box_extents = Vector3(0.25, 0.7, 0.25)
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.4
+initial_velocity_max = 2.2
+gravity = Vector3(0, 0, 0)
+scale_min = 0.6
+scale_max = 1.2
+color_ramp = SubResource("p1t")
+
+[sub_resource type="QuadMesh" id="p1q"]
+size = Vector2(0.09, 0.09)
+
+[node name="EnderPuff" type="Node3D"]
+script = ExtResource("main")
+life = 0.9
+flash_time = 0.2
+
+[node name="Specks" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("sqM")
+cast_shadow = 0
+amount = 70
+lifetime = 0.75
+one_shot = true
+explosiveness = 0.95
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+process_material = SubResource("p1m")
+draw_pass_1 = SubResource("p1q")
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0, 0)
+light_color = Color(0.7, 0.25, 1, 1)
+light_energy = 3
+omni_range = 3.0

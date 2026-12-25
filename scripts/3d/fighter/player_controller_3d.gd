@@ -55,8 +55,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		super(event)
 
 
-func press(action: StringName, low: bool = false) -> void:
-	super(action, low)
+func press(action: StringName) -> void:
+	super(action)
 	aim = held_aim()
 	# The direction belongs to this attack, so it neither steps nor jumps.
 	_up_open = false

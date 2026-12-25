@@ -1,0 +1,98 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/3d/soft_dot.tres" id="dot"]
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(0.46, 0.4, 0.34, 1)
+metallic = 0
+roughness = 0.95
+
+[sub_resource type="CylinderMesh" id="mesh2"]
+top_radius = 0.17
+bottom_radius = 0.19040000000000004
+height = 0.42
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh3"]
+top_radius = 0.2
+bottom_radius = 0.22400000000000003
+height = 0.42
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh4"]
+top_radius = 0.22
+bottom_radius = 0.24640000000000004
+height = 0.42
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh5"]
+top_radius = 0.24
+bottom_radius = 0.26880000000000004
+height = 0.42
+radial_segments = 6
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="softM"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("dot")
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="Gradient" id="p6g"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(0.6, 0.5, 0.4, 0.9, 0.45, 0.36, 0.28, 0.7, 0.3, 0.25, 0.2, 0)
+
+[sub_resource type="GradientTexture1D" id="p6t"]
+gradient = SubResource("p6g")
+
+[sub_resource type="ParticleProcessMaterial" id="p6m"]
+emission_shape = 3
+emission_box_extents = Vector3(0.6, 0.15, 0.15)
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.2
+initial_velocity_max = 1.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.6
+scale_max = 1.2
+color_ramp = SubResource("p6t")
+
+[sub_resource type="QuadMesh" id="p6q"]
+size = Vector2(0.2, 0.2)
+
+[node name="RockRam" type="Node3D"]
+
+[node name="Rock0" type="MeshInstance3D" parent="."]
+transform = Transform3D(6.1232e-17, 1, 0, -0.99027, 6.0636e-17, -0.13917, -0.13917, 8.5219e-18, 0.99027, -0.62, 0.01, 0)
+material_override = SubResource("mat1")
+mesh = SubResource("mesh2")
+
+[node name="Rock1" type="MeshInstance3D" parent="."]
+transform = Transform3D(6.1232e-17, 1, 0, -0.76604, 4.6907e-17, -0.64279, -0.64279, 3.9359e-17, 0.76604, -0.28, -0.01, 0)
+material_override = SubResource("mat1")
+mesh = SubResource("mesh3")
+
+[node name="Rock2" type="MeshInstance3D" parent="."]
+transform = Transform3D(6.1232e-17, 1, 0, -0.25882, 1.5848e-17, -0.96593, -0.96593, 5.9146e-17, 0.25882, 0.08, 0.01, 0)
+material_override = SubResource("mat1")
+mesh = SubResource("mesh4")
+
+[node name="Rock3" type="MeshInstance3D" parent="."]
+transform = Transform3D(6.1232e-17, 1, 0, -0.93969, 5.754e-17, -0.34202, -0.34202, 2.0943e-17, 0.93969, 0.42, -0.01, 0)
+material_override = SubResource("mat1")
+mesh = SubResource("mesh5")
+
+[node name="Dust" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("softM")
+cast_shadow = 0
+amount = 26
+lifetime = 0.4
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+process_material = SubResource("p6m")
+draw_pass_1 = SubResource("p6q")

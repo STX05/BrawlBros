@@ -1,0 +1,846 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/3d/ultimates/sami_scene.gd" id="main"]
+[ext_resource type="Script" path="res://scripts/3d/ultimates/brick_wall_3d.gd" id="brick_script"]
+[ext_resource type="Script" path="res://scripts/3d/ultimates/chain_3d.gd" id="chain_script"]
+[ext_resource type="PackedScene" path="res://scenes/3d/effects/chevy_bolt.tscn" id="chevy_bolt"]
+
+[sub_resource type="Environment" id="air"]
+background_mode = 1
+background_color = Color(0.012, 0.016, 0.035, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.55, 0.62, 0.85, 1)
+ambient_light_energy = 0.42
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.015, 0.02, 0.045, 1)
+fog_depth_begin = 12.0
+fog_depth_end = 40.0
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(0.085, 0.088, 0.1, 1)
+metallic = 0.05
+roughness = 0.62
+
+[sub_resource type="PlaneMesh" id="mesh2"]
+size = Vector2(70, 50)
+
+[sub_resource type="StandardMaterial3D" id="mat3"]
+albedo_color = Color(0.75, 0.62, 0.18, 1)
+metallic = 0
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="mesh4"]
+size = Vector3(0.12, 0.01, 6)
+
+[sub_resource type="BoxMesh" id="mesh5"]
+size = Vector3(0.12, 0.01, 6)
+
+[sub_resource type="BoxMesh" id="mesh6"]
+size = Vector3(1.6, 0.01, 0.12)
+
+[sub_resource type="BoxMesh" id="mesh7"]
+size = Vector3(1.6, 0.01, 0.12)
+
+[sub_resource type="BoxMesh" id="mesh8"]
+size = Vector3(1.6, 0.01, 0.12)
+
+[sub_resource type="BoxMesh" id="mesh9"]
+size = Vector3(1.6, 0.01, 0.12)
+
+[sub_resource type="BoxMesh" id="mesh10"]
+size = Vector3(1.6, 0.01, 0.12)
+
+[sub_resource type="BoxMesh" id="mesh11"]
+size = Vector3(1.6, 0.01, 0.12)
+
+[sub_resource type="StandardMaterial3D" id="mat12"]
+albedo_color = Color(0.2, 0.2, 0.23, 1)
+metallic = 0
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="mat13"]
+albedo_color = Color(0.26, 0.3, 0.36, 1)
+metallic = 0.6
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="mat14"]
+albedo_color = Color(0.1, 0.11, 0.14, 1)
+metallic = 0
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="mesh15"]
+size = Vector3(18, 6, 0.4)
+
+[sub_resource type="BoxMesh" id="mesh16"]
+size = Vector3(3.2, 2.9, 0.1)
+
+[sub_resource type="BoxMesh" id="mesh17"]
+size = Vector3(3.2, 0.05, 0.05)
+
+[sub_resource type="BoxMesh" id="mesh18"]
+size = Vector3(3.2, 0.05, 0.05)
+
+[sub_resource type="BoxMesh" id="mesh19"]
+size = Vector3(3.2, 0.05, 0.05)
+
+[sub_resource type="BoxMesh" id="mesh20"]
+size = Vector3(3.2, 0.05, 0.05)
+
+[sub_resource type="BoxMesh" id="mesh21"]
+size = Vector3(3.2, 0.05, 0.05)
+
+[sub_resource type="BoxMesh" id="mesh22"]
+size = Vector3(3.2, 2.9, 0.1)
+
+[sub_resource type="BoxMesh" id="mesh23"]
+size = Vector3(3.2, 0.05, 0.05)
+
+[sub_resource type="BoxMesh" id="mesh24"]
+size = Vector3(3.2, 0.05, 0.05)
+
+[sub_resource type="BoxMesh" id="mesh25"]
+size = Vector3(3.2, 0.05, 0.05)
+
+[sub_resource type="BoxMesh" id="mesh26"]
+size = Vector3(3.2, 0.05, 0.05)
+
+[sub_resource type="BoxMesh" id="mesh27"]
+size = Vector3(3.2, 0.05, 0.05)
+
+[sub_resource type="BoxMesh" id="mesh28"]
+size = Vector3(3.2, 2.9, 0.1)
+
+[sub_resource type="BoxMesh" id="mesh29"]
+size = Vector3(3.2, 0.05, 0.05)
+
+[sub_resource type="BoxMesh" id="mesh30"]
+size = Vector3(3.2, 0.05, 0.05)
+
+[sub_resource type="BoxMesh" id="mesh31"]
+size = Vector3(3.2, 0.05, 0.05)
+
+[sub_resource type="BoxMesh" id="mesh32"]
+size = Vector3(3.2, 0.05, 0.05)
+
+[sub_resource type="BoxMesh" id="mesh33"]
+size = Vector3(3.2, 0.05, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="mat34"]
+shading_mode = 0
+albedo_color = Color(1, 0.86, 0.6, 1)
+metallic = 0
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="mesh35"]
+size = Vector3(0.5, 0.12, 0.25)
+
+[sub_resource type="BoxMesh" id="mesh36"]
+size = Vector3(0.5, 0.12, 0.25)
+
+[sub_resource type="BoxMesh" id="mesh37"]
+size = Vector3(6, 9, 4)
+
+[sub_resource type="BoxMesh" id="mesh38"]
+size = Vector3(0.6, 0.9, 0.05)
+
+[sub_resource type="BoxMesh" id="mesh39"]
+size = Vector3(0.6, 0.9, 0.05)
+
+[sub_resource type="BoxMesh" id="mesh40"]
+size = Vector3(0.6, 0.9, 0.05)
+
+[sub_resource type="BoxMesh" id="mesh41"]
+size = Vector3(0.6, 0.9, 0.05)
+
+[sub_resource type="BoxMesh" id="mesh42"]
+size = Vector3(0.6, 0.9, 0.05)
+
+[sub_resource type="BoxMesh" id="mesh43"]
+size = Vector3(0.6, 0.9, 0.05)
+
+[sub_resource type="BoxMesh" id="mesh44"]
+size = Vector3(0.6, 0.9, 0.05)
+
+[sub_resource type="BoxMesh" id="mesh45"]
+size = Vector3(7, 12, 4)
+
+[sub_resource type="BoxMesh" id="mesh46"]
+size = Vector3(0.6, 0.9, 0.05)
+
+[sub_resource type="BoxMesh" id="mesh47"]
+size = Vector3(0.6, 0.9, 0.05)
+
+[sub_resource type="BoxMesh" id="mesh48"]
+size = Vector3(0.6, 0.9, 0.05)
+
+[sub_resource type="BoxMesh" id="mesh49"]
+size = Vector3(0.6, 0.9, 0.05)
+
+[sub_resource type="BoxMesh" id="mesh50"]
+size = Vector3(0.6, 0.9, 0.05)
+
+[sub_resource type="BoxMesh" id="mesh51"]
+size = Vector3(0.6, 0.9, 0.05)
+
+[sub_resource type="BoxMesh" id="mesh52"]
+size = Vector3(0.6, 0.9, 0.05)
+
+[sub_resource type="BoxMesh" id="mesh53"]
+size = Vector3(6, 8, 4)
+
+[sub_resource type="BoxMesh" id="mesh54"]
+size = Vector3(0.6, 0.9, 0.05)
+
+[sub_resource type="BoxMesh" id="mesh55"]
+size = Vector3(0.6, 0.9, 0.05)
+
+[sub_resource type="BoxMesh" id="mesh56"]
+size = Vector3(0.6, 0.9, 0.05)
+
+[sub_resource type="BoxMesh" id="mesh57"]
+size = Vector3(0.6, 0.9, 0.05)
+
+[sub_resource type="BoxMesh" id="mesh58"]
+size = Vector3(0.6, 0.9, 0.05)
+
+[sub_resource type="BoxMesh" id="mesh59"]
+size = Vector3(0.6, 0.9, 0.05)
+
+[sub_resource type="BoxMesh" id="mesh60"]
+size = Vector3(0.6, 0.9, 0.05)
+
+[sub_resource type="BoxMesh" id="mesh61"]
+size = Vector3(5, 11, 4)
+
+[sub_resource type="BoxMesh" id="mesh62"]
+size = Vector3(0.6, 0.9, 0.05)
+
+[sub_resource type="BoxMesh" id="mesh63"]
+size = Vector3(0.6, 0.9, 0.05)
+
+[sub_resource type="BoxMesh" id="mesh64"]
+size = Vector3(0.6, 0.9, 0.05)
+
+[sub_resource type="BoxMesh" id="mesh65"]
+size = Vector3(0.6, 0.9, 0.05)
+
+[sub_resource type="BoxMesh" id="mesh66"]
+size = Vector3(0.6, 0.9, 0.05)
+
+[sub_resource type="BoxMesh" id="mesh67"]
+size = Vector3(0.6, 0.9, 0.05)
+
+[sub_resource type="BoxMesh" id="mesh68"]
+size = Vector3(0.6, 0.9, 0.05)
+
+[sub_resource type="CylinderMesh" id="mesh69"]
+top_radius = 0.05
+bottom_radius = 0.07
+height = 4.4
+radial_segments = 8
+
+[sub_resource type="SphereMesh" id="mesh70"]
+radius = 0.18
+height = 0.36
+
+[sub_resource type="CylinderMesh" id="mesh71"]
+top_radius = 0.05
+bottom_radius = 0.07
+height = 4.4
+radial_segments = 8
+
+[sub_resource type="SphereMesh" id="mesh72"]
+radius = 0.18
+height = 0.36
+
+[sub_resource type="StandardMaterial3D" id="clay"]
+vertex_color_use_as_albedo = true
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="brick"]
+material = SubResource("clay")
+size = Vector3(0.23, 0.185, 0.465)
+
+[sub_resource type="MultiMesh" id="bricks"]
+transform_format = 1
+use_colors = true
+mesh = SubResource("brick")
+
+[sub_resource type="StandardMaterial3D" id="mat73"]
+albedo_color = Color(0.5, 0.52, 0.57, 1)
+metallic = 0.9
+roughness = 0.35
+
+[sub_resource type="TorusMesh" id="link"]
+material = SubResource("mat73")
+inner_radius = 0.026
+outer_radius = 0.05
+rings = 10
+ring_segments = 6
+
+[sub_resource type="MultiMesh" id="links"]
+transform_format = 1
+mesh = SubResource("link")
+
+[sub_resource type="StandardMaterial3D" id="mat74"]
+albedo_color = Color(0.33, 0.3, 0.28, 1)
+metallic = 0
+roughness = 0.98
+
+[sub_resource type="BoxMesh" id="mesh75"]
+size = Vector3(0.17, 4.2, 11.4)
+
+[sub_resource type="TorusMesh" id="mesh76"]
+inner_radius = 0.92
+outer_radius = 1.06
+rings = 30
+ring_segments = 6
+
+[sub_resource type="TorusMesh" id="mesh77"]
+inner_radius = 0.92
+outer_radius = 1.06
+rings = 30
+ring_segments = 6
+
+[sub_resource type="TorusMesh" id="mesh78"]
+inner_radius = 0.92
+outer_radius = 1.06
+rings = 30
+ring_segments = 6
+
+[sub_resource type="StandardMaterial3D" id="mat79"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.9, 0.95, 1, 0.35)
+metallic = 0
+roughness = 0.6
+
+[sub_resource type="SphereMesh" id="mesh80"]
+radius = 0.075
+height = 0.15
+
+[sub_resource type="SphereMesh" id="mesh81"]
+radius = 0.075
+height = 0.15
+
+[node name="SamiScene" type="Node3D" node_paths=PackedStringArray("chains", "world", "car", "beams", "wall", "rings")]
+script = ExtResource("main")
+world = NodePath("World")
+car = NodePath("World/Car")
+beams = NodePath("World/Car/Beams")
+wall = NodePath("World/Wall")
+rings = NodePath("World/Rings")
+environment = SubResource("air")
+sounds = PackedStringArray("chain_rattle", "bolt_start", "bolt_rev", "bolt_drive", "bolt_brake", "bolt_crash")
+chains = [NodePath("World/Chain0"), NodePath("World/Chain1"), NodePath("World/Chain2"), NodePath("World/Chain3")]
+
+[node name="World" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0, 0)
+
+[node name="Ground" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("mat1")
+cast_shadow = 0
+mesh = SubResource("mesh2")
+
+[node name="Line0" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -11.5, 0.006, -1)
+material_override = SubResource("mat3")
+cast_shadow = 0
+mesh = SubResource("mesh4")
+
+[node name="Line1" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -6.4, 0.006, -1)
+material_override = SubResource("mat3")
+cast_shadow = 0
+mesh = SubResource("mesh5")
+
+[node name="Mark0" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 5, 0.006, 2.6)
+material_override = SubResource("mat3")
+cast_shadow = 0
+mesh = SubResource("mesh6")
+
+[node name="Mark1" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 8, 0.006, 2.6)
+material_override = SubResource("mat3")
+cast_shadow = 0
+mesh = SubResource("mesh7")
+
+[node name="Mark2" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 11, 0.006, 2.6)
+material_override = SubResource("mat3")
+cast_shadow = 0
+mesh = SubResource("mesh8")
+
+[node name="Mark3" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 14, 0.006, 2.6)
+material_override = SubResource("mat3")
+cast_shadow = 0
+mesh = SubResource("mesh9")
+
+[node name="Mark4" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 17, 0.006, 2.6)
+material_override = SubResource("mat3")
+cast_shadow = 0
+mesh = SubResource("mesh10")
+
+[node name="Mark5" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 20, 0.006, 2.6)
+material_override = SubResource("mat3")
+cast_shadow = 0
+mesh = SubResource("mesh11")
+
+[node name="Side" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -7, 3, -5.2)
+material_override = SubResource("mat12")
+mesh = SubResource("mesh15")
+
+[node name="Door0" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -12.5, 1.45, -4.97)
+material_override = SubResource("mat13")
+cast_shadow = 0
+mesh = SubResource("mesh16")
+
+[node name="Rib00" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -12.5, 0.45, -4.9)
+material_override = SubResource("mat14")
+cast_shadow = 0
+mesh = SubResource("mesh17")
+
+[node name="Rib01" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -12.5, 0.97, -4.9)
+material_override = SubResource("mat14")
+cast_shadow = 0
+mesh = SubResource("mesh18")
+
+[node name="Rib02" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -12.5, 1.49, -4.9)
+material_override = SubResource("mat14")
+cast_shadow = 0
+mesh = SubResource("mesh19")
+
+[node name="Rib03" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -12.5, 2.01, -4.9)
+material_override = SubResource("mat14")
+cast_shadow = 0
+mesh = SubResource("mesh20")
+
+[node name="Rib04" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -12.5, 2.53, -4.9)
+material_override = SubResource("mat14")
+cast_shadow = 0
+mesh = SubResource("mesh21")
+
+[node name="Door1" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -8, 1.45, -4.97)
+material_override = SubResource("mat13")
+cast_shadow = 0
+mesh = SubResource("mesh22")
+
+[node name="Rib10" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -8, 0.45, -4.9)
+material_override = SubResource("mat14")
+cast_shadow = 0
+mesh = SubResource("mesh23")
+
+[node name="Rib11" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -8, 0.97, -4.9)
+material_override = SubResource("mat14")
+cast_shadow = 0
+mesh = SubResource("mesh24")
+
+[node name="Rib12" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -8, 1.49, -4.9)
+material_override = SubResource("mat14")
+cast_shadow = 0
+mesh = SubResource("mesh25")
+
+[node name="Rib13" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -8, 2.01, -4.9)
+material_override = SubResource("mat14")
+cast_shadow = 0
+mesh = SubResource("mesh26")
+
+[node name="Rib14" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -8, 2.53, -4.9)
+material_override = SubResource("mat14")
+cast_shadow = 0
+mesh = SubResource("mesh27")
+
+[node name="Door2" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -3.5, 1.45, -4.97)
+material_override = SubResource("mat13")
+cast_shadow = 0
+mesh = SubResource("mesh28")
+
+[node name="Rib20" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -3.5, 0.45, -4.9)
+material_override = SubResource("mat14")
+cast_shadow = 0
+mesh = SubResource("mesh29")
+
+[node name="Rib21" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -3.5, 0.97, -4.9)
+material_override = SubResource("mat14")
+cast_shadow = 0
+mesh = SubResource("mesh30")
+
+[node name="Rib22" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -3.5, 1.49, -4.9)
+material_override = SubResource("mat14")
+cast_shadow = 0
+mesh = SubResource("mesh31")
+
+[node name="Rib23" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -3.5, 2.01, -4.9)
+material_override = SubResource("mat14")
+cast_shadow = 0
+mesh = SubResource("mesh32")
+
+[node name="Rib24" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -3.5, 2.53, -4.9)
+material_override = SubResource("mat14")
+cast_shadow = 0
+mesh = SubResource("mesh33")
+
+[node name="Lamp0" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -10.2, 3.5, -4.9)
+material_override = SubResource("mat34")
+cast_shadow = 0
+mesh = SubResource("mesh35")
+
+[node name="LampLight0" type="OmniLight3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -10.2, 3.2, -4.2)
+light_color = Color(1, 0.78, 0.45, 1)
+light_energy = 2.2
+omni_range = 7.0
+
+[node name="Lamp1" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -5.7, 3.5, -4.9)
+material_override = SubResource("mat34")
+cast_shadow = 0
+mesh = SubResource("mesh36")
+
+[node name="LampLight1" type="OmniLight3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -5.7, 3.2, -4.2)
+light_color = Color(1, 0.78, 0.45, 1)
+light_energy = 2.2
+omni_range = 7.0
+
+[node name="WallLight" type="OmniLight3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0.7, 3.6, 1.6)
+light_color = Color(1, 0.8, 0.5, 1)
+light_energy = 2.4
+omni_range = 6.5
+
+[node name="House0" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 4, 4.5, -9)
+material_override = SubResource("mat14")
+cast_shadow = 0
+mesh = SubResource("mesh37")
+
+[node name="Window00" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 1.8, 2.2, -6.97)
+material_override = SubResource("mat34")
+cast_shadow = 0
+mesh = SubResource("mesh38")
+
+[node name="Window01" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 3.15, 2.2, -6.97)
+material_override = SubResource("mat13")
+cast_shadow = 0
+mesh = SubResource("mesh39")
+
+[node name="Window02" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 4.5, 2.2, -6.97)
+material_override = SubResource("mat13")
+cast_shadow = 0
+mesh = SubResource("mesh40")
+
+[node name="Window03" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 5.85, 2.2, -6.97)
+material_override = SubResource("mat34")
+cast_shadow = 0
+mesh = SubResource("mesh41")
+
+[node name="Window04" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 1.8, 4.84, -6.97)
+material_override = SubResource("mat13")
+cast_shadow = 0
+mesh = SubResource("mesh42")
+
+[node name="Window05" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 3.15, 4.84, -6.97)
+material_override = SubResource("mat13")
+cast_shadow = 0
+mesh = SubResource("mesh43")
+
+[node name="Window06" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 4.5, 4.84, -6.97)
+material_override = SubResource("mat34")
+cast_shadow = 0
+mesh = SubResource("mesh44")
+
+[node name="House1" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 11, 6, -10)
+material_override = SubResource("mat14")
+cast_shadow = 0
+mesh = SubResource("mesh45")
+
+[node name="Window10" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 8.3, 2.2, -7.97)
+material_override = SubResource("mat34")
+cast_shadow = 0
+mesh = SubResource("mesh46")
+
+[node name="Window11" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 9.65, 2.2, -7.97)
+material_override = SubResource("mat13")
+cast_shadow = 0
+mesh = SubResource("mesh47")
+
+[node name="Window12" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 11, 2.2, -7.97)
+material_override = SubResource("mat13")
+cast_shadow = 0
+mesh = SubResource("mesh48")
+
+[node name="Window13" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 12.35, 2.2, -7.97)
+material_override = SubResource("mat34")
+cast_shadow = 0
+mesh = SubResource("mesh49")
+
+[node name="Window14" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 8.3, 4.84, -7.97)
+material_override = SubResource("mat13")
+cast_shadow = 0
+mesh = SubResource("mesh50")
+
+[node name="Window15" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 9.65, 4.84, -7.97)
+material_override = SubResource("mat13")
+cast_shadow = 0
+mesh = SubResource("mesh51")
+
+[node name="Window16" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 11, 4.84, -7.97)
+material_override = SubResource("mat34")
+cast_shadow = 0
+mesh = SubResource("mesh52")
+
+[node name="House2" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 18, 4, -9)
+material_override = SubResource("mat14")
+cast_shadow = 0
+mesh = SubResource("mesh53")
+
+[node name="Window20" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 15.8, 2.2, -6.97)
+material_override = SubResource("mat34")
+cast_shadow = 0
+mesh = SubResource("mesh54")
+
+[node name="Window21" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 17.15, 2.2, -6.97)
+material_override = SubResource("mat13")
+cast_shadow = 0
+mesh = SubResource("mesh55")
+
+[node name="Window22" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 18.5, 2.2, -6.97)
+material_override = SubResource("mat13")
+cast_shadow = 0
+mesh = SubResource("mesh56")
+
+[node name="Window23" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 19.85, 2.2, -6.97)
+material_override = SubResource("mat34")
+cast_shadow = 0
+mesh = SubResource("mesh57")
+
+[node name="Window24" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 15.8, 4.84, -6.97)
+material_override = SubResource("mat13")
+cast_shadow = 0
+mesh = SubResource("mesh58")
+
+[node name="Window25" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 17.15, 4.84, -6.97)
+material_override = SubResource("mat13")
+cast_shadow = 0
+mesh = SubResource("mesh59")
+
+[node name="Window26" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 18.5, 4.84, -6.97)
+material_override = SubResource("mat34")
+cast_shadow = 0
+mesh = SubResource("mesh60")
+
+[node name="House3" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 24, 5.5, -6)
+material_override = SubResource("mat14")
+cast_shadow = 0
+mesh = SubResource("mesh61")
+
+[node name="Window30" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 22.3, 2.2, -3.97)
+material_override = SubResource("mat34")
+cast_shadow = 0
+mesh = SubResource("mesh62")
+
+[node name="Window31" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 23.65, 2.2, -3.97)
+material_override = SubResource("mat13")
+cast_shadow = 0
+mesh = SubResource("mesh63")
+
+[node name="Window32" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 25, 2.2, -3.97)
+material_override = SubResource("mat13")
+cast_shadow = 0
+mesh = SubResource("mesh64")
+
+[node name="Window33" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 26.35, 2.2, -3.97)
+material_override = SubResource("mat34")
+cast_shadow = 0
+mesh = SubResource("mesh65")
+
+[node name="Window34" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 22.3, 4.84, -3.97)
+material_override = SubResource("mat13")
+cast_shadow = 0
+mesh = SubResource("mesh66")
+
+[node name="Window35" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 23.65, 4.84, -3.97)
+material_override = SubResource("mat13")
+cast_shadow = 0
+mesh = SubResource("mesh67")
+
+[node name="Window36" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 25, 4.84, -3.97)
+material_override = SubResource("mat34")
+cast_shadow = 0
+mesh = SubResource("mesh68")
+
+[node name="Post0" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 6.5, 2.2, -2.9)
+material_override = SubResource("mat13")
+mesh = SubResource("mesh69")
+
+[node name="Bulb0" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 6.5, 4.5, -2.9)
+material_override = SubResource("mat34")
+cast_shadow = 0
+mesh = SubResource("mesh70")
+
+[node name="PostLight0" type="OmniLight3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 6.5, 4, -2.2)
+light_color = Color(1, 0.82, 0.55, 1)
+light_energy = 2.6
+omni_range = 7.5
+
+[node name="Post1" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 13.5, 2.2, -2.9)
+material_override = SubResource("mat13")
+mesh = SubResource("mesh71")
+
+[node name="Bulb1" type="MeshInstance3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 13.5, 4.5, -2.9)
+material_override = SubResource("mat34")
+cast_shadow = 0
+mesh = SubResource("mesh72")
+
+[node name="PostLight1" type="OmniLight3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 13.5, 4, -2.2)
+light_color = Color(1, 0.82, 0.55, 1)
+light_energy = 2.6
+omni_range = 7.5
+
+[node name="Wall" type="MultiMeshInstance3D" parent="World" node_paths=PackedStringArray("mortar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3, 0, 0)
+custom_aabb = AABB(-2, 0, -8, 24, 7, 16)
+multimesh = SubResource("bricks")
+script = ExtResource("brick_script")
+mortar = NodePath("Mortar")
+
+[node name="Mortar" type="MeshInstance3D" parent="World/Wall"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 2.1, 0)
+material_override = SubResource("mat74")
+mesh = SubResource("mesh75")
+
+[node name="Chain0" type="MultiMeshInstance3D" parent="World"]
+custom_aabb = AABB(-3, -1, -4, 8, 5, 8)
+multimesh = SubResource("links")
+script = ExtResource("chain_script")
+
+[node name="Chain1" type="MultiMeshInstance3D" parent="World"]
+custom_aabb = AABB(-3, -1, -4, 8, 5, 8)
+multimesh = SubResource("links")
+script = ExtResource("chain_script")
+
+[node name="Chain2" type="MultiMeshInstance3D" parent="World"]
+custom_aabb = AABB(-3, -1, -4, 8, 5, 8)
+multimesh = SubResource("links")
+script = ExtResource("chain_script")
+
+[node name="Chain3" type="MultiMeshInstance3D" parent="World"]
+custom_aabb = AABB(-3, -1, -4, 8, 5, 8)
+multimesh = SubResource("links")
+script = ExtResource("chain_script")
+
+[node name="Rings" type="Node3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0, 0)
+
+[node name="Loop0" type="MeshInstance3D" parent="World/Rings"]
+transform = Transform3D(0.19924, -0.014816, 0, 0.017336, 0.16843, -0.028223, 0.0018221, 0.017702, 0.26852, -0.13, 1.32, 0)
+material_override = SubResource("mat73")
+mesh = SubResource("mesh76")
+
+[node name="Loop1" type="MeshInstance3D" parent="World/Rings"]
+transform = Transform3D(0.18928, 0.014816, 0, -0.016557, 0.16933, -0.0043631, -0.000289, 0.0029556, 0.24996, -0.1, 1.12, 0)
+material_override = SubResource("mat73")
+mesh = SubResource("mesh77")
+
+[node name="Loop2" type="MeshInstance3D" parent="World/Rings"]
+transform = Transform3D(0.18928, -0.014816, 0, 0.016519, 0.16894, 0.017439, -0.0011551, -0.011813, 0.24939, -0.07, 0.92, 0)
+material_override = SubResource("mat73")
+mesh = SubResource("mesh78")
+
+[node name="Car" parent="World" instance=ExtResource("chevy_bolt")]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -9, 0.675, 0)
+
+[node name="Beams" type="Node3D" parent="World/Car"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0, 0)
+
+[node name="Beam" type="SpotLight3D" parent="World/Car/Beams"]
+transform = Transform3D(6.1232e-17, -0, -1, 0, 1, -0, 1, 0, 6.1232e-17, 1.7, 0.05, 0)
+light_color = Color(0.92, 0.96, 1, 1)
+light_energy = 14.0
+spot_range = 16.0
+spot_angle = 26.0
+
+[node name="HaloL" type="MeshInstance3D" parent="World/Car/Beams"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 1.72, 0, -0.58)
+material_override = SubResource("mat79")
+cast_shadow = 0
+mesh = SubResource("mesh80")
+
+[node name="HaloR" type="MeshInstance3D" parent="World/Car/Beams"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 1.72, 0, 0.58)
+material_override = SubResource("mat79")
+cast_shadow = 0
+mesh = SubResource("mesh81")
+
+[node name="Moon" type="DirectionalLight3D" parent="World"]
+transform = Transform3D(0.82904, -0.41556, 0.37417, 0, 0.66913, 0.74314, -0.55919, -0.61609, 0.55473, 0, 6, 0)
+light_color = Color(0.6, 0.7, 1, 1)
+light_energy = 0.55
+shadow_enabled = true
+directional_shadow_max_distance = 24.0

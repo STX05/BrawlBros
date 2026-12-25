@@ -16,7 +16,16 @@ extends HitData
 @export var spread: float = 0.0
 ## Extra horizontal distance for every further shot of the same volley.
 @export var scatter: float = 0.0
+## Appears where the opponent stands, if that is at most this far away.
+@export var seeks: float = 0.0
 @export var explodes: bool = false
+## Harmless for so many seconds, and goes off when its lifetime ends.
+@export var delay: float = 0.0
+## A thing that stands there and fires these at the opponent.
+@export var fires: ProjectileData
+@export var fire_every: float = 0.6
+## What is left of it after its last hit, instead of a fiery blast.
+@export var debris: PackedScene
 ## Stationary wall that rises from the floor and stops enemy projectiles.
 @export var is_wall: bool = false
 ## Keeps going after its last hit (cars, beams) and is as tough as a wall.

@@ -203,7 +203,7 @@ def rabaa(k, st):
 def abumeshal(k, st):
     c = {}
     step = dict(LF=(.54, 0, -.12), RH=38)
-    c["machete_lunge"] = jab(k["machete_lunge"], st,
+    c["diamond_lunge"] = jab(k["diamond_lunge"], st,
         P(st, yaw=60, tw=16, hip=(-.05, -.2, 0), RA=(-.25, -.05, .2), wd=(1, .1, 0), LA=(.6, .1, .1)),
         P(st, yaw=-10, tw=-20, hip=(.24, -.24, 0), pitch=8, RA=(.98, .02, -.12), wd=(1, .04, 0), LA=(-.3, -.3, -.3), **step))
     c["cross_cut"] = check(k["cross_cut"], st,
@@ -214,9 +214,10 @@ def abumeshal(k, st):
         P(st, yaw=32, pitch=18, hip=(.0, -.3, 0), bend=16, RA=(-.5, -.5, .3), wd=(-.9, -.1, .3), LA=(.45, -.1, .1), RH=46),
         knee(st, pitch=4, yaw=-24, RA=(-.6, -.4, .4), wd=(-.9, .2, .3), LA=(-.4, -.4, -.4)),
         P(st, yaw=20, hip=(.08, -.32, 0), bend=22, RA=(-.1, -.6, .4), wd=(-.5, .6, .5), LA=(.4, -.4, -.2), RH=24))
-    hip = P(st, yaw=20, hip=(-.08, -.18, 0), RA=(.16, -.66, .12), wd=(.9, -.4, 0), LA=(.1, -.5, -.3))
-    shot = P(st, yaw=14, hip=(-.05, -.2, 0), bend=4, RA=(.94, .06, .0), wd=(1, 0, 0), LA=(.0, -.5, -.35), RF=(-.36, 0, .17))
-    c["quick_draw"] = steps(k["quick_draw"], (0, hip), (1, hip), (1.9, shot, "o"), (2, shot), (2.4, P(shot, RA=(.84, .24, .0), wd=(.94, .34, 0)), "o"), (3.6, shot), (6, st), weapon="gun")
+    nock = P(st, yaw=62, hip=(-.1, -.2, 0), bend=4, RA=(.5, .1, -.3), RP=(-.8, .1, .8), LP=(-.1, -.6, -1), wd=(1, 0, 0), g2=.27, g2w=1, lc=1, rc=.7, look=(0, 0), LF=(.32, 0, -.1), RF=(-.4, 0, .17), RY=62)
+    draw = P(nock, yaw=76, hip=(-.13, -.22, 0), bend=-2, RA=(.12, .16, -.34), RP=(-1, .2, .5), g2=.74)
+    gone = P(draw, RA=(-.24, .12, -.02), RP=(-1, .0, .4), LA=(.99, .1, .06), g2w=0, rc=.1)
+    c["quick_draw"] = steps(k["quick_draw"], (0, nock), (1.8, draw, "o"), (2, draw), (2.3, gone, "o"), (4, gone), (6, st), weapon="bow")
     return c
 
 

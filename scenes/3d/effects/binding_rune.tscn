@@ -1,0 +1,302 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/3d/effects/spin_3d.gd" id="s_spin_3d"]
+[ext_resource type="Texture2D" path="res://assets/3d/soft_dot.tres" id="dot"]
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.8, 0.45, 1, 0.95)
+metallic = 0
+roughness = 0.6
+
+[sub_resource type="TorusMesh" id="mesh2"]
+inner_radius = 0.585
+outer_radius = 0.62
+rings = 40
+
+[sub_resource type="StandardMaterial3D" id="mat3"]
+shading_mode = 0
+albedo_color = Color(1, 0.8, 1, 1)
+metallic = 0
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="mesh4"]
+size = Vector3(0.05, 0.16, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="mat5"]
+shading_mode = 0
+albedo_color = Color(1, 0.8, 1, 1)
+metallic = 0
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="mesh6"]
+size = Vector3(0.05, 0.16, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="mat7"]
+shading_mode = 0
+albedo_color = Color(1, 0.8, 1, 1)
+metallic = 0
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="mesh8"]
+size = Vector3(0.05, 0.16, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="mat9"]
+shading_mode = 0
+albedo_color = Color(1, 0.8, 1, 1)
+metallic = 0
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="mesh10"]
+size = Vector3(0.05, 0.16, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="mat11"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.8, 0.45, 1, 0.95)
+metallic = 0
+roughness = 0.6
+
+[sub_resource type="TorusMesh" id="mesh12"]
+inner_radius = 0.485
+outer_radius = 0.52
+rings = 40
+
+[sub_resource type="StandardMaterial3D" id="mat13"]
+shading_mode = 0
+albedo_color = Color(1, 0.8, 1, 1)
+metallic = 0
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="mesh14"]
+size = Vector3(0.05, 0.16, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="mat15"]
+shading_mode = 0
+albedo_color = Color(1, 0.8, 1, 1)
+metallic = 0
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="mesh16"]
+size = Vector3(0.05, 0.16, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="mat17"]
+shading_mode = 0
+albedo_color = Color(1, 0.8, 1, 1)
+metallic = 0
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="mesh18"]
+size = Vector3(0.05, 0.16, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="mat19"]
+shading_mode = 0
+albedo_color = Color(1, 0.8, 1, 1)
+metallic = 0
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="mesh20"]
+size = Vector3(0.05, 0.16, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="mat21"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.8, 0.45, 1, 0.95)
+metallic = 0
+roughness = 0.6
+
+[sub_resource type="TorusMesh" id="mesh22"]
+inner_radius = 0.585
+outer_radius = 0.62
+rings = 40
+
+[sub_resource type="StandardMaterial3D" id="mat23"]
+shading_mode = 0
+albedo_color = Color(1, 0.8, 1, 1)
+metallic = 0
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="mesh24"]
+size = Vector3(0.05, 0.16, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="mat25"]
+shading_mode = 0
+albedo_color = Color(1, 0.8, 1, 1)
+metallic = 0
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="mesh26"]
+size = Vector3(0.05, 0.16, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="mat27"]
+shading_mode = 0
+albedo_color = Color(1, 0.8, 1, 1)
+metallic = 0
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="mesh28"]
+size = Vector3(0.05, 0.16, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="mat29"]
+shading_mode = 0
+albedo_color = Color(1, 0.8, 1, 1)
+metallic = 0
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="mesh30"]
+size = Vector3(0.05, 0.16, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="softA"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("dot")
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="Gradient" id="p31g"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(1, 0.8, 1, 1, 0.7, 0.25, 1, 0.8, 0.3, 0, 0.8, 0)
+
+[sub_resource type="GradientTexture1D" id="p31t"]
+gradient = SubResource("p31g")
+
+[sub_resource type="ParticleProcessMaterial" id="p31m"]
+emission_shape = 3
+emission_box_extents = Vector3(0.5, 0.7, 0.5)
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.2
+initial_velocity_max = 0.8
+gravity = Vector3(0, 0, 0)
+scale_min = 0.6
+scale_max = 1.2
+color_ramp = SubResource("p31t")
+
+[sub_resource type="QuadMesh" id="p31q"]
+size = Vector2(0.09, 0.09)
+
+[node name="BindingRune" type="Node3D"]
+
+[node name="Ring0" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, -0.35, 0)
+script = ExtResource("s_spin_3d")
+turns_per_second = Vector3(0, 1.4, 0)
+
+[node name="Loop" type="MeshInstance3D" parent="Ring0"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("mat1")
+cast_shadow = 0
+mesh = SubResource("mesh2")
+
+[node name="Sign0" type="MeshInstance3D" parent="Ring0"]
+transform = Transform3D(0.70711, -0.70711, 0, 0.70711, 0.70711, -0, 0, 0, 1, 0.62, 0, 0)
+material_override = SubResource("mat3")
+cast_shadow = 0
+mesh = SubResource("mesh4")
+
+[node name="Sign1" type="MeshInstance3D" parent="Ring0"]
+transform = Transform3D(4.3298e-17, -4.3298e-17, -1, 0.70711, 0.70711, -0, 0.70711, -0.70711, 6.1232e-17, 3.7964e-17, 0, 0.62)
+material_override = SubResource("mat5")
+cast_shadow = 0
+mesh = SubResource("mesh6")
+
+[node name="Sign2" type="MeshInstance3D" parent="Ring0"]
+transform = Transform3D(-0.70711, 0.70711, -1.2246e-16, 0.70711, 0.70711, -0, 8.6596e-17, -8.6596e-17, -1, -0.62, 0, 7.5928e-17)
+material_override = SubResource("mat7")
+cast_shadow = 0
+mesh = SubResource("mesh8")
+
+[node name="Sign3" type="MeshInstance3D" parent="Ring0"]
+transform = Transform3D(-1.2989e-16, 1.2989e-16, 1, 0.70711, 0.70711, -0, -0.70711, 0.70711, -1.837e-16, -1.1389e-16, 0, -0.62)
+material_override = SubResource("mat9")
+cast_shadow = 0
+mesh = SubResource("mesh10")
+
+[node name="Ring1" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0.1, 0)
+script = ExtResource("s_spin_3d")
+turns_per_second = Vector3(0, -1.8, 0)
+
+[node name="Loop" type="MeshInstance3D" parent="Ring1"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("mat11")
+cast_shadow = 0
+mesh = SubResource("mesh12")
+
+[node name="Sign0" type="MeshInstance3D" parent="Ring1"]
+transform = Transform3D(0.70711, -0.70711, 0, 0.70711, 0.70711, -0, 0, 0, 1, 0.52, 0, 0)
+material_override = SubResource("mat13")
+cast_shadow = 0
+mesh = SubResource("mesh14")
+
+[node name="Sign1" type="MeshInstance3D" parent="Ring1"]
+transform = Transform3D(4.3298e-17, -4.3298e-17, -1, 0.70711, 0.70711, -0, 0.70711, -0.70711, 6.1232e-17, 3.1841e-17, 0, 0.52)
+material_override = SubResource("mat15")
+cast_shadow = 0
+mesh = SubResource("mesh16")
+
+[node name="Sign2" type="MeshInstance3D" parent="Ring1"]
+transform = Transform3D(-0.70711, 0.70711, -1.2246e-16, 0.70711, 0.70711, -0, 8.6596e-17, -8.6596e-17, -1, -0.52, 0, 6.3682e-17)
+material_override = SubResource("mat17")
+cast_shadow = 0
+mesh = SubResource("mesh18")
+
+[node name="Sign3" type="MeshInstance3D" parent="Ring1"]
+transform = Transform3D(-1.2989e-16, 1.2989e-16, 1, 0.70711, 0.70711, -0, -0.70711, 0.70711, -1.837e-16, -9.5522e-17, 0, -0.52)
+material_override = SubResource("mat19")
+cast_shadow = 0
+mesh = SubResource("mesh20")
+
+[node name="Ring2" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0.55, 0)
+script = ExtResource("s_spin_3d")
+turns_per_second = Vector3(0, 1.4, 0)
+
+[node name="Loop" type="MeshInstance3D" parent="Ring2"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("mat21")
+cast_shadow = 0
+mesh = SubResource("mesh22")
+
+[node name="Sign0" type="MeshInstance3D" parent="Ring2"]
+transform = Transform3D(0.70711, -0.70711, 0, 0.70711, 0.70711, -0, 0, 0, 1, 0.62, 0, 0)
+material_override = SubResource("mat23")
+cast_shadow = 0
+mesh = SubResource("mesh24")
+
+[node name="Sign1" type="MeshInstance3D" parent="Ring2"]
+transform = Transform3D(4.3298e-17, -4.3298e-17, -1, 0.70711, 0.70711, -0, 0.70711, -0.70711, 6.1232e-17, 3.7964e-17, 0, 0.62)
+material_override = SubResource("mat25")
+cast_shadow = 0
+mesh = SubResource("mesh26")
+
+[node name="Sign2" type="MeshInstance3D" parent="Ring2"]
+transform = Transform3D(-0.70711, 0.70711, -1.2246e-16, 0.70711, 0.70711, -0, 8.6596e-17, -8.6596e-17, -1, -0.62, 0, 7.5928e-17)
+material_override = SubResource("mat27")
+cast_shadow = 0
+mesh = SubResource("mesh28")
+
+[node name="Sign3" type="MeshInstance3D" parent="Ring2"]
+transform = Transform3D(-1.2989e-16, 1.2989e-16, 1, 0.70711, 0.70711, -0, -0.70711, 0.70711, -1.837e-16, -1.1389e-16, 0, -0.62)
+material_override = SubResource("mat29")
+cast_shadow = 0
+mesh = SubResource("mesh30")
+
+[node name="Dust" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("softA")
+cast_shadow = 0
+amount = 40
+lifetime = 0.35
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+process_material = SubResource("p31m")
+draw_pass_1 = SubResource("p31q")
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0, 0)
+light_color = Color(0.75, 0.4, 1, 1)
+light_energy = 2.6
+omni_range = 2.8

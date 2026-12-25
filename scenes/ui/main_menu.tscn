@@ -91,11 +91,11 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -200.0
-offset_top = 246.0
+offset_top = 260.0
 offset_right = 200.0
-offset_bottom = 614.0
+offset_bottom = 588.0
 grow_horizontal = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 22
 
 [node name="Fight" type="Button" parent="Buttons"]
 custom_minimum_size = Vector2(400, 48)
@@ -117,22 +117,14 @@ text = "VERSUS AI"
 custom_minimum_size = Vector2(400, 48)
 layout_mode = 2
 focus_neighbor_top = NodePath("../VersusAI")
-focus_neighbor_bottom = NodePath("../CharacterSelect")
-theme_type_variation = &"MainButton"
-text = "TRAINING MODE"
-
-[node name="CharacterSelect" type="Button" parent="Buttons"]
-custom_minimum_size = Vector2(400, 48)
-layout_mode = 2
-focus_neighbor_top = NodePath("../Training")
 focus_neighbor_bottom = NodePath("../Controls")
 theme_type_variation = &"MainButton"
-text = "CHARACTER SELECT"
+text = "TRAINING MODE"
 
 [node name="Controls" type="Button" parent="Buttons"]
 custom_minimum_size = Vector2(400, 48)
 layout_mode = 2
-focus_neighbor_top = NodePath("../CharacterSelect")
+focus_neighbor_top = NodePath("../Training")
 focus_neighbor_bottom = NodePath("../Quit")
 theme_type_variation = &"MainButton"
 text = "OPTIONS"
@@ -384,32 +376,32 @@ text = "Hold Down"
 [node name="R5C0" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.74, 0.68, 0.76, 1)
-text = "Light attack"
+text = "Punches (light, light, heavy)"
 
 [node name="R5C1" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
-text = "U"
+text = "U / I / O"
 
 [node name="R5C2" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
-text = "Numpad 1"
+text = "Numpad 4 / 5 / 6"
 
 [node name="R6C0" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.74, 0.68, 0.76, 1)
-text = "Heavy attack"
+text = "Kicks (light, light, heavy)"
 
 [node name="R6C1" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
-text = "I"
+text = "J / K / L"
 
 [node name="R6C2" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
-text = "Numpad 2"
+text = "Numpad 1 / 2 / 3"
 
 [node name="DirectionC0" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
 layout_mode = 2
@@ -419,12 +411,12 @@ text = "Forward, back attack"
 [node name="DirectionC1" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
-text = "Hold toward / away + U or I"
+text = "Hold toward / away + punch"
 
 [node name="DirectionC2" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
-text = "Hold toward / away + 1 or 2"
+text = "Hold toward / away + punch"
 
 [node name="DashC0" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
 layout_mode = 2
@@ -434,72 +426,72 @@ text = "Dash attacks"
 [node name="DashC1" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
-text = "Run / backdash, then U or I"
+text = "Run / backdash, then any key"
 
 [node name="DashC2" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
-text = "Run / backdash, then 1 or 2"
+text = "Run / backdash, then any key"
 
 [node name="R7C0" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.74, 0.68, 0.76, 1)
-text = "Skill 1"
+text = "Two keys together"
 
 [node name="R7C1" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
-text = "J"
+text = "A new attack for every pair"
 
 [node name="R7C2" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
-text = "Numpad 3"
+text = "A new attack for every pair"
 
 [node name="R8C0" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.74, 0.68, 0.76, 1)
-text = "Skill 2"
+text = "All attacks"
 
 [node name="R8C1" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
-text = "K"
+text = "Esc, then Move list"
 
 [node name="R8C2" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
-text = "Numpad 4"
+text = "Esc, then Move list"
 
 [node name="R9C0" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.74, 0.68, 0.76, 1)
-text = "Special (half the bar)"
+text = "Special (full bar)"
 
 [node name="R9C1" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
-text = "L"
+text = "O + L"
 
 [node name="R9C2" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
-text = "Numpad 5"
+text = "Numpad 6 + 3"
 
 [node name="UltimateC0" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.74, 0.68, 0.76, 1)
-text = "Ultimate (both halves)"
+text = "Ultimate (once per round, from 50 health)"
 
 [node name="UltimateC1" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
-text = "O"
+text = "Space"
 
 [node name="UltimateC2" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
-text = "Numpad 6"
+text = "Numpad 0"
 
 [node name="UpperC0" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
 layout_mode = 2
@@ -534,17 +526,17 @@ text = "Hold Down + any attack"
 [node name="R10C0" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.74, 0.68, 0.76, 1)
-text = "Second skill (lower hit)"
+text = "Break a block"
 
 [node name="R10C1" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
-text = "Hold S + J / K"
+text = "I + J, or a grab with O + J"
 
 [node name="R10C2" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
-text = "Hold Down + 3 / 4"
+text = "Numpad 5 + 1, or a grab with 6 + 1"
 
 [node name="FloorC0" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
 layout_mode = 2
@@ -554,12 +546,12 @@ text = "On the floor: stand, roll, kick"
 [node name="FloorC1" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
-text = "W, A / D, U or I"
+text = "W, A / D, any attack key"
 
 [node name="FloorC2" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
-text = "Up, Left / Right, 1 or 2"
+text = "Up, Left / Right, any attack key"
 
 [node name="R11C0" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
 layout_mode = 2
@@ -580,7 +572,7 @@ text = "Esc"
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.36, 0.46, 1)
 theme_override_font_sizes/font_size = 17
-text = "Jumping avoids lower hits. High in a jump, middle hits and ultimates miss too. A sidestep avoids any attack except each fighter's homing skill.
+text = "Jumping avoids lower hits. High in a jump, middle hits and ultimates miss too. A sidestep avoids any attack except the homing one, U + K.
 Light and heavy attacks stun on the third hit in a row. A special or ultimate never misses someone who is stunned. Only lower hits reach the floor."
 horizontal_alignment = 1
 

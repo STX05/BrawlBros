@@ -6,15 +6,19 @@ extends Node3D
 ## what is drawn glides from tick to tick.
 
 const LOOPING: Array[StringName] = [
-	&"idle", &"walk", &"walk_back", &"run", &"crouch", &"block", &"block_low", &"jump_rise", &"jump_apex", &"jump_fall",
+	&"idle", &"walk", &"walk_back", &"run", &"crouch", &"block", &"block_low",
 ]
+## Clips that walk on from the step the one before has reached. They all begin with
+## the left foot in front; walking back is the walk played backwards.
+const GAITS: Array[StringName] = [&"walk", &"run", &"walk_back"]
 const JUMP_POSES: Array[StringName] = [&"jump_rise", &"jump_apex", &"jump_fall"]
 ## Seconds until half of the difference to a new clip is gone. Whatever is not
 ## listed uses SETTLE; attacks and hits have to read at once.
 const SETTLE: float = 0.02
 const SETTLE_FOR: Dictionary[StringName, float] = {
-	&"idle": 0.055, &"walk": 0.05, &"walk_back": 0.05, &"run": 0.045, &"crouch": 0.04, &"land": 0.03, &"victory": 0.08,
-	&"jump_rise": 0.03, &"jump_apex": 0.06, &"jump_fall": 0.06, &"block": 0.028, &"block_low": 0.028, &"get_up": 0.05, &"lying": 0.03,
+	&"idle": 0.06, &"walk": 0.055, &"walk_back": 0.055, &"run": 0.05, &"crouch": 0.045, &"land": 0.03, &"victory": 0.09,
+	&"jump_rise": 0.03, &"jump_apex": 0.06, &"jump_fall": 0.06, &"block": 0.03, &"block_low": 0.03, &"get_up": 0.05, &"lying": 0.03,
+	&"ultimate_pose": 0.06,
 }
 ## A joint keeps at most this much of its speed into a new clip (radians a second).
 const MOMENTUM: float = 14.0
@@ -22,10 +26,18 @@ const MOMENTUM: float = 14.0
 ## when looking to the right and to the left of the screen.
 const LEAN_RIGHT: float = -20.0
 const LEAN_LEFT: float = 32.0
-const TURN_SPEED: float = 16.0
-## A hit that does not stun only rocks the body back for a moment (degrees, seconds).
-const FLINCH_LEAN: float = 13.0
-const FLINCH_TIME: float = 0.2
+const TURN_SPEED: float = 26.0
+## A hit rocks the spine, on top of whatever the body is doing: how fast it sets off
+## (radians a second, bent back and turned), how stiff it swings back and how soon it is still.
+const JOLT: float = 11.0
+const JOLT_TURN: float = 6.0
+const JOLT_PULL: float = 320.0
+const JOLT_DRAG: float = 22.0
+## The part of the jolt each bone takes. The head is thrown furthest.
+const JOLT_BONES: Dictionary[StringName, float] = {&"Spine": 0.55, &"Chest": 0.7, &"UpperChest": 0.75, &"Neck": 0.8, &"Head": 0.9}
+## Whoever has nothing more to do goes on breathing: seconds, and degrees for each bone.
+const BREATH_TIME: float = 2.4
+const BREATH: Dictionary[StringName, float] = {&"Spine": 0.6, &"Chest": 1.0, &"UpperChest": 0.9, &"Neck": -0.8, &"Head": -0.9}
 const GLOW: Shader = preload("res://assets/3d/ultimate_glow.gdshader")
 const OUTLINE: Shader = preload("res://assets/3d/ultimate_outline.gdshader")
 ## Clips that every fighter has and strikes with the foot.
@@ -42,7 +54,14 @@ var _look: FighterLook3D
 var _body: MeshInstance3D
 var _time: float = 0.0
 var _yaw: float = 0.0
-var _flinch: float = 0.0
+var _yaw_speed: float = 0.0
+## How far the last hits have the spine bent (x) and turned (y) right now, and how fast that changes.
+var _jolt: Vector2 = Vector2.ZERO
+var _jolt_speed: Vector2 = Vector2.ZERO
+var _jolt_side: float = 1.0
+## 0 while a clip runs, 1 once a finished one has begun to breathe.
+var _resting: float = 0.0
+var _breath: float = 0.0
 ## The clip on screen: clip_name, or "land" on the way from a jump to idle.
 var _shown: StringName
 ## Clip time after the last tick, the one before, and what is drawn right now.
@@ -52,6 +71,9 @@ var _drawn: float = 0.0
 ## For every bone: how it is drawn, how far that is from the clip (a rotation
 ## vector) and how fast that distance changes. The last entry of the vectors is the hips' place.
 var _pose: Array[Quaternion] = []
+## What the clip itself says, without anything added.
+var _clip_pose: Array[Quaternion] = []
+var _clip_hips: Vector3 = Vector3.ZERO
 var _off: PackedVector3Array = []
 var _off_speed: PackedVector3Array = []
 var _spin: PackedVector3Array = []
@@ -112,9 +134,11 @@ func _prepare_player() -> void:
 		player.get_animation(name_key).loop_mode = Animation.LOOP_LINEAR if _loops(name_key) else Animation.LOOP_NONE
 	var count: int = skeleton.get_bone_count()
 	_pose.resize(count)
+	_clip_pose.resize(count)
+	_read_clip()
 	for bone: int in count:
-		_pose[bone] = skeleton.get_bone_pose_rotation(bone)
-	_hips = skeleton.get_bone_pose_position(0)
+		_pose[bone] = _clip_pose[bone]
+	_hips = _clip_hips
 	_off.resize(count + 1)
 	_off_speed.resize(count + 1)
 	_spin.resize(count + 1)
@@ -183,38 +207,64 @@ func _draw_until(time: float) -> void:
 	if delta <= 0.00001:
 		return
 	_drawn = time
-	player.advance(delta)
+	if player.is_playing():
+		skeleton.reset_bone_poses()          # clips leave out bones that never move
+		player.advance(delta)
+		_read_clip()
+		_resting = 0.0
+	else:
+		_resting = move_toward(_resting, 1.0, delta / 0.6)
 	if _shown == &"land" and not player.is_playing():
 		_switch(clip_name)
 	else:
 		_blend(delta)
+	_add_life(delta)
 	_trail.update(delta)
+
+
+func _read_clip() -> void:
+	for bone: int in _clip_pose.size():
+		_clip_pose[bone] = skeleton.get_bone_pose_rotation(bone)
+	_clip_hips = skeleton.get_bone_pose_position(0)
 
 
 ## Swaps the clip without a jump: the body goes on from the pose and speed it is
 ## drawn with, and the difference to the new clip dies away.
 func _switch(new_shown: StringName) -> void:
 	var first: bool = _shown == &""
+	var stride: float = _stride()
 	_shown = new_shown
 	_settle = SETTLE_FOR.get(new_shown, SETTLE)
-	skeleton.reset_bone_poses()          # clips leave out bones that never move
+	skeleton.reset_bone_poses()
 	player.stop(true)
 	player.play(new_shown)
+	if stride >= 0.0 and new_shown in GAITS:
+		player.seek((1.0 - stride if new_shown == &"walk_back" else stride) * player.current_animation_length)
 	player.advance(0.0)
+	_read_clip()
+	_resting = 0.0
 	if first:
 		for bone: int in _pose.size():
-			_pose[bone] = skeleton.get_bone_pose_rotation(bone)
-		_hips = skeleton.get_bone_pose_position(0)
+			_pose[bone] = _clip_pose[bone]
+		_hips = _clip_hips
 		return
 	for bone: int in _pose.size():
-		_off[bone] = _turn_between(skeleton.get_bone_pose_rotation(bone), _pose[bone])
+		_off[bone] = _turn_between(_clip_pose[bone], _pose[bone])
 		_off_speed[bone] = _spin[bone].limit_length(MOMENTUM)
 		skeleton.set_bone_pose_rotation(bone, _pose[bone])
 	var last: int = _pose.size()
-	_off[last] = _hips - skeleton.get_bone_pose_position(0)
+	_off[last] = _hips - _clip_hips
 	_off_speed[last] = _spin[last].limit_length(1.5)
 	skeleton.set_bone_pose_position(0, _hips)
 	_settling = true
+
+
+## How much of a double step the running walk or run has done (0 to 1), or -1.
+func _stride() -> float:
+	if not (_shown in GAITS and player.is_playing()):
+		return -1.0
+	var done: float = fposmod(player.current_animation_position / player.current_animation_length, 1.0)
+	return 1.0 - done if _shown == &"walk_back" else done
 
 
 ## Adds what is left of the difference (a critically damped spring) to the clip's pose.
@@ -231,18 +281,39 @@ func _blend(delta: float) -> void:
 			left = maxf(left, _off[i].length_squared())
 		_settling = left > 0.000001
 	for bone: int in last:
-		var now: Quaternion = skeleton.get_bone_pose_rotation(bone)
+		var now: Quaternion = _clip_pose[bone]
 		if _settling and _off[bone].length_squared() > 0.0000001:
 			now = Quaternion(_off[bone].normalized(), _off[bone].length()) * now
-			skeleton.set_bone_pose_rotation(bone, now)
+		skeleton.set_bone_pose_rotation(bone, now)
 		_spin[bone] = _turn_between(_pose[bone], now) / delta
 		_pose[bone] = now
-	var hips: Vector3 = skeleton.get_bone_pose_position(0)
+	var hips: Vector3 = _clip_hips
 	if _settling:
 		hips += _off[last]
-		skeleton.set_bone_pose_position(0, hips)
+	skeleton.set_bone_pose_position(0, hips)
 	_spin[last] = (hips - _hips) / delta
 	_hips = hips
+
+
+## What no clip knows of: the jolt of a hit, and breath after a clip has ended.
+func _add_life(delta: float) -> void:
+	var steps: int = ceili(delta / 0.01)
+	for i: int in steps:
+		_jolt_speed += (-_jolt * JOLT_PULL - _jolt_speed * JOLT_DRAG) * delta / steps
+		_jolt += _jolt_speed * delta / steps
+	var jolted: bool = _jolt.length_squared() + _jolt_speed.length_squared() * 0.001 > 0.000001
+	if not jolted:
+		_jolt = Vector2.ZERO
+		_jolt_speed = Vector2.ZERO
+	_breath = fmod(_breath + delta, BREATH_TIME) if _resting > 0.0 else 0.0
+	if not jolted and _resting <= 0.0:
+		return
+	var breath: float = smoothstep(0.0, 1.0, _resting) * sin(TAU * _breath / BREATH_TIME)
+	for wanted: StringName in JOLT_BONES:
+		var bone: int = skeleton.find_bone(wanted)
+		var part: float = JOLT_BONES[wanted]
+		var turn: Quaternion = Quaternion.from_euler(Vector3(_jolt.x * part - deg_to_rad(BREATH[wanted]) * breath, _jolt.y * part, 0.0))
+		skeleton.set_bone_pose_rotation(bone, _pose[bone] * turn)
 
 
 ## The shortest turn from one rotation to another, as axis times angle.
@@ -258,13 +329,23 @@ func _turn_between(from: Quaternion, to: Quaternion) -> Vector3:
 
 func face(heading: Vector3, facing: int, delta: float) -> void:
 	var goal: float = atan2(heading.x, heading.z) + deg_to_rad(LEAN_RIGHT if facing > 0 else LEAN_LEFT)
-	_yaw = goal if delta <= 0.0 else lerp_angle(_yaw, goal, 1.0 - exp(-TURN_SPEED * delta))
-	_flinch = maxf(_flinch - delta, 0.0)
-	rotation = Vector3(-deg_to_rad(FLINCH_LEAN) * sin(PI * _flinch / FLINCH_TIME), _yaw, 0.0)
+	if delta <= 0.0:
+		_yaw = goal
+		_yaw_speed = 0.0
+	else:                                # a spring without overshoot: sets off and arrives softly
+		var off: float = wrapf(_yaw - goal, -PI, PI)
+		var push: float = (_yaw_speed + off * TURN_SPEED) * delta
+		var fade: float = exp(-TURN_SPEED * delta)
+		_yaw_speed = (_yaw_speed - push * TURN_SPEED) * fade
+		_yaw = goal + (off + push) * fade
+	rotation = Vector3(0.0, _yaw, 0.0)
 
 
-func flinch() -> void:
-	_flinch = FLINCH_TIME
+## A hit from the front. strength 1 is a flinch; a low one folds the body forward instead.
+func flinch(height: HitHeight.Kind = HitHeight.Kind.MIDDLE, strength: float = 1.0) -> void:
+	_jolt_side = -_jolt_side
+	var way: float = -1.0 if height == HitHeight.Kind.UPPER else (0.75 if height == HitHeight.Kind.MIDDLE else 0.6)
+	_jolt_speed = (_jolt_speed + Vector2(JOLT * way, JOLT_TURN * _jolt_side) * strength).limit_length(JOLT * 1.5)
 
 
 func set_guard(on: bool) -> void:

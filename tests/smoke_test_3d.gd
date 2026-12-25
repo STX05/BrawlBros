@@ -37,7 +37,7 @@ func _ready() -> void:
 ## feet that rest on the floor.
 func _test_models() -> void:
 	var clips: Array[StringName] = [&"idle", &"walk", &"walk_back", &"run", &"crouch", &"jump_rise", &"jump_apex",
-		&"jump_fall", &"block", &"block_hit", &"hitstun", &"launched", &"lying", &"get_up", &"victory", &"backdash", &"block_low", &"block_low_hit",
+		&"jump_fall", &"block", &"block_hit", &"hitstun", &"hitstun_upper", &"hitstun_lower", &"launched", &"lying", &"get_up", &"victory", &"backdash", &"block_low", &"block_low_hit",
 		&"ultimate_pose", &"ultimate", &"step_left", &"step_right", &"roll_back", &"roll_forward", &"rising_kick", &"land"]
 	for id: int in _wanted_fighters():
 		await _begin(id, id, false)
@@ -71,6 +71,14 @@ func _test_models() -> void:
 		_check("%s faces the opponent" % data.display_name, ahead.x > 0.8 and _b.model.global_basis.z.x < -0.8)
 		var jump: float = await _worst_jump([&"run", &"lying", &"crouch", clips_of(moves)[0], &"jump_apex", clips_of(moves)[1], &"idle"])
 		_check("%s never jumps from one clip to the next (%.3f m)" % [data.display_name, jump], jump < 0.02)
+		_check("%s keeps the head off the floor in a roll" % data.display_name, _lowest_head([&"roll_back", &"roll_forward", &"get_up"]) > 0.05)
+		_a.model.play_clip(data.victory, &"victory")
+		_a.model.player.seek(_a.model.player.current_animation_length)
+		await _frames(45)
+		var chest: Quaternion = _a.model.skeleton.get_bone_pose_rotation(_a.model.skeleton.find_bone(&"Chest"))
+		await _frames(20)
+		var moved: float = chest.angle_to(_a.model.skeleton.get_bone_pose_rotation(_a.model.skeleton.find_bone(&"Chest")))
+		_check("%s goes on breathing after the winning pose (%.2f degrees)" % [data.display_name, rad_to_deg(moved)], moved > 0.003 and moved < 0.06)
 		await _end()
 
 func clips_of(moves: Array[MoveData]) -> Array[StringName]:
@@ -79,6 +87,18 @@ func clips_of(moves: Array[MoveData]) -> Array[StringName]:
 		if move:
 			names.append(Fighter3D.clip_name_of(move))
 	return names
+
+
+## Height of the head at its lowest, over all of these clips.
+func _lowest_head(names: Array[StringName]) -> float:
+	var lowest: float = INF
+	var rig: Skeleton3D = _a.model.skeleton
+	for wanted: StringName in names:
+		_a.model.player.play(wanted)
+		for i: int in 21:
+			_a.model.player.seek(_a.model.player.current_animation_length * i / 20.0, true)
+			lowest = minf(lowest, (rig.get_bone_global_pose(rig.find_bone(&"Head")) * Vector3(0, 0.1, 0)).y)
+	return lowest
 
 
 ## Swaps clips every few frames, also in the middle of a blend. How far a hand,

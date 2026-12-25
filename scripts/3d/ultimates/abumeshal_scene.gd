@@ -51,7 +51,7 @@ func _throw(from: float) -> void:
 	at(victim, from + 1.62, Vector3(1.9, 0.75, -0.45), 180.0, -110.0)
 	at(victim, from + 1.78, GATE + Vector3(-0.1, 0.55, 0.1), 180.0, -190.0)
 	act(victim, from + 1.5, &"v_flail", 1.4)
-	sound(from + 1.45, "magnet_slam")
+	sound(from + 1.45, "nether_throw")
 	sound(from + 1.78, "portal_in", GATE)
 	cue(from + 1.78, func() -> void: victim.model.visible = false)
 	spawn(from + 1.76, PUFF, GATE + Vector3(0, 1.4, 0), 1.2)
@@ -74,6 +74,7 @@ func _fall(from: float) -> void:
 	shot(from, Vector3(4.6, 10.6, 8.0), Vector3(-1.5, 11.4, -1.5), Vector3(3.6, 11.0, 7.0), Vector3(-1.4, 11.3, -1.5), 44.0)
 	spawn(from + 0.33, PUFF, CLIFF + Vector3(0.2, 1.4, 0), 1.4)
 	sound(from + 0.35, "portal_in", CLIFF)
+	sound(from + 0.4, "nether_fling", CLIFF)
 	follow(from + 1.12, victim, Vector3(-0.9, 5.4, 1.6), Vector3(0.1, 0.2, 0), Vector3(-0.6, 4.4, 1.9), Vector3(0.1, 0, 0), 48.0)
 	sound(from + 1.0, "lava_fall", Vector3(0, 6, 0))
 
@@ -84,6 +85,7 @@ func _burn(from: float) -> void:
 	spawn(from, SPLASH, Vector3(1.0, -0.1, 0), 1.0)
 	spawn(from + 0.05, SPLASH, Vector3(1.2, -0.1, 0.3), 0.7)
 	sound(from, "lava_splash", Vector3(1, 0, 0))
+	sound(from + 0.3, "lava_boil", Vector3(1, 0, 0))
 	shake(from, 40.0)
 	flash(from, Color(1, 0.6, 0.2), 0.25)
 	put(victim, from + 0.02, Vector3(1.0, -2.4, 0), 70.0)
@@ -93,7 +95,7 @@ func _burn(from: float) -> void:
 		var when: float = from + 0.62 + 0.36 * i
 		at(victim, when, Vector3(1.0, -0.8 - 0.22 * i, 0), 70.0 + 14.0 * (i % 2), 5.0 * (1 - 2 * (i % 2)))
 		hurt(when, 0.06, 0.5, Vector3(1.0, 0.8 - 0.1 * i, 0.25))
-		sound(when, "lava_burn", Vector3(1, 0, 0))
+		sound(when, "lava_burn_2" if i % 2 else "lava_burn", Vector3(1, 0, 0))
 		flash(when, Color(1, 0.12, 0.05, 0.3), 0.2)
 	at(victim, from + 2.25, Vector3(1.0, -2.05, 0), 80.0)
 	cue(from + 0.3, func() -> void:

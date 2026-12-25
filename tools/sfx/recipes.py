@@ -22,6 +22,22 @@ CAR_START = "sfx100v2_air_01 rev l0.6 g-3 | 100-CC0-SFX_0/spring_03 g-10"
 CAR_DRIVE = "car%20acceleration s1.4 p1.2 l0.9 g-3 | fw_02 p0.6 l0.9 g-2"
 CAR_CRASH = "explosion_crunch_000 | 100-CC0-SFX_0/metal_08 p0.85 | sfx100v2_door_03 g-3 | bfh1_glass_breaking_06 s0.4 g-6 | bfh1_metal_falling_01 @0.15 g-7"
 
+# Abu Meshal's sword and bow: short, dull and dry, in the manner of a certain game about blocks, but mixed
+# from the same free sounds as everything else. Never put that game's own files here, they are not free.
+CUBE_SWEEP = ["sfx100v2_footstep_02 p1.5 lp900 l0.3 | sfx100v2_misc_19 p0.5 lp900 l0.3 g-10",
+              "sfx_15b p1.5 lp1800 l0.3 | 100-CC0-SFX_0/spring_06 p1.3 lp900 l0.3 g-6",
+              "sfx100v2_misc_19 p0.5 lp900 l0.3 | sfx100v2_footstep_02 p1.5 lp900 l0.3 g-3",
+              "sfx_15a p1.5 lp1800 l0.3 | 25-CC0-bang/bang_10 p1.5 l0.3 g-3"]
+CUBE_HIT = ["sfx_22a p1.3 lp1800 l0.3 | hits/hit26 p1.5 lp3500 l0.3 g-3",
+            "bfh1_hit_04 p1.15 lp900 l0.3 | 100-CC0-SFX_0/door_close_01 p1.5 lp3500 l0.3 g-3",
+            "wet_towel_on_floor-09 p1.5 l0.3 | hits/hit14 p0.9 lp3500 l0.3 g-6"]
+CUBE_CRIT = "hits/hit12 p1.5 lp1800 l0.5 | bfh1_hit_01 p0.5 lp1800 l0.5 g-3"
+CUBE_KNOCK = "hits/hit06 p0.9 lp3500 l0.5 | hits/hit34 p1.15 l0.5 g-3"
+CUBE_BOW = "100-CC0-SFX_0/plop_02 p0.8 lp3500 l0.4 | sci-fi-sfx/shoot_01 p1.15 lp3500 l0.4 g-6"
+CUBE_ARROW = ["sfx100v2_metal_hit_01 p1.3 l0.5 | Shoot_02 p0.7 l0.5 g-3",
+              "qubodupPunch05 p1.15 l0.5 | Shoot_04 p0.8 l0.5 g-3",
+              "qubodupPunch01 p1.0 l0.5 | Shoot_04 p0.8 l0.5 g-3"]
+
 
 def melee(weight, swing, hit):
     return weight, {"swing": swing, "hit": hit}
@@ -298,18 +314,18 @@ MOVES = {
     },
     # A diamond sword and a bow, and energy weapons with a synthetic edge.
     "abumeshal": {
-        "diamond_slash": melee("L", "machete_vs_spatula_8 l0.3 g-6 | sword.3 p0.85 l0.35 | swish-10 g-3", f"knife_slice_48 p0.9 | {PM}0 g-2"),
-        "back_slash": melee("L", "sword.6 p0.85 l0.35 | swish-9 g-3", f"knife_slice2 p0.95 s0.2 | {PM}1 g-2"),
-        "multishot": shot("H", "paper_02 p0.8 l0.4 | 100-CC0-SFX_0/spring_02 p0.6 l0.3 g-10", "100-CC0-SFX_0/spring_03 p1.3 l0.3 | swish-11 p1.1 | swish-12 p0.9 g-2", f"knife_slice_48 p1.3 l0.3 | sfx100v2_wood_hit_01 p1.2 g-2 | {PH}0 g-2"),
-        "arrow_volley": shot("S", "paper_02 p1.0 l0.3 | draw_knife3 l0.2 g-8", "100-CC0-SFX_0/spring_03 p1.3 l0.3 g-1 | swish-13 p1.2", f"sfx100v2_wood_hit_02 p1.3 l0.3 | {PM}3 g-3 | knife_slice_48 p1.4 l0.2 g-4"),
+        "diamond_slash": melee("L", CUBE_SWEEP[0], CUBE_HIT[0]),
+        "back_slash": melee("L", CUBE_SWEEP[1], CUBE_HIT[1]),
+        "multishot": shot("H", "paper_02 p0.8 l0.4 | 100-CC0-SFX_0/spring_02 p0.6 l0.3 g-10", f"{CUBE_BOW} | 100-CC0-SFX_0/plop_02 p0.9 lp3500 l0.4 @0.04 g-2 | 100-CC0-SFX_0/plop_02 p0.72 lp3500 l0.4 @0.08 g-3", f"{CUBE_ARROW[0]} | qubodupPunch05 p1.15 l0.4 @0.04 g-3 | qubodupPunch01 p1.1 l0.4 @0.07 g-4"),
+        "arrow_volley": shot("S", "paper_02 p1.0 l0.3 | draw_knife3 l0.2 g-8", CUBE_BOW, CUBE_ARROW[1]),
         "strike_drone": shot("S", "beep_03 | sfx100v2_loop_machine_03 p1.5 l0.5 fi0.1 g-3", "sfx100v2_loop_machine_03 p1.7 l1.4 | sfx100v2_loop_machine_02 p2 l1.4 g-6 | sfx_08b g-9", "BlastImpact_03 | explosion_01 g-1 l1.0 | ElectroZap g-7"),
-        "sweeping_edge": melee("S", "sword.7 p0.8 l0.5 | sword.3 @0.18 p0.8 l0.5 | swish-7 g-4", f"knife_slice2 p0.85 s0.2 | {PH}0 g-2 | bfh1_glass_hit_02 p1.2 g-8 l0.3"),
+        "sweeping_edge": melee("S", f"{CUBE_SWEEP[2]} | sfx_15a p1.4 lp1800 l0.3 @0.18", f"{CUBE_HIT[2]} | {CUBE_KNOCK}"),
         "power_gauntlet": melee("S", "powerup p1.4 l0.5 g-3 | swish-7 p0.7", f"{PH}1 p0.9 | shieldhit l0.6 g-3 | 100-CC0-SFX_0/metal_09 g-6"),
         "hyper_beam": shot("X", "Retro Charge StereoUP 12 p0.9 l0.6 | charge p1.6 raw s1.2 l0.6 g-4 | sfx_13a g-8", "Laser Beam 2 l1.6 | Laser Rifle 2 g-4 l1.0", f"EnergyZap p0.85 | {PM}0 g-4 | ElectroZap p0.8 g-4"),
-        "diamond_lunge": melee("M", "sword.4 p0.8 l0.4 | sfx100v2_air_03 g-4", f"knife_slice2 p0.88 s0.2 | {PM}2 g-1"),
-        "cross_cut": melee("M", "sword.3 p0.8 l0.3 | sword.6 p0.85 @0.08 l0.35 | swish-9 g-4", f"knife_slice_48 p0.85 | knife_slice2 s0.2 @0.05 g-3 | {PM}4 g-2"),
+        "diamond_lunge": melee("M", CUBE_SWEEP[3], CUBE_CRIT),
+        "cross_cut": melee("M", f"{CUBE_SWEEP[0]} | sfx_15b p1.6 lp1800 l0.3 @0.08", f"{CUBE_HIT[0]} | hits/hit12 p1.5 lp1800 l0.5 @0.05 g-2"),
         "jet_knee": melee("M", "rocket_01 p1.8 l0.5 | sfx100v2_air_03 g-3", f"{PH}2 | shieldhit p1.2 l0.4 g-6"),
-        "quick_draw": shot("M", "paper_02 p1.1 l0.3 | swish-13 g-5", "100-CC0-SFX_0/spring_03 p1.3 l0.3 | swish-12 p1.2 g-1", f"sfx100v2_wood_hit_01 p1.25 l0.3 | {PH}3 g-3 | knife_slice_48 p1.3 g-4 l0.3"),
+        "quick_draw": shot("M", "paper_02 p1.1 l0.3 | swish-13 g-5", CUBE_BOW, CUBE_ARROW[2]),
         "stun_baton": melee("S", "beep_03 g-6 | swish-10 | Retro Electric Sparks 22 g-6 l0.4", f"ElectroZap l0.5 | {PM}2 g-2 | Retro Electric Sparks 01 g-5 l0.4"),
         "laser_sweep": melee("S", "sfx_13c l0.3 g-3 | Laser Beam 1 l0.6 g-1", f"EnergyZap | {PM}4 g-4 | Retro Electric Sparks 22 g-5 l0.3"),
         "magnet_grab": melee("S", "powerup p1.3 l0.4 g-3 | sfx_07c g-4", f"shieldhit p0.9 l0.5 | {PM}3 g-3"),
@@ -388,11 +404,17 @@ SCENES = {
         "dragon_blast": (-9.0, f"Fire Spell Impact 1 | {FIRE}13-Audio l1.6 g-2 | explosion_crunch_004 | low_frequency_explosion_000 g-3 | {PH}0 g-4 | creature_roar_01 p0.6 @0.2 g-5"),
     },
     "abumeshal": {
+        # The throw through the portal, and the way out of it over the edge.
+        "nether_throw": (-12.5, f"swish-7 p0.65 | sfx100v2_air_02 p0.75 l0.7 g-1 | {PH}0 p0.75 @0.05 g-2 | paper_02 p0.8 l0.4 g-8"),
+        "nether_fling": (-15.0, f"swish-3 p0.6 @0.05 | sfx100v2_air_03 p0.6 l0.8 | {PM}1 p0.7 g-4"),
         "portal_open": (-15.0, f"{FIRE}7-Audio l0.5 | teleport_01 p0.6 l1.4 g-1 | GravityBomb_03 p0.7 l1.0 g-5"),
         "portal_in": (-14.0, "teleport_02 p0.65 l1.2 | teleport_1 p0.8 l1.0 g-3 | sfx100v2_air_02 p0.6 l0.7 g-6"),
         "lava_fall": (-17.0, "sfx100v2_air_01 p0.6 l1.3 fi0.3"),
         "lava_splash": (-10.5, f"splash_07 p0.6 | splash_12 p0.6 g-1 | Fire Spell Impact 5 s0.2 g-1 l1.2 | explosion_crunch_000 g-5 | bubble_01 p0.6 @0.4 g-5"),
-        "lava_burn": (-17.0, f"{FIRE}6-Audio l0.4 | spell_fire_06 l0.4 g-2 | bubble_03 p0.7 g-3 | hit14 g-6 l0.2"),
+        # Every bite of the lava: a blow, and flesh hissing.
+        "lava_burn": (-12.5, f"{PM}2 p0.85 | wet_towel_on_floor-05 l0.25 g-3 | spell_fire_06 l0.6 g-1 | {FIRE}6-Audio l0.6 g-2 | sfx100v2_air_03 hp3500 l0.6 g-4"),
+        "lava_burn_2": (-12.5, f"{PM}4 p0.8 | wet_towel_on_floor-08 l0.25 g-3 | spell_fire_04 l0.6 g-1 | {FIRE}11-Audio l0.6 g-2 | sfx100v2_air_01 hp3500 l0.6 g-4"),
+        "lava_boil": (-20.0, f"loop_bubbles_1 raw p0.6 l2.1 fi0.2 | {FIRE}2-Audio l2.0 fi0.2 g-2 | bubble_01 p0.6 @0.5 g-3 | bubble_03 p0.55 @1.1 g-3"),
         "portal_out": (-15.0, "teleport_02 p0.9 l0.9 | sfx100v2_air_03 p0.7 g-3 | paper_02 g-8"),
     },
 }

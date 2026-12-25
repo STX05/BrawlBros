@@ -73,12 +73,12 @@ def mo(k):
         (5.2, P(st, yaw=10, hip=(.04, -.18, 0), RL=(.2, -.66, .16), **chop)), (7, st))
 
     def shoot(i, a):                                         # sprinting under the guard, arms open for the legs
-        return P(st, yaw=8 * np.cos(a), pitch=38, bend=16, hip=(.06, -.3 + .02 * np.cos(2 * a), 0), look=(0, 14), LY=0, RY=6, LH=25, RH=25,
+        return P(st, yaw=8 * np.cos(a), pitch=38, bend=16, hip=(.06, -.28 + .02 * np.cos(2 * a), 0), look=(0, 14), LY=0, RY=6, LH=25 - 20 * np.sin(a), RH=25 + 20 * np.sin(a),
                  LA=(.72, -.2, -.42), RA=(.72, -.2, .42), LP=(-.2, -.6, -1), RP=(-.2, -.6, 1), lc=.15, rc=.15,
-                 LF=(.5 * np.cos(a), max(0, .24 * np.sin(-a)), -.09), RF=(-.5 * np.cos(a), max(0, .24 * np.sin(a)), .09))
+                 LF=(.46 * np.cos(a), .17 * max(0, np.sin(-a)) ** 1.6, -.1), RF=(-.46 * np.cos(a), .17 * max(0, np.sin(a)) ** 1.6, .1))
     c["double_leg_takedown"] = steps(k["double_leg_takedown"], (0, st),
         (1.0, P(st, yaw=20, hip=(-.04, -.42, 0), bend=34, LA=(.45, -.45, -.2), RA=(.4, -.45, .2), RH=30, lc=.3, rc=.3, **deep), "o"),
-        *[(1.6 + i * .5, shoot(i, i * np.pi / 5), "l") for i in range(13)],
+        *[(1.6 + i * .5, shoot(i, i * np.pi / 6), "l") for i in range(13)],
         (8.8, P(st, yaw=10, pitch=30, hip=(.12, -.5, 0), bend=40, LA=(.7, -.6, -.1), RA=(.7, -.6, .1), LF=(.5, 0, -.18), RF=(-.4, 0, .18), RH=50, **deep), "o"),
         (10.6, P(st, yaw=14, hip=(.04, -.42, 0), bend=32, LA=(.5, -.5, -.1), RA=(.5, -.5, .1), RH=36, **deep)), (13, st))
     # The other one is carried along FighterData's path: hug the legs, lift, slam, stay on top.
@@ -203,8 +203,8 @@ def sami(k):
         (4.4, P(st, yaw=6, hip=(.16, -.02, 0), bend=-10, RA=(.4, .8, .34), LA=(.4, .8, -.34), wd=(.0, 1, .4), lwd=(.0, 1, -.4), LF=(.42, 0, -.15), RH=42, look=(0, 10))),
         (6, P(st, wd=(.7, .7, 0), lwd=(.7, .7, 0))), weapon="dual")
     wave = [(5.2 + i * .9, aside(P(point, RA=(.95, .1, .0) if i % 2 == 0 else (.55, .7, .1)), lane), "s") for i in range(6)]
-    c["bolt_rampage"] = steps(k["bolt_rampage"], (0, st), (1.4, P(call, LA=(.2, .95, -.1), lc=.25), "o"), (2.6, P(call, LA=(.25, .9, -.1), lc=.25)),
-        (3.2, point, "o"), (4, aside(point, lane * .5, hip=(0, .12, lane * .5), **hop), "o"), (4.7, aside(point, lane), "i"), *wave,
+    c["bolt_rampage"] = steps(k["bolt_rampage"], (0, st), (1.4, P(call, LA=(.2, .95, -.1), lc=.25), "o"), (2.2, P(call, LA=(.25, .9, -.1), lc=.25)),
+        (3.3, point, "s"), (4, aside(point, lane * .5, hip=(0, .12, lane * .5), **hop), "o"), (4.7, aside(point, lane), "i"), *wave,
         (11.2, aside(st, lane * .5, hip=(0, .08, lane * .5), **hop), "o"), (12, st, "i"))
     proud = P(st, yaw=22, hip=(0, -.03, 0), bend=-4, LF=(.1, 0, -.17), RF=(-.08, 0, .17), RY=20, RH=0, look=(0, 8))
     c["victory"] = Clip([(0, st, "s"), (.35, P(proud, LA=(.4, -.1, -.4), RA=(.4, -.1, .4)), "o"), (.6, P(proud, LA=(.52, -.1, .2), RA=(.52, -.1, -.2)), "i"),

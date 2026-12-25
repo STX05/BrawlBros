@@ -25,6 +25,7 @@ DEFAULT = dict(
     wd=(1, 0, 0), wu=(0, 1, 0),                     # weapon direction and top
     g2=0, g2w=0,                                    # second hand: distance along weapon, weight
     lwd=(1, 0, 0), lwu=(0, 1, 0),                   # the same for an item in the left hand
+    head=(0, 0, 0), headw=0,                        # 1 = the head turns with the chest, by this much (motion.py sets it)
 )
 ID = R.identity()
 # Ways of holding things (Clip.weapon):
@@ -73,10 +74,30 @@ def deg(x):
     return np.radians(x)
 
 
+def hips_turn(p):
+    return R.from_euler("YXZ", [-p["yaw"], p["pitch"], -p["roll"]], degrees=True)
+
+
+def chest_turn(p):
+    """The upper chest as seen from the hips."""
+    third = R.from_euler("YXZ", [-p["tw"] / 3, p["bend"] / 3, -p["side"] / 3], degrees=True)
+    return third * third * third
+
+
+def head_turn(p, hips, chest):
+    """The head as seen from the chest, no further than a neck can turn."""
+    look = mix(ID, hips, p["bf"]) * R.from_euler("YX", [-p["look"][0], -p["look"][1]], degrees=True)
+    turn = (chest.inv() * look).as_rotvec()
+    size = np.linalg.norm(turn)
+    return turn * deg(70) / size if size > deg(70) else turn
+
+
 class Solver:
     def __init__(self, joints):
         self.j = joints
         self.rest = {}
+        self.poles = None               # where elbows and knees have to point, by upper bone
+        self.seen = {}                  # the way of each limb, its pole and how far it is bent
         for s in ("Left", "Right"):
             for a, b, pole in ((s + "UpperArm", s + "LowerArm", (0, 0, -1)), (s + "LowerArm", s + "Hand", (0, 0, -1)),
                                (s + "Hand", s + "MiddleProximal", (0, 0, -1)),
@@ -99,10 +120,13 @@ class Solver:
             dist = whole - room * np.exp(-(dist - whole + room) / room)
         dist = np.clip(dist, abs(l1 - l2) + .02, whole * .998)
         t = unit(to)
+        if self.poles:
+            pole = self.poles[a]
         p = pole - t * (pole @ t)
         p = unit(p) if np.linalg.norm(p) > 1e-4 else unit(np.cross(t, [1, 0, 0]))
         along = (l1 * l1 - l2 * l2 + dist * dist) / (2 * dist)
         out = np.sqrt(max(l1 * l1 - along * along, 0))
+        self.seen[a] = (t, p, out / l1)
         mid = root + t * along + p * out
         end = root + t * dist
         # Bending always folds away from the pole, so -pole is the roll reference.
@@ -133,7 +157,7 @@ class Solver:
     def solve(self, p, weapon=None):
         """Returns {bone: world rotation}, hips position, hands and feet seen from their shoulder and hip."""
         j, rot, pos = self.j, {}, {}
-        hips = R.from_euler("YXZ", [-p["yaw"], p["pitch"], -p["roll"]], degrees=True)
+        hips = hips_turn(p)
         rot["Hips"] = hips
         pos["Hips"] = j["Hips"] + vec(p["hip"])
         third = R.from_euler("YXZ", [-p["tw"] / 3, p["bend"] / 3, -p["side"] / 3], degrees=True)
@@ -141,11 +165,7 @@ class Solver:
             parent = BONES[INDEX[bone]][1]
             rot[bone] = rot[parent] * third
         face = mix(ID, hips, p["bf"])
-        look = face * R.from_euler("YX", [-p["look"][0], -p["look"][1]], degrees=True)
-        rel = (rot["UpperChest"].inv() * look).as_rotvec()
-        size = np.linalg.norm(rel)
-        if size > deg(70):
-            rel *= deg(70) / size
+        rel = p["head"] if p["headw"] > 0 else head_turn(p, hips, rot["UpperChest"])
         rot["Neck"] = rot["UpperChest"] * R.from_rotvec(rel * .4)
         rot["Head"] = rot["UpperChest"] * R.from_rotvec(rel)
 
@@ -250,6 +270,10 @@ class Solver:
             lift = np.clip(p[hk], 0, 55) * (1 - b)
             rot[s + "Toes"] = rot[s + "Foot"] * R.from_euler("X", -lift, degrees=True)
         ends = {s + "Hand": pos[s + "Hand"] - pos[s + "UpperArm"] for s in ("Left", "Right")}
+        # How far the head or a hand is in the floor. Only for bodies that no foot holds.
+        crown = pos["Head"][1] + rot["Head"].apply([0, .1, .01])[1] - .125
+        lowest = min(crown, pos["LeftHand"][1] - .05, pos["RightHand"][1] - .05)
+        self.sunk = max(-lowest, 0) * min(p["Lb"], p["Rb"])
         return rot, pos["Hips"], {**ends, **feet}
 
     def local(self, p, weapon=None):

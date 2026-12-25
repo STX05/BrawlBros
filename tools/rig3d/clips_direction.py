@@ -111,7 +111,7 @@ def soldier(k, st):
         P(st, yaw=4, hip=(.14, -.17, 0), pitch=8, RA=(.7, .0, .1), wd=(.05, .45, -.9), LF=(.36, 0, -.13), RH=28))
     slide = P(st, yaw=20, pitch=-46, hip=(.0, -.62, 0), bend=26, Lb=1, Rb=1, RL=(.9, -.36, .02), LL=(.42, -.38, -.2), LK=(1, .9, -.4), RK=(1, .6, 0), RH=-10,
               RA=(.12, -.3, -.1), wd=(.6, .7, -.3), look=(0, -20))
-    c["sliding_tackle"] = steps(k["sliding_tackle"], (0, P(st, pitch=12, hip=(0, -.26, 0), RH=40)), (1, P(st, yaw=26, pitch=-10, hip=(.0, -.42, 0), bend=20, RA=(.12, -.3, -.1), wd=(.6, .7, -.3), LF=(.36, 0, -.12), RH=30)),
+    c["sliding_tackle"] = steps(k["sliding_tackle"], (0, P(st, pitch=12, hip=(0, -.26, 0), RH=40)), (1, P(st, yaw=26, pitch=-10, hip=(.0, -.42, 0), bend=20, Rb=1, RL=(.56, -.44, .06), RK=(1, .5, .1), RA=(.12, -.3, -.1), wd=(.6, .7, -.3), LF=(.36, 0, -.12), RH=30)),
         (2.05, slide, "l"), (5.4, slide), (6.8, P(st, yaw=24, hip=(-.04, -.44, 0), bend=28, RH=50, **SQUAT)), (9, st))
     aim = P(st, yaw=44, hip=(-.06, -.2, 0), bend=4, RA=(.3, -.06, -.16), wd=(1, 0, 0), RP=(-.2, -.7, .8), RF=(-.36, 0, .16))
     c["retreat_shot"] = steps(k["retreat_shot"], (0, P(st, hip=(-.06, -.2, 0))), (1.4, aim, "o"), (2, aim), (2.35, P(aim, hip=(-.12, -.2, 0), RA=(.22, -.02, -.16), wd=(1, .1, 0), pitch=-6), "o"), (4, aim), (6, st))

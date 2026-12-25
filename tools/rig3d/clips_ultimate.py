@@ -21,7 +21,7 @@ def shaking(at, until, base, gap=.07, **by):
     out, i = [], 0
     while at < until:
         over = {part: np.asarray(base[part], float) + (np.asarray(move, float) if i % 2 else 0) for part, move in by.items()}
-        out.append((at, P(base, **over), "l"))
+        out.append((at, P(base, **over), "s"))
         at, i = at + gap, i + 1
     return out
 

@@ -12,6 +12,16 @@ def P(base, **over):
     return {**base, **over}
 
 
+def between(a, b, share):
+    """The pose that far on the way from a to b."""
+    return {k: np.asarray(a[k], float) * (1 - share) + np.asarray(b[k], float) * share for k in a}
+
+
+def swung(p, forward=0.0, up=0.0, bend=0.0):
+    """Arms (and what they hold) left behind by a quick move of the body."""
+    return P(p, RA=np.add(p["RA"], (forward, up, 0)), LA=np.add(p["LA"], (forward * .8, up * 1.15, 0)), wd=np.add(p["wd"], (0, up * 1.2, 0)), bend=p["bend"] + bend)
+
+
 class Clip:
     def __init__(self, keys, length, loop=False, weapon="default", func=None):
         self.keys, self.length, self.loop, self.weapon, self.func = keys, length, loop, weapon, func

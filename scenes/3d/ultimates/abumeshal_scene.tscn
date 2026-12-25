@@ -89,7 +89,7 @@ world = NodePath("World")
 props = NodePath("Props")
 swirl = NodePath("Props/Portal/Swirl")
 environment = SubResource("air")
-sounds = PackedStringArray("portal_open", "portal_in", "lava_fall", "lava_splash", "lava_burn", "portal_out")
+sounds = PackedStringArray("portal_open", "portal_in", "lava_fall", "lava_splash", "lava_burn", "portal_out", "nether_throw", "nether_fling", "lava_boil", "lava_burn_2")
 
 [node name="World" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0, 0, 0)

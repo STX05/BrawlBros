@@ -930,6 +930,7 @@ func suffer(new_health: float) -> void:
 		return
 	opponent.heal(amount * LIFE_STEAL)
 	_set_health(new_health)
+	model.flinch(HitHeight.Kind.UPPER, clampf(amount / 10.0, 0.3, 0.9))
 	_add_meter(amount * METER_HURT)
 
 
@@ -1131,7 +1132,7 @@ func receive_hit(hit: HitData, line: Vector3, attacker: Fighter3D, last_hit: boo
 	elif result == HitResult.HIT and ultimate_hit:
 		_be_caught(hit, line, attacker, contact)
 	elif result == HitResult.HIT:
-		_take_clean_hit(hit, line, attacker, last_hit, contact, basic)
+		_take_clean_hit(hit, line, attacker, last_hit, contact, basic, height)
 	return result
 
 
@@ -1202,7 +1203,8 @@ func _take_blocked_hit(hit: HitData, line: Vector3, attacker: Fighter3D, contact
 	struck.emit(hit, true)
 
 
-func _take_clean_hit(hit: HitData, line: Vector3, attacker: Fighter3D, last_hit: bool, contact: Vector3, basic: int = 0) -> void:
+func _take_clean_hit(hit: HitData, line: Vector3, attacker: Fighter3D, last_hit: bool, contact: Vector3, basic: int = 0,
+		height: HitHeight.Kind = HitHeight.Kind.MIDDLE) -> void:
 	_combo += 1
 	combo_taken.emit(_combo)
 	var damage: float = hit.damage * maxf(1.0 - 0.08 * (_combo - 1), 0.4)
@@ -1223,7 +1225,7 @@ func _take_clean_hit(hit: HitData, line: Vector3, attacker: Fighter3D, last_hit:
 		# Hurt, but still in control: whatever they are doing goes on.
 		_set_left = SET_TIME
 		_shove = line * hit.knockback.x * FLINCH_PUSH * M
-		model.flinch()
+		model.flinch(height)
 		return
 	hitbox.disarm()
 	_off_line = false
@@ -1243,7 +1245,8 @@ func _take_clean_hit(hit: HitData, line: Vector3, attacker: Fighter3D, last_hit:
 		velocity = line * push.x * M * (1.0 if last_hit else 0.3) + Vector3(0, velocity.y, 0)
 		_stun = hit.hitstun
 		_caught_for = 0.0
-		_enter(State.HITSTUN, data.hitstun, &"hitstun")
+		_enter(State.HITSTUN, data.hitstun, StringName("hitstun" + HitHeight.SUFFIX[height]))
+		model.flinch(height, 0.5)          # no two hits in a row look the same
 
 
 func _be_held(by: Fighter3D) -> void:

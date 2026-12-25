@@ -112,6 +112,7 @@ def belal(k, st):
 
 STEP = dict(LF=(.42, 0, -.13), RH=32)
 SQUAT = dict(LK=(1, 0, -.4), RK=(1, 0, .5))
+COIL = dict(yaw=62, tw=14)           # wound up before a spin to the left
 
 
 def when(info):
@@ -179,20 +180,27 @@ def air(st, **over):
     return P(st, **{**dict(Lb=1, Rb=1, hip=(.04, .08, 0), bend=16, LL=(.34, -.5, -.12), RL=(.16, -.52, .14), LK=(1, .4, 0), RK=(1, .4, 0), LH=25, RH=25), **hold_arms(st), **over})
 
 
+def tucked(st, **over):
+    """In the middle of a turn in the air: the knees stay with the body, whichever way it faces."""
+    return air(st, **{**dict(bf=1, LL=(.4, -.46, -.12), RL=(.32, -.46, .15), look=(0, -8)), **over})
+
+
 def low(st, **over):
     return P(st, **{**dict(hip=(.04, -.4, 0), bend=28, LF=(.34, 0, -.17), RF=(-.28, 0, .2), RH=32, **SQUAT), **over})
 
 
-def leap(info, st, *way, land=None, **kw):
-    """Crouches, jumps, strikes in the air and lands. way: poses from the jump to the strike."""
+def leap(info, st, *way, land=None, load=None, **kw):
+    """Crouches, jumps, strikes in the air and lands. way: poses from the jump to the strike,
+    load: how the crouch differs, such as a turn the other way before a spin."""
     a, b = info["active"]
     n = info["n"]
     start = info["lsteps"][0]
-    keys = [(0, st), (max(start - .5, .4), low(st, hip=(.0, -.3, 0)), "o")]
-    span = a + .4 - start
+    keys = [(0, st), (max(start - .8, .4), low(st, **{**dict(hip=(.0, -.3, 0)), **(load or {})}), "o")]
+    span = a + .4 - keys[1][0]
     for i, p in enumerate(way):
-        keys.append((start + span * (i + 1) / len(way), p, "l" if i == len(way) - 1 else "s"))
-    return steps(info, *keys, (b + .8, way[-1]), (min(b + 2.2, n - 1.4), land or low(st), "o"), (n, st), **kw)
+        keys.append((keys[1][0] + span * (i + 1) / len(way), p, "l" if i == len(way) - 1 else "s"))
+    on = {part: way[-1][part] + (14 if way[-1][part] > 0 else -14) for part in ("yaw", "pitch") if abs(way[-1][part]) > 180}
+    return steps(info, *keys, (b + .8, P(way[-1], **on), "o"), (min(b + 2.2, n - 1.4), land or low(st), "o"), (n, st), **kw)
 
 
 def drop(info, st, up, down, **kw):
@@ -233,9 +241,9 @@ def ninja(k, st):
         low(st, hip=(.12, -.44, 0), bend=36, RA=(.62, -.5, .0), wd=(.25, -.96, 0)))
     c["swallow_kicks"] = flurry(k["swallow_kicks"], st, (lift(st), front(st, -.5)), (lift(st, hip=(.08, -.04, 0)), front(st, .02)), (lift(st, RL=(.4, .0, .06), hip=(.1, -.02, 0)), front(st, .42, pitch=-24)))
     c["wall_kick"] = steps(k["wall_kick"], (0, st), (1.3, lift(st, RL=(.4, -.1, .06)), "o"), (2.15, front(st, .1), "l"), (3.6, front(st, .06, hip=(.1, .02, 0))),
-        (5, air(st, pitch=-120, hip=(-.05, .1, 0), bend=36), "s"), (6.2, air(st, pitch=-270, hip=(-.05, .06, 0), bend=36), "l"), (7.4, low(st, pitch=-360), "o"), (9, P(st, pitch=-360)))
-    c["crescent_kick"] = leap(k["crescent_kick"], st, air(st, yaw=80, tw=14), air(st, yaw=-150, tw=-10, RL=(.2, -.3, .5)), air(st, yaw=-300, roll=-14, RL=(.86, .3, .1), RK=(.5, .4, .6), LL=(.1, -.6, -.1)),
-        land=low(st, yaw=-330, LY=-360, RY=-310))
+        (5, tucked(st, pitch=-120, hip=(-.05, .1, 0), bend=36), "s"), (6.2, tucked(st, pitch=-270, hip=(-.05, .06, 0), bend=36), "l"), (7.4, low(st, pitch=-360), "o"), (9, P(st, pitch=-360)))
+    c["crescent_kick"] = leap(k["crescent_kick"], st, tucked(st, yaw=-70, tw=-8), tucked(st, yaw=-190, tw=-10, RL=(.34, -.32, .42), RK=(.6, .3, .8)), air(st, yaw=-300, roll=-14, RL=(.86, .3, .1), RK=(.5, .4, .6), LL=(.1, -.6, -.1)),
+        load=COIL, land=low(st, yaw=-330, LY=-360, RY=-310))
     c["crescent_kick"].keys[-1] = (c["crescent_kick"].keys[-1][0], P(st, yaw=st["yaw"] - 360, LY=-360, RY=st["RY"] - 360), "s")
     return c
 
@@ -264,8 +272,8 @@ def wrestler(k, st):
         P(st, yaw=-46, pitch=40, hip=(.2, -.56, 0), bend=20, RA=(.3, -.34, -.1), RP=(.4, -1, .1), LA=(-.2, .2, -.8), LF=(.3, 0, -.3), RF=(-.5, 0, .1), RH=40, rc=1, LK=(1, .2, -.5), RK=(.6, -.2, .6)))
     c["stomp_combo"] = flurry(k["stomp_combo"], st, (lift(st), front(st, -.62)), (lift(st), front(st, -.5)), (lift(st, hip=(.1, -.02, 0)), lift(st, yaw=-20, hip=(.24, .04, 0), pitch=-12, RL=(.6, -.1, .02), LA=(.5, .1, -.3), RA=(.5, .1, .3))))
     c["mule_kick"] = strike(k["mule_kick"], st, lift(st, yaw=-120, pitch=20, LY=-120, look=(-100, 0)), backward(st))
-    c["flying_heel_kick"] = leap(k["flying_heel_kick"], st, air(st, yaw=60), air(st, yaw=-130, RL=(.2, -.3, .4)), air(st, yaw=-255, roll=-30, RL=(.9, .22, .0), RK=(.4, .2, .8), LL=(.3, -.5, -.1), look=(-60, 0)),
-        land=low(st, yaw=-330, LY=-360, RY=-320))
+    c["flying_heel_kick"] = leap(k["flying_heel_kick"], st, tucked(st, yaw=-55), tucked(st, yaw=-160, RL=(.34, -.3, .36), RK=(.6, .3, .8)), air(st, yaw=-255, roll=-30, RL=(.9, .22, .0), RK=(.4, .2, .8), LL=(.3, -.5, -.1), look=(-60, 0)),
+        load=COIL, land=low(st, yaw=-330, LY=-360, RY=-320))
     c["flying_heel_kick"].keys[-1] = (c["flying_heel_kick"].keys[-1][0], P(st, yaw=st["yaw"] - 360, LY=-360, RY=st["RY"] - 360), "s")
     return c
 
@@ -293,8 +301,8 @@ def element(k, st):
         P(st, hip=(.0, .0, 0), bend=-10, LA=(.4, .82, -.1), RA=(.4, .82, .1), lpalm=.4, rpalm=.4, lc=0, rc=0, RH=16, look=(0, 8)), hold=2.6)
     c["ember_steps"] = flurry(k["ember_steps"], st, (lift(st), front(st, -.4)), (other_lift(st), other(st, .0)), (lift(st, hip=(.14, -.02, 0)), front(st, .3, hip=(.24, -.02, 0), pitch=-20)))
     c["air_cannon"] = strike(k["air_cannon"], st, lift(st, yaw=30, RL=(-.3, -.6, .2), RK=(1, -.2, .2)), front(st, .16, pitch=-18), hold=2)
-    c["phoenix_kick"] = leap(k["phoenix_kick"], st, air(st, yaw=80, LA=(-.2, .3, -.8), RA=(-.2, .3, .8)), air(st, yaw=-120, RL=(.2, -.2, .5)), air(st, yaw=-300, roll=-12, RL=(.92, .14, .06), RK=(.5, .3, .7), LL=(.0, -.7, -.1), LA=(-.3, .3, -.8), RA=(-.3, .3, .8)),
-        land=low(st, yaw=-330, LY=-360, RY=-310))
+    c["phoenix_kick"] = leap(k["phoenix_kick"], st, tucked(st, yaw=-70, LA=(-.2, .3, -.8), RA=(-.2, .3, .8)), tucked(st, yaw=-190, RL=(.34, -.28, .42), RK=(.6, .3, .8), LA=(-.1, .2, -.7), RA=(-.1, .2, .7)), air(st, yaw=-300, roll=-12, RL=(.92, .14, .06), RK=(.5, .3, .7), LL=(.0, -.7, -.1), LA=(-.3, .3, -.8), RA=(-.3, .3, .8)),
+        load=COIL, land=low(st, yaw=-330, LY=-360, RY=-310))
     c["phoenix_kick"].keys[-1] = (c["phoenix_kick"].keys[-1][0], P(st, yaw=st["yaw"] - 360, LY=-360, RY=st["RY"] - 360), "s")
     return c
 
@@ -312,7 +320,7 @@ def soldier(k, st):
     c["combat_throw"] = strike(k["combat_throw"], bare, P(bare, hip=(-.02, -.18, 0), LA=(.4, .1, -.3), RA=(.3, .0, .2), lc=.1, rc=.1), grab)
     c["combat_slam"] = steps(k["combat_slam"], (0, grab), (1.2, lift(grab, LA=(.6, .1, .1), RA=(.6, .0, .0)), "o"), (1.8, lift(grab, yaw=-14, hip=(.24, .0, 0), RL=(.56, -.08, .0), LA=(.56, .1, .1), RA=(.56, .0, .0)), "l"),
         (3.8, P(bare, yaw=-120, hip=(.08, -.26, 0), bend=34, LA=(.4, .3, .4), RA=(.3, .4, .5), LY=-90, RY=-60, lc=.8, rc=.8, look=(-60, 0)), "s"),
-        (6.9, low(bare, yaw=-190, hip=(.1, -.36, 0), bend=46, LA=(.6, -.6, .1), RA=(.6, -.6, -.1), LY=-150, RY=-120, look=(-70, 0)), "i"), (7.8, low(bare, yaw=-190, bend=44, LA=(.6, -.6, .1), RA=(.6, -.6, -.1), LY=-150, RY=-120, look=(-70, 0))), (9, P(bare, yaw=bare["yaw"] - 360, LY=-360, RY=bare["RY"] - 360)))
+        (6.9, low(bare, yaw=-190, hip=(.1, -.36, 0), bend=46, LA=(.6, -.6, .1), RA=(.6, -.6, -.1), LY=-150, RY=-120, look=(-70, 0)), "i"), (7.8, low(bare, yaw=-190, bend=44, LA=(.6, -.6, .1), RA=(.6, -.6, -.1), LY=-150, RY=-120, look=(-70, 0))), (9, P(bare, yaw=bare["yaw"] - 360, LY=-360, RY=bare["RY"] - 360)), weapon=None)
     c["claymore"] = steps(k["claymore"], (0, bare), (1.7, low(bare, yaw=10, hip=(.08, -.5, 0), bend=46, RA=(.56, -.8, .0), LA=(.3, -.6, -.1), look=(0, -10)), "o"), (2.4, low(bare, yaw=10, hip=(.06, -.48, 0), bend=44, RA=(.5, -.78, .0), rc=.1, LA=(.3, -.6, -.1))),
         (3.8, air(bare, pitch=-10, LA=(.5, .2, -.4), RA=(.5, .1, .4)), "o"), (5.6, low(bare, hip=(-.02, -.3, 0)), "o"), (8, bare))
     c["breaching_charge"] = strike(k["breaching_charge"], bare, P(bare, yaw=52, tw=14, hip=(-.04, -.16, 0), RA=(.05, .0, .2)), P(bare, yaw=-10, tw=-14, hip=(.2, -.16, 0), RA=(.95, .08, -.06), rc=0, rpalm=1, LF=(.48, 0, -.13), RH=36),
@@ -391,7 +399,7 @@ def sami(k, st):
     c["tire_drop"] = strike(k["tire_drop"], st, low(st, LA=(.4, -.5, -.3), RA=(.4, -.5, .3), lc=.3, rc=.3), P(st, hip=(.02, .0, 0), bend=-12, LA=(.4, .86, -.2), RA=(.4, .86, .2), lc=.2, rc=.2, RH=20, look=(0, 14)), low(st, hip=(.08, -.26, 0), LA=(.7, -.3, -.1), RA=(.7, -.3, .1)), hold=2.2)
     c["street_kicks"] = flurry(k["street_kicks"], st, (lift(st), front(st, -.55)), (other_lift(st), other(st, -.4)), (lift(st, hip=(.12, -.04, 0)), lift(st, yaw=-18, hip=(.26, .03, 0), pitch=-10, RL=(.62, -.08, .02), LA=(.5, .2, .1), RA=(.5, .2, -.1))))
     c["exhaust_kick"] = strike(k["exhaust_kick"], st, lift(st, yaw=-30, RL=(.3, -.1, .14), LY=-50), side(st, .1))
-    c["burnout"] = leap(k["burnout"], st, air(st, yaw=70), air(st, yaw=-130, RL=(.1, -.2, .5)), air(st, yaw=-296, roll=-16, RL=(.9, .12, .06), RK=(.5, .3, .7), LL=(.2, -.5, -.1)), land=low(st, yaw=-330, LY=-360, RY=-316))
+    c["burnout"] = leap(k["burnout"], st, tucked(st, yaw=-70), tucked(st, yaw=-190, RL=(.34, -.3, .42), RK=(.6, .3, .8)), air(st, yaw=-296, roll=-16, RL=(.9, .12, .06), RK=(.5, .3, .7), LL=(.2, -.5, -.1)), load=COIL, land=low(st, yaw=-330, LY=-360, RY=-316))
     c["burnout"].keys[-1] = (c["burnout"].keys[-1][0], P(st, yaw=st["yaw"] - 360, LY=-360, RY=st["RY"] - 360), "s")
     return c
 
@@ -415,7 +423,7 @@ def rabaa(k, st):
     c["falling_star"] = strike(k["falling_star"], st, P(st, hip=(-.02, -.04, 0), bend=-12, LA=(.3, .92, -.06), RA=(.2, -.3, .3), look=(0, 16)), P(st, hip=(.0, -.02, 0), bend=-12, LA=(.34, .92, -.06), RA=(.2, -.3, .3), look=(0, 16)), P(st, yaw=50, hip=(.12, -.26, 0), bend=22, LA=(.78, -.36, .1), RA=(.1, -.3, .3), **STEP), hold=2.2)
     c["dancing_sparks"] = flurry(k["dancing_sparks"], st, (lift(st), front(st, -.35)), (lift(st, yaw=-20), side(st, .1, yaw=-54, roll=-14)), (lift(st, hip=(.12, -.03, 0), RL=(.36, .0, .06)), front(st, .4, pitch=-22, hip=(.22, -.02, 0))))
     c["repel"] = strike(k["repel"], st, lift(st, RL=(.3, -.05, .08)), front(st, .1, hip=(.22, -.02, 0), pitch=-18, LA=(-.2, .3, -.7), RA=(-.3, .2, .7)))
-    c["dragon_tail"] = leap(k["dragon_tail"], st, air(st, pitch=60, bend=40), air(st, pitch=200, bend=46, RL=(.3, .3, .1)), air(st, pitch=330, bend=8, RL=(.92, .2, .02), LL=(.3, -.4, -.1), RH=-10), land=low(st, pitch=360))
+    c["dragon_tail"] = leap(k["dragon_tail"], st, tucked(st, pitch=95, bend=44, look=(0, -30)), tucked(st, pitch=215, bend=46, look=(0, -30)), air(st, pitch=330, bend=8, RL=(.92, .2, .02), LL=(.3, -.4, -.1), RH=-10), load=dict(pitch=14, bend=38), land=low(st, pitch=360))
     c["dragon_tail"].keys[-1] = (c["dragon_tail"].keys[-1][0], P(st, pitch=360), "s")
     return c
 

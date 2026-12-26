@@ -21,6 +21,7 @@ message = NodePath("Root/Message")
 sub_message = NodePath("Root/SubMessage")
 
 [node name="Badge1" type="TextureRect" parent="Root"]
+layout_mode = 0
 offset_left = 44.0
 offset_top = 69.0
 offset_right = 110.0
@@ -42,6 +43,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Badge2" type="TextureRect" parent="Root"]
+layout_mode = 0
 offset_left = 1170.0
 offset_top = 69.0
 offset_right = 1236.0

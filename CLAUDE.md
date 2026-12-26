@@ -117,7 +117,7 @@ Projectile and effect pictures in `assets/processed/fx` are photographed from th
 
 ## Exporting
 
-`export_presets.cfg` has a Windows preset; it needs Godot's export templates. The default of an exported packed array has to be packed, too (`PackedInt32Array([0])`, never `[0]`), or the exported game loses its values; `rollback_3d` with `only=lists` checks that. Godot keeps converted resources in `.godot/exported`: delete that folder if an export has old values.
+`export_presets.cfg` has a Windows preset, which writes `build/BrawlBros.exe` (`--export-release Windows`); it needs Godot's export templates. The default of an exported packed array has to be packed, too (`PackedInt32Array([0])`, never `[0]`), or the exported game loses its values; `rollback_3d` with `only=lists` checks that. Controls in a scene that others build on need their `layout_mode` written down, or they jump to the corner in the exported game. Godot keeps converted resources in `.godot/exported`: delete that folder if an export has old values.
 
 ## Changing the stages
 

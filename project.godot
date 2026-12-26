@@ -25,7 +25,7 @@ Online="*res://scripts/autoload/online.gd"
 
 [brawl_bros]
 
-online/room_server=""
+online/room_server="wss://brawl-bros-rooms.mohddwatheq.workers.dev"
 
 [debug]
 

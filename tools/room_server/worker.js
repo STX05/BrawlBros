@@ -14,22 +14,28 @@ export class RoomObject extends DurableObject {
     const creates = url.pathname === "/new";
     const [client, server] = Object.values(new WebSocketPair());
     this.ctx.acceptWebSocket(server);
-    if (this.room.enter(server, creates, url.searchParams.get("code")) && creates) {
-      await this.ctx.storage.setAlarm(Date.now() + PATIENCE_MS);
+    if (this.room.enter(server, creates, url.searchParams.get("code"))) {
+      server.serializeAttachment("inside");
+      if (creates) await this.ctx.storage.setAlarm(Date.now() + PATIENCE_MS);
     }
     return new Response(null, { status: 101, webSocket: client });
   }
 
+  /** Those who were refused are heard here, too, until their connection has ended. */
+  isInside(socket) {
+    return socket.deserializeAttachment() === "inside";
+  }
+
   webSocketMessage(socket, data) {
-    this.room.pass(socket, data);
+    if (this.isInside(socket)) this.room.pass(socket, data);
   }
 
   webSocketClose(socket) {
-    this.room.leave(socket);
+    if (this.isInside(socket)) this.room.leave(socket);
   }
 
   webSocketError(socket) {
-    this.room.leave(socket);
+    this.webSocketClose(socket);
   }
 
   /** Nobody has come. */

@@ -39,6 +39,8 @@ async function check(name, open) {
 
   const third = join(open, `/join/${code}`);
   assert.deepEqual(await third.next(), { t: "refused", why: "full" });
+  await wait(30);
+  assert.equal(host.told.length + guest.told.length, 0, "whoever is refused does not end the room by leaving");
 
   host.socket.send(JSON.stringify({ t: "hello", at: [["10.0.0.1", 5]] }));
   assert.deepEqual(await guest.next(), { t: "hello", at: [["10.0.0.1", 5]] });

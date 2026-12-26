@@ -37,10 +37,22 @@ class Server extends End {
   receive(data) {
     if (this.readyState === 1) this.object.webSocketMessage(this, data);
   }
+  // Cloudflare reports the end of every connection, also of those the server has closed itself.
+  close() {
+    if (this.readyState === 3) return;
+    super.close();
+    setTimeout(() => this.object.webSocketClose(this), 5);
+  }
   shut() {
     if (this.readyState === 3) return;
     this.readyState = 3;
     this.object.webSocketClose(this);
+  }
+  serializeAttachment(value) {
+    this.attachment = structuredClone(value);
+  }
+  deserializeAttachment() {
+    return this.attachment ?? null;
   }
 }
 globalThis.WebSocketPair = class {

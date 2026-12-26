@@ -1,9 +1,11 @@
 class_name HitHeight
 extends RefCounted
 ## Every attack is an upper, middle or lower hit, chosen by the direction held.
-##   Upper   stopped by holding back, missed by ducking
+##   Upper   stopped by holding back, missed by ducking and by lower attacks; 4 frames
+##           better for the attacker when blocked
 ##   Middle  stopped by holding back, missed high in a jump
-##   Lower   stopped by ducking, missed by any jump
+##   Lower   stopped by ducking, missed by any jump; less damage if it was aimed low,
+##           and far behind when blocked
 
 enum Kind { UPPER, MIDDLE, LOWER }
 

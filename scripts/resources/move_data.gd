@@ -62,7 +62,7 @@ extends HitData
 
 @export_group("Extras")
 @export var projectile: ProjectileData
-@export var spawn_steps: PackedInt32Array = []
+@export var spawn_steps: PackedInt32Array = PackedInt32Array()
 ## Takes the place of the last shot.
 @export var last_projectile: ProjectileData
 @export var effect: Texture2D

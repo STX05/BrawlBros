@@ -91,24 +91,32 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -200.0
-offset_top = 260.0
+offset_top = 254.0
 offset_right = 200.0
-offset_bottom = 588.0
+offset_bottom = 597.0
 grow_horizontal = 2
-theme_override_constants/separation = 22
+theme_override_constants/separation = 11
 
 [node name="Fight" type="Button" parent="Buttons"]
 custom_minimum_size = Vector2(400, 48)
 layout_mode = 2
 focus_neighbor_top = NodePath("../Quit")
-focus_neighbor_bottom = NodePath("../VersusAI")
+focus_neighbor_bottom = NodePath("../Online")
 theme_type_variation = &"MainButtonRed"
 text = "LOCAL 2-PLAYER"
+
+[node name="Online" type="Button" parent="Buttons"]
+custom_minimum_size = Vector2(400, 48)
+layout_mode = 2
+focus_neighbor_top = NodePath("../Fight")
+focus_neighbor_bottom = NodePath("../VersusAI")
+theme_type_variation = &"MainButtonRed"
+text = "PLAY ONLINE"
 
 [node name="VersusAI" type="Button" parent="Buttons"]
 custom_minimum_size = Vector2(400, 48)
 layout_mode = 2
-focus_neighbor_top = NodePath("../Fight")
+focus_neighbor_top = NodePath("../Online")
 focus_neighbor_bottom = NodePath("../Training")
 theme_type_variation = &"MainButtonRed"
 text = "VERSUS AI"
@@ -220,7 +228,7 @@ layout_mode = 2
 
 [node name="Box" type="VBoxContainer" parent="ControlsPanel/Center/Panel"]
 layout_mode = 2
-theme_override_constants/separation = 17
+theme_override_constants/separation = 9
 
 [node name="Settings" type="HBoxContainer" parent="ControlsPanel/Center/Panel/Box"]
 layout_mode = 2
@@ -251,7 +259,7 @@ value = 100.0
 [node name="Table" type="GridContainer" parent="ControlsPanel/Center/Panel/Box"]
 layout_mode = 2
 theme_override_constants/h_separation = 48
-theme_override_constants/v_separation = 1
+theme_override_constants/v_separation = 0
 columns = 3
 [node name="R0C0" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
 layout_mode = 2
@@ -538,6 +546,21 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
 text = "Numpad 5 + 1, or a grab with 6 + 1"
 
+[node name="EscapeC0" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74, 0.68, 0.76, 1)
+text = "Escape from a grab"
+
+[node name="EscapeC1" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
+text = "Any punch, at once"
+
+[node name="EscapeC2" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.87, 1)
+text = "Any punch, at once"
+
 [node name="FloorC0" type="Label" parent="ControlsPanel/Center/Panel/Box/Table"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.74, 0.68, 0.76, 1)
@@ -571,9 +594,10 @@ text = "Esc"
 [node name="Hint" type="Label" parent="ControlsPanel/Center/Panel/Box"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.36, 0.46, 1)
-theme_override_font_sizes/font_size = 17
+theme_override_font_sizes/font_size = 16
 text = "Jumping avoids lower hits. High in a jump, middle hits and ultimates miss too. A sidestep avoids any attack except the homing one, U + K.
-Light and heavy attacks stun on the third hit in a row. A special or ultimate never misses someone who is stunned. Only lower hits reach the floor."
+Light and heavy attacks stun on the third hit in a row. A special or ultimate never misses someone who is stunned. Only lower hits reach the floor.
+A heavy attack or pair that hits into an attack stuns at once. Upper hits are safer when blocked. Lower hits go under them, but do less damage."
 horizontal_alignment = 1
 
 [node name="Close" type="Button" parent="ControlsPanel/Center/Panel/Box"]

@@ -47,7 +47,7 @@ def work_out(solver, clip, default_weapon, rounded):
         sunk.append(solver.sunk)
     # A second time where elbows or knees have to go round more calmly than the poses say.
     calm = {}
-    for limb in seen[0]:
+    for limb in seen[0] if not clip.real else ():
         along, poles, bent = (np.array([frame[limb][i] for frame in seen]) for i in range(3))
         out = np.array([.5 if limb.startswith("Left") else -.5, -1, -.3]) if "Arm" in limb else None
         turned = motion.settle_poles(along, poles, bent, dt, clip.loop, out)
@@ -64,6 +64,8 @@ def work_out(solver, clip, default_weapon, rounded):
     above = {side + bone: speed[side + end] for side in ("Left", "Right") for end, chain in (
         ("Hand", ("UpperArm", "LowerArm", "Hand", "Grip")), ("Foot", ("UpperLeg", "LowerLeg", "Foot"))) for bone in chain}
     above["Neck"] = above["Head"] = np.zeros(len(times))
+    if clip.real:                                         # fast, but no joint turns over by mistake
+        above = {}
     quats, hips = np.array(quats), np.array(hips)
     hips[:, 1] += motion.lift(np.array(sunk), dt)
     bones = [bone for bone, _ in rig.BONES]

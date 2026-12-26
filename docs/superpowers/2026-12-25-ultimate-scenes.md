@@ -10,7 +10,7 @@ Asked for on 2026-12-25: every ultimate starts with Space and a strike; when tha
 | Wrestler, Titan Crusher | grab | lifted overhead, up above the clouds, and down like a meteor |
 | Elemental User, Cataclysm | orb | earth, water, wind and fire in turn, then all four |
 | Soldier, Siege Rocket | tracer dart | lock-on, a chase by rocket, the salvo, and no look back |
-| Mo, World Breaker | takedown | two suplexes, a giant swing, a powerbomb that breaks the ground |
+| Mo, World Breaker | takedown | in one shot without a cut: two suplexes, a giant swing by the ankles that ends on the floor, a powerbomb that breaks the ground |
 | Belal, Kernel Panic | glitch bolt | the terminal: penguins from both sides, then a giant one from above |
 | Sami, Full Throttle | tow chain | chained to a wall, the Bolt's headlights, and through the wall |
 | Rabaa, Dragon's Wrath | little dragon's fire | darkness, a ring of dragons, no way out |

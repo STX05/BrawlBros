@@ -8,6 +8,8 @@ enum Rise { NONE, STAND, LEFT, RIGHT }
 const BUFFER_TIME: float = 0.16
 ## The training dummy lies this long before it gets up.
 const DUMMY_REST: float = 1.0
+## What decides a fight (Snapshot).
+const STATE: Array[StringName] = [&"enabled", &"move", &"run", &"down", &"jump", &"dash", &"rise", &"_action", &"_action_age"]
 
 ## When false the fighter stands still (round intro, round end).
 var enabled: bool = false
@@ -32,6 +34,11 @@ func tick(fighter: Fighter3D, delta: float) -> void:
 		_think(fighter, delta)
 	else:
 		clear()
+
+
+## The names of all variables that decide a fight.
+func saved_names() -> Array[StringName]:
+	return STATE
 
 
 func press(action: StringName) -> void:

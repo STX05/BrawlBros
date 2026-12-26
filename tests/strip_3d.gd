@@ -14,6 +14,7 @@ func _ready() -> void:
 	for arg: String in OS.get_cmdline_user_args():
 		var pair: PackedStringArray = arg.split("=")
 		_args[pair[0]] = pair[1]
+	FighterModel3D.shows_old = _args.has("old")          # TEMPORARY, see there
 	get_tree().debug_collisions_hint = _args.has("boxes")
 	Game.picks = [int(_args.get("p1", "0")), int(_args.get("p2", "0"))]
 	Game.vs_ai = _args.has("ai")

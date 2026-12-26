@@ -29,7 +29,7 @@ const PITCH_SPREAD: float = 0.045
 const CAR: Array[String] = ["sami/chevy_bolt", "sami/bolt_", "sami/ultimate_pose"]
 ## How far to the side a sound is heard. High, as the camera is far away.
 const PANNING: float = 2.0
-const HURT_STATES: Array[Fighter3D.State] = [Fighter3D.State.HITSTUN, Fighter3D.State.KNOCKDOWN, Fighter3D.State.KO]
+const HURT_STATES: Array[Fighter3D.State] = [Fighter3D.State.HITSTUN, Fighter3D.State.FLINCH, Fighter3D.State.KNOCKDOWN, Fighter3D.State.KO]
 
 var _streams: Dictionary[String, AudioStream] = {}
 ## Which sound belongs to a move or to its projectile.
@@ -78,9 +78,8 @@ func bind(fighter: Fighter3D) -> void:
 	fighter.move_heard.connect(_on_move_heard.bind(fighter))
 	fighter.struck.connect(_on_struck.bind(fighter))
 	fighter.stirred.connect(_on_stirred.bind(fighter))
-	fighter.projectile_fired.connect(_on_projectile_fired)
+	fighter.shot_heard.connect(shoot)
 	fighter.ultimate_started.connect(_on_ultimate_started)
-	fighter.knocked_out.connect(announce.bind("death", DEATH_DB))
 
 
 func has_sound(sound: String) -> bool:
@@ -108,6 +107,10 @@ func play(sound: String, at: Vector3, spread: float = PITCH_SPREAD) -> AudioStre
 	_sound_of[voice] = sound
 	played.emit(sound)
 	return voice
+
+
+func knock_out() -> void:
+	announce("death", DEATH_DB)
 
 
 ## For the referee and the K.O.: no variation, not from any side.
@@ -169,7 +172,7 @@ func _on_move_heard(move: MoveData, fighter: Fighter3D) -> void:
 	var now: int = Engine.get_physics_frames()
 	# Aiming a moment late starts the move again, and a second key makes it another
 	# one: only the new swing is heard.
-	if _swings.has(fighter) and now - _swing_frames[fighter] <= ceili(Fighter3D.PAIR_LATE * Engine.physics_ticks_per_second) + 1:
+	if _swings.has(fighter) and now - _swing_frames[fighter] <= ceili(Fighter3D.PAIR_LATE / Engine.time_scale * Engine.physics_ticks_per_second) + 1:
 		_swings[fighter].stop()
 	var voice: AudioStreamPlayer3D = play(_names.get(move, ""), _chest(fighter))
 	if voice:
@@ -188,10 +191,6 @@ func _on_struck(hit: HitData, blocked: bool, fighter: Fighter3D) -> void:
 
 func _on_stirred(sound: StringName, fighter: Fighter3D) -> void:
 	play("common/" + sound, fighter.position)
-
-
-func _on_projectile_fired(data: ProjectileData, origin: Vector3, _shooter: Fighter3D) -> void:
-	play(_names.get(data, "") + "_shot", origin)
 
 
 func _on_ultimate_started(fighter: Fighter3D) -> void:

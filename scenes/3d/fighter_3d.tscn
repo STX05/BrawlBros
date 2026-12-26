@@ -5,10 +5,6 @@
 [ext_resource type="Script" path="res://scripts/3d/combat/hurtbox_3d.gd" id="3"]
 [ext_resource type="Script" path="res://scripts/3d/combat/hitbox_3d.gd" id="4"]
 
-[sub_resource type="CapsuleShape3D" id="body"]
-radius = 0.26
-height = 0.9
-
 [sub_resource type="BoxShape3D" id="hurt"]
 resource_local_to_scene = true
 size = Vector3(0.63, 1.7625, 0.6)
@@ -17,10 +13,8 @@ size = Vector3(0.63, 1.7625, 0.6)
 resource_local_to_scene = true
 size = Vector3(0.75, 0.525, 1.2)
 
-[node name="Fighter3D" type="CharacterBody3D" node_paths=PackedStringArray("model", "hurtbox", "hitbox")]
+[node name="Fighter3D" type="Node3D" node_paths=PackedStringArray("model", "hurtbox", "hitbox")]
 physics_interpolation_mode = 1
-collision_layer = 2
-collision_mask = 1
 script = ExtResource("1")
 model = NodePath("Model")
 hurtbox = NodePath("Hurtbox")
@@ -29,14 +23,11 @@ hitbox = NodePath("Hitbox")
 [node name="Model" type="Node3D" parent="."]
 script = ExtResource("2")
 
-[node name="Body" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
-shape = SubResource("body")
-
 [node name="Hurtbox" type="Area3D" parent="." node_paths=PackedStringArray("fighter", "shape")]
 collision_layer = 4
 collision_mask = 0
 monitoring = false
+monitorable = false
 script = ExtResource("3")
 fighter = NodePath("..")
 shape = NodePath("Shape")
@@ -48,7 +39,8 @@ debug_color = Color(0.2, 0.8, 0.3, 0.35)
 
 [node name="Hitbox" type="Area3D" parent="." node_paths=PackedStringArray("fighter", "shape")]
 collision_layer = 8
-collision_mask = 4
+collision_mask = 0
+monitoring = false
 monitorable = false
 script = ExtResource("4")
 fighter = NodePath("..")

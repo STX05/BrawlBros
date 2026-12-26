@@ -5,7 +5,8 @@ extends Node
 ## Every ordered pair (no mirror matches) plays `rounds` rounds; shards split the pairs.
 ## only=4 plays just the pairs with that roster entry.
 
-const LIMIT: int = 6000
+## Ticks, for 100 seconds of the fight.
+const LIMIT: int = int(6000 / Match3D.PACE)
 
 var _damage: Dictionary[String, float] = {}
 var _uses: Dictionary[String, int] = {}

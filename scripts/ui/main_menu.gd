@@ -11,6 +11,7 @@ extends Control
 
 func _ready() -> void:
 	_on_press(^"Fight", _choose_fighters.bind(false, false))
+	_on_press(^"Online", Game.go_to.bind(Online.MENU))
 	_on_press(^"VersusAI", _choose_fighters.bind(true, false))
 	_on_press(^"Training", _choose_fighters.bind(true, true))
 	_on_press(^"Controls", _show_options.bind(true))
@@ -35,6 +36,7 @@ func _on_press(path: NodePath, action: Callable) -> void:
 
 
 func _choose_fighters(vs_ai: bool, training: bool) -> void:
+	Game.online = false
 	Game.vs_ai = vs_ai
 	Game.training = training
 	Game.go_to(Game.CHARACTER_SELECT)

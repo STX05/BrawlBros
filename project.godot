@@ -21,6 +21,11 @@ config/icon="res://assets/ui/icon.png"
 Game="*res://scripts/autoload/game.gd"
 Sfx="*res://scripts/autoload/sfx.gd"
 ButtonMotion="*res://scripts/autoload/button_motion.gd"
+Online="*res://scripts/autoload/online.gd"
+
+[brawl_bros]
+
+online/room_server=""
 
 [debug]
 

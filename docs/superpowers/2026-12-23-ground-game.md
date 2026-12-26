@@ -7,7 +7,12 @@ pause. Agreed on 2026-12-23.
 - **Set:** three clean light or heavy attacks in a row (direction moves count as heavies). Only the third stuns, or
   knocks down if the move does that. A block, or a second without a hit, starts the count again. An attack that
   connects twice counts once.
-- The first two do damage, a small push and a visible flinch. The victim keeps control, and their own attack goes on.
+- The first two do damage, a small push and make the victim flinch: since 2026-12-26 this stops their own attack, and
+  they cannot act until the attacker is ready again (about 6 frames later), but they can guard after 8 frames. In the
+  air they keep control, as before.
+- Since 2026-12-26, after Tekken: light attacks strike in frame 10, heavy ones and pairs from 12 (at first 15),
+  lower hits too. Whoever goes on attacking after a blocked lower hit runs into a jab, after others not. Combos do 100, 70, 50,
+  40 and then 30 percent. The numbers are constants in `Fighter3D`.
 - Skills, specials and ultimates stun and knock down as before.
 - **On the floor** a fighter stays down until they press something:
   up = stand, left / right = roll that way and stand, light / heavy = Rising Kick (pushes away) and stand.

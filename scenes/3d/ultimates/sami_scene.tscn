@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://scripts/3d/ultimates/brick_wall_3d.gd" id="brick_script"]
 [ext_resource type="Script" path="res://scripts/3d/ultimates/chain_3d.gd" id="chain_script"]
 [ext_resource type="PackedScene" path="res://scenes/3d/effects/chevy_bolt.tscn" id="chevy_bolt"]
+[ext_resource type="Texture2D" path="res://assets/3d/soft_dot.tres" id="dot"]
 
 [sub_resource type="Environment" id="air"]
 background_mode = 1
@@ -314,17 +315,17 @@ transparency = 1
 blend_mode = 1
 cull_mode = 2
 shading_mode = 0
-albedo_color = Color(0.9, 0.95, 1, 0.35)
+albedo_color = Color(0.9, 0.95, 1, 0.8)
+albedo_texture = ExtResource("dot")
+billboard_mode = 1
 metallic = 0
 roughness = 0.6
 
-[sub_resource type="SphereMesh" id="mesh80"]
-radius = 0.075
-height = 0.15
+[sub_resource type="QuadMesh" id="mesh80"]
+size = Vector2(0.48, 0.48)
 
-[sub_resource type="SphereMesh" id="mesh81"]
-radius = 0.075
-height = 0.15
+[sub_resource type="QuadMesh" id="mesh81"]
+size = Vector2(0.48, 0.48)
 
 [node name="SamiScene" type="Node3D" node_paths=PackedStringArray("chains", "world", "car", "beams", "wall", "rings")]
 script = ExtResource("main")
@@ -827,13 +828,13 @@ spot_range = 16.0
 spot_angle = 26.0
 
 [node name="HaloL" type="MeshInstance3D" parent="World/Car/Beams"]
-transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 1.72, 0, -0.58)
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 1.72, 0, -0.6)
 material_override = SubResource("mat79")
 cast_shadow = 0
 mesh = SubResource("mesh80")
 
 [node name="HaloR" type="MeshInstance3D" parent="World/Car/Beams"]
-transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 1.72, 0, 0.58)
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 1.72, 0, 0.6)
 material_override = SubResource("mat79")
 cast_shadow = 0
 mesh = SubResource("mesh81")

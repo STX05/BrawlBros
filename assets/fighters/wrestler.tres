@@ -191,18 +191,18 @@ is_grab = true
 [sub_resource type="Resource" id="Resource_ykiag"]
 script = ExtResource("1_rmxgj")
 row = &"air_acrobatics"
-frames = PackedInt32Array(0, 1, 1, 5, 5, 8)
+frames = PackedInt32Array(0, 0, 1, 1, 5, 5, 8)
 fps = 11.0
 
 [sub_resource type="Resource" id="Resource_nx4xi"]
 script = ExtResource("2_aw8vc")
 display_name = "Flying Press"
 clip = SubResource("Resource_ykiag")
-active_steps = Vector2i(1, 4)
+active_steps = Vector2i(2, 5)
 hit_rect = Rect2(-30, -150, 140, 130)
 cooldown = 1.6
 lunge = Vector2(760, -640)
-lunge_steps = Vector2i(0, 4)
+lunge_steps = Vector2i(1, 5)
 spawn_steps = PackedInt32Array()
 ai_range = Vector2(200, 480)
 damage = 8.0

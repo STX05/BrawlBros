@@ -29,7 +29,15 @@ func open(title_text: String = "", detail_text: String = "") -> void:
 	if detail_text != "":
 		detail.text = detail_text
 	show()
-	(buttons.get_child(0) as Button).grab_focus()
+	for child: Node in buttons.get_children():
+		if (child as Button).visible and not (child as Button).disabled:
+			(child as Button).grab_focus()
+			return
+
+
+## One of the buttons, by the name of its action.
+func button(action: StringName) -> Button:
+	return buttons.get_node(NodePath(action))
 
 
 func _on_pressed(action: StringName) -> void:

@@ -4,6 +4,7 @@ import numpy as np
 
 import clips_crew
 import clips_direction
+import clips_mocap
 import clips_pairs
 import clips_scene
 import clips_ultimate
@@ -312,8 +313,8 @@ def wrestler(k):
         (2.6, P(st, yaw=-2, hip=(.26, -.16, 0), pitch=14, LA=(.98, .08, .05), RA=(.98, .08, -.05), LF=(.5, 0, -.16), RH=36, lpalm=1, rpalm=1, lc=0, rc=0), "o"),
         (4, P(st, yaw=-2, hip=(.26, -.16, 0), pitch=14, LA=(.98, .06, .05), RA=(.98, .06, -.05), LF=(.5, 0, -.16), RH=36, lpalm=1, rpalm=1, lc=0, rc=0)), (5, st))
     dive = P(st, bf=1, Lb=1, Rb=1, yaw=0, pitch=72, bend=-14, hip=(0, -.2, 0), LA=(.3, .55, -.72), RA=(.3, .55, .72), LL=(-.12, -.96, -.16), RL=(-.05, -.8, .18), LH=35, RH=35, look=(0, 45), lc=0, rc=0)
-    c["flying_press"] = steps(k["flying_press"], (0, P(st, hip=(0, -.3, 0), bend=30, LA=(-.4, -.6, -.2), RA=(-.4, -.6, .2))), (1.3, dive, "o"),
-        (4.2, P(dive, pitch=84)), (5, P(st, hip=(.05, -.4, 0), bend=30, LA=(.6, -.6, -.1), RA=(.6, -.6, .1), RH=30)), (6, st))
+    c["flying_press"] = steps(k["flying_press"], (0, st), (.9, P(st, hip=(0, -.3, 0), bend=30, LA=(-.4, -.6, -.2), RA=(-.4, -.6, .2)), "o"), (2.3, dive, "o"),
+        (5.2, P(dive, pitch=84)), (6, P(st, hip=(.05, -.4, 0), bend=30, LA=(.6, -.6, -.1), RA=(.6, -.6, .1), RH=30)), (7, st))
     stand = P(st, bf=1, Lb=1, Rb=1, bend=-6, hip=(0, .12, 0), LA=(.05, .97, -.16), RA=(.05, .97, .16), LL=(.12, -.62, -.72), RL=(.12, -.62, .72),
               LH=30, RH=30, look=(0, 30), lpalm=0, rpalm=0, lc=0, rc=0, LP=(-.3, 0, -1), RP=(-.3, 0, 1))
     c["spinning_handstand"] = steps(k["spinning_handstand"], (0, st), (1, P(stand, yaw=0, pitch=180), "o"), (3.9, P(stand, yaw=-540, pitch=180), "l"),
@@ -465,6 +466,10 @@ def aimed(clip, info, upper):
     shoots = bool(info["spawn"]) and info["active"][0] < 0
     angle = (14 if shoots else 30) if upper else (-12 if shoots else -46)
     sink = -.02 if upper else (.24 if shoots else .3)
+    if clip.func:                                             # a recording
+        first, last = clips_mocap.live_steps(info)
+        times = (0, first / info["fps"], (last + 1) / info["fps"], clip.length)
+        return Clip(None, clip.length, weapon=clip.weapon, real=clip.real, func=lambda t: tilted(clip.func(t), angle, sink, float(np.interp(t, times, (.5, 1, 1, .35)))))
     last = len(clip.keys) - 1
     keys = [(t, tilted(p, angle, sink, .5 if i == 0 else (.35 if i == last else 1)), ease) for i, (t, p, ease) in enumerate(clip.keys)]
     return Clip(keys, clip.length, weapon=clip.weapon)
@@ -475,7 +480,7 @@ ONE_HEIGHT = ("elbow_strike", "calf_kick", "double_leg_takedown", "takedown_slam
               "cable_trip", "clinch_shock", "clinch_discharge", "shadow_sweep", "shadow_throw", "shadow_drop", "chop_block",
               "ground_stomp", "powerbomb", "powerbomb_slam", "undertow", "undertow_flip", "ice_patch", "rifle_sweep", "combat_throw",
               "combat_slam", "sprawl_stance", "low_jab", "low_cross", "low_hammerfist", "ankle_kick", "low_sweep", "rising_high_kick", "hubcap_roll", "collar_crusher", "collar_headbutt", "serpent_rune",
-              "levitate_slam", "levitate_drop", "laser_sweep", "magnet_grab", "magnet_slam", "energy_shield", "shield_burst")
+              "levitate_slam", "levitate_drop", "laser_sweep", "magnet_grab", "magnet_slam", "energy_shield", "shield_burst", "dragon_tail")
 
 
 def lingering(clip):
@@ -491,11 +496,21 @@ def all_clips(name, info):
     moves = {**MOVES[name](known), **clips_direction.MAKERS[name](known, st), **clips_pairs.kicks(known, st)}
     if name in clips_pairs.MAKERS:
         moves.update(clips_pairs.MAKERS[name](known, st))
+    shared = common(name, info)
     moves["victory"] = lingering(moves["victory"])
+    real = clips_mocap.MAKERS[name](known, st, info["walk"] * .0075, info["run"] * .0075, {**shared, **moves}) if name in clips_mocap.MAKERS else {}
+    old = {}
+    for clip in real:                                        # TEMPORARY: the hand-made ones, to compare (F8 in a match)
+        here = moves if clip in moves else shared
+        old[clip + "_old"] = here[clip]
+        if here is moves and "active" in known.get(clip, {}):
+            old[clip + "_upper_old"], old[clip + "_lower_old"] = (aimed(here[clip], known[clip], up) for up in (True, False))
+        real[clip].weapon = here[clip].weapon
+        here[clip] = real[clip]
     for move in [m for m in moves if m != "victory"]:
         if move in ONE_HEIGHT:
             moves[move + "_upper"] = moves[move + "_lower"] = moves[move]
             continue
         moves[move + "_upper"] = aimed(moves[move], info["clips"][move], True)
         moves[move + "_lower"] = aimed(moves[move], info["clips"][move], False)
-    return {**common(name, info), **moves, **clips_ultimate.MAKERS[name](STANCE[name]), **clips_scene.all_clips(name, STANCE[name])}
+    return {**shared, **moves, **old, **clips_ultimate.MAKERS[name](STANCE[name]), **clips_scene.all_clips(name, STANCE[name])}

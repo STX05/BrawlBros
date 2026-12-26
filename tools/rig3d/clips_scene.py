@@ -23,6 +23,9 @@ def victim(st):
         LL=(.2 + .28 * s(t, .6), -.8, -.12), RL=(.2 - .28 * s(t, .6), -.8, .12), LK=(1, .3, -.1), RK=(1, .3, .1), look=(14 * s(t, .6, .2), -4)))
     c["v_limp"] = loop_clip(1.6, lambda t: P(free, bend=-14 + 4 * s(t, 1.6), side=3 * s(t, 1.6, .3), LA=(-.5 + .1 * s(t, 1.6, .12), .3 + .06 * s(t, 1.6, .2), -.6), RA=(-.5 + .1 * s(t, 1.6, .2), .3 + .06 * s(t, 1.6, .28), .6),
         LL=(-.12 + .07 * s(t, 1.6, .1), -.9, -.12), RL=(.06 + .07 * s(t, 1.6, .22), -.92, .12), look=(8 + 6 * s(t, 1.6, .25), 24 + 3 * s(t, 1.6, .15)), LH=20, RH=20))
+    # Held by both ankles: stretched out, the arms trail behind the head.
+    c["v_swung"] = loop_clip(.8, lambda t: P(free, bend=-8 + 3 * s(t, .8), side=3 * s(t, .8, .3), LA=(-.12 + .05 * s(t, .8, .1), .9, -.3 + .06 * s(t, .8, .2)), RA=(-.12 + .05 * s(t, .8, .25), .9, .3 + .06 * s(t, .8, .35)),
+        LL=(0, -.97, -.03), RL=(0, -.97, .03), LK=(1, 0, -.1), RK=(1, 0, .1), look=(8 * s(t, .8, .2), 20), LH=20, RH=20))
     c["v_tied"] = loop_clip(1.2, lambda t: P(base, hip=(.05 + .03 * s(t, .6), -.09, .02 * s(t, 1.2)), pitch=6, bend=10 + 6 * s(t, .6, .1), side=5 * s(t, 1.2), LA=(-.06, .5, -.78), RA=(-.06, .5, .78), LP=(-.1, -1, -.3), RP=(-.1, -1, .3),
         LF=(-.02, 0, -.13), RF=(-.05, 0, .13), look=(26 * s(t, 1.2, .15), -4 + 8 * s(t, .6)), lc=1, rc=1))
     c["v_scared"] = loop_clip(2.0, lambda t: P(base, hip=(-.03, -.14 + .012 * s(t, .5), 0), bend=14, yaw=16 * s(t, 2.0), tw=10 * s(t, 2.0, .06), LA=(.44, .02 + .02 * s(t, .5), -.16), RA=(.44, -.02 - .02 * s(t, .5), .16), LP=(-.2, -1, -.4), RP=(-.2, -1, .4),
@@ -40,22 +43,35 @@ def victim(st):
 
 def mo(st):
     wide = dict(LF=(.14, 0, -.2), RF=(-.1, 0, .2), LP=(-.2, -.4, -1), RP=(-.2, -.4, 1), lc=.9, rc=.9)
-    # Both arms around the waist from behind, then all the way over.
+    # Both arms around the waist from behind, then all the way over. He falls back with his
+    # knees bent, onto the shoulders, and hauls the other one up again without letting go:
+    # the clip ends as it begins.
     hug = P(st, yaw=0, hip=(.02, -.2, 0), pitch=8, bend=14, LA=(.6, -.34, .3), RA=(.6, -.3, -.3), look=(24, 0), **wide)
-    over = P(st, bf=1, yaw=0, hip=(-.14, -.12, 0), pitch=-142, bend=-26, LA=(.56, -.2, .3), RA=(.56, -.16, -.3), LH=34, RH=34, LK=(1, .6, -.5), RK=(1, .6, .5), look=(0, 20), **wide)
-    c = {"mo_suplex": film(1.4, (0, hug), (.3, P(hug, hip=(.0, -.38, 0), bend=22, LK=(1, 0, -.4), RK=(1, 0, .5)), "o"), (.52, P(hug, hip=(.16, -.04, 0), pitch=-26, bend=-18, bf=.6, LH=14, RH=14), "l"),
-        (.72, P(over, pitch=-84, hip=(.02, -.06, 0)), "l"), (.92, over, "i"), (1.4, P(over, hip=(-.14, -.15, 0))))}
+    low = P(hug, hip=(.0, -.38, 0), bend=22, LK=(1, 0, -.4), RK=(1, 0, .5))
+    bent = dict(LK=(1, .3, -.35), RK=(1, .3, .35))
+    over = P(st, bf=1, yaw=0, hip=(-.38, -.48, 0), pitch=-108, bend=-12, LA=(.56, -.2, .3), RA=(.56, -.16, -.3), look=(0, -10), **bent, **wide)
+    haul = P(over, hip=(-.36, -.5, 0), pitch=-52, bend=16)
+    c = {"mo_suplex": film(1.95, (0, hug), (.3, low, "o"), (.52, P(hug, hip=(.1, -.06, 0), pitch=-24, bend=-14, bf=.6, LH=14, RH=14), "l"),
+        (.74, P(over, pitch=-66, hip=(-.16, -.24, 0)), "l"), (.95, over, "i"), (1.32, P(over, hip=(-.38, -.5, 0))), (1.6, haul, "s"), (1.95, hug, "s"))}
+    # Lets go, gets up while he turns round, and takes both ankles.
+    ankles = dict(LP=(-.1, -1, -.5), RP=(-.1, -1, .5))
+    reach = P(st, yaw=0, hip=(-.14, -.52, 0), pitch=32, bend=54, LA=(.62, -.78, .13), RA=(.62, -.78, -.13), LF=(.12, 0, -.22), RF=(-.14, 0, .22), RH=14, look=(0, -26), lc=.2, rc=.2, **ankles, **SQUAT)
+    lean = P(st, yaw=0, hip=(-.12, -.22, 0), pitch=-20, bend=-4, LA=(.93, -.1, .15), RA=(.93, -.1, -.15), look=(0, 6), LP=(-.1, -1, -.4), RP=(-.1, -1, .4), lc=1, rc=1)
+    c["mo_take_legs"] = film(1.6, (0, over), (.12, P(over, LA=(.3, -.3, -.6), RA=(.3, -.3, .6), lc=.2, rc=.2)), (.42, P(haul, bf=.5, LA=(.4, -.5, -.4), RA=(.4, -.5, .4), lc=.2, rc=.2), "s"),
+        (.62, P(st, yaw=0, hip=(-.04, -.3, 0), pitch=14, bend=24, LA=(.3, -.7, -.3), RA=(.3, -.7, .3), LF=(.16, .06, -.2), RF=(-.16, 0, .2), look=(0, -10), lc=.2, rc=.2, **SQUAT), "s"),
+        (1.0, reach, "s"), (1.14, P(reach, lc=1, rc=1)), (1.6, lean, "s"))
     # Round and round, leaning against the weight at the end of the arms.
-    lean = P(st, yaw=0, hip=(-.12, -.22, 0), pitch=-20, bend=-4, LA=(.93, -.1, .14), RA=(.93, -.1, -.14), look=(0, 6), LP=(-.1, -1, -.4), RP=(-.1, -1, .4), lc=1, rc=1)
     c["mo_swing_round"] = loop_clip(.5, lambda t: P(lean, hip=(-.12, -.22 + .015 * np.sin(TAU * t / .25), 0), LF=(.12 * np.sin(TAU * t / .5), max(0, .1 * np.sin(TAU * t / .5)), -.18), RF=(-.12 * np.sin(TAU * t / .5), max(0, -.1 * np.sin(TAU * t / .5)), .18)))
-    c["mo_let_go"] = film(.8, (0, lean), (.16, P(st, yaw=-10, hip=(.06, -.14, 0), pitch=6, LA=(.95, .16, -.1), RA=(.95, .16, .1), lc=0, rc=0, LF=(.24, 0, -.2), RF=(-.24, 0, .2), RH=20), "l"), (.8, P(st, yaw=10, hip=(.02, -.16, 0), bend=16, LA=(.5, -.4, -.3), RA=(.5, -.4, .3), LF=(.24, 0, -.2), RF=(-.24, 0, .2))))
-    # The other one is on his shoulders; up, and down through the floor.
+    # Still by the ankles: up over his head, and flat onto the floor in front of him.
+    lifted = P(st, yaw=0, hip=(-.04, -.05, 0), pitch=-6, bend=-14, LA=(.3, .86, .14), RA=(.3, .86, -.14), LF=(.12, 0, -.2), RF=(-.14, 0, .2), look=(0, 22), lc=1, rc=1, LP=(-.3, -.4, -1), RP=(-.3, -.4, 1))
+    c["mo_hammer"] = film(1.0, (0, lean), (.36, lifted, "s"), (.44, P(lifted, hip=(-.05, -.04, 0))), (.66, P(reach, lc=1, rc=1, pitch=30, look=(0, -10)), "i"), (1.0, P(reach, lc=1, rc=1, hip=(-.14, -.54, 0), look=(0, -14))))
+    # Pulls the other one in, up over his head, and down through the floor.
     grab = dict(LP=(.2, -.6, -1), RP=(.2, -.6, 1), lc=.9, rc=.9)
     under = P(st, yaw=0, hip=(.0, -.46, 0), bend=30, pitch=10, LA=(.56, -.1, -.06), RA=(.56, -.1, .06), LF=(.24, 0, -.22), RF=(-.18, 0, .22), RH=34, **grab, **SQUAT)
     high = P(st, yaw=0, hip=(.0, -.04, 0), bend=-8, LA=(.12, .95, -.12), RA=(.12, .95, .12), LF=(.12, 0, -.2), RF=(-.12, 0, .2), look=(0, 16), **grab)
     air = P(high, Lb=1, Rb=1, LL=(.2, -.62, -.16), RL=(-.12, -.66, .16), LK=(1, .3, -.2), RK=(1, .3, .2), bend=-20, LH=30, RH=30)
     down = P(st, yaw=0, hip=(.1, -.5, 0), pitch=34, bend=52, LA=(.66, -.4, -.1), RA=(.66, -.4, .1), LF=(.3, 0, -.24), RF=(-.24, 0, .24), RH=46, look=(0, 0), **grab, **SQUAT)
-    c["mo_powerbomb"] = film(2.4, (0, under), (.16, P(under, hip=(.0, -.5, 0))), (.5, high, "o"), (.66, P(high, hip=(.0, -.26, 0), bend=6, **SQUAT)), (.82, air, "o"), (1.24, P(air, bend=-28)), (1.52, down, "i"), (1.9, P(down, hip=(.1, -.53, 0))), (2.4, P(down, hip=(.1, -.5, 0), bend=46, look=(0, 14))))
+    c["mo_powerbomb"] = film(2.4, (0, P(reach, lc=1, rc=1)), (.18, P(under, hip=(.0, -.5, 0)), "s"), (.5, high, "o"), (.66, P(high, hip=(.0, -.26, 0), bend=6, **SQUAT)), (.82, air, "o"), (1.24, P(air, bend=-28)), (1.52, down, "i"), (1.9, P(down, hip=(.1, -.53, 0))), (2.4, P(down, hip=(.1, -.5, 0), bend=46, look=(0, 14))))
     return c
 
 

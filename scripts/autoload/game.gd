@@ -36,6 +36,14 @@ var vs_ai: bool = true
 ## Practice against a fighter who stands still.
 var training: bool = false
 
+## Against somebody at another computer: which side this one plays (0 or 1), and what
+## sends and receives packets (OnlineLink).
+var online: bool = false
+var side: int = 0
+var link: Object
+## Tells the fights of one evening apart.
+var game_number: int = 0
+
 ## Resources that stay loaded, by path, and those still on their way.
 var _kept: Dictionary[String, Resource] = {}
 var _coming: Array[String] = []
@@ -115,6 +123,11 @@ func go_to(scene: String) -> void:
 		_draw_curtain(0.0, OPEN_TIME)
 
 
+## On the way to another screen: go_to does nothing now.
+func is_leaving() -> bool:
+	return _leaving
+
+
 ## Nothing but black is on the screen.
 func is_covered() -> bool:
 	return _curtain.visible and _curtain.modulate.a >= 1.0
@@ -122,7 +135,7 @@ func is_covered() -> bool:
 
 ## Loads all the screens and stages in the background, and keeps them.
 func prepare_scenes() -> void:
-	for path: String in [MAIN_MENU, CHARACTER_SELECT, MATCH_3D]:
+	for path: String in [MAIN_MENU, CHARACTER_SELECT, MATCH_3D, Online.MENU]:
 		_fetch(path)
 	for option: Dictionary in STAGES:
 		_fetch(option["picture"])

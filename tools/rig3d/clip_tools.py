@@ -23,8 +23,9 @@ def swung(p, forward=0.0, up=0.0, bend=0.0):
 
 
 class Clip:
-    def __init__(self, keys, length, loop=False, weapon="default", func=None):
-        self.keys, self.length, self.loop, self.weapon, self.func = keys, length, loop, weapon, func
+    """real: comes from a recording, so elbows and knees already point where they should."""
+    def __init__(self, keys, length, loop=False, weapon="default", func=None, real=False):
+        self.keys, self.length, self.loop, self.weapon, self.func, self.real = keys, length, loop, weapon, func, real
 
 
 def loop_clip(length, func):

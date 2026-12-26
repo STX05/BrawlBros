@@ -19,6 +19,8 @@ signal moved(away: bool)
 const MIDDLE: Vector3 = Vector3(0, 0.95, 0)
 const FOV: float = 30.0
 const TITLE_TIME: float = 1.15
+## The head of someone who is held by the feet stays this far above the floor.
+const HEAD_ROOM: float = 0.17
 ## Fighters have clips here, but no steps to count.
 const NO_STEPS: AnimClip = preload("res://assets/fighters/shared/no_steps.tres")
 const BACKDROP: PackedScene = preload("res://scenes/3d/effects/ultimate_backdrop.tscn")
@@ -29,7 +31,7 @@ const BACKDROP: PackedScene = preload("res://scenes/3d/effects/ultimate_backdrop
 @export var props: Node3D
 @export var environment: Environment
 ## Sounds that only this scene has, in the fighter's folder of assets/audio/moves.
-@export var sounds: PackedStringArray = []
+@export var sounds: PackedStringArray = PackedStringArray()
 
 var star: Fighter3D
 var victim: Fighter3D
@@ -47,6 +49,10 @@ var _passed: Dictionary[Node3D, int] = {}
 var _sizes: Dictionary[Node3D, Vector3] = {}
 var _speeds: Dictionary[Fighter3D, float] = {}
 var _ties: Array[Tie] = []
+## Where the middle of each fighter was in the last tick, and how they were turned.
+var _was: Dictionary[Fighter3D, Transform3D] = {}
+## The middle between their hands in the last tick, as their model sees it.
+var _hands: Dictionary[Fighter3D, Vector3] = {}
 var _shots: Array[Shot] = []
 var _shot: int = -1
 var _damage: float = 0.0
@@ -70,6 +76,12 @@ class Mark:
 	var cut: bool
 
 
+## A place the camera passes: where it looks, and through what lens (angle, roll).
+class View extends Mark:
+	var look: Vector3
+	var lens: Vector3
+
+
 class Tie:
 	var at: float
 	var until: float
@@ -78,6 +90,12 @@ class Tie:
 	var who: Fighter3D
 	var places: Array[Vector3]
 	var angles: Array[Vector3]
+	## These two bones of theirs are in the holder's hands.
+	var held: Array[StringName] = []
+	## Comes there from wherever they are within so many seconds.
+	var soft: float = 0.0
+	var begun: bool = false
+	var before: Transform3D
 
 
 class Shot:
@@ -87,6 +105,8 @@ class Shot:
 	var fov: float
 	var follows: Node3D
 	var roll: float
+	## Where it goes on to (pan), beginning with its own place.
+	var path: Array[View] = []
 
 
 func _ready() -> void:
@@ -151,8 +171,9 @@ func put(who: Node3D, moment: float, place: Vector3, turn: float = 0.0, tilt: fl
 
 
 ## Somebody hangs on a bone of the other one, for throws. The middle of their body
-## is at `place`, seen from that bone (forward, up, right); so are the angles.
-func tie(who: Fighter3D, moment: float, until: float, bone: StringName, place: Vector3, angles: Vector3, place_to: Vector3 = Vector3.INF, angles_to: Vector3 = Vector3.INF) -> void:
+## is at `place`, seen from that bone (forward, up, right); so are the angles. With
+## `soft` they get there from wherever they are in so many seconds.
+func tie(who: Fighter3D, moment: float, until: float, bone: StringName, place: Vector3, angles: Vector3, place_to: Vector3 = Vector3.INF, angles_to: Vector3 = Vector3.INF, soft: float = 0.0) -> Tie:
 	var entry: Tie = Tie.new()
 	entry.at = moment
 	entry.until = until
@@ -161,7 +182,21 @@ func tie(who: Fighter3D, moment: float, until: float, bone: StringName, place: V
 	entry.holder = who.opponent
 	entry.places = [place, place if place_to == Vector3.INF else place_to]
 	entry.angles = [angles, angles if angles_to == Vector3.INF else angles_to]
+	entry.soft = soft
 	_ties.append(entry)
+	return entry
+
+
+## The other one has them by both ankles: these are in the hands, whatever the size
+## of the two. The angles are seen from the holder.
+func hold_ankles(who: Fighter3D, moment: float, until: float, angles: Vector3, angles_to: Vector3 = Vector3.INF, soft: float = 0.0) -> void:
+	tie(who, moment, until, &"", Vector3.ZERO, angles, Vector3.INF, angles_to, soft).held = [&"LeftFoot", &"RightFoot"]
+
+
+## Let go: goes from wherever they are to a place on the stage, and stays there.
+func settle(who: Fighter3D, moment: float, seconds: float, place: Vector3, turn: float = 0.0, tilt: float = 0.0) -> void:
+	tie(who, moment, moment + seconds, &"", place, Vector3(turn, tilt, 0.0), Vector3.INF, Vector3.INF, seconds)
+	put(who, moment + seconds, place, turn, tilt)
 
 
 func act(who: Fighter3D, moment: float, clip: StringName, speed: float = 1.0) -> void:
@@ -181,7 +216,24 @@ func shot(moment: float, eye: Vector3, look: Vector3, eye_to: Vector3 = Vector3.
 	_shots.append(entry)
 
 
-## The same, but all places are seen from `who`, wherever they go.
+## The last shot goes on to this view without a cut, and passes through it.
+func pan(moment: float, eye: Vector3, look: Vector3, fov: float = FOV, roll: float = 0.0) -> void:
+	var entry: Shot = _shots[-1]
+	if entry.path.is_empty():
+		entry.path.append(_view(entry.at, entry.eyes[0], entry.looks[0], entry.fov, entry.roll))
+	entry.path.append(_view(moment, eye, look, fov, roll))
+
+
+func _view(moment: float, eye: Vector3, look: Vector3, fov: float, roll: float) -> View:
+	var view: View = View.new()
+	view.at = moment
+	view.place = eye
+	view.look = look
+	view.lens = Vector3(fov, roll, 0.0)
+	return view
+
+
+## The same as shot(), but all places are seen from `who`, wherever they go.
 func follow(moment: float, who: Node3D, eye: Vector3, look: Vector3, eye_to: Vector3 = Vector3.INF, look_to: Vector3 = Vector3.INF, fov: float = FOV, roll: float = 0.0) -> void:
 	shot(moment, eye, look, eye_to, look_to, fov, roll)
 	_shots[-1].follows = who
@@ -263,6 +315,8 @@ func begin(new_star: Fighter3D, damage: float) -> void:
 	_passed.clear()
 	_speeds.clear()
 	_ties.clear()
+	_was.clear()
+	_hands.clear()
 	process_mode = Node.PROCESS_MODE_INHERIT
 	position = Vector3.ZERO
 	rotation = Vector3(0, FightAxis.yaw_of(star.heading), 0)
@@ -291,6 +345,9 @@ func tick(delta: float) -> bool:
 	for entry: Tie in _ties:
 		if time >= entry.at and time < entry.until:
 			_hang(entry)
+	for who: Fighter3D in [star, victim]:
+		_was[who] = Transform3D(who.model.basis, who.position + MIDDLE)
+		_hands[who] = _between(who, &"LeftGrip", &"RightGrip")
 	_act(delta)
 	return time < length
 
@@ -313,13 +370,18 @@ func end() -> void:
 	process_mode = Node.PROCESS_MODE_DISABLED
 
 
-## A few moments of every shot, to prepare the scene with (Match3D).
+## A few moments of every shot and pan, to prepare the scene with (Match3D).
 func moments() -> PackedFloat32Array:
+	var begins: PackedFloat32Array = []
+	for entry: Shot in _shots:
+		begins.append(entry.at)
+		for view: View in entry.path.slice(1):
+			begins.append(view.at)
+	begins.append(length)
 	var out: PackedFloat32Array = []
-	for i: int in _shots.size():
-		var until: float = _shots[i + 1].at if i + 1 < _shots.size() else length
+	for i: int in begins.size() - 1:
 		for share: float in [0.03, 0.4, 0.85]:
-			out.append(lerpf(_shots[i].at, until, share))
+			out.append(lerpf(begins[i], begins[i + 1], share))
 	return out
 
 
@@ -339,12 +401,21 @@ func film(camera: FightCamera3D) -> bool:
 	var until: float = _shots[now + 1].at if now + 1 < _shots.size() else length
 	var share: float = clampf((time - entry.at) / maxf(until - entry.at, 0.01), 0.0, 1.0)
 	share = lerpf(share, smoothstep(0.0, 1.0, share), 0.5)
+	var eye: Vector3 = entry.eyes[0].lerp(entry.eyes[1], share)
+	var look: Vector3 = entry.looks[0].lerp(entry.looks[1], share)
+	var lens: Vector3 = Vector3(entry.fov, entry.roll, 0.0)
+	if not entry.path.is_empty():
+		var i: int = 0
+		while i + 2 < entry.path.size() and entry.path[i + 1].at <= time:
+			i += 1
+		var on_way: float = clampf((time - entry.path[i].at) / maxf(entry.path[i + 1].at - entry.path[i].at, 0.001), 0.0, 1.0)
+		eye = _glide(entry.path, i, on_way, &"place")
+		look = _glide(entry.path, i, on_way, &"look")
+		lens = _glide(entry.path, i, on_way, &"lens")
 	var from: Vector3 = to_local(entry.follows.global_position) if entry.follows else Vector3.ZERO
-	var eye: Vector3 = to_global(from + entry.eyes[0].lerp(entry.eyes[1], share))
-	var look: Vector3 = to_global(from + entry.looks[0].lerp(entry.looks[1], share))
 	var cut: bool = now != _shot
 	_shot = now
-	camera.film(eye, look, entry.fov, deg_to_rad(entry.roll), cut)
+	camera.film(to_global(from + eye), to_global(from + look), lens.x, deg_to_rad(lens.y), cut)
 	return cut
 
 
@@ -444,16 +515,49 @@ func _hang(entry: Tie) -> void:
 	var share: float = smoothstep(0.0, 1.0, (time - entry.at) / maxf(entry.until - entry.at, 0.01))
 	var place: Vector3 = entry.places[0].lerp(entry.places[1], share)
 	var angles: Vector3 = entry.angles[0].lerp(entry.angles[1], share)
-	var skeleton: Skeleton3D = entry.holder.model.skeleton
-	var bone: Transform3D = entry.holder.model.global_transform * skeleton.get_bone_global_pose(skeleton.find_bone(entry.bone))
-	bone.basis = bone.basis.orthonormalized()
-	# From (forward, up, right) to the bone's own axes, which look along +Z.
-	var spot: Vector3 = bone * Vector3(-place.z, place.y, place.x)
-	var tumble: Basis = bone.basis * Basis(Vector3.UP, -PI / 2.0) * Basis(Vector3.UP, -deg_to_rad(angles.z)) * Basis(Vector3.BACK, deg_to_rad(angles.y)) * Basis(Vector3.UP, deg_to_rad(90.0 - angles.x))
+	var tumble: Basis = Basis(Vector3.UP, -deg_to_rad(angles.z)) * Basis(Vector3.BACK, deg_to_rad(angles.y)) * Basis(Vector3.UP, deg_to_rad(90.0 - angles.x))
+	var spot: Vector3
+	if entry.held:
+		tumble = entry.holder.model.global_basis.orthonormalized() * Basis(Vector3.UP, -PI / 2.0) * tumble
+		var ankles: Vector3 = _between(entry.who, entry.held[0], entry.held[1])
+		# The pose is drawn a tick later than it is read here, so the hands will be further on.
+		var hands: Vector3 = _between(entry.holder, &"LeftGrip", &"RightGrip")
+		hands = entry.holder.model.global_transform * (2.0 * hands - _hands.get(entry.holder, hands))
+		var head: Vector3 = tumble * (_bone_of(entry.who, &"Head").origin - ankles)
+		var lowest: float = asin(clampf((global_position.y + HEAD_ROOM - hands.y) / head.length(), -1.0, 1.0))
+		var too_low: float = lowest - asin(clampf(head.y / head.length(), -1.0, 1.0))
+		if too_low > 0.0:
+			tumble = Basis(head.cross(Vector3.UP).normalized(), too_low) * tumble
+		spot = hands - tumble * (ankles - MIDDLE)
+	elif entry.bone == &"":
+		tumble = global_basis * tumble
+		spot = to_global(place) + MIDDLE
+	else:
+		var bone: Transform3D = entry.holder.model.global_transform * _bone_of(entry.holder, entry.bone)
+		bone.basis = bone.basis.orthonormalized()
+		tumble = bone.basis * Basis(Vector3.UP, -PI / 2.0) * tumble
+		# From (forward, up, right) to the bone's own axes, which look along +Z.
+		spot = bone * Vector3(-place.z, place.y, place.x)
+	if entry.soft > 0.0:
+		if not entry.begun:
+			entry.begun = true
+			entry.before = _was[entry.who]
+		var there: float = smoothstep(0.0, 1.0, (time - entry.at) / entry.soft)
+		spot = entry.before.origin.lerp(spot, there)
+		tumble = Basis(entry.before.basis.get_rotation_quaternion().slerp(tumble.get_rotation_quaternion(), there))
 	entry.who.position = spot - MIDDLE
 	entry.who.model.transform = Transform3D(tumble, MIDDLE - tumble * MIDDLE)
-	if time - entry.at < 0.02:
+	if entry.soft <= 0.0 and time - entry.at < 0.02:
 		entry.who.reset_physics_interpolation()
+
+
+func _between(who: Fighter3D, one: StringName, other: StringName) -> Vector3:
+	return (_bone_of(who, one).origin + _bone_of(who, other).origin) / 2.0
+
+
+## As the model itself sees it.
+func _bone_of(who: Fighter3D, bone: StringName) -> Transform3D:
+	return who.model.skeleton.get_bone_global_pose(who.model.skeleton.find_bone(bone))
 
 
 func _stand(who: Node3D, place: Vector3, angles: Vector3) -> void:

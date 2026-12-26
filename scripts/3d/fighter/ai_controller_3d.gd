@@ -19,6 +19,8 @@ extends FighterController
 ## How often it goes after someone who lies on the floor, and the longest it
 ## stays down itself.
 @export var stomp_chance: float = 0.55
+## How often it breaks free of a grab in time.
+@export var escape_chance: float = 0.35
 @export var longest_rest: float = 0.7
 
 var body: Fighter3D
@@ -30,6 +32,7 @@ var step: int = 0
 var _next_choice: float = 0.4
 var _guard_time: float = 0.0
 var _was_threatened: bool = false
+var _was_flinching: bool = false
 var _was_connected: bool = false
 var _guard_low: bool = false
 var _guarded: HitHeight.Kind = HitHeight.Kind.MIDDLE
@@ -42,6 +45,9 @@ var _countering: bool = false
 var _stomping: bool = false
 var _opponent_was_lying: bool = false
 var _rest_left: float = INF
+## Caught by a grab, and the time left until it answers.
+var _is_held: bool = false
+var _escape_in: float = INF
 
 
 func clear() -> void:
@@ -54,6 +60,7 @@ func clear() -> void:
 	_stomping = false
 	_opponent_was_lying = false
 	_rest_left = INF
+	_is_held = false
 
 
 func _think(_fighter: Fighter3D, delta: float) -> void:
@@ -61,6 +68,10 @@ func _think(_fighter: Fighter3D, delta: float) -> void:
 	jump = false
 	step = 0
 	dash = 0.0
+	if fighter.holder:
+		_struggle(delta)
+		return
+	_is_held = false
 	if fighter.is_down():
 		_get_up(fighter, delta)
 		return
@@ -92,6 +103,18 @@ func _think(_fighter: Fighter3D, delta: float) -> void:
 	_next_choice -= delta
 	if _next_choice <= 0.0:
 		_choose(fighter)
+
+
+## Decides once per grab. Too slow for the escape is the same as not trying.
+func _struggle(delta: float) -> void:
+	if not _is_held:
+		_is_held = true
+		_guard_time = 0.0
+		_escape_in = randf_range(0.1, 0.2) if randf() < escape_chance else INF
+	_escape_in -= delta
+	if _escape_in <= 0.0:
+		_escape_in = INF
+		press(_any_punch())
 
 
 ## Stands, rolls or kicks after a moment on the floor, sooner when hit there.
@@ -157,6 +180,11 @@ func _react_to_ultimate(fighter: Fighter3D, delta: float) -> bool:
 ## Rolls once per incoming attack: block it, hop over it, step aside, or miss the cue.
 func _react_to_threat(fighter: Fighter3D) -> void:
 	var threatened: bool = fighter.is_threatened()
+	# Hit, so there may be more to come: decide again.
+	var flinching: bool = fighter.state == Fighter3D.State.FLINCH
+	if flinching and not _was_flinching:
+		_was_threatened = false
+	_was_flinching = flinching
 	if threatened and not _was_threatened:
 		var roll: float = randf()
 		if roll < block_chance:

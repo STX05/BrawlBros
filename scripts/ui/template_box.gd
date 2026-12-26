@@ -9,8 +9,8 @@ extends StyleBox
 ## The part of the picture that covers the control. What lies outside is glow.
 @export var frame: Rect2
 ## Pairs of where stretching starts and ends, in pixels of the picture.
-@export var cuts_x: PackedFloat32Array = []
-@export var cuts_y: PackedFloat32Array = []
+@export var cuts_x: PackedFloat32Array = PackedFloat32Array()
+@export var cuts_y: PackedFloat32Array = PackedFloat32Array()
 ## Scale the picture so that its height fits. Otherwise `scale` counts.
 @export var fit_height: bool = false
 @export var scale: float = 1.0

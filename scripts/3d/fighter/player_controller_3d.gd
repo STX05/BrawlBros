@@ -10,7 +10,10 @@ const STEP_BUFFER: float = 0.15
 ## A key pressed this long before it is possible to get up still counts, and
 ## longer if it is held.
 const RISE_BUFFER: float = 0.3
-const RISE_KEYS: Dictionary[String, Rise] = { "_up": Rise.STAND, "_left": Rise.LEFT, "_right": Rise.RIGHT }
+const RISE_KEYS: Dictionary[StringName, Rise] = { "up": Rise.STAND, "left": Rise.LEFT, "right": Rise.RIGHT }
+
+const PLAYER_3D_STATE: Array[StringName] = [&"aim", &"step", &"_up_open", &"_down_open", &"_up_since", &"_down_since", &"_step_since",
+	&"_rise_key", &"_rise_since"]
 
 ## Height of the last attack that was pressed.
 var aim: HitHeight.Kind = HitHeight.Kind.MIDDLE
@@ -23,36 +26,42 @@ var _down_open: bool = false
 var _up_since: float = 0.0
 var _down_since: float = 0.0
 var _step_since: float = 0.0
-var _rise_key: String = ""
+var _rise_key: StringName = &""
 var _rise_since: float = 0.0
 
 
-func _unhandled_input(event: InputEvent) -> void:
-	if not enabled or event.is_echo():
-		return
-	for key: String in RISE_KEYS:
-		if event.is_action_pressed(prefix + key):
-			rise = RISE_KEYS[key]
-			_rise_key = key
-			_rise_since = _clock
-	if event.is_action_pressed(prefix + "_ultimate"):
-		press(Fighter3D.ULTIMATE)
-	elif event.is_action_pressed(prefix + "_up"):
-		_up_open = true
-		_up_since = _clock
-	elif event.is_action_pressed(prefix + "_down"):
-		_down_open = true
-		_down_since = _clock
-	elif event.is_action_released(prefix + "_up"):
-		if _up_open and _clock - _up_since < HOLD_TIME:
-			_wish_step(-1)
-		_up_open = false
-	elif event.is_action_released(prefix + "_down"):
-		if _down_open and _clock - _down_since < HOLD_TIME:
-			_wish_step(1)
-		_down_open = false
-	else:
-		super(event)
+func key_down(key: StringName) -> void:
+	if RISE_KEYS.has(key):
+		rise = RISE_KEYS[key]
+		_rise_key = key
+		_rise_since = _clock
+	match key:
+		&"ultimate":
+			press(Fighter3D.ULTIMATE)
+		&"up":
+			_up_open = true
+			_up_since = _clock
+		&"down":
+			_down_open = true
+			_down_since = _clock
+		_:
+			super(key)
+
+
+func key_up(key: StringName) -> void:
+	match key:
+		&"up":
+			if _up_open and _clock - _up_since < HOLD_TIME:
+				_wish_step(-1)
+			_up_open = false
+		&"down":
+			if _down_open and _clock - _down_since < HOLD_TIME:
+				_wish_step(1)
+			_down_open = false
+
+
+func saved_names() -> Array[StringName]:
+	return super() + PLAYER_3D_STATE
 
 
 func press(action: StringName) -> void:
@@ -64,9 +73,9 @@ func press(action: StringName) -> void:
 
 
 func held_aim() -> HitHeight.Kind:
-	if Input.is_action_pressed(prefix + "_down"):
+	if is_held(&"down"):
 		return HitHeight.Kind.LOWER
-	if Input.is_action_pressed(prefix + "_up"):
+	if is_held(&"up"):
 		return HitHeight.Kind.UPPER
 	return HitHeight.Kind.MIDDLE
 
@@ -87,7 +96,7 @@ func forget_rise() -> void:
 
 func _think(fighter: Fighter3D, delta: float) -> void:
 	super(fighter, delta)
-	if rise != Rise.NONE and _clock - _rise_since > RISE_BUFFER and not Input.is_action_pressed(prefix + _rise_key):
+	if rise != Rise.NONE and _clock - _rise_since > RISE_BUFFER and not is_held(_rise_key):
 		rise = Rise.NONE
 	if _clock - _step_since > STEP_BUFFER:
 		step = 0

@@ -3,7 +3,8 @@ extends Node3D
 ## Shows a rigged .glb. Like FighterSprite, it counts the steps of
 ## the shared AnimClips (they drive hit timing), while the AnimationPlayer shows
 ## the matching skeletal clip. Fighter3D advances both once per physics tick;
-## what is drawn glides from tick to tick.
+## what is drawn glides from tick to tick. Online, ticks that are played again
+## (Journal.is_replaying) only count steps; catch_up() then goes on to what is shown now.
 
 const LOOPING: Array[StringName] = [
 	&"idle", &"walk", &"walk_back", &"run", &"crouch", &"block", &"block_low",
@@ -43,16 +44,32 @@ const OUTLINE: Shader = preload("res://assets/3d/ultimate_outline.gdshader")
 ## Clips that every fighter has and strikes with the foot.
 const KICKS: Array[StringName] = [&"rising_kick", &"snap_kick", &"side_kick", &"roundhouse"]
 
+## TEMPORARY, for comparing: shows the clips as they were before the recordings of real
+## people (tools/rig3d/clips_mocap.py), which are in the model with this ending.
+const OLD: String = "_old"
+const STATE: Array[StringName] = [&"clip", &"clip_name", &"step", &"finished", &"mark", &"_time", &"_plays", &"_played"]
+static var shows_old: bool = false
+
 var clip: AnimClip
 var clip_name: StringName
 var step: int = 0
 var finished: bool = false
+## An effect that stays on the chest.
+var mark: PackedScene
+var journal: Journal = Journal.new()
 var skeleton: Skeleton3D
 var player: AnimationPlayer
 
 var _look: FighterLook3D
 var _body: MeshInstance3D
 var _time: float = 0.0
+## How many clips have begun so far, and how long ago the last one did.
+var _plays: int = 0
+var _played: float = 0.0
+## The same three as they are on the screen.
+var _seen_plays: int = 0
+var _seen_name: StringName
+var _seen_mark: PackedScene
 var _yaw: float = 0.0
 var _yaw_speed: float = 0.0
 ## How far the last hits have the spine bent (x) and turned (y) right now, and how fast that changes.
@@ -147,6 +164,7 @@ func _prepare_player() -> void:
 ## In the scenes of ultimates everything the victim does goes round, too. (Godot
 ## takes "loop" off the names it imports.)
 func _loops(wanted: String) -> bool:
+	wanted = wanted.trim_suffix(OLD)
 	return StringName(wanted) in LOOPING or wanted.begins_with("v_") or wanted.ends_with("_round")
 
 
@@ -161,7 +179,25 @@ func play_clip(new_clip: AnimClip, new_name: StringName, restart: bool = true) -
 	step = 0
 	finished = false
 	_time = 0.0
+	_plays += 1
 	_show(new_name)
+
+
+## The upper or lower version of the running clip, from the same moment on.
+func change_version(new_name: StringName) -> void:
+	if new_name == clip_name:
+		return
+	clip_name = new_name
+	if journal.is_replaying:
+		return
+	_draw_until(_clock)
+	_seen_name = new_name
+	_switch(new_name, player.current_animation_position)
+
+
+## TEMPORARY: goes on with the other version of the running clip.
+func replay() -> void:
+	_switch(_shown)
 
 
 ## Used by the jump, whose three poses follow the vertical speed.
@@ -177,9 +213,11 @@ func progress() -> float:
 
 
 func advance(delta: float) -> void:
-	_draw_until(_clock)
-	_clock_before = _clock
-	_clock += delta
+	if not journal.is_replaying:
+		_draw_until(_clock)
+		_clock_before = _clock
+		_clock += delta
+	_played += delta
 	if finished:
 		return
 	_time += delta
@@ -192,6 +230,27 @@ func advance(delta: float) -> void:
 		step = 0
 	else:
 		finished = true
+
+
+## Both computers have to count from the same number, however much was prepared.
+func forget_plays() -> void:
+	_plays = 0
+	_seen_plays = 0
+
+
+## Shows the clip that runs now, from where it is, if the replayed ticks have led to
+## another one. The body glides there, as it does between any two clips.
+func catch_up() -> void:
+	if _seen_plays != _plays or _seen_name != clip_name:
+		var length: float = player.get_animation(clip_name).length
+		_draw_until(_clock)
+		_display(false, fmod(_played, length) if _loops(clip_name) else minf(_played, length))
+	elif player.is_playing() and _shown == clip_name and not _loops(clip_name) \
+			and absf(player.current_animation_position + _clock - _drawn - _played) > 0.05:
+		_draw_until(_clock)
+		_switch(clip_name, minf(_played, player.current_animation_length))
+	if _seen_mark != mark:
+		_put_on(mark)
 
 
 # --- Drawing -------------------------------------------------------------------
@@ -230,16 +289,18 @@ func _read_clip() -> void:
 
 ## Swaps the clip without a jump: the body goes on from the pose and speed it is
 ## drawn with, and the difference to the new clip dies away.
-func _switch(new_shown: StringName) -> void:
+func _switch(new_shown: StringName, from: float = 0.0) -> void:
 	var first: bool = _shown == &""
 	var stride: float = _stride()
 	_shown = new_shown
 	_settle = SETTLE_FOR.get(new_shown, SETTLE)
 	skeleton.reset_bone_poses()
 	player.stop(true)
-	player.play(new_shown)
+	player.play(new_shown + OLD if shows_old and player.has_animation(new_shown + OLD) else String(new_shown))
 	if stride >= 0.0 and new_shown in GAITS:
 		player.seek((1.0 - stride if new_shown == &"walk_back" else stride) * player.current_animation_length)
+	elif from > 0.0:
+		player.seek(from)
 	player.advance(0.0)
 	_read_clip()
 	_resting = 0.0
@@ -328,6 +389,8 @@ func _turn_between(from: Quaternion, to: Quaternion) -> Vector3:
 # --- Looks --------------------------------------------------------------------
 
 func face(heading: Vector3, facing: int, delta: float) -> void:
+	if journal.is_replaying and delta > 0.0:
+		return
 	var goal: float = atan2(heading.x, heading.z) + deg_to_rad(LEAN_RIGHT if facing > 0 else LEAN_LEFT)
 	if delta <= 0.0:
 		_yaw = goal
@@ -349,12 +412,19 @@ func flinch(height: HitHeight.Kind = HitHeight.Kind.MIDDLE, strength: float = 1.
 
 
 func set_guard(on: bool) -> void:
-	if _guard:
+	if _guard and not journal.is_replaying:
 		_guard.visible = on
 
 
 ## An effect that stays on the chest whatever happens; null takes it off.
 func set_mark(scene: PackedScene) -> void:
+	mark = scene
+	if not journal.is_replaying:
+		_put_on(scene)
+
+
+func _put_on(scene: PackedScene) -> void:
+	_seen_mark = scene
 	if _mark:
 		_mark.queue_free()
 		_mark = null
@@ -421,12 +491,20 @@ func has_clip(wanted: StringName) -> bool:
 func _show(new_name: StringName) -> void:
 	var landing: bool = clip_name == &"jump_fall" and new_name == &"idle"
 	clip_name = new_name
+	_played = 0.0
 	assert(player.has_animation(new_name), "Missing 3D clip: " + new_name)
-	_switch(&"land" if landing else new_name)
+	if not journal.is_replaying:
+		_display(landing)
+
+
+func _display(landing: bool, from: float = 0.0) -> void:
+	_seen_name = clip_name
+	_seen_plays = _plays
+	_switch(&"land" if landing else clip_name, from)
 	_drawn = _clock
 	_clock_before = _clock
 	# Upper and lower versions share the look of the plain clip.
-	var key: StringName = HitHeight.base_name(new_name)
+	var key: StringName = HitHeight.base_name(clip_name)
 	_show_item(_hand, _look.held_for.get(key, _look.held))
 	_show_item(_left_hand, _look.held_left_for.get(key, _look.held_left))
 	_show_item(_chest, _look.worn_for.get(key))

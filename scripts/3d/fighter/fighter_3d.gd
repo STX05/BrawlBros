@@ -1,15 +1,21 @@
 class_name Fighter3D
-extends CharacterBody3D
+extends Node3D
 ## State machine, movement and damage. Moves come from FighterData, the 3D side
 ## from FighterLook3D, decisions from a FighterController. Positions are metres
 ## (y up); data and most constants are in 2D pixels. Fighters move along their
-## heading and may sidestep off the line, which the camera then follows.
+## heading and may sidestep off the line, which the camera then follows. Match3D
+## calls tick(); online it may restore an earlier state and call it again, so all
+## variables that decide a fight are in STATE, and nothing may depend on the
+## physics engine, on timers or on chance.
 
 signal health_changed(current: float, maximum: float)
 signal meter_changed(current: float)
 ## Hits this fighter has taken in a row.
 signal combo_taken(count: int)
 signal projectile_fired(data: ProjectileData, origin: Vector3, shooter: Fighter3D)
+## The same, only for eyes and ears. This one and the next ones do not come again when
+## a moment is played again (_tell).
+signal shot_heard(data: ProjectileData, origin: Vector3)
 signal effect_requested(texture: Texture2D, at: Vector3)
 signal impact(at: Vector3, strength: float, blocked: bool)
 ## For the ears: the swing or cast of a move begins, this fighter is hit or
@@ -17,6 +23,8 @@ signal impact(at: Vector3, strength: float, blocked: bool)
 signal move_heard(move: MoveData)
 signal struck(hit: HitData, blocked: bool)
 signal stirred(sound: StringName)
+## Something this fighter did well, for the screen: "COUNTER" or "ESCAPED".
+signal noticed(word: StringName)
 signal knocked_out
 ## An ultimate begins; it lands on the opponent, who will take this much in the
 ## scene that follows (UltimateScene).
@@ -25,11 +33,24 @@ signal ultimate_landed(fighter: Fighter3D, damage: float)
 
 enum State {
 	IDLE, WALK, RUN, CROUCH, JUMP, LIGHT, HEAVY, PAIR, SPECIAL,
-	BLOCK, HITSTUN, KNOCKDOWN, KO, VICTORY, BACKDASH, ROLL,
+	BLOCK, HITSTUN, KNOCKDOWN, KO, VICTORY, BACKDASH, ROLL, FLINCH,
 }
 enum HitResult { MISS, BLOCKED, HIT }
 
 const M: float = WorldScale.M
+const STATE: Array[StringName] = [
+	&"position", &"velocity", &"state", &"heading", &"health", &"meter", &"move", &"hit_height", &"is_ultimate", &"in_scene", &"holder",
+	&"_on_floor", &"_desperate", &"_ultimate_used", &"_stun", &"_lie", &"_combo", &"_bound_hits", &"_bound_by", &"_jumping",
+	&"_low_blocked", &"_catching", &"_caught_for", &"_set_hits", &"_set_attack", &"_set_left", &"_flinch_left", &"_guard_shut",
+	&"_spared", &"_attack_number", &"_shove", &"_roll_left", &"_roll_way", &"_chain", &"_connected", &"_grab_gap", &"_grip_left",
+	&"_escape_left", &"_escape_tried", &"_countered_by", &"_seen_step", &"_windup_steps", &"_windup_pace", &"_unheard", &"_key",
+	&"_slow_left", &"_armour_left", &"_haste_left", &"_attack_age", &"_step_left", &"_step_way", &"_step_delay", &"_since_step",
+	&"_turn_delay", &"_off_line", &"_ducked", &"_attack_delay", &"_dash_left", &"_dash_delay", &"_cooldowns",
+]
+const NOT_STATE: Array[StringName] = [
+	&"model", &"hurtbox", &"hitbox", &"data", &"controller", &"opponent", &"facing", &"axis", &"look", &"ultimate", &"scene",
+	&"homing", &"journal", &"_shown_health", &"_shown_meter", &"_shown_combo",
+]
 ## In the order in which they cancel each other.
 const ATTACK_STATES: Array[State] = [State.LIGHT, State.HEAVY, State.PAIR, State.SPECIAL]
 const NEUTRAL_STATES: Array[State] = [State.IDLE, State.WALK, State.RUN, State.CROUCH, State.BLOCK]
@@ -37,7 +58,15 @@ const NEUTRAL_STATES: Array[State] = [State.IDLE, State.WALK, State.RUN, State.C
 const MAX_METER: float = 50.0
 const GRAVITY: float = 2500.0
 const FRICTION: float = 2400.0
+## Someone on the floor stays there over so small a height (metres).
+const SNAP: float = 0.1
 const CHIP_RATIO: float = 0.15
+## A jump sets off this much faster than the data says and falls this much harder: about
+## 35 frames instead of 50, and a little lower. Launches and leaps in attacks do not change.
+const JUMP_SPEED: float = 1.2
+const JUMP_GRAVITY: float = 1.73
+## Damage of the first, second ... attack in a row that could not be guarded.
+const COMBO_SHARES: Array[float] = [1.0, 0.7, 0.5, 0.4, 0.3]
 const STAND_HEIGHT: float = 235.0
 const LOW_HEIGHT: float = 150.0
 ## A fallen fighter can get up after this long, and stays down until they do.
@@ -49,6 +78,38 @@ const MAX_COMBO: int = 9
 const SET_SIZE: int = 3
 const SET_TIME: float = 1.0
 const FLINCH_PUSH: float = 0.7
+## The hits before that make the victim flinch: they cannot act until the attacker has
+## been ready again for this long (seconds), but can guard after GUARD_SHUT.
+const AHEAD: Dictionary[State, float] = {State.LIGHT: 0.1, State.HEAVY: 0.085}
+const GUARD_SHUT: float = 0.13
+## After a lower hit the attacker is hardly ready before them.
+const LOW_AHEAD: float = 0.017
+## Whoever blocks can act this long before the attacker (seconds). A lower hit is as fast
+## as any other (the user wants it so), and pays only here: the blocker has much more
+## time, and the attacker cannot cancel it into anything.
+const BEHIND: Dictionary[State, float] = {State.LIGHT: 0.05, State.HEAVY: 0.15}
+const LOW_BEHIND: float = 0.33
+const SHORTEST_BLOCK: float = 0.07
+## A blocked upper hit holds the blocker up this much longer: what it gets for being ducked.
+const UPPER_EDGE: float = 0.067
+## Share of the damage of a blow that was aimed low. Moves that are always low have their own.
+const LOWER_SHARE: float = 0.7
+## A lower attack goes under upper hits from this long after it began.
+const UNDER_FROM: float = 0.05
+## A heavy attack or pair that hits into an attack stuns for this long after the attacker is ready again.
+const COUNTER_AHEAD: float = 0.2
+const COUNTER_STATES: Array[State] = [State.HEAVY, State.PAIR]
+## Someone caught by a grab breaks free with a punch in this time (seconds). Grabs that
+## throw at once hold on for GRIP_TIME first, their clip at GRIP_PACE.
+const ESCAPE_TIME: float = 0.25
+const GRIP_TIME: float = 0.27
+const GRIP_PACE: float = 0.1
+## After that both are pushed apart (2D pixels a second), and wait at least so long.
+const ESCAPE_PUSH: float = 480.0
+const ESCAPE_REST: float = 0.3
+const ESCAPE_GAP: float = 90.0
+## A light or heavy attack that is a shot makes them flinch for this long.
+const SHOT_FLINCH: float = 0.25
 ## Share of the damage that reaches someone lying on the floor.
 const FLOOR_SHARE: float = 0.5
 ## A roll away from where one fell: seconds and metres.
@@ -71,6 +132,18 @@ const STANCE_LOCK: int = 3
 ## Pause after an attack ends before the next one may start. Hits that link
 ## into a combo are not affected.
 const ATTACK_DELAY: float = 0.2
+## Attacks strike in this frame (60 a second), as the quicker ones in Tekken: whatever is
+## faster in the data winds up more slowly, evenly from the first frame on, and whatever is
+## slower more quickly, but by no more than QUICKEST.
+const STRIKE_FRAME: Dictionary[State, int] = {State.LIGHT: 10, State.HEAVY: 12, State.PAIR: 12}
+const QUICKEST: float = 1.3
+## The same for shots that are not light: they reach further, so they take longer.
+const SHOT_FRAME: int = 15
+## How fast a single-key attack is taken back once it has struck. Slower than it came, so
+## that the eye sees where it landed. The next hit of a combo does not wait for it.
+const TAKE_BACK: Dictionary[State, float] = {State.LIGHT: 0.42, State.HEAVY: 0.46}
+## The pause after those: most of it has already gone into the way back.
+const TAKE_BACK_DELAY: float = 0.08
 const BACKDASH_SPEED: float = 920.0
 const BACKDASH_TIME: float = 0.28
 ## Pause before the next backdash.
@@ -130,6 +203,7 @@ const LIFE_STEAL: float = 0.15
 @export var hurtbox: Hurtbox3D
 @export var hitbox: Hitbox3D
 
+var velocity: Vector3 = Vector3.ZERO
 var data: FighterData
 var controller: FighterController
 var opponent: Fighter3D
@@ -160,12 +234,23 @@ var _ultimate_used: bool = false
 var is_ultimate: bool = false
 ## In an ultimate's scene, which moves both fighters.
 var in_scene: bool = false
+## What has been shown of the fight. Match3D sets it.
+var journal: Journal = Journal.new()
 ## The opponent who carries this fighter through a throw.
 var holder: Fighter3D
 
+var _on_floor: bool = false
 var _stun: float = 0.0
 var _lie: float = 0.0
 var _combo: int = 0
+## Attacks taken in a row without a chance to guard, and the last of them: the number of
+## the attack, or what was shot. Several hits of one attack count once.
+var _bound_hits: int = 0
+var _bound_by: Variant = null
+## In a jump of their own, which has its own gravity.
+var _jumping: bool = false
+## The current attack was a lower hit and has been blocked.
+var _low_blocked: bool = false
 ## This fighter's special or ultimate began while the opponent was stunned.
 var _catching: bool = false
 ## How long the current stun has been drawn out by such an attack.
@@ -175,6 +260,9 @@ var _caught_for: float = 0.0
 var _set_hits: int = 0
 var _set_attack: int = 0
 var _set_left: float = 0.0
+## Time left of a flinch, and until this fighter can guard again in it. Runs on while they are stunned.
+var _flinch_left: float = 0.0
+var _guard_shut: float = 0.0
 ## The grab or ultimate they are caught in went through a block: it cannot kill.
 var _spared: bool = false
 ## Counts this fighter's attacks, so that one with several hits is known as one.
@@ -187,7 +275,19 @@ var _chain: int = 0
 var _connected: bool = false
 ## How far away the opponent was when the throw began.
 var _grab_gap: float = 0.0
+## Time left of the hold before a grab without a follow-up throws.
+var _grip_left: float = 0.0
+## Time left to break free of a grab, and whether the only try has been used.
+var _escape_left: float = 0.0
+var _escape_tried: bool = false
+## Number of the opponent's attack that was a counter hit on this fighter.
+var _countered_by: int = 0
 var _seen_step: int = -1
+## The steps before the strike of the current attack, and how fast they run.
+var _windup_steps: int = 0
+var _windup_pace: float = 1.0
+## The swing has not been heard yet.
+var _unheard: bool = false
 ## The key that began the current attack. Empty for a pair.
 var _key: StringName = &""
 var _slow_left: float = 0.0
@@ -208,6 +308,10 @@ var _attack_delay: float = 0.0
 var _dash_left: float = 0.0
 var _dash_delay: float = 0.0
 var _cooldowns: Dictionary[MoveData, float] = {}
+## What the screen says right now.
+var _shown_health: float = -1.0
+var _shown_meter: float = -1.0
+var _shown_combo: int = 0
 
 
 func setup(new_data: FighterData, new_controller: FighterController, tint: Color) -> void:
@@ -219,6 +323,7 @@ func setup(new_data: FighterData, new_controller: FighterController, tint: Color
 	look = FighterLook3D.for_fighter(data)
 	ultimate = look.ultimate
 	homing = data.get_move(FighterData.HOMING)
+	model.journal = journal
 	model.setup(look, tint)
 
 
@@ -226,6 +331,7 @@ func setup(new_data: FighterData, new_controller: FighterController, tint: Color
 func reset(start_x: float, new_facing: int) -> void:
 	position = Vector3(start_x * M, 0, 0)
 	velocity = Vector3.ZERO
+	_on_floor = true
 	axis.reset()
 	heading = Vector3(new_facing, 0, 0)
 	health = MAX_HEALTH
@@ -237,6 +343,7 @@ func reset(start_x: float, new_facing: int) -> void:
 	_set_hits = 0
 	_set_left = 0.0
 	_spared = false
+	_countered_by = 0
 	_shove = Vector3.ZERO
 	_attack_delay = 0.0
 	_dash_delay = 0.0
@@ -254,11 +361,11 @@ func reset(start_x: float, new_facing: int) -> void:
 	_enter(State.IDLE, data.idle, &"idle")
 	_update_look(0.0)
 	reset_physics_interpolation()
-	health_changed.emit(health, MAX_HEALTH)
-	meter_changed.emit(meter)
+	_show_numbers()
 
 
-func _physics_process(delta: float) -> void:
+## Called by Match3D, 60 times a second.
+func tick(delta: float) -> void:
 	if data == null or in_scene:
 		return
 	if _can_catch():
@@ -291,6 +398,8 @@ func _physics_process(delta: float) -> void:
 				_tick_backdash(delta)
 		State.HITSTUN:
 			_tick_hitstun(delta)
+		State.FLINCH:
+			_tick_flinch(delta)
 		State.KNOCKDOWN, State.KO:
 			_tick_knockdown(delta)
 		State.ROLL:
@@ -299,16 +408,89 @@ func _physics_process(delta: float) -> void:
 			_move_along(0.0)
 
 	if not is_on_floor():
-		velocity.y -= GRAVITY * M * delta
+		velocity.y -= GRAVITY * (JUMP_GRAVITY if _jumping else 1.0) * M * delta
 	position += _shove * delta
 	_shove = _shove.move_toward(Vector3.ZERO, FRICTION * 0.5 * M * delta)
-	move_and_slide()
+	_slide(delta)
 	_stay_in_ring()
-	model.advance(delta)
+	model.advance(delta * _clip_pace())
 	_update_look(delta)
 
 
+## The floor is flat, at height 0, and there are no walls.
+func _slide(delta: float) -> void:
+	var stays: bool = _on_floor and velocity.y <= 0.0
+	position += velocity * delta
+	_on_floor = velocity.y <= 0.0 and position.y <= (SNAP if stays else 0.0)
+	if _on_floor:
+		position.y = 0.0
+		velocity.y = 0.0
+
+
+# --- Going back ----------------------------------------------------------------
+
+func save() -> Array:
+	return [Snapshot.read(self, STATE), Snapshot.read(hitbox, Hitbox3D.STATE), _shape_of(hitbox.shape), hurtbox.height() / M,
+		Snapshot.read(model, FighterModel3D.STATE), Snapshot.read(controller, controller.saved_names())]
+
+
+func restore(saved: Array) -> void:
+	Snapshot.write(self, STATE, saved[0])
+	Snapshot.write(hitbox, Hitbox3D.STATE, saved[1])
+	var box: Array = saved[2]
+	(hitbox.shape.shape as BoxShape3D).size = box[0]
+	hitbox.shape.position = box[1]
+	hitbox.shape.disabled = box[2]
+	hurtbox.set_height(saved[3])
+	Snapshot.write(model, FighterModel3D.STATE, saved[4])
+	Snapshot.write(controller, controller.saved_names(), saved[5])
+
+
+func _shape_of(shape: CollisionShape3D) -> Array:
+	return [(shape.shape as BoxShape3D).size, shape.position, shape.disabled]
+
+
+## Once the past has been played again: the screen shows how it is now.
+func catch_up() -> void:
+	model.catch_up()
+	model.set_guard(state == State.BLOCK)
+	_show_numbers()
+
+
+## For eyes and ears only: nothing that has been shown comes again.
+func _tell(what: Signal, args: Array) -> void:
+	var title: String = "%s %s" % [name, what.get_name()]
+	for arg: Variant in args:
+		if arg is Resource or arg is StringName or arg is bool:
+			title += " %s" % arg
+	if journal.is_news(title):
+		what.emit.callv(args)
+
+
+func _jolt(height: HitHeight.Kind = HitHeight.Kind.MIDDLE, strength: float = 1.0) -> void:
+	if journal.is_news("%s jolt" % name):
+		model.flinch(height, strength)
+
+
+func _show_numbers() -> void:
+	if journal.is_replaying:
+		return
+	if health != _shown_health:
+		_shown_health = health
+		health_changed.emit(health, MAX_HEALTH)
+	if meter != _shown_meter:
+		_shown_meter = meter
+		meter_changed.emit(meter)
+	if _combo != _shown_combo:
+		_shown_combo = _combo
+		combo_taken.emit(_combo)
+
+
 # --- Queries -----------------------------------------------------------------
+
+func is_on_floor() -> bool:
+	return _on_floor
+
 
 func is_attacking() -> bool:
 	return state in ATTACK_STATES
@@ -402,7 +584,7 @@ func is_turned_away() -> bool:
 
 ## In the middle of a throw, with or without the opponent still in hand.
 func is_throwing() -> bool:
-	return is_attacking() and not move.carry.is_empty()
+	return is_attacking() and (not move.carry.is_empty() or _grip_left > 0.0)
 
 
 ## A homing skill that has not finished striking yet: it keeps following.
@@ -443,10 +625,16 @@ func in_stance() -> bool:
 	return is_attacking() and move.is_stance(model.step)
 
 
+## In the middle of a blow at the legs: upper hits go over it.
+func is_swinging_low() -> bool:
+	return is_attacking() and is_on_floor() and hit_height == HitHeight.Kind.LOWER and move.active_steps.x >= 0 \
+			and _attack_age >= UNDER_FROM and not is_throwing()
+
+
 func is_ducking() -> bool:
 	if not is_on_floor():
 		return false
-	return state == State.CROUCH or (state == State.BLOCK and _stun > 0.0 and _ducked)
+	return state == State.CROUCH or (state == State.BLOCK and _stun > 0.0 and _ducked) or (_can_guard_flinching() and controller.down)
 
 
 # --- States ------------------------------------------------------------------
@@ -475,14 +663,10 @@ func _tick_neutral(delta: float) -> void:
 		_dash_left = BACKDASH_TIME
 		_move_along(-BACKDASH_SPEED * _pace() * M)
 		_enter(State.BACKDASH, data.jump, &"backdash")
-		stirred.emit(&"step")
+		_tell(stirred, [&"step"])
 	elif controller.down:
 		_move_along(0.0)
 		_enter(State.CROUCH, data.crouch, &"block_low" if is_threatened() else &"crouch", false)
-	elif _holds_back() and is_threatened():
-		_move_along(0.0)
-		_ducked = false
-		_enter(State.BLOCK, data.block, &"block", false)
 	elif controller.move != 0.0 and controller.run and not _holds_back():
 		_move_along(controller.move * facing * data.run_speed * _pace() * M)
 		_enter(State.RUN, data.run, &"run", false)
@@ -496,9 +680,10 @@ func _tick_neutral(delta: float) -> void:
 
 func _jump() -> void:
 	_move_along(controller.move * facing * maxf(data.walk_speed * 1.35 * M, FightAxis.flat(velocity).length()))
-	velocity.y = data.jump_velocity * M
+	velocity.y = data.jump_velocity * JUMP_SPEED * M
+	_jumping = true
 	_enter(State.JUMP, data.jump, &"jump_rise")
-	stirred.emit(&"jump")
+	_tell(stirred, [&"jump"])
 
 
 # --- Sidestep ----------------------------------------------------------------
@@ -515,7 +700,7 @@ func _start_step(way: int) -> void:
 	opponent.on_opponent_step()
 	var to_the_right: bool = _step_way.dot(heading.cross(Vector3.UP)) > 0.0
 	_enter(State.BACKDASH, data.jump, &"step_right" if to_the_right else &"step_left")
-	stirred.emit(&"step")
+	_tell(stirred, [&"step"])
 
 
 ## Quick at first, slower toward the end. Always looks at the opponent.
@@ -524,7 +709,8 @@ func _tick_step(delta: float) -> void:
 	_step_left -= delta
 	var pace: float = 2.0 * STEP_DISTANCE / STEP_TIME * maxf(_step_left / STEP_TIME, 0.0)
 	velocity = _step_way * pace + Vector3(0, velocity.y, 0)
-	if _step_left <= STEP_TIME - STEP_CANCEL:
+	# Not in its last tick: that would count as a backdash, which has an attack of its own.
+	if _step_left > 0.0 and _step_left <= STEP_TIME - STEP_CANCEL:
 		_since_step = 0.0
 		if _try_attack():
 			velocity = _step_way * pace * 0.35
@@ -574,10 +760,10 @@ func _tick_jump() -> void:
 	if is_on_floor() and velocity.y <= 0.0:
 		# Fighters touch down unheard when a round puts them on the floor.
 		if model.step == 2:
-			stirred.emit(&"land")
+			_tell(stirred, [&"land"])
 		_enter(State.IDLE, data.idle, &"idle")
 		return
-	var pose: int = 0 if velocity.y > 350.0 * M else (1 if velocity.y > -350.0 * M else 2)
+	var pose: int = 0 if velocity.y > 420.0 * M else (1 if velocity.y > -420.0 * M else 2)
 	model.show_step(pose)
 	if controller.wanted_action() in FighterData.KEYS:
 		_try_attack()
@@ -585,6 +771,9 @@ func _tick_jump() -> void:
 
 func _tick_attack(delta: float) -> void:
 	_attack_age += delta
+	if _grip_left > 0.0:
+		_tick_grip(delta)
+		return
 	if _attack_age <= LATE_AIM and not is_ultimate and not is_throwing() and hit_height == HitHeight.Kind.MIDDLE:
 		_apply_late_aim()
 	var step: int = model.step
@@ -596,11 +785,14 @@ func _tick_attack(delta: float) -> void:
 	if not _off_line and (is_on_floor() or is_tracking()) and opponent.is_on_floor() and follows and not is_throwing():
 		face_opponent()
 	hitbox.aim(heading)
+	if _unheard and _until_strike() <= 1.0 / move.clip.fps:
+		_unheard = false
+		_tell(move_heard, [move])
 	if step != _seen_step:
 		_seen_step = step
 		_on_attack_step(step)
 	if move.lunge != Vector2.ZERO and step >= move.lunge_steps.x and step <= move.lunge_steps.y:
-		_move_along(_lunge_speed() * M)
+		_move_along(_lunge_speed() * M * (1.0 if _is_chasing() else _clip_pace()))
 	elif _is_chasing():
 		_move_along(_chase_speed() * M)
 	elif is_on_floor():
@@ -610,14 +802,18 @@ func _tick_attack(delta: float) -> void:
 	if hitbox.tick(step, delta):
 		_connected = true
 		if opponent.holder == self:
-			_start_throw()
+			if move.follow_up:
+				_start_throw()
+			else:
+				_grip_left = GRIP_TIME
+				hitbox.disarm()          # it hurts when the hold ends
 			return
-	if ((_connected and not move.is_active(step)) or _can_catch() or _can_pair_up() or in_stance()) and _try_attack():
+	if ((_connected and not _low_blocked and not move.is_active(step)) or _can_catch() or _can_pair_up() or in_stance()) and _try_attack():
 		return
 	var whiffed: bool = move.whiff_step >= 0 and step >= move.whiff_step and not _connected
 	if model.finished or whiffed:
 		hitbox.disarm()
-		_attack_delay = ATTACK_DELAY
+		_attack_delay = TAKE_BACK_DELAY if state in TAKE_BACK else ATTACK_DELAY
 		if _off_line:
 			_off_line = false
 			_turn_delay = maxf(_turn_delay, TURN_AFTER_ATTACK)
@@ -640,6 +836,49 @@ func _last_live_step() -> int:
 ## The last step at which the move strikes or fires.
 func _final_live_step() -> int:
 	return move.active_steps.y if move.active_steps.x >= 0 or move.spawn_steps.is_empty() else move.spawn_steps[-1]
+
+
+## Works out how fast the steps before the strike have to run, so that it comes in this
+## frame. Only what happens on the ground can change: a leap falls at its own speed.
+func _plan_windup(frame: int) -> void:
+	_windup_steps = 0
+	var steps: int = _first_live_step()
+	var waits: int = mini(steps, move.lunge_steps.x) if move.lunge.y != 0.0 else steps
+	if frame <= 0 or waits <= 0 or move.invulnerable or is_throwing():
+		return
+	var longer: float = ((frame - 1) / 60.0 * move.clip.fps - (steps - waits)) / waits
+	_windup_steps = waits
+	_windup_pace = 1.0 / maxf(longer, 1.0 / QUICKEST)
+
+
+## Seconds until the attack can hit, or 0 for a cast.
+func _until_strike() -> float:
+	if move.active_steps.x < 0:
+		return 0.0
+	var at: float = model.progress()
+	var time: float = maxf(move.active_steps.x - maxf(at, _windup_steps), 0.0)
+	if at < _windup_steps:
+		time += (_windup_steps - at) / _windup_pace
+	return time / move.clip.fps
+
+
+## Seconds until this fighter could begin another attack.
+func _busy_time() -> float:
+	var at: float = model.progress()
+	var struck_by: float = maxf(_final_live_step() + 1.0, at)
+	var back: float = maxf(move.clip.frames.size() - struck_by, 0.0) / TAKE_BACK.get(state, 1.0)
+	return (struck_by - at + back) / move.clip.fps + (TAKE_BACK_DELAY if state in TAKE_BACK else ATTACK_DELAY)
+
+
+## Before the strike as planned, slower after it.
+func _clip_pace() -> float:
+	if _grip_left > 0.0:
+		return GRIP_PACE
+	if is_attacking() and model.step < _windup_steps and is_on_floor():
+		return _windup_pace
+	if not state in TAKE_BACK or not is_on_floor() or is_throwing() or model.step <= _final_live_step():
+		return 1.0
+	return TAKE_BACK[state]
 
 
 func _lunge_speed() -> float:
@@ -676,6 +915,15 @@ func _start_throw() -> void:
 	hitbox.disarm()          # the throw hits by letting go
 
 
+## Holds on until it is too late to escape, and then throws.
+func _tick_grip(delta: float) -> void:
+	velocity = Vector3(0, velocity.y, 0)
+	_grip_left -= delta
+	if _grip_left <= 0.0:
+		opponent.holder = null
+		opponent._take_clean_hit(move, heading, self, true, opponent._contact(heading, hit_height), 0, hit_height)
+
+
 ## Moves the opponent along the throw's path, and drops them at its end.
 func _carry() -> void:
 	var at: float = minf(model.progress(), move.carry.size() - 1)
@@ -698,8 +946,56 @@ func _tick_held(delta: float) -> void:
 		holder = null
 		_end_combo()
 		_enter(State.IDLE, data.idle, &"idle")
+	else:
+		_try_escape(delta)
 	model.advance(delta)
 	_update_look(delta)
+
+
+## The first attack key decides: a punch in time breaks free.
+func _try_escape(delta: float) -> void:
+	_escape_left -= delta
+	var key: StringName = controller.wanted_action()
+	if key == &"":
+		return
+	controller.consume_action()
+	if _escape_tried or _escape_left <= 0.0 or not _has_punch(key):
+		_escape_tried = true
+		return
+	var by: Fighter3D = holder
+	holder = null
+	_end_combo()
+	_tell(noticed, [&"ESCAPED"])
+	_tell(stirred, [&"guard_break"])
+	_tell(impact, [_contact(by.heading, HitHeight.Kind.MIDDLE), 0.8, true])
+	# Whoever was lifted or half over a shoulder comes down in front.
+	var close: float = ESCAPE_GAP - FightAxis.flat(position - by.position).dot(by.heading) / M
+	if close > 0.0:
+		position += by.heading * close * 0.5 * M
+		by.position -= by.heading * close * 0.5 * M
+	var rest: float = maxf(ESCAPE_REST, sqrt(2.0 * maxf(position.y, 0.0) / (GRAVITY * M)))
+	_break_away(by.heading, rest)
+	by._break_away(-by.heading, rest)
+
+
+func _has_punch(keys: StringName) -> bool:
+	return FighterData.PUNCH_KEYS.any(func(key: StringName) -> bool: return key == keys or (FighterData.is_pair(keys) and String(keys).contains(key)))
+
+
+## Out of a grab that failed. `rest` is the same for both, so neither acts first.
+func _break_away(way: Vector3, rest: float) -> void:
+	hitbox.disarm()
+	_off_line = false
+	_turn_delay = 0.0
+	velocity = Vector3.ZERO
+	_shove = way * ESCAPE_PUSH * M
+	_attack_delay = rest
+	if rest > ESCAPE_REST and position.y > 0.15:          # a long way down: lands on their feet
+		_enter(State.JUMP, data.jump, &"jump_fall")
+		return
+	_flinch_left = rest
+	_guard_shut = 0.0
+	_enter(State.FLINCH, data.hitstun, &"hitstun")
 
 
 ## Slammed flat on the floor, without the flight of a normal knockdown.
@@ -729,9 +1025,26 @@ func _tick_hitstun(delta: float) -> void:
 		_caught_for += delta
 		return
 	_stun -= delta
-	if _stun <= 0.0:
+	_flinch_left -= delta
+	if _stun <= 0.0 and _flinch_left > 0.0:
+		_enter(State.FLINCH, data.hitstun, &"hitstun")
+	elif _stun <= 0.0:
 		_end_combo()
 		_enter(State.IDLE, data.idle, &"idle")
+
+
+## Knocked off balance by one of the first hits of a set.
+func _tick_flinch(delta: float) -> void:
+	_slow_down(delta)
+	_flinch_left -= delta
+	_guard_shut -= delta
+	face_opponent()
+	if _flinch_left <= 0.0:
+		_enter(State.IDLE, data.idle, &"idle")
+
+
+func _can_guard_flinching() -> bool:
+	return state == State.FLINCH and _guard_shut <= 0.0
 
 
 func _tick_knockdown(delta: float) -> void:
@@ -752,7 +1065,7 @@ func _tick_knockdown(delta: float) -> void:
 # --- On the floor ------------------------------------------------------------
 
 func _land() -> void:
-	stirred.emit(&"fall")
+	_tell(stirred, [&"fall"])
 	model.play_clip(data.lying, &"lying")
 	_lie = LIE_TIME
 	_set_left = SET_TIME          # hits on the floor may still add to the combo
@@ -789,7 +1102,7 @@ func _start_roll(way: int) -> void:
 	_roll_left = ROLL_TIME
 	_roll_way = heading * way
 	_enter(State.ROLL, data.get_up, &"roll_forward" if way > 0 else &"roll_back")
-	stirred.emit(&"roll")
+	_tell(stirred, [&"roll"])
 
 
 func _tick_roll(delta: float) -> void:
@@ -847,7 +1160,7 @@ func _leave_stance(key: StringName) -> bool:
 	controller.consume_action()
 	_key = &""
 	hit_height = wanted.height_for(HitHeight.Kind.MIDDLE)
-	_start_move(wanted, State.PAIR)
+	_start_move(wanted, State.PAIR, STRIKE_FRAME.get(_rank_of(key), 0))
 	return true
 
 
@@ -904,7 +1217,9 @@ func _start_ultimate() -> bool:
 	_enter(State.SPECIAL, ultimate.clip, ULTIMATE)
 	is_ultimate = true
 	hitbox.arm(ultimate, hit_height)
-	ultimate_started.emit(self)
+	_windup_steps = 0
+	_unheard = true
+	_tell(ultimate_started, [self])
 	return true
 
 
@@ -930,7 +1245,7 @@ func suffer(new_health: float) -> void:
 		return
 	opponent.heal(amount * LIFE_STEAL)
 	_set_health(new_health)
-	model.flinch(HitHeight.Kind.UPPER, clampf(amount / 10.0, 0.3, 0.9))
+	_jolt(HitHeight.Kind.UPPER, clampf(amount / 10.0, 0.3, 0.9))
 	_add_meter(amount * METER_HURT)
 
 
@@ -963,16 +1278,16 @@ func _wanted_height() -> HitHeight.Kind:
 	return HitHeight.Kind.MIDDLE
 
 
-## Attack and direction are rarely pressed in the very same frame.
+## Attack and direction are rarely pressed in the very same frame. The attack goes on from
+## where it is, only at another height.
 func _apply_late_aim() -> void:
 	if not controller is PlayerController3D or move == RISING_KICK:
 		return
 	var aim: HitHeight.Kind = move.height_for((controller as PlayerController3D).held_aim())
 	if aim != HitHeight.Kind.MIDDLE:
-		var age: float = _attack_age
 		hit_height = aim
-		_start_move(move, state)
-		_attack_age = age          # the second key of a pair may still come
+		hitbox.arm(move, hit_height)
+		model.change_version(_clip_for(move))
 
 
 ## Someone who is stunned cannot have stepped aside, so it goes straight for them.
@@ -982,7 +1297,8 @@ func _begin_catch() -> void:
 		_turn_delay = 0.0
 
 
-func _start_move(new_move: MoveData, new_state: State) -> void:
+## `frame` is the earliest one in which it strikes; without it that depends on the state.
+func _start_move(new_move: MoveData, new_state: State, frame: int = -1) -> void:
 	move = new_move
 	_attack_number += 1
 	_catching = false
@@ -1000,25 +1316,25 @@ func _start_move(new_move: MoveData, new_state: State) -> void:
 	_off_line = is_turned_away()
 	_cooldowns[move] = move.cooldown
 	if move.effect and move.warp_steps.x < 0 and move.active_steps.x < 0:
-		effect_requested.emit(move.effect, position + Vector3(0, 110.0 * M, 0))
+		_tell(effect_requested, [move.effect, position + Vector3(0, 110.0 * M, 0)])
 	if move.escape_distance > 0.0:
-		move_and_collide(-heading * move.escape_distance * M)
+		position -= heading * move.escape_distance * M
 		reset_physics_interpolation()          # gone at once, not a blur across the ring
-	var clip: StringName = clip_name_of(move) + HitHeight.SUFFIX[hit_height]
-	_enter(new_state, move.clip, clip if model.has_clip(clip) else clip_name_of(move))
+	_enter(new_state, move.clip, _clip_for(move))
 	hitbox.arm(move, hit_height)
-
-
-## A swing is heard from one step before it can hit, a cast from the start.
-func _heard_step() -> int:
-	return maxi(move.active_steps.x - 1, 0)
+	_low_blocked = false
+	_grip_left = 0.0
+	if frame < 0:
+		frame = STRIKE_FRAME.get(new_state, 0)
+	if frame > STRIKE_FRAME[State.LIGHT] and move.active_steps.x < 0:
+		frame = SHOT_FRAME
+	_plan_windup(frame)
+	_unheard = true          # until shortly before it can hit; a cast is heard from the start
 
 
 func _on_attack_step(step: int) -> void:
-	if step == _heard_step():
-		move_heard.emit(move)
 	if move.effect and step == (move.warp_steps.x if move.warp_steps.x >= 0 else move.active_steps.x):
-		effect_requested.emit(move.effect, position + Vector3(0, 110.0 * M, 0))
+		_tell(effect_requested, [move.effect, position + Vector3(0, 110.0 * M, 0)])
 	if step == move.lunge_steps.x and move.lunge.y != 0.0:
 		velocity.y = -move.lunge.y * M
 	if step == move.warp_steps.y + 1 and move.warp_steps.x >= 0:
@@ -1038,7 +1354,9 @@ func _on_attack_step(step: int) -> void:
 			offset.x = target
 		if _catching:            # not past someone who stands very close
 			offset.x -= maxf(offset.x - fired.box.x / 2.0 - distance_to_opponent(), 0.0)
-		projectile_fired.emit(fired, position + heading * offset.x * M + Vector3(0, -offset.y * M, 0), self)
+		var origin: Vector3 = position + heading * offset.x * M + Vector3(0, -offset.y * M, 0)
+		projectile_fired.emit(fired, origin, self)
+		_tell(shot_heard, [fired, origin])
 
 
 func _do_trick() -> void:
@@ -1055,7 +1373,7 @@ func _do_trick() -> void:
 		reset_physics_interpolation()
 		opponent.reset_physics_interpolation()
 		for who: Fighter3D in [self, opponent]:
-			effect_requested.emit(move.effect, who.position + Vector3(0, 110.0 * M, 0))
+			_tell(effect_requested, [move.effect, who.position + Vector3(0, 110.0 * M, 0)])
 		# The other one is ready first: whoever swaps right in front of them gets hit.
 		opponent._turn_delay = 0.0
 		opponent._off_line = false
@@ -1077,10 +1395,10 @@ func _answers(hit: HitData, attacker: Fighter3D) -> bool:
 	if throws:
 		attacker._be_held(self)
 		_grab_gap = distance_to_opponent()
-	_start_move(move.counter, state)
+	_start_move(move.counter, state, 0)          # the answer comes at once
 	if throws:
 		hitbox.disarm()          # the throw hits by letting go
-	stirred.emit(&"guard_break")
+	_tell(stirred, [&"guard_break"])
 	return true
 
 
@@ -1093,7 +1411,7 @@ func _warp() -> void:
 	_stay_in_ring()
 	reset_physics_interpolation()
 	if move.effect:
-		effect_requested.emit(move.effect, position + Vector3(0, 110.0 * M, 0))
+		_tell(effect_requested, [move.effect, position + Vector3(0, 110.0 * M, 0)])
 
 
 # --- Taking damage -----------------------------------------------------------
@@ -1119,21 +1437,29 @@ func receive_hit(hit: HitData, line: Vector3, attacker: Fighter3D, last_hit: boo
 	var result: HitResult = _defend(height)
 	var breaks: bool = hit.breaks_guard and last_hit and result == HitResult.BLOCKED
 	if breaks:
-		stirred.emit(&"guard_break")
+		_tell(stirred, [&"guard_break"])
 	if hit.is_grab or breaks or (ultimate_hit and result == HitResult.BLOCKED):
 		if result == HitResult.BLOCKED or _combo == 0:
 			_spared = result == HitResult.BLOCKED
 		result = HitResult.HIT
 	elif (ultimate_hit or hit.breaks_guard) and _combo == 0:
 		_spared = false
-	var contact: Vector3 = position - line * 25.0 * M + axis.depth * 0.25 + Vector3(0, hurtbox.height() * HitHeight.CONTACT[height], 0)
+	var contact: Vector3 = _contact(line, height)
 	if result == HitResult.BLOCKED:
-		_take_blocked_hit(hit, line, attacker, contact)
+		_take_blocked_hit(hit, line, attacker, contact, height, last_hit)
 	elif result == HitResult.HIT and ultimate_hit:
 		_be_caught(hit, line, attacker, contact)
+	elif result == HitResult.HIT and hit.is_grab and attacker.is_attacking() and attacker.move == hit and attacker.move.follow_up == null:
+		_tell(impact, [contact, 0.6, false])
+		_be_held(attacker, true)
 	elif result == HitResult.HIT:
 		_take_clean_hit(hit, line, attacker, last_hit, contact, basic, height)
 	return result
+
+
+## Where the spark of a hit from this side appears.
+func _contact(line: Vector3, height: HitHeight.Kind) -> Vector3:
+	return position - line * 25.0 * M + axis.depth * 0.25 + Vector3(0, hurtbox.height() * HitHeight.CONTACT[height], 0)
 
 
 ## An ultimate has landed. It hurts in its scene, which begins in a moment.
@@ -1148,8 +1474,8 @@ func _be_caught(hit: HitData, line: Vector3, attacker: Fighter3D, contact: Vecto
 	_stun = 1.0
 	_caught_for = CATCH_TIME
 	_enter(State.HITSTUN, data.hitstun, &"hitstun")
-	impact.emit(contact, 2.4, false)
-	struck.emit(hit, false)
+	_tell(impact, [contact, 2.4, false])
+	_tell(struck, [hit, false])
 	attacker._connected = true
 	attacker.ultimate_landed.emit(attacker, minf(damage, health))
 
@@ -1176,7 +1502,7 @@ func _defend(height: HitHeight.Kind) -> HitResult:
 	var airborne: bool = not is_on_floor()
 	match height:
 		HitHeight.Kind.UPPER:
-			if is_ducking() or in_stance():
+			if is_ducking() or in_stance() or is_swinging_low():
 				return HitResult.MISS
 		HitHeight.Kind.MIDDLE:
 			if airborne and position.y >= HitHeight.HIGH_JUMP * M:
@@ -1188,26 +1514,27 @@ func _defend(height: HitHeight.Kind) -> HitResult:
 	return HitResult.BLOCKED if _is_guarding() else HitResult.HIT
 
 
-func _take_blocked_hit(hit: HitData, line: Vector3, attacker: Fighter3D, contact: Vector3) -> void:
+func _take_blocked_hit(hit: HitData, line: Vector3, attacker: Fighter3D, contact: Vector3, height: HitHeight.Kind, last_hit: bool) -> void:
 	# Chip damage wears a blocker down but never finishes them.
 	_set_health(maxf(health - hit.damage * CHIP_RATIO, minf(health, 1.0)))
 	_add_meter(METER_GUARD)
 	attacker._add_meter(hit.damage * METER_BLOCKED)
 	_set_left = 0.0
 	_forget_set()
-	_stun = hit.blockstun
+	_stun = attacker._block_time(hit, height, last_hit)
 	_ducked = state == State.CROUCH or (state == State.BLOCK and _ducked)
 	velocity = line * absf(hit.knockback.x) * 0.7 * M
 	_enter(State.BLOCK, data.block_hit, &"block_low_hit" if _ducked else &"block_hit")
-	impact.emit(contact, 0.6, true)
-	struck.emit(hit, true)
+	_tell(impact, [contact, 0.6, true])
+	_tell(struck, [hit, true])
 
 
 func _take_clean_hit(hit: HitData, line: Vector3, attacker: Fighter3D, last_hit: bool, contact: Vector3, basic: int = 0,
 		height: HitHeight.Kind = HitHeight.Kind.MIDDLE) -> void:
+	var countered: bool = _is_countered(hit, attacker)
 	_combo += 1
-	combo_taken.emit(_combo)
-	var damage: float = hit.damage * maxf(1.0 - 0.08 * (_combo - 1), 0.4)
+	_show_numbers()
+	var damage: float = hit.damage * _combo_share(hit, attacker) * _height_share(hit, height)
 	attacker._add_meter(hit.damage * METER_HIT)
 	var thrown: bool = hit is MoveData and not (hit as MoveData).carry.is_empty()
 	if _spared and (hit.is_grab or hit.breaks_guard or thrown):
@@ -1218,21 +1545,33 @@ func _take_clean_hit(hit: HitData, line: Vector3, attacker: Fighter3D, last_hit:
 	if hit.slow_time > 0.0:
 		_slow_left = hit.slow_time
 		model.set_mark(hit.slow_effect)
-	impact.emit(contact, clampf(hit.damage / 8.0, 0.6, 2.2), false)
-	struck.emit(hit, false)
+	_tell(impact, [contact, clampf(hit.damage / 8.0, 0.6, 2.2) * (1.4 if countered else 1.0), false])
+	_tell(struck, [hit, false])
 	var harmless: bool = hit.soft or (is_armoured() and not (hit.is_grab or thrown))
-	if (harmless or not _completes_set(basic)) and health > 0.0:
-		# Hurt, but still in control: whatever they are doing goes on.
+	var brief: float = attacker._flinch_time(hit, basic, height)
+	var stuns: bool = _completes_set(basic)
+	if countered and not harmless:
+		stuns = true
+		if basic != 0:
+			_set_hits = SET_SIZE
+			_set_attack = basic
+			_set_left = SET_TIME
+		if _countered_by != attacker._attack_number:
+			_countered_by = attacker._attack_number
+			attacker._tell(attacker.noticed, [&"COUNTER"])
+	if (harmless or not stuns) and health > 0.0:
 		_set_left = SET_TIME
 		_shove = line * hit.knockback.x * FLINCH_PUSH * M
-		model.flinch(height)
-		return
+		_jolt(height)
+		if not harmless and is_on_floor():
+			_flinch(brief, height)
+		return          # in the air, or if it was harmless, whatever they are doing goes on
 	hitbox.disarm()
 	_off_line = false
 	_shove = Vector3.ZERO
 
 	if hit is MoveData and (hit as MoveData).follow_up:
-		_be_held(attacker)
+		_be_held(attacker, hit.is_grab)
 		return
 	var push: Vector2 = hit.knockback * Vector2(-1.0 if hit.throws_behind else 1.0, 1.0)
 	var falls: bool = (hit.launches and last_hit) or not is_on_floor() or _combo >= MAX_COMBO
@@ -1243,14 +1582,80 @@ func _take_clean_hit(hit: HitData, line: Vector3, attacker: Fighter3D, last_hit:
 		_fall(State.KNOCKDOWN, push, line)
 	else:
 		velocity = line * push.x * M * (1.0 if last_hit else 0.3) + Vector3(0, velocity.y, 0)
-		_stun = hit.hitstun
+		_stun = maxf(hit.hitstun, brief)
+		if countered:
+			_stun = maxf(_stun, attacker._busy_time() + COUNTER_AHEAD)
 		_caught_for = 0.0
 		_enter(State.HITSTUN, data.hitstun, StringName("hitstun" + HitHeight.SUFFIX[height]))
-		model.flinch(height, 0.5)          # no two hits in a row look the same
+		_jolt(height, 0.5)          # no two hits in a row look the same
 
 
-func _be_held(by: Fighter3D) -> void:
+## Hit by a blow of a heavy attack or pair before one's own attack has finished striking,
+## or by a further hit of an attack that already did that.
+func _is_countered(hit: HitData, attacker: Fighter3D) -> bool:
+	if not hit is MoveData or hit.is_grab or not (hit as MoveData).carry.is_empty() or attacker.state not in COUNTER_STATES or attacker.move != hit:
+		return false
+	return _countered_by == attacker._attack_number or (is_attacking() and model.step <= _final_live_step())
+
+
+func _height_share(hit: HitData, height: HitHeight.Kind) -> float:
+	if height != HitHeight.Kind.LOWER or not hit is MoveData or hit.is_grab or (hit as MoveData).lower_only:
+		return 1.0
+	return LOWER_SHARE
+
+
+## How long this fighter's hit holds up the victim: always until this fighter is ready
+## again, and a little longer. 0 for whatever is neither light nor heavy.
+func _flinch_time(hit: HitData, basic: int, height: HitHeight.Kind) -> float:
+	if basic == 0:
+		return 0.0
+	if not hit is MoveData or basic_attack() != basic:
+		return SHOT_FLINCH
+	return _busy_time() + (LOW_AHEAD if height == HitHeight.Kind.LOWER else AHEAD[state])
+
+
+## How long a blocker is held up by this fighter's attack. Shots, and pairs that are not
+## low, have it in their data, and so has every hit before the last of several.
+func _block_time(hit: HitData, height: HitHeight.Kind, last_hit: bool) -> float:
+	if not hit is MoveData or hit != move or not is_attacking() or not last_hit:
+		return hit.blockstun
+	if height == HitHeight.Kind.LOWER:
+		_low_blocked = true
+		return maxf(minf(hit.blockstun, _busy_time() - LOW_BEHIND), SHORTEST_BLOCK)
+	var held: float = maxf(_busy_time() - BEHIND[state], SHORTEST_BLOCK) if state in BEHIND else hit.blockstun
+	return held + (UPPER_EDGE if height == HitHeight.Kind.UPPER else 0.0)
+
+
+## Stops whatever this fighter is doing. Someone who is stunned stays so first.
+func _flinch(time: float, height: HitHeight.Kind) -> void:
+	_flinch_left = maxf(_flinch_left, time)
+	_guard_shut = GUARD_SHUT
+	if state == State.HITSTUN:
+		return
 	hitbox.disarm()
+	_off_line = false
+	velocity = Vector3(0, velocity.y, 0)
+	_enter(State.FLINCH, data.hitstun, StringName("hitstun" + HitHeight.SUFFIX[height]))
+
+
+## Counts this attack and returns the share of its damage that is left.
+func _combo_share(hit: HitData, attacker: Fighter3D) -> float:
+	var bound: bool = state == State.HITSTUN or is_down() or (state == State.FLINCH and _guard_shut > 0.0)
+	if not bound:
+		_bound_hits = 0
+		_bound_by = null
+	var source: Variant = attacker._attack_number if hit is MoveData else hit
+	if hit.damage > 0.0 and (typeof(source) != typeof(_bound_by) or source != _bound_by):
+		_bound_hits += 1
+		_bound_by = source
+	return COMBO_SHARES[clampi(_bound_hits - 1, 0, COMBO_SHARES.size() - 1)]
+
+
+func _be_held(by: Fighter3D, can_escape: bool = false) -> void:
+	hitbox.disarm()
+	controller.consume_action()
+	_escape_left = ESCAPE_TIME if can_escape else 0.0
+	_escape_tried = false
 	holder = by
 	velocity = Vector3.ZERO
 	_enter(State.HITSTUN, data.hitstun, &"hitstun")
@@ -1286,15 +1691,15 @@ func _forget_set() -> void:
 ## Someone lying down takes less, and neither bounces nor stays down longer.
 func _take_floor_hit(hit: HitData, attacker: Fighter3D) -> void:
 	_combo += 1
-	combo_taken.emit(_combo)
+	_show_numbers()
 	_set_left = SET_TIME
-	var damage: float = hit.damage * FLOOR_SHARE * maxf(1.0 - 0.08 * (_combo - 1), 0.4)
+	var damage: float = hit.damage * FLOOR_SHARE * _combo_share(hit, attacker)
 	attacker._add_meter(damage * METER_HIT)
 	attacker.heal(minf(damage, health) * LIFE_STEAL)
 	_set_health(health - damage)
 	_add_meter(damage * METER_HURT)
-	impact.emit(position + axis.depth * 0.25 + Vector3(0, 0.2, 0), clampf(damage / 8.0, 0.4, 1.5), false)
-	struck.emit(hit, false)
+	_tell(impact, [position + axis.depth * 0.25 + Vector3(0, 0.2, 0), clampf(damage / 8.0, 0.4, 1.5), false])
+	_tell(struck, [hit, false])
 	model.play_clip(data.lying, &"lying")
 	if health <= 0.0:
 		state = State.KO
@@ -1310,7 +1715,7 @@ func _fall(new_state: State, push: Vector2, line: Vector3) -> void:
 
 func _end_combo() -> void:
 	_combo = 0
-	combo_taken.emit(0)
+	_show_numbers()
 
 
 # --- Helpers -----------------------------------------------------------------
@@ -1399,12 +1804,22 @@ func _holds_back() -> bool:
 	return controller.move != 0.0 and signf(controller.move) == -facing
 
 
+## Holding back never stops anyone from moving: it is walking, until a hit lands and is
+## blocked out of the walk.
 func _is_guarding() -> bool:
+	if _can_guard_flinching() and is_on_floor():
+		return _holds_back() and not controller.down
 	if not is_on_floor() or state not in NEUTRAL_STATES or state == State.RUN:
 		return false
 	if state == State.BLOCK and _stun > 0.0:
 		return not _ducked
 	return _holds_back() and not controller.down
+
+
+## The version of the move's clip for the height it hits at.
+func _clip_for(wanted: MoveData) -> StringName:
+	var clip: StringName = clip_name_of(wanted) + HitHeight.SUFFIX[hit_height]
+	return clip if model.has_clip(clip) else clip_name_of(wanted)
 
 
 ## clip carries the shared step timing, clip_name the skeletal animation.
@@ -1414,8 +1829,14 @@ func _enter(new_state: State, clip: AnimClip, clip_name: StringName, restart: bo
 	model.set_guard(state == State.BLOCK)
 	if state != State.SPECIAL:
 		is_ultimate = false
+	if state != State.JUMP and not is_attacking():
+		_jumping = false
 	if state != State.BACKDASH:
 		_step_left = 0.0
+	if not is_attacking():
+		_grip_left = 0.0
+	if state != State.FLINCH and state != State.HITSTUN:
+		_flinch_left = 0.0
 	if state != State.BLOCK:
 		_ducked = false
 	var low: bool = state == State.CROUCH or _ducked or is_down() or (is_attacking() and not move.stance.is_empty())
@@ -1430,12 +1851,12 @@ func _slow_down(delta: float) -> void:
 func _set_health(value: float) -> void:
 	health = clampf(value, 0.0, MAX_HEALTH)
 	_desperate = _desperate or health <= ULTIMATE_HEALTH
-	health_changed.emit(health, MAX_HEALTH)
+	_show_numbers()
 
 
 func _add_meter(amount: float) -> void:
 	meter = clampf(meter + amount, 0.0, MAX_METER)
-	meter_changed.emit(meter)
+	_show_numbers()
 
 
 ## "Tide & Ember Kick" -> tide_ember_kick
@@ -1445,6 +1866,8 @@ static func clip_name_of(wanted: MoveData) -> StringName:
 
 func _update_look(delta: float) -> void:
 	model.face(heading, facing, delta)
+	if journal.is_replaying:
+		return
 	model.set_glow(has_ultimate())
 	model.set_striking(is_attacking() and move.is_active(model.step), hit_height)
 	# Vanish in the smoke.
